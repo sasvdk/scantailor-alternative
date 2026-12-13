@@ -945,7 +945,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
     </message>
     <message>
         <location line="+20"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="+268"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="+273"/>
         <source>Units:</source>
         <translation>단위:</translation>
     </message>
@@ -1699,12 +1699,12 @@ surrounding paper</source>
     <message>
         <location line="+8"/>
         <location line="+20"/>
-        <location line="+1056"/>
+        <location line="+1086"/>
         <source>Custom</source>
         <translation>커스텀</translation>
     </message>
     <message>
-        <location line="-1071"/>
+        <location line="-1101"/>
         <source>Marginal</source>
         <translation>테두리</translation>
     </message>
@@ -1860,7 +1860,7 @@ surrounding paper</source>
         <translation>인치</translation>
     </message>
     <message>
-        <location line="+912"/>
+        <location line="+942"/>
         <location line="+6"/>
         <location line="+20"/>
         <location line="+17"/>
@@ -1956,7 +1956,7 @@ surrounding paper</source>
         <translation>세로 모드:</translation>
     </message>
     <message>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-1060"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-1090"/>
         <source>Black</source>
         <translation>검은색</translation>
     </message>

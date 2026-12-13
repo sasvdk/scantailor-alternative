@@ -398,10 +398,14 @@ void HomeScreenChecks::hotkeys(MainWindow& window, const QString& path) {
   QRectF before;
   {
     QRectF probe;
-    QObject::connect(sc, &select_content::ImageView::manualContentRectSet, [&](const QRectF& r) { probe = r; });
+    // The lambda refers to probe, which ends with this block: the connection must too, or the next signal writes
+    // into a dead stack slot (it crashed on macOS).
+    const QMetaObject::Connection probeConnection
+        = QObject::connect(sc, &select_content::ImageView::manualContentRectSet, [&](const QRectF& r) { probe = r; });
     sc->adjustContentBoxSize(2, 0);
     sc->adjustContentBoxSize(-2, 0);
     before = probe;
+    QObject::disconnect(probeConnection);
   }
   if (before.isEmpty())
     throw std::runtime_error("page has no content box");
@@ -607,7 +611,13 @@ void HomeScreenChecks::shiftStep(MainWindow& window, const QString& path) {
   };
   auto wheel = [](QAbstractSpinBox* box, Qt::KeyboardModifiers mods) {
     const QPointF at(box->width() / 2., box->height() / 2.);
-    QWheelEvent event(at, box->mapToGlobal(at), QPoint(), QPoint(0, 120), Qt::NoButton, mods, Qt::NoScrollPhase, false);
+    QPoint notch(0, 120);
+#ifdef Q_OS_MACOS
+    // macOS turns Shift+wheel of a real mouse into a horizontal wheel, and QAbstractSpinBox reads it from x there.
+    if (mods & Qt::ShiftModifier)
+      notch = QPoint(120, 0);
+#endif
+    QWheelEvent event(at, box->mapToGlobal(at), QPoint(), notch, Qt::NoButton, mods, Qt::NoScrollPhase, false);
     QApplication::sendEvent(box, &event);
   };
   // Arrow click, wheel and key on a spin box in the app style, step 1 as Paper tolerance.
@@ -791,6 +801,39 @@ void HomeScreenChecks::tabOrder(MainWindow& window, const QString& path, int pag
   std::cout << "tab order ok" << std::endl;
 }
 
+// A point in the gap in front of thumbnail index, in scene coordinates: the space between it and the thumbnail
+// before it when both are in one row or one column; when index starts a new row of a grid, the leading quarter of
+// the thumbnail, which counts as the gap in front of it (1.0.84).
+static QPointF gapInFrontOf(const std::vector<std::pair<PageInfo, QRectF>>& rects, int index) {
+  const QRectF& previous = rects[size_t(index) - 1].second;
+  const QRectF& current = rects[size_t(index)].second;
+  const bool sameRow = std::abs(previous.top() - current.top()) < 2;
+  if (sameRow) {
+    return QPointF((previous.right() + current.left()) / 2, current.center().y());
+  }
+  const bool sameColumn = std::abs(previous.left() - current.left()) < 2;
+  if (sameColumn) {
+    return QPointF(current.center().x(), (previous.bottom() + current.top()) / 2);
+  }
+  return QPointF(current.left() + current.width() / 8, current.center().y());
+}
+
+// A point fraction of the way through thumbnail index along the axis its gaps run on: across the row when it shares
+// the row with others (gaps left and right), down the column otherwise (gaps above and below).
+static QPointF alongThumbnail(const std::vector<std::pair<PageInfo, QRectF>>& rects, int index, double fraction) {
+  const QRectF& rect = rects[size_t(index)].second;
+  bool sideBySide = false;
+  for (size_t other = 0; other < rects.size(); ++other) {
+    if (other != size_t(index) && std::abs(rects[other].second.top() - rect.top()) < 2) {
+      sideBySide = true;
+    }
+  }
+  if (sideBySide) {
+    return QPointF(rect.left() + rect.width() * fraction, rect.center().y());
+  }
+  return QPointF(rect.center().x(), rect.top() + rect.height() * fraction);
+}
+
 // Inserting several files before or after a page keeps them in name order (1.0.46: two files
 // inserted before a page came out as page-002, page-001).
 // Drag and drop in the thumbnails (1.0.81). The drag itself cannot run off screen, so the
@@ -838,35 +881,39 @@ void HomeScreenChecks::thumbnailDragDrop(MainWindow& window, const QString& path
     settle();
     return QPointF(thumbView.mapFromScene(scene));
   };
-  // A point in the gap in front of thumbnail i (single column: between i-1 and i).
-  auto gapBefore = [&](int i) {
-    const auto r = rects();
-    return QPointF(r[size_t(i)].second.center().x(),
-                   (r[size_t(i - 1)].second.bottom() + r[size_t(i)].second.top()) / 2);
-  };
+  // A point in the gap in front of thumbnail i. The pane shows one column with Windows' font, but a wider font
+  // (Linux, macOS) widens the docks and the thumbnails then sit two to a row, so the gap depends on the layout.
+  auto gapBefore = [&](int i) { return gapInFrontOf(rects(), i); };
   auto onThumb = [&](int i) { return rects()[size_t(i)].second.center(); };
   // Gap detection.
   require(!dd->gapAt(onThumb(3)).valid, "a thumbnail counts as a drop place");
   {
-    auto g = dd->gapAt(gapBefore(3));
+    const QPointF probe = gapBefore(3);
+    auto g = dd->gapAt(probe);
+    if (!(g.valid && g.index == 3)) {
+      const auto all = rects();
+      std::cout << "gap probe at " << probe.x() << "," << probe.y() << ": valid " << g.valid << " index " << g.index
+                << ", " << all.size() << " thumbnails" << std::endl;
+      for (size_t i = 0; i < all.size() && i < 6; ++i)
+        std::cout << "  thumbnail " << i << ": " << all[i].second.left() << "," << all[i].second.top() << " "
+                  << all[i].second.width() << "x" << all[i].second.height() << std::endl;
+    }
     require(g.valid && g.index == 3, "the gap in front of the fourth thumbnail was not found");
   }
   // 1.0.84: the outer quarter of a thumbnail counts as the gap next to it.
   {
     const QRectF r = rects()[3].second;
-    auto top = dd->gapAt(QPointF(r.center().x(), r.top() + r.height() * 0.1));
+    auto top = dd->gapAt(alongThumbnail(rects(), 3, 0.1));
     require(top.valid && top.index == 3, "the top edge of a thumbnail does not count as the gap in front of it");
-    auto bottom = dd->gapAt(QPointF(r.center().x(), r.bottom() - r.height() * 0.1));
+    auto bottom = dd->gapAt(alongThumbnail(rects(), 3, 0.9));
     require(bottom.valid && bottom.index == 4, "the bottom edge of a thumbnail does not count as the gap after it");
-    require(!dd->gapAt(QPointF(r.center().x(), r.top() + r.height() * 0.4)).valid,
-            "the middle of a thumbnail accepts a drop");
+    require(!dd->gapAt(alongThumbnail(rects(), 3, 0.4)).valid, "the middle of a thumbnail accepts a drop");
     std::cout << "edge bands: thumbnail " << r.height() << " px tall, top and bottom bands accepted, middle refused"
               << std::endl;
   }
   // 1.0.85: in front of the first thumbnail too.
   {
-    const QRectF r = rects()[0].second;
-    auto g = dd->gapAt(QPointF(r.center().x(), r.top() + r.height() * 0.1));
+    auto g = dd->gapAt(alongThumbnail(rects(), 0, 0.1));
     require(g.valid && g.index == 0, "the top edge of the first thumbnail does not count as the place in front of it");
   }
   // Send a drag with these data at a scene point; returns whether the move/drop was accepted.
@@ -947,8 +994,7 @@ void HomeScreenChecks::thumbnailDragDrop(MainWindow& window, const QString& path
     dd->setDraggingForTest({last.imageId()});
     auto* mime = new QMimeData;
     mime->setData("application/x-scantailor-alternative-thumbnail-move", "1");
-    const QRectF first = rects()[0].second;
-    require(send(mime, QPointF(first.center().x(), first.top() + first.height() * 0.1), Qt::MoveAction, true),
+    require(send(mime, alongThumbnail(rects(), 0, 0.1), Qt::MoveAction, true),
             "a drop in front of the first page was refused");
     delete mime;
     dd->setDraggingForTest({});

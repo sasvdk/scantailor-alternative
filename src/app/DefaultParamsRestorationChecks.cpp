@@ -56,6 +56,14 @@ class DefaultParamsRestorationChecks {
     app.processEvents();
     dialog.resize(770, 790);
     app.processEvents();
+    // The initial width suits Segoe UI. With a wider font (Linux, macOS) the dialog widens itself by what the tab
+    // lacks, so what must hold everywhere is that no horizontal scrolling is left; on Windows it must not widen.
+    DialogAccess::widenToAvoidHorizontalScrolling(dialog, 4000);
+    app.processEvents();
+    std::cout << "Default Output tab: dialog " << dialog.width() << " px wide\n";
+#ifdef Q_OS_WIN
+    require(dialog.width() == 770, "Default parameters dialog needed to widen for Default Output");
+#endif
     require(named<QGroupBox>(dialog, "thresholdOptions")->height() < 300, "Threshold stretches into unused space");
     require(!dialog.findChild<CollapsibleGroupBox*>("paperRestorationGroup"), "Conversion defaults remain collapsible");
     require(!DialogAccess::textureWidget(dialog).findChild<QToolButton*>("collapseButton")->isVisible(),

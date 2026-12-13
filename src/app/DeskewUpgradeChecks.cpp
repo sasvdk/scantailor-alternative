@@ -70,7 +70,14 @@ static void checkPage(const QImage& image, const QString& name) {
                                     Q_ARG(bool, true), Q_ARG(bool, false)),
           "Cannot apply rotation-only settings");
   require(!settings->getPageParams(target)->autoOblique(), "Rotation-only Apply enabled shear on uninitialized page");
-  for (int width : {220, 240, 280}) {
+  // A narrow sidebar is as narrow as the panel allows: with a font wider than Segoe UI (Linux, macOS) the panel's own
+  // minimum is above 220 px, and a narrower width would not be a sidebar the window can show.
+  panel.show();
+  QApplication::processEvents();
+  const int narrowest = panel.minimumSizeHint().width();
+  std::cout << "Deskew panel minimum width " << narrowest << " px\n";
+  for (int sidebarWidth : {220, 240, 280}) {
+    const int width = std::max(sidebarWidth, narrowest);
     panel.setFixedWidth(width);
     panel.resize(width, 520);
     panel.show();

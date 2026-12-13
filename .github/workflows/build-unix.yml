@@ -3,8 +3,9 @@ name: build-unix
 
 on:
   workflow_dispatch:
-  # Every pushed branch except main, so a test branch is checked before it reaches main. On main it runs only
-  # when started by hand (Actions > build-unix > Run workflow) until macOS and Linux build cleanly.
+  # Every pushed branch except main, so a change is checked on a branch before it reaches main. On main it runs only
+  # when started by hand (Actions > build-unix > Run workflow): a macOS runner that GitHub cannot provide in time
+  # would otherwise mark main as failed.
   push:
     branches-ignore: [main, master]
   pull_request:
@@ -21,7 +22,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # On macOS Qt comes from Homebrew (below): opencv@4 pulls in Homebrew's Qt anyway, and two Qt versions on one
+      # include path clash.
       - name: Install Qt 6.8
+        if: runner.os == 'Linux'
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.8.*'
@@ -39,13 +43,20 @@ jobs:
 
       - name: Install dependencies (macOS)
         if: runner.os == 'macOS'
-        run: brew install ninja boost libtiff libpng jpeg-turbo zlib opencv
+        # STA uses OpenCV 4; Homebrew's "opencv" is OpenCV 5, which moved functions STA needs.
+        run: brew install ninja boost libtiff libpng jpeg-turbo zlib opencv@4 qtbase qtsvg qttools qtwebengine
 
       - name: Configure
         shell: bash
         run: |
           set -o pipefail
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON 2>&1 | tee configure.log
+          extra=()
+          if [ "$RUNNER_OS" = macOS ]; then
+            extra+=("-DOpenCV_DIR=$(brew --prefix opencv@4)/lib/cmake/opencv4")
+          fi
+          # -g1 gives a crashing test's backtrace function names and line numbers.
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON -DCMAKE_CXX_FLAGS=-g1 \
+            "${extra[@]}" 2>&1 | tee configure.log
 
       # -k 0 keeps building after an error, so one run shows every file that does not compile.
       - name: Build
@@ -59,6 +70,14 @@ jobs:
         run: |
           set -o pipefail
           ctest --test-dir build -j2 --timeout 300 --output-on-failure 2>&1 | tee test.log
+
+      - name: Backtrace of crashed tests
+        if: failure()
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then sudo DevToolsSecurity -enable || true; fi
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get install -y gdb || true; fi
+          python3 .github/scripts/backtrace_crashes.py build test.log || true
 
       # Logs need a sign-in to read; annotations do not (see the script).
       - name: Report errors

@@ -943,7 +943,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
     </message>
     <message>
         <location line="+20"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="+268"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="+273"/>
         <source>Units:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1746,12 +1746,12 @@ surrounding paper</source>
     <message>
         <location line="+8"/>
         <location line="+20"/>
-        <location line="+1056"/>
+        <location line="+1086"/>
         <source>Custom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1071"/>
+        <location line="-1101"/>
         <source>Marginal</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1907,7 +1907,7 @@ surrounding paper</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+912"/>
+        <location line="+942"/>
         <location line="+6"/>
         <location line="+20"/>
         <location line="+17"/>

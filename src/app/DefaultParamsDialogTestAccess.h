@@ -17,6 +17,9 @@ class DefaultParamsDialog::TestAccess {
   static void loadParams(DefaultParamsDialog& dialog, const DefaultParams& params) { dialog.loadParams(params); }
   static std::unique_ptr<DefaultParams> buildParams(DefaultParamsDialog& dialog) { return dialog.buildParams(); }
   static void commitChanges(DefaultParamsDialog& dialog) { dialog.commitChanges(); }
+  static void widenToAvoidHorizontalScrolling(DefaultParamsDialog& dialog, int maxWidth) {
+    dialog.widenToAvoidHorizontalScrolling(maxWidth);
+  }
   static output::PaperTextureWidget& textureWidget(DefaultParamsDialog& dialog) { return *dialog.m_textureWidget; }
 };
 

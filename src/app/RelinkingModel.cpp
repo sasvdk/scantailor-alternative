@@ -167,7 +167,7 @@ QVariant RelinkingModel::data(const QModelIndex& index, int role) const {
       const QString status = item.uncommittedStatus == Missing  ? tr("Missing")
                              : item.uncommittedStatus == Exists ? tr("Found")
                                                                 : tr("Checking…");
-      return status + QStringLiteral("  \·  ") + path;
+      return status + QStringLiteral("  ·  ") + path;
     }
     case Qt::ToolTipRole:
       return QDir::toNativeSeparators(item.uncommittedPath);

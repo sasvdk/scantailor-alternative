@@ -769,6 +769,9 @@ void HomeScreenChecks::run(MainWindow& window, const QString& path) {
       throw std::runtime_error("Changed source was treated as current");
     changed.open(QIODevice::WriteOnly);
     changed.write(sourceBytes);
+    // Closing flushes the buffered bytes and, on Linux and macOS, sets the modification time; set the old time after.
+    changed.close();
+    changed.open(QIODevice::ReadWrite);
     changed.setFileTime(sourceStamp, QFileDevice::FileModificationTime);
     changed.close();
     if (readyCount() != 112)

@@ -953,7 +953,7 @@ una portada PSD de 600 PPP sigue en 600 PPP. Para reducir el tamaño de las imá
     </message>
     <message>
         <location line="+20"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="+268"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="+273"/>
         <source>Units:</source>
         <translation>Unidades:</translation>
     </message>
@@ -1722,12 +1722,12 @@ papel circundante</translation>
     <message>
         <location line="+8"/>
         <location line="+20"/>
-        <location line="+1056"/>
+        <location line="+1086"/>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
     <message>
-        <location line="-1071"/>
+        <location line="-1101"/>
         <source>Marginal</source>
         <translation>Marginal</translation>
     </message>
@@ -1883,7 +1883,7 @@ papel circundante</translation>
         <translation>Pulgadas</translation>
     </message>
     <message>
-        <location line="+912"/>
+        <location line="+942"/>
         <location line="+6"/>
         <location line="+20"/>
         <location line="+17"/>

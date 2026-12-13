@@ -25,13 +25,24 @@
 #include <stdexcept>
 #include <cmath>
 
+#include <core/Application.h>
+#include <QSettings>
+#include <QTemporaryDir>
+
 static void require(bool ok, const char* why) {
   if (!ok)
     throw std::runtime_error(why);
 }
 int main(int argc, char** argv) {
   QGuiApplication::setHighDpiScaleFactorRoundingPolicy(Qt::HighDpiScaleFactorRoundingPolicy::PassThrough);
-  QApplication app(argc, argv);
+  // The default parameters code reads Application's portable-version flag (it casts qApp to Application), so a plain
+  // QApplication would read memory that is not there. Settings go to a temporary folder, not the user's.
+  Application app(argc, argv);
+  QTemporaryDir settingsFolder;
+  QCoreApplication::setOrganizationName("STA-Test");
+  QCoreApplication::setApplicationName("guide-placement-checks");
+  QSettings::setDefaultFormat(QSettings::IniFormat);
+  QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, settingsFolder.path());
   try {
     int font = QFontDatabase::addApplicationFont("C:/Windows/Fonts/segoeui.ttf");
     if (font >= 0)

@@ -34,6 +34,11 @@
 #include <QSignalBlocker>
 #include "Utils.h"
 
+#include <QScrollBar>
+#include <QShowEvent>
+#include <QTimer>
+#include <algorithm>
+
 using namespace core;
 using namespace page_split;
 using namespace output;
@@ -294,6 +299,36 @@ DefaultParamsDialog::DefaultParamsDialog(QWidget* parent, const QString& profile
   }
 
   setupUiConnections();
+}
+
+void DefaultParamsDialog::showEvent(QShowEvent* event) {
+  QDialog::showEvent(event);
+  if (m_widthFitted)
+    return;
+  m_widthFitted = true;
+  // After the first layout pass: the scroll bars only know their range then.
+  QTimer::singleShot(0, this, &DefaultParamsDialog::widenToFitScreen);
+  connect(tabWidget, &QTabWidget::currentChanged, this,
+          [this] { QTimer::singleShot(0, this, &DefaultParamsDialog::widenToFitScreen); });
+}
+
+void DefaultParamsDialog::widenToFitScreen() {
+  const QScreen* shownOn = screen();
+  widenToAvoidHorizontalScrolling(shownOn ? shownOn->availableGeometry().width() - 40 : width());
+}
+
+void DefaultParamsDialog::widenToAvoidHorizontalScrolling(int maxWidth) {
+  QWidget* page = tabWidget->currentWidget();
+  if (!page)
+    return;
+  QList<QScrollArea*> areas = page->findChildren<QScrollArea*>();
+  if (auto* pageArea = qobject_cast<QScrollArea*>(page))
+    areas.append(pageArea);
+  int missing = 0;
+  for (const QScrollArea* area : areas)
+    missing = std::max(missing, area->horizontalScrollBar()->maximum());
+  if (missing > 0 && width() < maxWidth)
+    resize(std::min(width() + missing, maxWidth), height());
 }
 
 void DefaultParamsDialog::alignTabContents() {

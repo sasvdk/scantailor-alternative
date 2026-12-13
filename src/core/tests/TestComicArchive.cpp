@@ -181,7 +181,8 @@ BOOST_AUTO_TEST_CASE(abort_removes_the_partial_file_and_never_makes_the_target) 
   BOOST_REQUIRE(writer.open(&error));
   BOOST_REQUIRE(writer.addData("001.png", pngOf(Qt::red), QDateTime::currentDateTime(), &error));
   BOOST_CHECK(!QFile::exists(path));
-  BOOST_CHECK_EQUAL(QDir(dir.path()).entryList(QDir::Files | QDir::Hidden).size(), 1);  // The temporary file
+  // At most the temporary file: on Linux QSaveFile writes an unnamed file (O_TMPFILE) that has no name until commit.
+  BOOST_CHECK_LE(QDir(dir.path()).entryList(QDir::Files | QDir::Hidden).size(), 1);
   writer.abort();
 
   BOOST_CHECK(QDir(dir.path()).entryList(QDir::Files | QDir::Hidden).isEmpty());

@@ -445,14 +445,25 @@ void HomeScreenChecks::panelStyle(MainWindow& window, const QString& path) {
       }
       // 1.0.63: compact, 10 px less on each side of the widest button (Manual); angle values centred.
       int natural = 0;
+      int textNeed = 0;
       for (const char* n :
            {"gridViewBtn", "frameViewBtn", "autoBtn", "manualBtn", "obliqueAutoBtn", "obliqueManualBtn"}) {
         QPushButton plain(group->findChild<QPushButton*>(n)->text(), group);
         plain.ensurePolished();
         natural = std::max(natural, plain.sizeHint().width());
+        // The panel never makes a button narrower than its text needs; with a font wider than Segoe UI (Linux, macOS)
+        // that bound, not "20 px less", can decide the width.
+        QPushButton bare(plain.text(), group);
+        bare.setStyleSheet(QStringLiteral("QPushButton { min-width: 0px; }"));
+        bare.ensurePolished();
+        textNeed = std::max(textNeed, bare.sizeHint().width());
       }
-      std::cout << "Deskew buttons: " << *widths.begin() << " px, widest natural " << natural << " px" << std::endl;
-      if (*widths.begin() != natural - 20)
+      // The angle fields get the buttons' width, so a spin box wider than every button (macOS) sets it.
+      for (const char* n : {"angleSpinBox", "obliqueSpinBox"})
+        natural = std::max(natural, group->findChild<QWidget*>(n)->sizeHint().width());
+      std::cout << "Deskew buttons: " << *widths.begin() << " px, widest natural " << natural << " px, text needs "
+                << textNeed << " px" << std::endl;
+      if (*widths.begin() != std::max(natural - 20, textNeed))
         throw std::runtime_error("Deskew buttons are not 20 px narrower than the widest button");
       for (const char* n : {"angleSpinBox", "obliqueSpinBox"})
         if (!(group->findChild<QAbstractSpinBox*>(n)->alignment() & Qt::AlignHCenter))
@@ -486,7 +497,18 @@ void HomeScreenChecks::panelStyle(MainWindow& window, const QString& path) {
       auto centreOf = [&](QWidget* w, QWidget* in) { return w->mapTo(in, QPoint(w->width() / 2, 0)).x(); };
       const QStringList boxes = {"pageDetectAutoBtn",    "pageDetectManualBtn",    "pageDetectDisableBtn",
                                  "contentDetectAutoBtn", "contentDetectManualBtn", "contentDetectDisableBtn"};
-      const int boxWidth = natural(boxes) - 20;
+      // Not narrower than the longest text needs, as in the panel (a font wider than Segoe UI can decide the width).
+      auto textNeed = [&](const QStringList& names) {
+        int need = 0;
+        for (const auto& n : names) {
+          QPushButton bare(panel->findChild<QPushButton*>(n)->text(), panel);
+          bare.setStyleSheet("QPushButton { min-width: 0px; }");
+          bare.ensurePolished();
+          need = std::max(need, bare.sizeHint().width());
+        }
+        return need;
+      };
+      const int boxWidth = std::max(natural(boxes) - 20, textNeed(boxes));
       for (int b = 0; b < 2; ++b) {
         QWidget* w[3];
         for (int k = 0; k < 3; ++k)

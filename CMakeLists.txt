@@ -217,6 +217,13 @@ if (BUILD_TESTS)
   # Only the tests use Qt Test; a build without them must not need it (Flatpak and other minimal installs).
   list(APPEND qt_components Test)
 endif()
+if (APPLE)
+  # Qt 6.8 links the AGL framework, which current macOS SDKs no longer link (Qt 6.9 dropped it; finding its folder is
+  # not enough, the first CI run showed). STA needs nothing from AGL, so Qt's lookup always gets the OpenGL framework,
+  # which Qt links anyway. Newer Qt versions ignore the setting.
+  find_library(STA_OPENGL_FRAMEWORK NAMES OpenGL)
+  set(WrapOpenGL_AGL "${STA_OPENGL_FRAMEWORK}" CACHE FILEPATH "Stands in for the AGL framework Qt 6.8 asks for." FORCE)
+endif()
 find_package(
     Qt6 REQUIRED
     COMPONENTS ${qt_components}

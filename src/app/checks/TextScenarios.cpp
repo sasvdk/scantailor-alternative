@@ -403,7 +403,10 @@ void HomeScreenChecks::uiConsistency(MainWindow& window, const QString& path) {
               QRegularExpression(QString::fromUtf8("^Rotation -?\\d+[.,]\\d\\d\u00b0 \\((Auto|Manual)\\) \u00b7 "
                                                    "Oblique -?\\d+[.,]\\d\\d\u00b0 \\((Auto|Manual)\\)$"))))
         issues.list << "UI-022: Deskew section values missing: " + text;
-      if (!link || !link->text().contains("Ctrl+3"))
+      // The link shows the shortcut in the platform's own notation: Ctrl+3 on Windows and Linux, the command sign on
+      // Mac.
+      const QString nativeCtrl3 = QKeySequence(Qt::CTRL | Qt::Key_3).toString(QKeySequence::NativeText);
+      if (!link || !link->text().contains(nativeCtrl3))
         issues.list << "UI-022: no Edit in Deskew link with Ctrl+3";
       else {
         QMetaObject::invokeMethod(link, "linkActivated", Q_ARG(QString, "#deskew"));
@@ -792,6 +795,19 @@ std::set<QString> HomeScreenChecks::stageTexts(const QString& path,
   return texts;
 }
 
+// How much wider than in English a translated stage panel may be. The 40 px were measured with Segoe UI on the Windows
+// style. The panel's minimum comes from its widest button row, so a wider font (DejaVu Sans on Linux) makes the same
+// German or Russian text 50 to 60 px wider than English there. A quarter of the English width still fails a layout
+// that runs away with a long translation.
+static int allowedPanelGrowth(int englishWidth) {
+#ifdef Q_OS_WIN
+  Q_UNUSED(englishWidth);
+  return 40;
+#else
+  return std::max(40, englishWidth / 4);
+#endif
+}
+
 void HomeScreenChecks::languages(const QString& path) {
   auto* app = static_cast<Application*>(qApp);
   const std::list<QString> list = app->getLanguagesList();
@@ -871,13 +887,13 @@ void HomeScreenChecks::languages(const QString& path) {
     std::vector<int> widths;
     std::vector<QString> rows;
     const std::set<QString> texts = stageTexts(path, &clipped, &widths, &rows);
-    // 1.0.72: a translation may make a stage panel at most 40 px wider than in English.
+    // 1.0.72: a translation may make a stage panel at most 40 px wider than in English (allowedPanelGrowth).
     std::cout << lang << " panel widths:";
     for (int w : widths)
       std::cout << " " << w;
     std::cout << std::endl;
     for (size_t i = 0; i < widths.size() && i < englishWidths.size(); ++i)
-      if (widths[i] > englishWidths[i] + 40)
+      if (widths[i] > englishWidths[i] + allowedPanelGrowth(englishWidths[i]))
         clipped.push_back(QString("stage %1 panel %2 px (English %3 px), widest: %4")
                               .arg(i + 1)
                               .arg(widths[i])

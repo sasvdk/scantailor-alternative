@@ -31,6 +31,9 @@ class DefaultParamsDialog : public QDialog, private Ui::DefaultParamsDialog {
 
   ~DefaultParamsDialog() override = default;
 
+ protected:
+  void showEvent(QShowEvent* event) override;
+
  private slots:
 
   void rotateLeft();
@@ -155,6 +158,13 @@ class DefaultParamsDialog : public QDialog, private Ui::DefaultParamsDialog {
 
   void setupIcons();
 
+  // Widens the dialog by what the visible tab's scroll areas lack horizontally, but not beyond \p maxWidth. The initial
+  // width suits Segoe UI; a wider font would otherwise show a horizontal scroll bar at the initial size.
+  void widenToAvoidHorizontalScrolling(int maxWidth);
+
+  void widenToFitScreen();
+
+  bool m_widthFitted = false;
   QSpinBox* m_toneSpin = nullptr;
   QSpinBox* m_whitePointSpin = nullptr;
   output::PaperTextureWidget* m_textureWidget;

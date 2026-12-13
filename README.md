@@ -63,11 +63,17 @@ machine yet**; expect to fix a few things. Install the same dependencies as abov
 ```
 # Debian / Ubuntu
 sudo apt install cmake ninja-build libboost-dev libboost-test-dev libtiff-dev libpng-dev libjpeg-dev zlib1g-dev libopencv-dev
+# Debian / Ubuntu 24.04 or newer, system Qt 6 instead of the Qt installer (the Qt PDF development package
+# qt6-pdf-dev is required: without its headers the build fails)
+sudo apt install qt6-base-dev qt6-svg-dev qt6-pdf-dev qt6-tools-dev qt6-l10n-tools
 # macOS (Homebrew)
-brew install cmake ninja boost libtiff libpng jpeg-turbo zlib opencv
+brew install cmake ninja boost libtiff libpng jpeg-turbo zlib opencv@4 qtbase qtsvg qttools qtwebengine
 ```
 
-and Qt 6.8 with the Svg and PDF modules (from the Qt installer, `aqtinstall`, or your system). Then:
+and Qt 6.8 or newer with the Svg and PDF modules (on Linux from the Qt installer, `aqtinstall` or your
+system; on macOS use Homebrew's Qt as above, because `opencv@4` installs it anyway and two Qt versions clash).
+STA needs OpenCV 4: Homebrew's `opencv` is OpenCV 5, so use `opencv@4` and add
+`-DOpenCV_DIR=$(brew --prefix opencv@4)/lib/cmake/opencv4` to the first cmake line. Then:
 
 ```
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=<Qt 6 folder>

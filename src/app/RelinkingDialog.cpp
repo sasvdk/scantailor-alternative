@@ -136,8 +136,8 @@ void RelinkingDialog::updateSummary() {
       = missing == 0 ? tr("All files were found.") : tr("%n file(s) or folder(s) are missing.", nullptr, missing);
   m_summary->setText(
       what + QStringLiteral(" ")
-      + tr("Select a missing one, then click the folder in its path above the list, or use Relink folder\… or "
-           "Relink file\…. A relinked folder takes every file from that folder along. Check the result, then OK."));
+      + tr("Select a missing one, then click the folder in its path above the list, or use Relink folder… or "
+           "Relink file…. A relinked folder takes every file from that folder along. Check the result, then OK."));
   updateButtons();
 }
 
