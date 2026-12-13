@@ -18,6 +18,7 @@
 #include "ImageMetadata.h"
 #include "PageId.h"
 #include "SelectedPage.h"
+#include "SkippedRecords.h"
 
 class QDomElement;
 class ProjectPages;
@@ -34,11 +35,24 @@ class ProjectReader {
 
   void readFilterSettings(const std::vector<FilterPtr>& filters) const;
 
+  // The file has at least one image and the sections that describe them. Records left out on the way are
+  // counted in skippedRecords(): the project opens, but saving it would drop them.
   bool success() const { return (m_pages != nullptr); }
+
+  const SkippedRecords& skippedRecords() const { return m_skipped; }
 
   const QString& outputDirectory() const { return m_outDir; }
 
   const QString& getVersion() const { return m_version; }
+
+  // STA_PROJECT_REVISION of the build that saved the file; 0 for files without one.
+  int staRevision() const { return m_staRevision; }
+
+  // VERSION of the STA build that saved the file; empty for files without one.
+  const QString& savedByVersion() const { return m_savedByVersion; }
+
+  // The file comes from a newer STA build whose additions this build would drop on saving.
+  bool savedByNewerBuild() const;
 
   // When the project was begun, if the project file records it (STA 1.0.36 and later).
   const QDateTime& created() const { return m_created; }
@@ -81,6 +95,12 @@ class ProjectReader {
 
   void processPages(const QDomElement& pagesEl);
 
+  // Each returns false for a record that is damaged or points to one that is missing; the caller counts it.
+  bool readDirectory(const QDomElement& el);
+  bool readFile(const QDomElement& el);
+  bool readImage(const QDomElement& el, std::vector<ImageInfo>& images);
+  bool readPage(const QDomElement& el);
+
   QString getDirPath(int id) const;
 
   FileRecord getFileRecord(int id) const;
@@ -92,9 +112,12 @@ class ProjectReader {
   QString resolvePath(const QString& path) const;
 
   QDomDocument m_doc;
+  SkippedRecords m_skipped;
   QString m_projectDirPath;
   QString m_outDir;
   QString m_version;
+  int m_staRevision = 0;
+  QString m_savedByVersion;
   QDateTime m_created;
   comic::Settings m_comicBook;
   DirMap m_dirMap;

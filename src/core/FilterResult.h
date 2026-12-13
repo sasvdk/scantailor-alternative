@@ -6,6 +6,8 @@
 
 #include <memory>
 
+#include "PageFailure.h"
+
 class AbstractFilter;
 class FilterUiInterface;
 
@@ -23,7 +25,25 @@ class FilterResult {
    */
 
   virtual std::shared_ptr<AbstractFilter> filter() = 0;
+
+  /**
+   * \brief Why the page could not be processed; reason None when it could.
+   * \note A result that shows a failure overrides this. Project info lists the page by this reason.
+   */
+  virtual PageFailure failure() const { return PageFailure(); }
+
+  /**
+   * \brief True when the page could not be processed and this result shows why.
+   * \note filter() says which stage produced the result, which is not the same as success:
+   *       a failed Output page also reports the Output filter, so callers test failed() as well.
+   */
+  bool failed() const { return failure().failed(); }
 };
+
+// The one success test for a page job: it reached \p stage and did not fail there.
+inline bool reachedStage(const std::shared_ptr<FilterResult>& result, const std::shared_ptr<AbstractFilter>& stage) {
+  return result && !result->failed() && result->filter() == stage;
+}
 
 
 using FilterResultPtr = std::shared_ptr<FilterResult>;

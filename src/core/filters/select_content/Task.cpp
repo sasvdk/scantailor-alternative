@@ -196,7 +196,8 @@ Task::UiUpdater::UiUpdater(std::shared_ptr<Filter> filter,
       m_pageId(pageId),
       m_dbg(std::move(dbg)),
       m_data(data),
-      m_downscaledImage(batch ? QImage() : ImageView::createDownscaledImage(data.origImage())),  // not shown in batch (1.0.87)
+      m_downscaledImage(batch ? QImage()
+                              : ImageView::createDownscaledImage(data.origImage())),  // not shown in batch (1.0.87)
       m_contentMask(contentMask),
       m_uiData(uiData),
       m_batchProcessing(batch) {}
@@ -213,8 +214,9 @@ void Task::UiUpdater::updateUI(FilterUiInterface* ui) {
   optWidget->postUpdateUI(m_uiData);
   ui->setOptionsWidget(optWidget, ui->KEEP_OWNERSHIP);
 
-  auto* view = new ImageView(m_data.origImage(), m_downscaledImage, m_contentMask, m_data.xform(), m_uiData.contentRect(),
-                             m_uiData.pageRect(), m_uiData.pageDetectionMode() != MODE_DISABLED);
+  auto* view
+      = new ImageView(m_data.origImage(), m_downscaledImage, m_contentMask, m_data.xform(), m_uiData.contentRect(),
+                      m_uiData.pageRect(), m_uiData.pageDetectionMode() != MODE_DISABLED);
   ui->setImageWidget(view, ui->TRANSFER_OWNERSHIP, m_dbg.get());
 
   QObject::connect(view, SIGNAL(manualContentRectSet(const QRectF&)), optWidget,
@@ -227,6 +229,5 @@ void Task::UiUpdater::updateUI(FilterUiInterface* ui) {
   QObject::connect(optWidget, SIGNAL(pageRectChangedLocally(const QRectF&)), view,
                    SLOT(pageRectSetExternally(const QRectF&)));
   QObject::connect(optWidget, SIGNAL(pageRectStateChanged(bool)), view, SLOT(setPageRectEnabled(bool)));
-
 }
 }  // namespace select_content

@@ -19,7 +19,11 @@ namespace output {
 class ApplyColorsDialog : public QDialog, private Ui::ApplyColorsDialog {
   Q_OBJECT
  public:
-  ApplyColorsDialog(QWidget* parent, const PageId& pageId, const PageSelectionAccessor& pageSelectionAccessor, bool includeCurrentPage=false, bool wholeProject=false);
+  ApplyColorsDialog(QWidget* parent,
+                    const PageId& pageId,
+                    const PageSelectionAccessor& pageSelectionAccessor,
+                    bool includeCurrentPage = false,
+                    bool wholeProject = false);
 
   ~ApplyColorsDialog() override;
 
@@ -32,7 +36,7 @@ class ApplyColorsDialog : public QDialog, private Ui::ApplyColorsDialog {
   void onSubmit();
 
  private:
-  bool m_includeCurrentPage=false;
+  bool m_includeCurrentPage = false;
   PageSequence m_pages;
   std::set<PageId> m_selectedPages;
   PageId m_curPage;

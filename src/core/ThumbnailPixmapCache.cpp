@@ -35,9 +35,10 @@ using namespace imageproc;
 
 namespace {
 struct DeferredThumbnailStore {
- QMutex mutex;std::unordered_map<ImageId,quint64> revisions,saved;
+  QMutex mutex;
+  std::unordered_map<ImageId, quint64> revisions, saved;
 };
-}
+}  // namespace
 class ThumbnailPixmapCache::Item {
  public:
   enum Status {
@@ -112,7 +113,7 @@ class ThumbnailPixmapCache::Impl : public QThread {
 
   void ensureThumbnailExists(const ImageId& imageId, const QImage& image);
 
-  void publishEditingThumbnail(const ImageId& imageId,const QImage& image);
+  void publishEditingThumbnail(const ImageId& imageId, const QImage& image);
   void recreateThumbnail(const ImageId& imageId, const QImage& image);
 
  protected:
@@ -172,8 +173,8 @@ class ThumbnailPixmapCache::Impl : public QThread {
 
   void cachePixmapLocked(const ImageId& imageId, const QPixmap& pixmap);
 
-  std::shared_ptr<DeferredThumbnailStore> m_deferred=std::make_shared<DeferredThumbnailStore>();
-  std::unordered_map<ImageId,QPixmap> m_editingThumbnails;
+  std::shared_ptr<DeferredThumbnailStore> m_deferred = std::make_shared<DeferredThumbnailStore>();
+  std::unordered_map<ImageId, QPixmap> m_editingThumbnails;
   mutable QMutex m_mutex;
   BackgroundLoader m_backgroundLoader;
   Container m_items;
@@ -279,39 +280,85 @@ void ThumbnailPixmapCache::ensureThumbnailExists(const ImageId& imageId, const Q
   m_impl->ensureThumbnailExists(imageId, image);
 }
 
-void ThumbnailPixmapCache::publishEditingThumbnail(const ImageId& id,const QImage& image){m_impl->publishEditingThumbnail(id,image);}
-void ThumbnailPixmapCache::Impl::publishEditingThumbnail(const ImageId& id,const QImage& image){
-  Q_ASSERT(QCoreApplication::instance()->thread()==QThread::currentThread());
-  if(image.isNull())return;
-  const auto store=m_deferred;quint64 revision;
-  {QMutexLocker lock(&store->mutex);revision=++store->revisions[id];}
-  auto pixmap=QPixmap::fromImage(image);QString path;
-  {QMutexLocker lock(&m_mutex);m_editingThumbnails[id]=pixmap;path=getThumbFilePath(id,m_thumbDir,m_maxThumbSize);
-   // Keep at most 128 extra edit pixmaps once older versions are on disk.
-   // Never evict an edit whose latest thumbnail has not been committed.
-   QMutexLocker serial(&store->mutex);
-   for(auto it=m_editingThumbnails.begin();m_editingThumbnails.size()>128&&it!=m_editingThumbnails.end();){
-    if(it->first==id||store->saved[it->first]!=store->revisions[it->first]){++it;continue;}
-    auto cached=m_itemsByKey.find(it->first);if(cached!=m_itemsByKey.end()){
-     if(cached->status==Item::IN_PROGRESS||cached->status==Item::QUEUED){++it;continue;}
-     removeItemLocked(m_items.project<RemoveQueueTag>(cached));
-    }
-    it=m_editingThumbnails.erase(it);
-   }
-  }
-  PerformanceDiagnostics::event("thumbnail.editing",0,"memory",id.filePath());
-  QTimer::singleShot(750,this,[store,revision,id,image,path]{
-   {QMutexLocker lock(&store->mutex);if(store->revisions[id]!=revision)return;}
-   static QThreadPool pool;static const bool configured=[](){pool.setMaxThreadCount(1);return true;}();(void)configured;
-   pool.start(QRunnable::create([store,revision,id,image,path]{
-    PerformanceDiagnostics::Scope timing("thumbnail.deferred_write",path);
-    {QMutexLocker lock(&store->mutex);if(store->revisions[id]!=revision){timing.finish("discarded");return;}}
-    AtomicFileOverwriter file;auto* device=file.startWriting(path);
-    if(!device||!image.save(device,"PNG")){file.abort();timing.finish("failed");return;}
+void ThumbnailPixmapCache::publishEditingThumbnail(const ImageId& id, const QImage& image) {
+  m_impl->publishEditingThumbnail(id, image);
+}
+void ThumbnailPixmapCache::Impl::publishEditingThumbnail(const ImageId& id, const QImage& image) {
+  Q_ASSERT(QCoreApplication::instance()->thread() == QThread::currentThread());
+  if (image.isNull())
+    return;
+  const auto store = m_deferred;
+  quint64 revision;
+  {
     QMutexLocker lock(&store->mutex);
-    if(store->revisions[id]!=revision){file.abort();timing.finish("discarded");return;}
-    if(file.commit()){store->saved[id]=revision;timing.finish("written",QFileInfo(path).size());}else timing.finish("failed");
-   }));
+    revision = ++store->revisions[id];
+  }
+  auto pixmap = QPixmap::fromImage(image);
+  QString path;
+  {
+    QMutexLocker lock(&m_mutex);
+    m_editingThumbnails[id] = pixmap;
+    path = getThumbFilePath(id, m_thumbDir, m_maxThumbSize);
+    // Keep at most 128 extra edit pixmaps once older versions are on disk.
+    // Never evict an edit whose latest thumbnail has not been committed.
+    QMutexLocker serial(&store->mutex);
+    for (auto it = m_editingThumbnails.begin(); m_editingThumbnails.size() > 128 && it != m_editingThumbnails.end();) {
+      if (it->first == id || store->saved[it->first] != store->revisions[it->first]) {
+        ++it;
+        continue;
+      }
+      auto cached = m_itemsByKey.find(it->first);
+      if (cached != m_itemsByKey.end()) {
+        if (cached->status == Item::IN_PROGRESS || cached->status == Item::QUEUED) {
+          ++it;
+          continue;
+        }
+        removeItemLocked(m_items.project<RemoveQueueTag>(cached));
+      }
+      it = m_editingThumbnails.erase(it);
+    }
+  }
+  PerformanceDiagnostics::event("thumbnail.editing", 0, "memory", id.filePath());
+  QTimer::singleShot(750, this, [store, revision, id, image, path] {
+    {
+      QMutexLocker lock(&store->mutex);
+      if (store->revisions[id] != revision)
+        return;
+    }
+    static QThreadPool pool;
+    static const bool configured = []() {
+      pool.setMaxThreadCount(1);
+      return true;
+    }();
+    (void) configured;
+    pool.start(QRunnable::create([store, revision, id, image, path] {
+      PerformanceDiagnostics::Scope timing("thumbnail.deferred_write", path);
+      {
+        QMutexLocker lock(&store->mutex);
+        if (store->revisions[id] != revision) {
+          timing.finish("discarded");
+          return;
+        }
+      }
+      AtomicFileOverwriter file;
+      auto* device = file.startWriting(path);
+      if (!device || !image.save(device, "PNG")) {
+        file.abort();
+        timing.finish("failed");
+        return;
+      }
+      QMutexLocker lock(&store->mutex);
+      if (store->revisions[id] != revision) {
+        file.abort();
+        timing.finish("discarded");
+        return;
+      }
+      if (file.commit()) {
+        store->saved[id] = revision;
+        timing.finish("written", QFileInfo(path).size());
+      } else
+        timing.finish("failed");
+    }));
   });
 }
 void ThumbnailPixmapCache::recreateThumbnail(const ImageId& imageId, const QImage& image) {
@@ -380,7 +427,11 @@ void ThumbnailPixmapCache::Impl::setThumbDir(const QString& thumbDir) {
 
   m_thumbDir = thumbDir;
   m_editingThumbnails.clear();
-  {QMutexLocker serial(&m_deferred->mutex);for(auto& item:m_deferred->revisions)++item.second;}
+  {
+    QMutexLocker serial(&m_deferred->mutex);
+    for (auto& item : m_deferred->revisions)
+      ++item.second;
+  }
 
   for (const Item& item : m_loadQueue) {
     // This trick will make all queued tasks to expire.
@@ -401,11 +452,15 @@ ThumbnailPixmapCache::Status ThumbnailPixmapCache::Impl::request(
     return LOAD_FAILED;
   }
 
-  const auto preview=m_editingThumbnails.find(imageId);if(preview!=m_editingThumbnails.end()){pixmap=preview->second;return LOADED;}
+  const auto preview = m_editingThumbnails.find(imageId);
+  if (preview != m_editingThumbnails.end()) {
+    pixmap = preview->second;
+    return LOADED;
+  }
   const ItemsByKey::iterator kIt(m_itemsByKey.find(imageId));
   if (kIt != m_itemsByKey.end()) {
     if (kIt->status == Item::LOADED) {
-      PerformanceDiagnostics::event("thumbnail.memory_cache",0,"hit");
+      PerformanceDiagnostics::event("thumbnail.memory_cache", 0, "hit");
       pixmap = kIt->pixmap;
 
       // Move it after all other candidates for removal.
@@ -508,8 +563,12 @@ void ThumbnailPixmapCache::Impl::ensureThumbnailExists(const ImageId& imageId, c
 }
 
 void ThumbnailPixmapCache::Impl::recreateThumbnail(const ImageId& imageId, const QImage& image) {
-  quint64 exportRevision;{QMutexLocker lock(&m_deferred->mutex);exportRevision=++m_deferred->revisions[imageId];}
-  PerformanceDiagnostics::Scope thumbnailTiming("thumbnail.update",imageId.filePath());
+  quint64 exportRevision;
+  {
+    QMutexLocker lock(&m_deferred->mutex);
+    exportRevision = ++m_deferred->revisions[imageId];
+  }
+  PerformanceDiagnostics::Scope thumbnailTiming("thumbnail.update", imageId.filePath());
   if (m_shuttingDown) {
     return;
   }
@@ -532,7 +591,8 @@ void ThumbnailPixmapCache::Impl::recreateThumbnail(const ImageId& imageId, const
   QIODevice* iodev = overwriter.startWriting(thumbFilePath);
   if (iodev && thumbnail.save(iodev, "PNG")) {
     thumbWritten = overwriter.commit();
-    thumbnailTiming.finish(thumbWritten?"written":"write_failed",thumbWritten?QFileInfo(thumbFilePath).size():0);
+    thumbnailTiming.finish(thumbWritten ? "written" : "write_failed",
+                           thumbWritten ? QFileInfo(thumbFilePath).size() : 0);
   } else {
     overwriter.abort();
   }
@@ -542,7 +602,11 @@ void ThumbnailPixmapCache::Impl::recreateThumbnail(const ImageId& imageId, const
   }
 
   const QMutexLocker locker2(&m_mutex);
-  {QMutexLocker serial(&m_deferred->mutex);if(m_deferred->revisions[imageId]==exportRevision)m_editingThumbnails.erase(imageId);}
+  {
+    QMutexLocker serial(&m_deferred->mutex);
+    if (m_deferred->revisions[imageId] == exportRevision)
+      m_editingThumbnails.erase(imageId);
+  }
 
   const ItemsByKey::iterator kIt(m_itemsByKey.find(imageId));
   if (kIt == m_itemsByKey.end()) {
@@ -644,10 +708,11 @@ QImage ThumbnailPixmapCache::Impl::loadSaveThumbnail(const ImageId& imageId,
                                                      const QSize& maxThumbSize) {
   const QString thumbFilePath(getThumbFilePath(imageId, thumbDir, maxThumbSize));
 
-  PerformanceDiagnostics::Scope thumbnailTiming("thumbnail.load",thumbFilePath);
+  PerformanceDiagnostics::Scope thumbnailTiming("thumbnail.load", thumbFilePath);
   QImage image(ImageLoader::load(thumbFilePath, 0));
   if (!image.isNull()) {
-    thumbnailTiming.finish("disk_hit");return image;
+    thumbnailTiming.finish("disk_hit");
+    return image;
   }
 
   image = ImageLoader::load(imageId);
@@ -656,8 +721,8 @@ QImage ThumbnailPixmapCache::Impl::loadSaveThumbnail(const ImageId& imageId,
   }
 
   const QImage thumbnail(makeThumbnail(image, maxThumbSize));
-  const bool saved=thumbnail.save(thumbFilePath, "PNG");
-  thumbnailTiming.finish(saved?"generated":"write_failed",saved?QFileInfo(thumbFilePath).size():0);
+  const bool saved = thumbnail.save(thumbFilePath, "PNG");
+  thumbnailTiming.finish(saved ? "generated" : "write_failed", saved ? QFileInfo(thumbFilePath).size() : 0);
   return thumbnail;
 }
 

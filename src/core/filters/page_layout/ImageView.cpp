@@ -401,7 +401,8 @@ void ImageView::innerRectDragContinuation(int edgeMask, const QPointF& mousePos)
   const QRectF previousMiddle = m_middleRect;
   m_middleRect = m_beforeResizing.widgetToVirt.mapRect(widgetRect);
   forceNonNegativeHardMargins(m_middleRect);
-  if (contentMayPassPageEdge() && !pieceOnPage(m_middleRect)) m_middleRect = previousMiddle;
+  if (contentMayPassPageEdge() && !pieceOnPage(m_middleRect))
+    m_middleRect = previousMiddle;
   widgetRect = m_beforeResizing.virtToWidget.mapRect(m_middleRect);
 
   qreal effectiveDx = 0;
@@ -486,7 +487,8 @@ void ImageView::middleRectDragContinuation(const int edgeMask, const QPointF& mo
     const QRectF previousMiddle = m_middleRect;
     m_middleRect = m_beforeResizing.widgetToVirt.mapRect(widgetRect);
     forceNonNegativeHardMargins(m_middleRect);  // invalidates widgetRect
-    if (contentMayPassPageEdge() && !pieceOnPage(m_middleRect)) m_middleRect = previousMiddle;
+    if (contentMayPassPageEdge() && !pieceOnPage(m_middleRect))
+      m_middleRect = previousMiddle;
   }
 
   m_aggregateHardSizeMM = m_settings->getAggregateHardSizeMM(m_pageId, origRectToSizeMM(m_middleRect), m_alignment);
@@ -743,41 +745,47 @@ void ImageView::onContextMenuEvent(QContextMenuEvent* event, InteractionState& i
 
   const QPointF eventPos = QPointF(0.5, 0.5) + event->pos();
   if (!qEnvironmentVariableIsEmpty("STA_GUIDE_LOG")) {
-    auto point=[](QPointF p){return QJsonArray{p.x(),p.y()};};
-    auto rectangle=[](QRect r){return QJsonArray{r.x(),r.y(),r.width(),r.height()};};
-    m_lastGuideDiagnostic=QJsonObject{
-      {"event_local",point(event->pos())},{"event_global",point(event->globalPos())},
-      {"global_mapped_to_viewport",point(viewport()->mapFromGlobal(event->globalPos()))},
-      {"global_mapped_to_view",point(mapFromGlobal(event->globalPos()))},
-      {"qt_cursor_global",point(QCursor::pos())},
-      {"qt_cursor_in_viewport",point(viewport()->mapFromGlobal(QCursor::pos()))},
-      {"viewport_rect",rectangle(viewport()->rect())},
-      {"viewport_position_in_view",point(viewport()->pos())},
-      {"viewport_dpr",viewport()->devicePixelRatioF()},
-      {"zoom",zoomLevel()},
-      {"inside_page",m_outerRect.contains(widgetToVirtual().map(eventPos))}};
-    if(auto* screen=window()->windowHandle()?window()->windowHandle()->screen():nullptr) {
-      m_lastGuideDiagnostic["screen_geometry"]=rectangle(screen->geometry());
-      m_lastGuideDiagnostic["screen_available_geometry"]=rectangle(screen->availableGeometry());
-      m_lastGuideDiagnostic["screen_dpr"]=screen->devicePixelRatio();
-      m_lastGuideDiagnostic["screen_logical_dpi"]=screen->logicalDotsPerInch();
+    auto point = [](QPointF p) { return QJsonArray{p.x(), p.y()}; };
+    auto rectangle = [](QRect r) { return QJsonArray{r.x(), r.y(), r.width(), r.height()}; };
+    m_lastGuideDiagnostic
+        = QJsonObject{{"event_local", point(event->pos())},
+                      {"event_global", point(event->globalPos())},
+                      {"global_mapped_to_viewport", point(viewport()->mapFromGlobal(event->globalPos()))},
+                      {"global_mapped_to_view", point(mapFromGlobal(event->globalPos()))},
+                      {"qt_cursor_global", point(QCursor::pos())},
+                      {"qt_cursor_in_viewport", point(viewport()->mapFromGlobal(QCursor::pos()))},
+                      {"viewport_rect", rectangle(viewport()->rect())},
+                      {"viewport_position_in_view", point(viewport()->pos())},
+                      {"viewport_dpr", viewport()->devicePixelRatioF()},
+                      {"zoom", zoomLevel()},
+                      {"inside_page", m_outerRect.contains(widgetToVirtual().map(eventPos))}};
+    if (auto* screen = window()->windowHandle() ? window()->windowHandle()->screen() : nullptr) {
+      m_lastGuideDiagnostic["screen_geometry"] = rectangle(screen->geometry());
+      m_lastGuideDiagnostic["screen_available_geometry"] = rectangle(screen->availableGeometry());
+      m_lastGuideDiagnostic["screen_dpr"] = screen->devicePixelRatio();
+      m_lastGuideDiagnostic["screen_logical_dpi"] = screen->logicalDotsPerInch();
     }
 #ifdef Q_OS_WIN
-    const HMODULE user32=GetModuleHandleW(L"user32.dll");
-    const auto getContext=reinterpret_cast<void* (WINAPI*)()>(GetProcAddress(user32,"GetThreadDpiAwarenessContext"));
-    const auto getAwareness=reinterpret_cast<int (WINAPI*)(void*)>(GetProcAddress(user32,"GetAwarenessFromDpiAwarenessContext"));
-    const auto getWindowDpi=reinterpret_cast<UINT (WINAPI*)(HWND)>(GetProcAddress(user32,"GetDpiForWindow"));
-    if(getContext&&getAwareness)m_lastGuideDiagnostic["windows_thread_dpi_awareness"]=getAwareness(getContext());
-    if(getWindowDpi)m_lastGuideDiagnostic["windows_window_dpi"]=int(getWindowDpi(reinterpret_cast<HWND>(window()->winId())));
+    const HMODULE user32 = GetModuleHandleW(L"user32.dll");
+    const auto getContext = reinterpret_cast<void*(WINAPI*) ()>(GetProcAddress(user32, "GetThreadDpiAwarenessContext"));
+    const auto getAwareness
+        = reinterpret_cast<int(WINAPI*)(void*)>(GetProcAddress(user32, "GetAwarenessFromDpiAwarenessContext"));
+    const auto getWindowDpi = reinterpret_cast<UINT(WINAPI*)(HWND)>(GetProcAddress(user32, "GetDpiForWindow"));
+    if (getContext && getAwareness)
+      m_lastGuideDiagnostic["windows_thread_dpi_awareness"] = getAwareness(getContext());
+    if (getWindowDpi)
+      m_lastGuideDiagnostic["windows_window_dpi"] = int(getWindowDpi(reinterpret_cast<HWND>(window()->winId())));
     POINT cursor;
-    if(GetCursorPos(&cursor)) {
-      m_lastGuideDiagnostic["windows_cursor_native"]=QJsonArray{double(cursor.x),double(cursor.y)};
-      m_lastGuideDiagnostic["windows_coordinate_note"]="GetCursorPos coordinates under current thread DPI awareness; viewport conversion is a diagnostic estimate.";
-      if(ScreenToClient(reinterpret_cast<HWND>(window()->winId()),&cursor)) {
-        const double dpr=window()->devicePixelRatioF();
-        const QPoint viewportOffset=viewport()->mapTo(window(),QPoint());
-        const QPointF nativeLocal=QPointF(cursor.x/dpr,cursor.y/dpr)-viewportOffset;
-        m_lastGuideDiagnostic["windows_cursor_in_viewport"]=point(nativeLocal);
+    if (GetCursorPos(&cursor)) {
+      m_lastGuideDiagnostic["windows_cursor_native"] = QJsonArray{double(cursor.x), double(cursor.y)};
+      m_lastGuideDiagnostic["windows_coordinate_note"]
+          = "GetCursorPos coordinates under current thread DPI awareness; viewport conversion is a diagnostic "
+            "estimate.";
+      if (ScreenToClient(reinterpret_cast<HWND>(window()->winId()), &cursor)) {
+        const double dpr = window()->devicePixelRatioF();
+        const QPoint viewportOffset = viewport()->mapTo(window(), QPoint());
+        const QPointF nativeLocal = QPointF(cursor.x / dpr, cursor.y / dpr) - viewportOffset;
+        m_lastGuideDiagnostic["windows_cursor_in_viewport"] = point(nativeLocal);
       }
     }
 #endif
@@ -876,20 +884,22 @@ void ImageView::removeGuide(const int index) {
 }
 
 void ImageView::writeGuideDiagnostic(const char* action) const {
-  const QString path=qEnvironmentVariable("STA_GUIDE_LOG");
-  if(path.isEmpty())return;
-  QJsonObject record=m_lastGuideDiagnostic;
-  record["action"]=QString::fromUtf8(action);
-  record["time"]=QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs);
-  record["stored_context_position"]=QJsonArray{m_lastContextMenuPos.x(),m_lastContextMenuPos.y()};
-  const QTransform t=widgetToGuideCs();
-  record["widget_to_guide_transform"]=QJsonArray{t.m11(),t.m12(),t.m21(),t.m22(),t.dx(),t.dy()};
-  if(m_guides.find(m_guidesFreeIndex-1)!=m_guides.end()) {
-    const auto line=widgetGuideLine(m_guidesFreeIndex-1);
-    record["last_guide_drawn_line"]=QJsonArray{line.x1(),line.y1(),line.x2(),line.y2()};
+  const QString path = qEnvironmentVariable("STA_GUIDE_LOG");
+  if (path.isEmpty())
+    return;
+  QJsonObject record = m_lastGuideDiagnostic;
+  record["action"] = QString::fromUtf8(action);
+  record["time"] = QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs);
+  record["stored_context_position"] = QJsonArray{m_lastContextMenuPos.x(), m_lastContextMenuPos.y()};
+  const QTransform t = widgetToGuideCs();
+  record["widget_to_guide_transform"] = QJsonArray{t.m11(), t.m12(), t.m21(), t.m22(), t.dx(), t.dy()};
+  if (m_guides.find(m_guidesFreeIndex - 1) != m_guides.end()) {
+    const auto line = widgetGuideLine(m_guidesFreeIndex - 1);
+    record["last_guide_drawn_line"] = QJsonArray{line.x1(), line.y1(), line.x2(), line.y2()};
   }
   QFile file(path);
-  if(file.open(QIODevice::WriteOnly|QIODevice::Append))file.write(QJsonDocument(record).toJson(QJsonDocument::Compact)+'\n');
+  if (file.open(QIODevice::WriteOnly | QIODevice::Append))
+    file.write(QJsonDocument(record).toJson(QJsonDocument::Compact) + '\n');
 }
 
 QTransform ImageView::widgetToGuideCs() const {
@@ -1027,25 +1037,39 @@ void ImageView::forceInscribeGuides() {
   }
 }
 
-void ImageView::onKeyPressEvent(QKeyEvent* event,InteractionState& interaction){
-  if(m_nullContentRect||interaction.captured()||(!hasFocus()&&!viewport()->hasFocus()))return;
-  if(event->modifiers()!=Qt::NoModifier&&event->modifiers()!=Qt::ShiftModifier)return;
-  QPointF delta;const int step=event->modifiers()==Qt::ShiftModifier?5:1;
-  switch(event->key()){
-    case Qt::Key_Left:delta.setX(-step);break;
-    case Qt::Key_Right:delta.setX(step);break;
-    case Qt::Key_Up:delta.setY(-step);break;
-    case Qt::Key_Down:delta.setY(step);break;
-    default:return;
+void ImageView::onKeyPressEvent(QKeyEvent* event, InteractionState& interaction) {
+  if (m_nullContentRect || interaction.captured() || (!hasFocus() && !viewport()->hasFocus()))
+    return;
+  if (event->modifiers() != Qt::NoModifier && event->modifiers() != Qt::ShiftModifier)
+    return;
+  QPointF delta;
+  const int step = event->modifiers() == Qt::ShiftModifier ? 5 : 1;
+  switch (event->key()) {
+    case Qt::Key_Left:
+      delta.setX(-step);
+      break;
+    case Qt::Key_Right:
+      delta.setX(step);
+      break;
+    case Qt::Key_Up:
+      delta.setY(-step);
+      break;
+    case Qt::Key_Down:
+      delta.setY(step);
+      break;
+    default:
+      return;
   }
   // Page-image pixels, independent of zoom and display scaling. Follow the mouse
   // movement path, but retain the current zoom instead of fitting after each key.
-  const auto origin=virtualToWidget().map(QPointF());
-  const auto target=virtualToWidget().map(delta);
-  dragInitiated(origin);innerRectMoveRequest(target,Qt::NoModifier);
-  m_settings->setPageAutoMarginsEnabled(m_pageId,false);
+  const auto origin = virtualToWidget().map(QPointF());
+  const auto target = virtualToWidget().map(delta);
+  dragInitiated(origin);
+  innerRectMoveRequest(target, Qt::NoModifier);
+  m_settings->setPageAutoMarginsEnabled(m_pageId, false);
   invalidateThumbnails(commitHardMargins(calcHardMarginsMM()));
-  event->accept();update();
+  event->accept();
+  update();
 }
 
 void ImageView::innerRectMoveRequest(const QPointF& mousePos, const Qt::KeyboardModifiers mask) {
@@ -1067,7 +1091,8 @@ void ImageView::innerRectMoveRequest(const QPointF& mousePos, const Qt::Keyboard
     if (pieceOnPage(start) && !pieceOnPage(m_middleRect)) {
       auto furthest = [&](const QPointF& base, const QPointF& step) {
         double lo = 0, hi = 1;
-        if (pieceOnPage(start.translated(base + step))) return 1.0;
+        if (pieceOnPage(start.translated(base + step)))
+          return 1.0;
         for (int i = 0; i < 30; ++i) {
           const double mid = (lo + hi) / 2;
           (pieceOnPage(start.translated(base + step * mid)) ? lo : hi) = mid;
@@ -1187,22 +1212,22 @@ void ImageView::attachContentToNearestGuide(const QPointF& pos, const Qt::Keyboa
     correctedMiddleRect.translate(-delta);
     // On a page whose content may pass the page edge, the box just moves (1.0.74).
     if (!contentMayPassPageEdge()) {
-    correctedMiddleRect |= m_innerRect;
-
-    {
-      // Correct the delta in case of the middle rect size changed.
-      // It means that the center is shifted resulting
-      // the guide will change its position, so we need an extra addition to delta.
-      const double xCorrection
-          = std::copysign(std::max(0.0, correctedMiddleRect.width() - m_middleRect.width()), delta.x());
-      const double yCorrection
-          = std::copysign(std::max(0.0, correctedMiddleRect.height() - m_middleRect.height()), delta.y());
-      delta.setX(delta.x() + xCorrection);
-      delta.setY(delta.y() + yCorrection);
-
-      correctedMiddleRect.translate(-xCorrection, -yCorrection);
       correctedMiddleRect |= m_innerRect;
-    }
+
+      {
+        // Correct the delta in case of the middle rect size changed.
+        // It means that the center is shifted resulting
+        // the guide will change its position, so we need an extra addition to delta.
+        const double xCorrection
+            = std::copysign(std::max(0.0, correctedMiddleRect.width() - m_middleRect.width()), delta.x());
+        const double yCorrection
+            = std::copysign(std::max(0.0, correctedMiddleRect.height() - m_middleRect.height()), delta.y());
+        delta.setX(delta.x() + xCorrection);
+        delta.setY(delta.y() + yCorrection);
+
+        correctedMiddleRect.translate(-xCorrection, -yCorrection);
+        correctedMiddleRect |= m_innerRect;
+      }
     }
 
     {

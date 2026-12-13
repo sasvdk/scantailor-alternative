@@ -8,7 +8,10 @@
 #include "PageSelectionAccessor.h"
 
 namespace select_content {
-ApplyDialog::ApplyDialog(QWidget* parent, const PageId& curPage, const PageSelectionAccessor& pageSelectionAccessor,bool sizeReferenceOnly)
+ApplyDialog::ApplyDialog(QWidget* parent,
+                         const PageId& curPage,
+                         const PageSelectionAccessor& pageSelectionAccessor,
+                         bool sizeReferenceOnly)
     : QDialog(parent),
       m_pages(pageSelectionAccessor.allPages()),
       m_selectedPages(pageSelectionAccessor.selectedPages()),
@@ -16,7 +19,11 @@ ApplyDialog::ApplyDialog(QWidget* parent, const PageId& curPage, const PageSelec
       m_curPage(curPage),
       m_btnGroup(new QButtonGroup(this)) {
   setupUi(this);
-  if(sizeReferenceOnly){optionsBox->hide();splitPagesTipLabel->hide();setWindowTitle(tr("Apply page size calculation"));}
+  if (sizeReferenceOnly) {
+    optionsBox->hide();
+    splitPagesTipLabel->hide();
+    setWindowTitle(tr("Apply page size calculation"));
+  }
   m_btnGroup->addButton(thisPageOnlyRB);
   m_btnGroup->addButton(allPagesRB);
   m_btnGroup->addButton(thisPageAndFollowersRB);

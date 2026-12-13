@@ -59,7 +59,10 @@ class ThumbnailDragDrop : public QObject {
   static PageId pageFromMimeData(const QByteArray& data);
 
   // Checks only: act as if these scans were being dragged (a real drag needs a screen).
-  void setDraggingForTest(const std::vector<ImageId>& images) { m_dragImages = images; m_dragging = !images.empty(); }
+  void setDraggingForTest(const std::vector<ImageId>& images) {
+    m_dragImages = images;
+    m_dragging = !images.empty();
+  }
 
  protected:
   bool eventFilter(QObject* watched, QEvent* event) override;
@@ -78,9 +81,9 @@ class ThumbnailDragDrop : public QObject {
   QWidget* m_line;
   QTimer m_scroll;
   int m_scrollStep = 0;
-  int m_scrollDir = 0;          // -1 up, 1 down, 0 none
-  double m_scrollDepth = 0;     // how deep the pointer is in the edge band, 0..1
-  QElapsedTimer m_scrollTime;   // how long it has been scrolling this way
+  int m_scrollDir = 0;         // -1 up, 1 down, 0 none
+  double m_scrollDepth = 0;    // how deep the pointer is in the edge band, 0..1
+  QElapsedTimer m_scrollTime;  // how long it has been scrolling this way
   QPoint m_pressPos;
   PageId m_pressed;
   bool m_dragging = false;

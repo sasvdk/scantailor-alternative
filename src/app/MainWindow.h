@@ -4,7 +4,9 @@
 #ifndef SCANTAILOR_APP_MAINWINDOW_H_
 #define SCANTAILOR_APP_MAINWINDOW_H_
 
+#include <QFrame>
 #include <QMainWindow>
+#include <QMargins>
 #include <functional>
 
 class PdfImportDialog;
@@ -14,6 +16,7 @@ class PdfImportDialog;
 #include "ComicBook.h"
 #include <QObjectCleanupHandler>
 #include <QPointer>
+#include <QRect>
 #include <QSizeF>
 #include <QString>
 #include <QTimer>
@@ -32,12 +35,19 @@ class PdfImportDialog;
 #include "PageId.h"
 #include "PageRange.h"
 #include "PageView.h"
+#include "ZoneSet.h"
 #include "SelectedPage.h"
 #include "StatusBarPanel.h"
 #include "ThumbnailSequence.h"
+#include "filters/output/ImageViewTab.h"
 #include "ui_MainWindow.h"
 
-class ComicBookDialog;
+class ComicBookExporter;
+class QLabel;
+namespace output {
+class FillZoneEditor;
+class TabbedImageView;
+}  // namespace output
 class PagePreviewWindow;
 class AbstractFilter;
 class AbstractRelinker;
@@ -53,7 +63,8 @@ class ImageInfo;
 class ImageViewBase;
 class PageInfo;
 class QStackedLayout;
-class WorkerThreadPool;
+class PageJobScheduler;
+class ProjectSession;
 class ProjectReader;
 class DebugImages;
 class ContentBoxPropagator;
@@ -62,7 +73,6 @@ class ProjectCreationContext;
 class ProjectOpeningContext;
 class CompositeCacheDrivenTask;
 class TabbedDebugImages;
-class ProcessingTaskQueue;
 class FixDpiDialog;
 class OutOfMemoryDialog;
 class QLineF;
@@ -70,11 +80,14 @@ class QRectF;
 class QLayout;
 
 class MainWindow : public QMainWindow, private FilterUiInterface, private Ui::MainWindow {
-  friend class HomeScreenChecks;
   DECLARE_NON_COPYABLE(MainWindow)
 
   Q_OBJECT
  public:
+  // Check programs reach private state only through this class. It is defined in
+  // MainWindowTestAccess.h, which production code never includes.
+  class TestAccess;
+
   MainWindow();
 
   ~MainWindow() override;
@@ -174,7 +187,20 @@ class MainWindow : public QMainWindow, private FilterUiInterface, private Ui::Ma
 
   void showRelinkingDialog();
 
-  void filterResult(const BackgroundTaskPtr& task, const FilterResultPtr& result);
+  void pageJobEnded(bool cancelled);
+
+  void pageResult(const BackgroundTaskPtr& task, const FilterResultPtr& result);
+
+  void renderAheadFinished(const PageId& page, const FilterResultPtr& result);
+
+  void fillExportFinished(const PageId& page, const FilterResultPtr& result);
+
+  void previewRenderFinished(const PageId& page, const FilterResultPtr& result);
+
+  void batchCompleted();
+
+  // A cancelled page task has ended; its page may have changed all the same.
+  void droppedTaskEnded(const BackgroundTaskPtr& task);
 
   void debugToggled(bool enabled);
 
@@ -255,8 +281,6 @@ class MainWindow : public QMainWindow, private FilterUiInterface, private Ui::Ma
 
   SavePromptResult promptProjectSave();
 
-  static bool compareFiles(const QString& fpath1, const QString& fpath2);
-
   std::shared_ptr<const PageOrderProvider> currentPageOrderProvider() const;
 
   void updateSortOptions();
@@ -300,6 +324,13 @@ class MainWindow : public QMainWindow, private FilterUiInterface, private Ui::Ma
 
   bool saveProjectWithFeedback(const QString& projectFile);
 
+  // Both return true only when the project file was written; the slots above forward to them.
+  bool saveProject();
+
+  bool saveProjectAs();
+
+  QString chooseProjectFileToSave(const QString& projectDir);
+
   void showInsertFileDialog(BeforeOrAfter beforeOrAfter, const ImageId& existing);
 
   // Inserts image files before or after an existing page, keeping the files in name order.
@@ -311,15 +342,7 @@ class MainWindow : public QMainWindow, private FilterUiInterface, private Ui::Ma
 
   void removeFromProject(const std::set<PageId>& pages);
 
-  void eraseOutputFiles(const std::set<PageId>& pages);
-
-  BackgroundTaskPtr createCompositeTask(const PageInfo& page, int lastFilterIdx, bool batch, bool debug);
-
-  std::shared_ptr<CompositeCacheDrivenTask> createCompositeCacheDrivenTask(int lastFilterIdx);
-
   void createBatchProcessingWidget();
-
-  void updateDisambiguationRecords(const PageSequence& pages);
 
   void performRelinking(const std::shared_ptr<AbstractRelinker>& relinker);
 
@@ -332,6 +355,7 @@ class MainWindow : public QMainWindow, private FilterUiInterface, private Ui::Ma
 
   // Project info window (File > Project info).
   void showProjectInfo();
+  void openPageAtStage(const PageId& page, int stage, bool fillZones);
   // exact=false reuses a known "unsaved" answer while the project file is unchanged (1.0.90):
   // the full test serializes the whole project, about 85 ms on a 900-page project.
   ProjectInfo collectProjectInfo(bool exact = true);
@@ -339,45 +363,58 @@ class MainWindow : public QMainWindow, private FilterUiInterface, private Ui::Ma
   void noteProjectInfoChanged();
   QPointer<ProjectInfoDialog> m_projectInfoDialog;
   QAction* m_projectInfoAction = nullptr;
-  QDateTime m_projectCreated;  // when the project was begun, if known
-  bool m_knownUnsaved = false;  // the last full test found unsaved changes (1.0.90)
-  QString m_knownUnsavedFile;
-  QDateTime m_knownUnsavedStamp;
 
-  // Tools > Create comic book file.
-  void showComicBookDialog();
-  // Preview mode (Tools > Preview, Ctrl+P / Ctrl+Shift+P): the rendered pages full screen.
-  void openPreview(bool fromStart);
+  // Preview from the start (Tools > Preview from the start, Ctrl+Shift+P): the rendered pages
+  // and the comic book covers, full screen, read only.
+  void openPreview();
   void previewTone(const PageId& page, int direction);
   void startPreviewRender();
+  void previewExitRequested(const PagePreviewWindow* preview);  // Esc: show the page behind the preview first
+  void finishPreviewExit();
+  void previewRenderChanged(const PageId& page);
+  PageId m_previewExitPage;  // set while Preview waits for this page to show behind it
+  // Preview (Tools > Preview, Ctrl+P): the Fill zones editor alone, full screen. The window
+  // itself stays the main window; the menu, the status bar, the side panels, the tabs and the
+  // preset bar are hidden, and Esc or Ctrl+P brings everything back as it was.
+  struct FillScreenState {
+    bool active = false;
+    int stage = 0;                                  // the stage before
+    output::ImageViewTab tab = output::TAB_OUTPUT;  // Output's tab before
+    bool wasFullScreen = false;
+    bool wasMaximized = false;
+    QRect geometry;
+    bool menuBar = true;
+    bool statusBar = true;
+    bool filterDock = true;
+    bool thumbnailsDock = true;
+    QFrame::Shape frameShape = QFrame::StyledPanel;
+    QMargins margins;
+  };
+  void toggleFillScreen();
+  void enterFillScreen();
+  void leaveFillScreen();
+  void setFullScreenPageBackground(bool black);
+  void applyFillScreenChrome();  // hides or shows the tab bar and the preset bar of the page area
+  void showFillScreenMessage(const QString& text);
+  bool fillScreenEditorWantsEscape() const;
+  output::FillZoneEditor* fillScreenEditor() const;
+  output::TabbedImageView* outputTabs() const;
+  FillScreenState m_fillScreen;
+  QLabel* m_fillScreenMessage = nullptr;
+  PageId m_fillScreenVisitPage;  // the page of the current visit; its zones on arrival draw no outlines
+  ZoneSet m_fillScreenOldZones;
+  QTimer m_fillScreenMessageTimer;
   QAction* m_previewAction = nullptr;
   QAction* m_previewFromStartAction = nullptr;
   QPointer<PagePreviewWindow> m_preview;
-  BackgroundTaskPtr m_previewRenderTask;
-  PageId m_previewRenderPage;
   std::vector<PageId> m_previewPending;  // pages whose tone changed, waiting to be rendered
-  bool m_previewToneChanged = false;
-  // The comic book exporter's Process pages: the pages that are not up to date, one by one in
-  // the background, while the exporter stays open (1.0.59).
-  void startComicProcessing();
-  void nextComicPage();
-  void finishComicProcessing(bool stopped);
-  std::vector<PageInfo> m_comicQueue;
-  BackgroundTaskPtr m_comicTask;
-  PageId m_comicTaskPage;
-  int m_comicDone = 0;
-  int m_comicTotal = 0;
-  bool m_comicStop = false;
-  int countPagesNotCurrent();
-  QStringList finishedPageFiles() const;
-  QPointer<ComicBookDialog> m_comicBookDialog;
+  bool m_previewPageChanged = false;     // a tone change or a speck changed a page's output
   QAction* m_comicBookAction = nullptr;
   QAction* m_importPdfAction = nullptr;
 
   // The non-interactive part of Import PDF, after the file is chosen. Returns the folder the
   // pages were written to, or an empty string. dialogHook lets checks fill in the dialog.
   QString importPdfFile(const QString& pdfPath, const std::function<bool(PdfImportDialog&)>& dialogHook = nullptr);
-  comic::Settings m_comicBook;  // stored in the project file
 
   // Side panel widths, kept across sessions.
   void saveDockWidths();
@@ -393,34 +430,29 @@ class MainWindow : public QMainWindow, private FilterUiInterface, private Ui::Ma
 
   void updateThumbnailViewMode();
 
-  void updateAutoSaveTimer();
-
   PageSequence currentPageSequence();
 
   void setupIcons();
 
-  QComboBox* m_sizeFilter=nullptr;
-  QWidget* m_sizeFilterRow=nullptr;
-  QWidget* m_sortOrderRow=nullptr;
+  QComboBox* m_sizeFilter = nullptr;
+  QWidget* m_sizeFilterRow = nullptr;
+  QWidget* m_sortOrderRow = nullptr;
   bool updateSizeFilterCounts();
   void refreshPageFilter();
   bool isWhiteOnBlackPage(const PageId& pageId) const;
   bool pageInSizeFilter(const PageId& pageId) const;
   bool pageSizeFilterAvailable() const;
   QSizeF m_maxLogicalThumbSize;
-  std::shared_ptr<ProjectPages> m_pages;
-  std::shared_ptr<StageSequence> m_stages;
-  QString m_projectFile;
-  OutputFileNameGenerator m_outFileNameGen;
-  std::shared_ptr<ThumbnailPixmapCache> m_thumbnailCache;
+  // Declared before the thumbnail list and the scheduler, so it is destroyed after them.
+  std::unique_ptr<ProjectSession> m_session;
   std::unique_ptr<ThumbnailSequence> m_thumbSequence;
-  std::unique_ptr<WorkerThreadPool> m_workerThreadPool;
-  std::unique_ptr<ProcessingTaskQueue> m_batchQueue;
-  std::unique_ptr<ProcessingTaskQueue> m_interactiveQueue;
+  std::unique_ptr<PageJobScheduler> m_scheduler;
+  // Tools > Create comic book file: the dialog and the Process pages loop.
+  std::unique_ptr<ComicBookExporter> m_comicExporter;
   QStackedLayout* m_imageFrameLayout;
   QStackedLayout* m_optionsFrameLayout;
   QPointer<FilterOptionsWidget> m_optionsWidget;
-  QObject* m_widthFollower = nullptr;  // keeps the side panel as wide as its widest stage (1.0.73)
+  QObject* m_widthFollower = nullptr;                  // keeps the side panel as wide as its widest stage (1.0.73)
   class ThumbnailDragDrop* m_thumbDragDrop = nullptr;  // thumbnails drag and drop (1.0.81)
   QPointer<FixDpiDialog> m_fixDpiDialog;
   std::unique_ptr<TabbedDebugImages> m_tabbedDebugImages;
@@ -429,19 +461,19 @@ class MainWindow : public QMainWindow, private FilterUiInterface, private Ui::Ma
   std::unique_ptr<QWidget> m_batchProcessingWidget;
   std::unique_ptr<ProcessingIndicationWidget> m_processingIndicationWidget;
   boost::function<bool()> m_checkBeepWhenFinished;
-  SelectedPage m_selectedPage;
   PageId m_lastRequestedPage;
-  int m_navigationDirection=1;
-  int m_wheelPageRemainder=0;
+  int m_navigationDirection = 1;
+  int m_wheelPageRemainder = 0;
   QElapsedTimer m_wheelPageClock;
   // Fill Zones render-ahead: the next page in the paging direction, processed in the
   // background exactly as a visit would process it. Its result is never displayed.
-  BackgroundTaskPtr m_renderAheadTask;
-  PageId m_renderAheadPage;
   void cancelRenderAhead();
+  void renderAheadOrPrefetch();
+  // Direct connections only: a queued one would let the scheduler continue the batch before the
+  // window has handled the result.
+  void connectScheduler();
   // Fill Zones background export: after fill edits settle, the current page is processed in
   // the background as a visit would (writing its output), so returning to Output only loads it.
-  BackgroundTaskPtr m_fillExportTask;
   PageId m_fillExportPage;
   QTimer m_fillExportTimer;
   void connectFillExport();
@@ -462,8 +494,9 @@ class MainWindow : public QMainWindow, private FilterUiInterface, private Ui::Ma
   int m_ignorePageOrderingChanges;
   bool m_debug;
   bool m_closing;
-  bool m_projectDropPending=false;
-  QTimer m_autoSaveTimer;
+  bool m_projectDropPending = false;
+  // Checks only (MainWindow::TestAccess): replaces the Save As file picker. Empty in the real app.
+  std::function<QString(const QString&)> m_projectFileChooser;
   StatusBarPanel* m_statusBarPanel;
   QActionGroup* m_unitsMenuActionGroup;
   QTimer m_maxLogicalThumbSizeUpdater;

@@ -5,6 +5,7 @@
 
 #include <QDir>
 #include <QFileInfo>
+#include <algorithm>
 #include <boost/bind/bind.hpp>
 
 #include "AbstractFilter.h"
@@ -25,6 +26,9 @@ ProjectReader::ProjectReader(const QDomDocument& doc, const QString& projectFile
   if (m_version.isNull() || (m_version.toInt() != PROJECT_VERSION)) {
     return;
   }
+  // A file without these attributes was saved before STA 1.0.99 and counts as revision 0.
+  m_staRevision = std::max(0, projectEl.attribute("staRevision").toInt());
+  m_savedByVersion = projectEl.attribute("staVersion");
 
   m_outDir = resolvePath(projectEl.attribute("outputDirectory"));
   m_created = QDateTime::fromString(projectEl.attribute("created"), Qt::ISODate);
@@ -56,6 +60,8 @@ ProjectReader::ProjectReader(const QDomDocument& doc, const QString& projectFile
 
   const QDomElement pagesEl(projectEl.namedItem("pages").toElement());
   if (pagesEl.isNull()) {
+    // Without it no page setting of the filters can be matched to a page.
+    m_skipped.note(SkippedRecords::MissingSection);
     return;
   }
   processPages(pagesEl);
@@ -66,6 +72,10 @@ ProjectReader::ProjectReader(const QDomDocument& doc, const QString& projectFile
 }
 
 ProjectReader::~ProjectReader() = default;
+
+bool ProjectReader::savedByNewerBuild() const {
+  return m_staRevision > STA_PROJECT_REVISION;
+}
 
 QString ProjectReader::resolvePath(const QString& path) const {
   if (path.isEmpty()) {
@@ -99,22 +109,27 @@ void ProjectReader::processDirectories(const QDomElement& dirsEl) {
     if (node.nodeName() != dirTagName) {
       continue;
     }
-    QDomElement el(node.toElement());
-
-    bool ok = true;
-    const int id = el.attribute("id").toInt(&ok);
-    if (!ok) {
-      continue;
+    if (!readDirectory(node.toElement())) {
+      m_skipped.note(SkippedRecords::Directory);
     }
-
-    QString path(el.attribute("path"));
-    if (path.isEmpty()) {
-      continue;
-    }
-    path = resolvePath(path);
-
-    m_dirMap.insert(DirMap::value_type(id, path));
   }
+}
+
+bool ProjectReader::readDirectory(const QDomElement& el) {
+  bool ok = true;
+  const int id = el.attribute("id").toInt(&ok);
+  if (!ok) {
+    return false;
+  }
+
+  QString path(el.attribute("path"));
+  if (path.isEmpty()) {
+    return false;
+  }
+  path = resolvePath(path);
+
+  m_dirMap.insert(DirMap::value_type(id, path));
+  return true;
 }
 
 void ProjectReader::processFiles(const QDomElement& filesEl) {
@@ -128,36 +143,41 @@ void ProjectReader::processFiles(const QDomElement& filesEl) {
     if (node.nodeName() != fileTagName) {
       continue;
     }
-    QDomElement el(node.toElement());
-
-    bool ok = true;
-    const int id = el.attribute("id").toInt(&ok);
-    if (!ok) {
-      continue;
+    if (!readFile(node.toElement())) {
+      m_skipped.note(SkippedRecords::File);
     }
-    const int dirId = el.attribute("dirId").toInt(&ok);
-    if (!ok) {
-      continue;
-    }
-
-    const QString name(el.attribute("name"));
-    if (name.isEmpty()) {
-      continue;
-    }
-
-    const QString dirPath(getDirPath(dirId));
-    if (dirPath.isEmpty()) {
-      continue;
-    }
-
-    // Backwards compatibility.
-    const bool compatMultiPage = (el.attribute("multiPage") == "1");
-
-    const QString filePath(QDir(dirPath).filePath(name));
-    const FileRecord rec(filePath, compatMultiPage);
-    m_fileMap.insert(FileMap::value_type(id, rec));
   }
 }  // ProjectReader::processFiles
+
+bool ProjectReader::readFile(const QDomElement& el) {
+  bool ok = true;
+  const int id = el.attribute("id").toInt(&ok);
+  if (!ok) {
+    return false;
+  }
+  const int dirId = el.attribute("dirId").toInt(&ok);
+  if (!ok) {
+    return false;
+  }
+
+  const QString name(el.attribute("name"));
+  if (name.isEmpty()) {
+    return false;
+  }
+
+  const QString dirPath(getDirPath(dirId));
+  if (dirPath.isEmpty()) {
+    return false;
+  }
+
+  // Backwards compatibility.
+  const bool compatMultiPage = (el.attribute("multiPage") == "1");
+
+  const QString filePath(QDir(dirPath).filePath(name));
+  const FileRecord rec(filePath, compatMultiPage);
+  m_fileMap.insert(FileMap::value_type(id, rec));
+  return true;
+}
 
 void ProjectReader::processImages(const QDomElement& imagesEl, const Qt::LayoutDirection layoutDirection) {
   const QString imageTagName("image");
@@ -172,46 +192,51 @@ void ProjectReader::processImages(const QDomElement& imagesEl, const Qt::LayoutD
     if (node.nodeName() != imageTagName) {
       continue;
     }
-    QDomElement el(node.toElement());
-
-    bool ok = true;
-    const int id = el.attribute("id").toInt(&ok);
-    if (!ok) {
-      continue;
+    if (!readImage(node.toElement(), images)) {
+      m_skipped.note(SkippedRecords::Image);
     }
-    const int subPages = el.attribute("subPages").toInt(&ok);
-    if (!ok) {
-      continue;
-    }
-    const int fileId = el.attribute("fileId").toInt(&ok);
-    if (!ok) {
-      continue;
-    }
-    const int fileImage = el.attribute("fileImage").toInt(&ok);
-    if (!ok) {
-      continue;
-    }
-
-    const QString removed(el.attribute("removed"));
-    const bool leftHalfRemoved = (removed == "L");
-    const bool rightHalfRemoved = (removed == "R");
-
-    const FileRecord fileRecord(getFileRecord(fileId));
-    if (fileRecord.filePath.isEmpty()) {
-      continue;
-    }
-    const ImageId imageId(fileRecord.filePath, fileImage + int(fileRecord.compatMultiPage));
-    const ImageMetadata metadata(processImageMetadata(el));
-    const ImageInfo imageInfo(imageId, metadata, subPages, leftHalfRemoved, rightHalfRemoved);
-
-    images.push_back(imageInfo);
-    m_imageMap.insert(ImageMap::value_type(id, imageInfo));
   }
 
   if (!images.empty()) {
     m_pages = std::make_shared<ProjectPages>(images, layoutDirection);
   }
 }  // ProjectReader::processImages
+
+bool ProjectReader::readImage(const QDomElement& el, std::vector<ImageInfo>& images) {
+  bool ok = true;
+  const int id = el.attribute("id").toInt(&ok);
+  if (!ok) {
+    return false;
+  }
+  const int subPages = el.attribute("subPages").toInt(&ok);
+  if (!ok) {
+    return false;
+  }
+  const int fileId = el.attribute("fileId").toInt(&ok);
+  if (!ok) {
+    return false;
+  }
+  const int fileImage = el.attribute("fileImage").toInt(&ok);
+  if (!ok) {
+    return false;
+  }
+
+  const QString removed(el.attribute("removed"));
+  const bool leftHalfRemoved = (removed == "L");
+  const bool rightHalfRemoved = (removed == "R");
+
+  const FileRecord fileRecord(getFileRecord(fileId));
+  if (fileRecord.filePath.isEmpty()) {
+    return false;
+  }
+  const ImageId imageId(fileRecord.filePath, fileImage + int(fileRecord.compatMultiPage));
+  const ImageMetadata metadata(processImageMetadata(el));
+  const ImageInfo imageInfo(imageId, metadata, subPages, leftHalfRemoved, rightHalfRemoved);
+
+  images.push_back(imageInfo);
+  m_imageMap.insert(ImageMap::value_type(id, imageInfo));
+  return true;
+}
 
 ImageMetadata ProjectReader::processImageMetadata(const QDomElement& imageEl) {
   QSize size;
@@ -239,38 +264,43 @@ void ProjectReader::processPages(const QDomElement& pagesEl) {
     if (node.nodeName() != pageTagName) {
       continue;
     }
-    QDomElement el(node.toElement());
-
-    bool ok = true;
-
-    const int id = el.attribute("id").toInt(&ok);
-    if (!ok) {
-      continue;
-    }
-
-    const int imageId = el.attribute("imageId").toInt(&ok);
-    if (!ok) {
-      continue;
-    }
-
-    const PageId::SubPage subPage = PageId::subPageFromString(el.attribute("subPage"), &ok);
-    if (!ok) {
-      continue;
-    }
-
-    const ImageInfo image(getImageInfo(imageId));
-    if (image.id().filePath().isEmpty()) {
-      continue;
-    }
-
-    const PageId pageId(image.id(), subPage);
-    m_pageMap.insert(PageMap::value_type(id, pageId));
-
-    if (el.attribute("selected") == "selected") {
-      m_selectedPage.set(pageId, PAGE_VIEW);
+    if (!readPage(node.toElement())) {
+      m_skipped.note(SkippedRecords::Page);
     }
   }
 }  // ProjectReader::processPages
+
+bool ProjectReader::readPage(const QDomElement& el) {
+  bool ok = true;
+
+  const int id = el.attribute("id").toInt(&ok);
+  if (!ok) {
+    return false;
+  }
+
+  const int imageId = el.attribute("imageId").toInt(&ok);
+  if (!ok) {
+    return false;
+  }
+
+  const PageId::SubPage subPage = PageId::subPageFromString(el.attribute("subPage"), &ok);
+  if (!ok) {
+    return false;
+  }
+
+  const ImageInfo image(getImageInfo(imageId));
+  if (image.id().filePath().isEmpty()) {
+    return false;
+  }
+
+  const PageId pageId(image.id(), subPage);
+  m_pageMap.insert(PageMap::value_type(id, pageId));
+
+  if (el.attribute("selected") == "selected") {
+    m_selectedPage.set(pageId, PAGE_VIEW);
+  }
+  return true;
+}
 
 QString ProjectReader::getDirPath(const int id) const {
   const auto it(m_dirMap.find(id));

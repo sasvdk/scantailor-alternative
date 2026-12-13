@@ -4,6 +4,8 @@
 
 #include <QHash>
 #include <QImage>
+#include <QPointF>
+#include <QRectF>
 #include <QSet>
 #include <QSize>
 #include <QString>
@@ -15,10 +17,11 @@
 #include "PageId.h"
 
 /**
- * Preview mode (Tools > Preview, Ctrl+P): the rendered pages one at a time, full screen on
- * black, like a comic book reader. Page Up / Page Down / the mouse wheel turn pages, Home and
- * End go to the first and last page, G or Ctrl+G asks for a page number, [ and ] make a
- * grayscale page lighter or darker, Esc closes it.
+ * Preview from the start (Tools > Preview from the start, Ctrl+Shift+P): the rendered pages
+ * (and the comic covers) one at a time, full screen on black, like a comic book reader. Page Up /
+ * Page Down / the mouse wheel turn pages, Home and End go to the first and last page, G or
+ * Ctrl+G asks for a page number, [ and ] make a grayscale page lighter or darker, Esc closes it.
+ * It only shows; fill zones are edited in the main window's full screen Fill zones mode (Ctrl+P).
  */
 class PagePreviewWindow : public QWidget {
   Q_OBJECT
@@ -50,11 +53,20 @@ class PagePreviewWindow : public QWidget {
 
   int reloadCount() const { return m_reloads; }
 
+  /** Where the image is drawn, in logical coordinates (null while nothing is shown). */
+  QRectF imageRect() const;
+
   /** [ (-1) or ] (+1) on a page; the owner changes its tone and re-renders it. */
   std::function<void(const PageId& page, int direction)> toneRequested;
 
-  /** Esc: the item seen last. */
+  /** Esc: the owner shows the page seen last behind the window and closes it when that is done. */
+  std::function<void(const Item& last)> exitRequested;
+
+  /** The window closed: the item seen last. */
   std::function<void(const Item& last)> closed;
+
+  /** The note now at the bottom of the screen (for checks). */
+  QString message() const { return m_message; }
 
  protected:
   void paintEvent(QPaintEvent* event) override;
@@ -80,6 +92,7 @@ class PagePreviewWindow : public QWidget {
   quint64 m_generation = 1;  // bumped when the size changes, so stale results are dropped
   QString m_message;
   QTimer m_messageTimer;
+  bool m_exiting = false;
   int m_wheel = 0;
   int m_reloads = 0;
   bool m_closing = false;

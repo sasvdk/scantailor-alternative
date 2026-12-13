@@ -41,7 +41,8 @@ RelinkingDialog::RelinkingDialog(const QString& projectFilePath, QWidget* parent
   m_relinkFile = ui.buttonBox->addButton(tr("Relink file…"), QDialogButtonBox::ActionRole);
   m_relinkFolder->setObjectName(QStringLiteral("relinkFolderButton"));
   m_relinkFile->setObjectName(QStringLiteral("relinkFileButton"));
-  m_relinkFolder->setToolTip(tr("Choose the folder that now holds the selected file. Every file from the same folder moves along."));
+  m_relinkFolder->setToolTip(
+      tr("Choose the folder that now holds the selected file. Every file from the same folder moves along."));
   m_relinkFile->setToolTip(tr("Choose the new place of the selected file only."));
   connect(m_relinkFolder, &QPushButton::clicked, this, [this] { relinkSelected(true); });
   connect(m_relinkFile, &QPushButton::clicked, this, [this] { relinkSelected(false); });
@@ -131,16 +132,18 @@ void RelinkingDialog::pathButtonClicked(const QString& prefixPath, const QString
 
 void RelinkingDialog::updateSummary() {
   const int missing = m_model.missingCount();
-  const QString what = missing == 0 ? tr("All files were found.")
-                       : missing == 1 ? tr("1 file or folder is missing.") : tr("%1 files or folders are missing.").arg(missing);
-  m_summary->setText(what + QStringLiteral(" ") +
-                     tr("Select a missing one, then click the folder in its path above the list, or use Relink folder\… or "
-                        "Relink file\…. A relinked folder takes every file from that folder along. Check the result, then OK."));
+  const QString what
+      = missing == 0 ? tr("All files were found.") : tr("%n file(s) or folder(s) are missing.", nullptr, missing);
+  m_summary->setText(
+      what + QStringLiteral(" ")
+      + tr("Select a missing one, then click the folder in its path above the list, or use Relink folder\… or "
+           "Relink file\…. A relinked folder takes every file from that folder along. Check the result, then OK."));
   updateButtons();
 }
 
 void RelinkingDialog::updateButtons() {
-  const QModelIndexList rows = ui.listView->selectionModel() ? ui.listView->selectionModel()->selectedIndexes() : QModelIndexList();
+  const QModelIndexList rows
+      = ui.listView->selectionModel() ? ui.listView->selectionModel()->selectedIndexes() : QModelIndexList();
   const bool one = rows.size() == 1;
   const int type = one ? rows.front().data(m_model.TypeRole).toInt() : -1;
   m_relinkFolder->setEnabled(one);
@@ -150,14 +153,16 @@ void RelinkingDialog::updateButtons() {
 // The buttons do what clicking the folder or the file name in the path above the list does.
 void RelinkingDialog::relinkSelected(const bool folder) {
   const QModelIndexList rows = ui.listView->selectionModel()->selectedIndexes();
-  if (rows.size() != 1) return;
+  if (rows.size() != 1)
+    return;
   const QString path = RelinkablePath::normalize(rows.front().data(m_model.UncommittedPathRole).toString());
   const int type = rows.front().data(m_model.TypeRole).toInt();
   if (type == RelinkablePath::Dir) {
     pathButtonClicked(path, QString(), RelinkablePath::Dir);
   } else if (folder) {
     const int slash = path.lastIndexOf(QChar('/'));
-    if (slash <= 0) return;
+    if (slash <= 0)
+      return;
     pathButtonClicked(path.left(slash), path.mid(slash + 1), RelinkablePath::Dir);
   } else {
     pathButtonClicked(path, QString(), RelinkablePath::File);

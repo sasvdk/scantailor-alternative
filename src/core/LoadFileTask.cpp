@@ -1,10 +1,11 @@
 #include "PerformanceDiagnostics.h"
-#include <QElapsedTimer>
 #include <stdexcept>
 // Copyright (C) 2019  Joseph Artsimovich <joseph.artsimovich@gmail.com>, 4lex4 <4lex49@zoho.com>
 // Use of this source code is governed by the GNU GPLv3 license that can be found in the LICENSE file.
 
 #include "LoadFileTask.h"
+
+#include "AppLog.h"
 
 #include <imageproc/Grayscale.h>
 
@@ -20,6 +21,7 @@
 #include "FilterOptionsWidget.h"
 #include "FilterUiInterface.h"
 #include "ImageLoader.h"
+#include "OutputWriteError.h"
 #include "ProjectPages.h"
 #include "ThumbnailPixmapCache.h"
 #include "filters/fix_orientation/Task.h"
@@ -34,6 +36,7 @@ class LoadFileTask::ErrorResult : public FilterResult {
   void updateUI(FilterUiInterface* ui) override;
 
   std::shared_ptr<AbstractFilter> filter() override { return nullptr; }
+  PageFailure failure() const override { return {PageFailureReason::ScanMissing, m_filePath}; }
 
  private:
   QString m_filePath;
@@ -48,6 +51,7 @@ LoadFileTask::LoadFileTask(Type type,
                            std::shared_ptr<fix_orientation::Task> nextTask)
     : BackgroundTask(type),
       m_thumbnailCache(std::move(thumbnailCache)),
+      m_pageId(page.id()),
       m_imageId(page.imageId()),
       m_imageMetadata(page.metadata()),
       m_pages(std::move(pages)),
@@ -58,28 +62,34 @@ LoadFileTask::LoadFileTask(Type type,
 LoadFileTask::~LoadFileTask() = default;
 
 FilterResultPtr LoadFileTask::operator()() {
-  PerformanceDiagnostics::Scope pipeline("page.pipeline",m_imageId.filePath());
-  QElapsedTimer pipelineTimer;pipelineTimer.start();
+  PerformanceDiagnostics::Scope pipeline("page.pipeline", m_imageId.filePath());
   try {
     QImage image = ImageLoader::loadForProcessing(m_imageId, m_imageMetadata.dpi());
     throwIfCancelled();
 
     if (image.isNull()) {
+      AppLog::write(QStringLiteral("error"), QStringLiteral("could not load the scan ") + m_imageId.filePath());
       return std::make_shared<ErrorResult>(m_imageId.filePath());
     } else {
       updateImageSizeIfChanged(image);
       m_thumbnailCache->ensureThumbnailExists(m_imageId, image);
-      auto result=m_nextTask->process(*this, FilterData(image));
-      ImageLoader::traceTiming("background pipeline "+m_imageId.filePath(),pipelineTimer.nsecsElapsed()/1e6);
-      pipeline.finish("complete");return result;
+      auto result = m_nextTask->process(*this, FilterData(image));
+      pipeline.finish("complete");
+      return result;
     }
   } catch (const CancelledException&) {
     pipeline.finish("cancelled");
     return nullptr;
   } catch (const std::bad_alloc&) {
     throw;
+  } catch (const OutputWriteError& e) {
+    // Keep the type: the worker reports an unwritten output differently from other errors.
+    throw OutputWriteError(
+        QString("%1\n%2").arg(QDir::toNativeSeparators(m_imageId.filePath()), QString::fromUtf8(e.what())), e.files());
   } catch (const std::exception& e) {
-    throw std::runtime_error(QString("%1\n%2").arg(QDir::toNativeSeparators(m_imageId.filePath()),QString::fromUtf8(e.what())).toStdString());
+    throw std::runtime_error(QString("%1\n%2")
+                                 .arg(QDir::toNativeSeparators(m_imageId.filePath()), QString::fromUtf8(e.what()))
+                                 .toStdString());
   }
 }
 

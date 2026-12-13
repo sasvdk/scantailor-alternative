@@ -5,8 +5,12 @@
 
 #include <tiff.h>
 
+#include <QDir>
 #include <QLocale>
 #include <QtCore/QSettings>
+#include <algorithm>
+
+#include "ComicBook.h"
 
 const QString ApplicationSettings::DEFAULT_COLOR_SCHEME = "dark";
 const bool ApplicationSettings::DEFAULT_AUTO_SAVE_PROJECT = false;
@@ -65,7 +69,6 @@ ApplicationSettings& ApplicationSettings::getInstance() {
   static ApplicationSettings instance;
   return instance;
 }
-
 
 
 QString ApplicationSettings::getColorScheme() const {
@@ -251,8 +254,266 @@ void ApplicationSettings::setOutputShowGuidesEnabled(bool enabled) {
   m_settings.setValue(getKey(OUTPUT_SHOW_GUIDES_KEY), enabled);
 }
 
-QString ApplicationSettings::getImageEditor() const {return m_settings.value("settings/image_editor").toString();}
-void ApplicationSettings::setImageEditor(const QString& path){m_settings.setValue("settings/image_editor",path.trimmed());}
-bool ApplicationSettings::isLevelPresetsEnabled() const {return m_settings.value("settings/experimental_level_presets",false).toBool();}
-void ApplicationSettings::setLevelPresetsEnabled(bool enabled){m_settings.setValue("settings/experimental_level_presets",enabled);}
-
+QString ApplicationSettings::getImageEditor() const {
+  return m_settings.value("settings/image_editor").toString();
+}
+void ApplicationSettings::setImageEditor(const QString& path) {
+  m_settings.setValue("settings/image_editor", path.trimmed());
+}
+bool ApplicationSettings::isLevelPresetsEnabled() const {
+  return m_settings.value("settings/experimental_level_presets", false).toBool();
+}
+void ApplicationSettings::setLevelPresetsEnabled(bool enabled) {
+  m_settings.setValue("settings/experimental_level_presets", enabled);
+}
+
+QString ApplicationSettings::settingsFilePath() const {
+  return m_settings.fileName();
+}
+
+bool ApplicationSettings::wasMainWindowNormal() const {
+  return m_settings.value("mainWindow/maximized") == false;
+}
+
+void ApplicationSettings::setMainWindowMaximized(bool maximized) {
+  m_settings.setValue("mainWindow/maximized", maximized);
+}
+
+QByteArray ApplicationSettings::getMainWindowNonMaximizedGeometry() const {
+  return m_settings.value("mainWindow/nonMaximizedGeometry").toByteArray();
+}
+
+void ApplicationSettings::setMainWindowNonMaximizedGeometry(const QByteArray& geometry) {
+  m_settings.setValue("mainWindow/nonMaximizedGeometry", geometry);
+}
+
+int ApplicationSettings::getFiltersPanelWidth() const {
+  return m_settings.value("mainWindow/filtersPanelWidth", 0).toInt();
+}
+
+void ApplicationSettings::setFiltersPanelWidth(int width) {
+  m_settings.setValue("mainWindow/filtersPanelWidth", width);
+}
+
+int ApplicationSettings::getThumbnailsPanelWidth() const {
+  return m_settings.value("mainWindow/thumbnailsPanelWidth", 0).toInt();
+}
+
+void ApplicationSettings::setThumbnailsPanelWidth(int width) {
+  m_settings.setValue("mainWindow/thumbnailsPanelWidth", width);
+}
+
+int ApplicationSettings::getStagePanelWidth(const QString& panelId) const {
+  return m_settings.value("mainWindow/stagePanelWidth/" + panelId, 0).toInt();
+}
+
+void ApplicationSettings::setStagePanelWidth(const QString& panelId, int width) {
+  m_settings.setValue("mainWindow/stagePanelWidth/" + panelId, width);
+}
+
+QString ApplicationSettings::getExternalAlarmCommand(const QString& defaultCommand) const {
+  return m_settings.value("main_window/external_alarm_cmd", defaultCommand).toString();
+}
+
+QString ApplicationSettings::getLastProjectDir() const {
+  return m_settings.value("project/lastDir").toString();
+}
+
+void ApplicationSettings::setLastProjectDir(const QString& dir) {
+  m_settings.setValue("project/lastDir", dir);
+}
+
+QString ApplicationSettings::getPdfImportDir() const {
+  return m_settings.value("pdfImport/lastDir", QDir::homePath()).toString();
+}
+
+void ApplicationSettings::setPdfImportDir(const QString& dir) {
+  m_settings.setValue("pdfImport/lastDir", dir);
+}
+
+QString ApplicationSettings::getLastInputDir() const {
+  return m_settings.value("lastInputDir").toString();
+}
+
+void ApplicationSettings::setLastInputDir(const QString& dir) {
+  m_settings.setValue("lastInputDir", dir);
+}
+
+int ApplicationSettings::getBatchProcessingThreads(int defaultThreads) const {
+  return m_settings.value("settings/batch_processing_threads", defaultThreads).toInt();
+}
+
+void ApplicationSettings::setBatchProcessingThreads(int threads) {
+  m_settings.setValue("settings/batch_processing_threads", threads);
+}
+
+void ApplicationSettings::resetBatchProcessingThreads() {
+  m_settings.remove("settings/batch_processing_threads");
+}
+
+QVariant ApplicationSettings::getSectionChecked(const QString& sectionName) const {
+  return m_settings.value("CollapsibleGroupBox/" + sectionName + "/checked");
+}
+
+void ApplicationSettings::setSectionChecked(const QString& sectionName, bool checked) {
+  m_settings.setValue("CollapsibleGroupBox/" + sectionName + "/checked", checked);
+}
+
+QVariant ApplicationSettings::getSectionCollapsed(const QString& sectionName) const {
+  return m_settings.value("CollapsibleGroupBox/" + sectionName + "/collapsed");
+}
+
+void ApplicationSettings::setSectionCollapsed(const QString& sectionName, bool collapsed) {
+  m_settings.setValue("CollapsibleGroupBox/" + sectionName + "/collapsed", collapsed);
+}
+
+void ApplicationSettings::removeSectionState(const QString& sectionName) {
+  m_settings.remove("CollapsibleGroupBox/" + sectionName);
+}
+
+bool ApplicationSettings::isOutputSectionsCollapsedByDefaultApplied() const {
+  return m_settings.value("outputSections/collapsedByDefault1", false).toBool();
+}
+
+void ApplicationSettings::setOutputSectionsCollapsedByDefaultApplied(bool applied) {
+  m_settings.setValue("outputSections/collapsedByDefault1", applied);
+}
+
+bool ApplicationSettings::isMarginsLeftRightLinked() const {
+  return m_settings.value("margins/leftRightLinked", true).toBool();
+}
+
+void ApplicationSettings::setMarginsLeftRightLinked(bool linked) {
+  m_settings.setValue("margins/leftRightLinked", linked);
+}
+
+bool ApplicationSettings::isMarginsTopBottomLinked() const {
+  return m_settings.value("margins/topBottomLinked", true).toBool();
+}
+
+void ApplicationSettings::setMarginsTopBottomLinked(bool linked) {
+  m_settings.setValue("margins/topBottomLinked", linked);
+}
+
+bool ApplicationSettings::isTexturedNewZonesEnabled() const {
+  return m_settings.value("fillZones/texturedNewZones", true).toBool();
+}
+
+void ApplicationSettings::setTexturedNewZonesEnabled(bool enabled) {
+  m_settings.setValue("fillZones/texturedNewZones", enabled);
+}
+
+comic::Settings ApplicationSettings::getComicDefaults() const {
+  const QString group = QStringLiteral("comicBook/defaults/");
+  comic::Settings defaults;
+  if (!m_settings.value(group + "saved", false).toBool()) {
+    return defaults;
+  }
+  defaults.pattern = m_settings.value(group + "pattern", defaults.pattern).toString();
+  defaults.filePattern = m_settings.value(group + "filePattern", defaults.filePattern).toString();
+  const QStringList labels = m_settings.value(group + "labels").toStringList();
+  if (labels.size() == comic::kSlots) {
+    for (int i = 0; i < comic::kSlots; ++i) {
+      defaults.labels[size_t(i)] = labels[i];
+    }
+  }
+  defaults.digits = std::clamp(m_settings.value(group + "digits", defaults.digits).toInt(), 1, 6);
+  defaults.spaces = std::clamp(m_settings.value(group + "spaces", defaults.spaces).toInt(), 0, 3);
+  defaults.jpeg.toProjectDpi = m_settings.value(group + "projectDpi", defaults.jpeg.toProjectDpi).toBool();
+  defaults.cbz = m_settings.value(group + "cbz", defaults.cbz).toBool();
+  defaults.profile = m_settings.value(group + "profile", defaults.profile).toString();
+  defaults.jpeg.quality = m_settings.value(group + "quality", defaults.jpeg.quality).toInt();
+  defaults.jpeg.noSubsampling = m_settings.value(group + "noSubsampling", defaults.jpeg.noSubsampling).toBool();
+  defaults.jpeg.progressive = m_settings.value(group + "progressive", defaults.jpeg.progressive).toBool();
+  defaults.jpeg.grayscaleAsGray = m_settings.value(group + "grayscale", defaults.jpeg.grayscaleAsGray).toBool();
+  defaults.jpeg.keepDpi = m_settings.value(group + "dpi", defaults.jpeg.keepDpi).toBool();
+  defaults.jpeg.maxHeight = m_settings.value(group + "maxHeight", defaults.jpeg.maxHeight).toInt();
+  defaults.keepJpg = m_settings.value(group + "keepJpg", defaults.keepJpg).toBool();
+  defaults.comicInfo = m_settings.value(group + "comicInfo", defaults.comicInfo).toBool();
+  defaults.publisher = m_settings.value(group + "publisher").toString();
+  return defaults;
+}
+
+void ApplicationSettings::setComicDefaults(const comic::Settings& defaults) {
+  const QString group = QStringLiteral("comicBook/defaults/");
+  m_settings.setValue(group + "saved", true);
+  m_settings.setValue(group + "pattern", defaults.pattern);
+  m_settings.setValue(group + "filePattern", defaults.filePattern);
+  m_settings.setValue(group + "labels", QStringList(defaults.labels.begin(), defaults.labels.end()));
+  m_settings.setValue(group + "digits", defaults.digits);
+  m_settings.setValue(group + "spaces", defaults.spaces);
+  m_settings.setValue(group + "projectDpi", defaults.jpeg.toProjectDpi);
+  m_settings.setValue(group + "cbz", defaults.cbz);
+  m_settings.setValue(group + "profile", defaults.profile);
+  m_settings.setValue(group + "quality", defaults.jpeg.quality);
+  m_settings.setValue(group + "noSubsampling", defaults.jpeg.noSubsampling);
+  m_settings.setValue(group + "progressive", defaults.jpeg.progressive);
+  m_settings.setValue(group + "grayscale", defaults.jpeg.grayscaleAsGray);
+  m_settings.setValue(group + "dpi", defaults.jpeg.keepDpi);
+  m_settings.setValue(group + "maxHeight", defaults.jpeg.maxHeight);
+  m_settings.setValue(group + "keepJpg", defaults.keepJpg);
+  m_settings.setValue(group + "comicInfo", defaults.comicInfo);
+  m_settings.setValue(group + "publisher", defaults.publisher);
+}
+
+std::vector<comic::Profile> ApplicationSettings::getComicProfiles() {
+  std::vector<comic::Profile> profiles;
+  const int count = m_settings.beginReadArray("comicBook/jpegProfiles");
+  for (int i = 0; i < count; ++i) {
+    m_settings.setArrayIndex(i);
+    comic::Profile profile;
+    profile.name = m_settings.value("name").toString();
+    profile.options.quality = m_settings.value("quality", 80).toInt();
+    profile.options.noSubsampling = m_settings.value("noSubsampling", false).toBool();
+    profile.options.progressive = m_settings.value("progressive", false).toBool();
+    profile.options.grayscaleAsGray = m_settings.value("grayscale", true).toBool();
+    profile.options.keepDpi = m_settings.value("dpi", true).toBool();
+    profile.options.maxHeight = m_settings.value("maxHeight", 0).toInt();
+    profile.options.toProjectDpi = m_settings.value("projectDpi", false).toBool();
+    if (!profile.name.isEmpty()) {
+      profiles.push_back(profile);
+    }
+  }
+  m_settings.endArray();
+  return profiles;
+}
+
+void ApplicationSettings::setComicProfiles(const std::vector<comic::Profile>& profiles) {
+  m_settings.remove("comicBook/jpegProfiles");
+  m_settings.beginWriteArray("comicBook/jpegProfiles");
+  for (int i = 0; i < int(profiles.size()); ++i) {
+    m_settings.setArrayIndex(i);
+    const comic::Profile& profile = profiles[size_t(i)];
+    m_settings.setValue("name", profile.name);
+    m_settings.setValue("quality", profile.options.quality);
+    m_settings.setValue("noSubsampling", profile.options.noSubsampling);
+    m_settings.setValue("progressive", profile.options.progressive);
+    m_settings.setValue("grayscale", profile.options.grayscaleAsGray);
+    m_settings.setValue("dpi", profile.options.keepDpi);
+    m_settings.setValue("maxHeight", profile.options.maxHeight);
+    m_settings.setValue("projectDpi", profile.options.toProjectDpi);
+  }
+  m_settings.endArray();
+}
+
+QStringList ApplicationSettings::getRecentProjectPaths() {
+  QStringList paths;
+  const int count = m_settings.beginReadArray("project/recent");
+  for (int i = 0; i < count; ++i) {
+    m_settings.setArrayIndex(i);
+    paths.push_back(m_settings.value("path").toString());
+  }
+  m_settings.endArray();
+  return paths;
+}
+
+void ApplicationSettings::setRecentProjectPaths(const QStringList& paths) {
+  // Drop the old entries first, so a shorter list leaves none behind.
+  m_settings.remove("project/recent");
+  m_settings.beginWriteArray("project/recent");
+  for (int i = 0; i < paths.size(); ++i) {
+    m_settings.setArrayIndex(i);
+    m_settings.setValue("path", paths[i]);
+  }
+  m_settings.endArray();
+}

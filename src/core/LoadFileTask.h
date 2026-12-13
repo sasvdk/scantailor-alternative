@@ -11,6 +11,7 @@
 #include "ImageId.h"
 #include "ImageMetadata.h"
 #include "NonCopyable.h"
+#include "PageId.h"
 
 class ThumbnailPixmapCache;
 class PageInfo;
@@ -35,12 +36,16 @@ class LoadFileTask : public BackgroundTask {
 
   FilterResultPtr operator()() override;
 
+  // The page this task processes.
+  const PageId& pageId() const { return m_pageId; }
+
  private:
   class ErrorResult;
 
   void updateImageSizeIfChanged(const QImage& image);
 
   std::shared_ptr<ThumbnailPixmapCache> m_thumbnailCache;
+  PageId m_pageId;
   ImageId m_imageId;
   ImageMetadata m_imageMetadata;
   const std::shared_ptr<ProjectPages> m_pages;

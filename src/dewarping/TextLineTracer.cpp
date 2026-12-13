@@ -314,7 +314,7 @@ void TextLineTracer::extractTextLines(std::list<std::vector<QPointF>>& out,
   }
 
   rasterOpGeneric(mainGrid.data(), mainGrid.stride(), size, auxGrid.data(), auxGrid.stride(),
-                  _2 = bind((float (*)(float)) & std::fabs, _1));
+                  _2 = bind((float (*)(float)) &std::fabs, _1));
   if (dbg) {
     dbg->add(visualizeGradient(image, auxGrid), "abs");
   }
@@ -325,7 +325,7 @@ void TextLineTracer::extractTextLines(std::list<std::vector<QPointF>>& out,
   }
 
   rasterOpGeneric(mainGrid.data(), mainGrid.stride(), size, auxGrid.data(), auxGrid.stride(),
-                  _2 += _1 - bind((float (*)(float)) & std::fabs, _1));
+                  _2 += _1 - bind((float (*)(float)) &std::fabs, _1));
   if (dbg) {
     dbg->add(visualizeGradient(image, auxGrid), "+= diff");
   }
@@ -440,11 +440,7 @@ void TextLineTracer::findMidLineSeeds(const SEDM& sedm, QLineF midLine, std::vec
 
 QLineF TextLineTracer::calcMidLine(const QLineF& line1, const QLineF& line2) {
   QPointF intersection;
-#if QT_VERSION_MAJOR == 5 && QT_VERSION_MINOR < 14
-  auto is = line1.intersect(line2, &intersection);
-#else
   auto is = line1.intersects(line2, &intersection);
-#endif
   if (is == QLineF::NoIntersection) {
     // Lines are parallel.
     const QPointF p1(line2.p1());

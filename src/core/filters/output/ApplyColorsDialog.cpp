@@ -8,15 +8,18 @@
 namespace output {
 ApplyColorsDialog::ApplyColorsDialog(QWidget* parent,
                                      const PageId& curPage,
-                                     const PageSelectionAccessor& pageSelectionAccessor, bool includeCurrentPage, bool wholeProject)
+                                     const PageSelectionAccessor& pageSelectionAccessor,
+                                     bool includeCurrentPage,
+                                     bool wholeProject)
     : QDialog(parent),
-      m_pages(wholeProject?pageSelectionAccessor.projectPages():pageSelectionAccessor.allPages()),
+      m_pages(wholeProject ? pageSelectionAccessor.projectPages() : pageSelectionAccessor.allPages()),
       m_selectedPages(pageSelectionAccessor.selectedPages()),
       m_curPage(curPage),
       m_scopeGroup(new QButtonGroup(this)) {
-  m_includeCurrentPage=includeCurrentPage;
+  m_includeCurrentPage = includeCurrentPage;
   setupUi(this);
-  if(includeCurrentPage)thisPageRB->setText(tr("This page only"));
+  if (includeCurrentPage)
+    thisPageRB->setText(tr("This page only"));
   m_scopeGroup->addButton(thisPageRB);
   m_scopeGroup->addButton(allPagesRB);
   m_scopeGroup->addButton(thisPageAndFollowersRB);
@@ -37,7 +40,7 @@ void ApplyColorsDialog::onSubmit() {
   std::set<PageId> pages;
 
   // thisPageRB is intentionally not handled.
-  if (thisPageRB->isChecked()&&m_includeCurrentPage) {
+  if (thisPageRB->isChecked() && m_includeCurrentPage) {
     pages.insert(m_curPage);
   } else if (allPagesRB->isChecked()) {
     m_pages.selectAll().swap(pages);

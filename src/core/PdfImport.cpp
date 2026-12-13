@@ -37,9 +37,8 @@ QString loadError(QPdfDocument::Error error) {
   }
 }
 
-QSize pixelSize(const QSizeF& pt, int dpi) {
-  return QSize(std::max(1, int(std::lround(pt.width() * dpi / 72.0))),
-               std::max(1, int(std::lround(pt.height() * dpi / 72.0))));
+QString pageTooLargeMessage(int page) {
+  return QObject::tr("Page %1 is too large to draw at this resolution. Choose a lower resolution.").arg(page + 1);
 }
 
 // Pure black and white, neutral grey, or colour.
@@ -94,8 +93,14 @@ QImage renderExact(QPdfDocument& doc, int page, const QSize& size) {
   return out;
 }
 
-QImage render(QPdfDocument& doc, int page, const Options& options) {
-  const QSize size = pixelSize(doc.pagePointSize(page), options.dpi);
+QImage render(QPdfDocument& doc, int page, const Options& options, QString* error) {
+  const QSize size = rasterSize(doc.pagePointSize(page), options.dpi);
+  if (size.isEmpty()) {
+    if (error) {
+      *error = pageTooLargeMessage(page);
+    }
+    return {};
+  }
   const QImage drawn = options.exactPixels ? renderExact(doc, page, size) : doc.render(page, size);
   if (drawn.isNull()) {
     return {};
@@ -129,6 +134,24 @@ QImage render(QPdfDocument& doc, int page, const Options& options) {
 }
 
 }  // namespace
+
+QSize rasterSize(const QSizeF& pageSizePt, int dpi) {
+  const double width = pageSizePt.width() * dpi / 72.0;
+  const double height = pageSizePt.height() * dpi / 72.0;
+  if (dpi <= 0 || !std::isfinite(width) || !std::isfinite(height) || width < 0 || height < 0) {
+    return {};
+  }
+  // Compared as doubles first: converting a huge double to an int is undefined.
+  if (width > kMaxPageSidePx || height > kMaxPageSidePx) {
+    return {};
+  }
+  const int widthPx = std::max(1, int(std::lround(width)));
+  const int heightPx = std::max(1, int(std::lround(height)));
+  if (qint64(widthPx) * heightPx > kMaxPagePixels) {
+    return {};
+  }
+  return QSize(widthPx, heightPx);
+}
 
 int snapDpi(double dpi) {
   static const int usual[] = {72, 96, 100, 150, 200, 240, 300, 400, 600, 800, 1200};
@@ -222,14 +245,16 @@ QImage renderPage(const QString& pdfPath, int page, const Options& options, QStr
   QPdfDocument doc;
   const QPdfDocument::Error loadResult = doc.load(pdfPath);
   if (loadResult != QPdfDocument::Error::None) {
-    if (error) *error = loadError(loadResult);
+    if (error)
+      *error = loadError(loadResult);
     return {};
   }
   if (page < 0 || page >= doc.pageCount()) {
-    if (error) *error = QObject::tr("The PDF has no page %1.").arg(page + 1);
+    if (error)
+      *error = QObject::tr("The PDF has no page %1.").arg(page + 1);
     return {};
   }
-  return render(doc, page, options);
+  return render(doc, page, options, error);
 }
 
 Result extract(const QString& pdfPath, const Options& options, const std::function<bool(int, int)>& progress) {
@@ -258,7 +283,8 @@ Result extract(const QString& pdfPath, const Options& options, const std::functi
     }
   }
   auto removeWritten = [&] {
-    for (const QString& f : result.files) QFile::remove(f);
+    for (const QString& f : result.files)
+      QFile::remove(f);
     result.files.clear();
   };
   for (int i = 0; i < count; ++i) {
@@ -267,8 +293,14 @@ Result extract(const QString& pdfPath, const Options& options, const std::functi
       result.canceled = true;
       return result;
     }
-    const QImage image = render(doc, i, options);
+    QString renderError;
+    const QImage image = render(doc, i, options, &renderError);
     const QString path = dir.filePath(names[i]);
+    if (!renderError.isEmpty()) {
+      removeWritten();
+      result.error = renderError;
+      return result;
+    }
     if (image.isNull() || !TiffWriter::writeImage(path, image)) {
       QFile::remove(path);
       removeWritten();
@@ -277,7 +309,8 @@ Result extract(const QString& pdfPath, const Options& options, const std::functi
     }
     result.files << path;
   }
-  if (progress) progress(count, count);
+  if (progress)
+    progress(count, count);
   return result;
 }
 

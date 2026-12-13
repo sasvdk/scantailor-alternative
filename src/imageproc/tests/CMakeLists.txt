@@ -5,6 +5,8 @@ set(sources
     TestConnCompEraser.cpp TestConnCompEraserExt.cpp
     TestDpi.cpp
     TestGrayscale.cpp
+    TestFillCoverage.cpp
+    TestLevelStatistics.cpp
     TestRasterOp.cpp TestShear.cpp
     TestOrthogonalRotation.cpp
     TestSkewFinder.cpp

@@ -5,8 +5,7 @@
 
 #include <QMouseEvent>
 
-ObjectDragHandler::ObjectDragHandler(DraggableObject* obj)
-    : m_obj(obj), m_keyboardModifiersSet({Qt::NoModifier}) {
+ObjectDragHandler::ObjectDragHandler(DraggableObject* obj) : m_obj(obj), m_keyboardModifiersSet({Qt::NoModifier}) {
   setProximityCursor(Qt::OpenHandCursor);
   setInteractionCursor(Qt::ClosedHandCursor);
 }

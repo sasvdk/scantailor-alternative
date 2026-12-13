@@ -18,7 +18,9 @@ class ShiftStepStyle : public QProxyStyle {
  public:
   using QProxyStyle::QProxyStyle;
 
-  int styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget,
+  int styleHint(StyleHint hint,
+                const QStyleOption* option,
+                const QWidget* widget,
                 QStyleHintReturn* returnData) const override {
     if (hint == SH_SpinBox_StepModifier) {
       return Qt::ShiftModifier;
@@ -49,8 +51,10 @@ class MenuDividers : public QObject {
  protected:
   bool eventFilter(QObject* watched, QEvent* event) override {
     auto* menu = qobject_cast<QMenu*>(watched);
-    if (!menu || event->type() != QEvent::Paint || m_painting) return false;
-    if (!qApp->styleSheet().contains(QLatin1String("QMenu::separator"))) return false;
+    if (!menu || event->type() != QEvent::Paint || m_painting)
+      return false;
+    if (!qApp->styleSheet().contains(QLatin1String("QMenu::separator")))
+      return false;
     m_painting = true;
     QCoreApplication::sendEvent(menu, event);  // the menu draws itself first
     m_painting = false;
@@ -62,9 +66,11 @@ class MenuDividers : public QObject {
     painter.setRenderHint(QPainter::Antialiasing, false);
     painter.setPen(QPen(line, 0));  // cosmetic: one screen pixel at any scale
     for (QAction* action : menu->actions()) {
-      if (!action->isSeparator() || !action->isVisible()) continue;
+      if (!action->isSeparator() || !action->isVisible())
+        continue;
       const QRectF r = QRectF(menu->actionGeometry(action)).adjusted(5, 0, -5, 0);
-      if (r.isEmpty() && r.height() <= 0) continue;
+      if (r.isEmpty() && r.height() <= 0)
+        continue;
       const qreal y = (std::floor((r.top() + r.height() / 2) * ratio) + 0.5) / ratio;
       painter.drawLine(QPointF(r.left(), y), QPointF(r.right(), y));
     }
@@ -82,11 +88,13 @@ void ShiftStepStyle::polish(QWidget* widget) {
     QEvent styleChange(QEvent::StyleChange);
     QCoreApplication::sendEvent(widget, &styleChange);
   }
-  if (qobject_cast<QMenu*>(widget)) widget->installEventFilter(&MenuDividers::instance());
+  if (qobject_cast<QMenu*>(widget))
+    widget->installEventFilter(&MenuDividers::instance());
 }
 
 void ShiftStepStyle::unpolish(QWidget* widget) {
-  if (qobject_cast<QMenu*>(widget)) widget->removeEventFilter(&MenuDividers::instance());
+  if (qobject_cast<QMenu*>(widget))
+    widget->removeEventFilter(&MenuDividers::instance());
   QProxyStyle::unpolish(widget);
 }
 }  // namespace
@@ -94,6 +102,10 @@ void ShiftStepStyle::unpolish(QWidget* widget) {
 ColorSchemeManager& ColorSchemeManager::instance() {
   static ColorSchemeManager instance;
   return instance;
+}
+
+bool ColorSchemeManager::isDarkPalette(const QPalette& palette) {
+  return palette.color(QPalette::Window).lightness() < 128;
 }
 
 void ColorSchemeManager::setColorScheme(const ColorScheme& colorScheme) {

@@ -97,12 +97,12 @@
 <context>
     <name>AltReset</name>
     <message>
-        <location filename="../core/filters/output/OutputSectionHeader.h" line="+196"/>
+        <location filename="../core/OutputSectionHeader.h" line="+319"/>
         <source>Alt+click: reset this section to the default settings.</source>
         <translation>Alt+클릭: 이 영역을 기본 설정으로 초기화합니다.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+39"/>
         <source>Reset</source>
         <translation>초기화</translation>
     </message>
@@ -132,7 +132,7 @@
 <context>
     <name>ColorPickupInteraction</name>
     <message>
-        <location filename="../core/filters/output/ColorPickupInteraction.cpp" line="+18"/>
+        <location filename="../core/filters/output/editing/ColorPickupInteraction.cpp" line="+18"/>
         <source>Click on an area to pick up its color, or ESC to cancel.</source>
         <translation>색상을 선택할 영역을 클릭하세요. ESC를 누를시 종료됩니다.</translation>
     </message>
@@ -140,12 +140,12 @@
 <context>
     <name>ComicBookDialog</name>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="+332"/>
+        <location filename="../app/ComicBookDialog.cpp" line="+373"/>
         <source>Create comic book file</source>
         <translation>만화책 파일 만들기</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+89"/>
         <source>Covers and reading order</source>
         <translation>표지 및 읽기 순서</translation>
     </message>
@@ -160,18 +160,65 @@
         <translation>표지 파일을 하나에서 네 개까지 선택하십시오. STA는 파일 이름순으로 정렬합니다.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+18"/>
         <source>Add covers</source>
         <translation>표지 추가</translation>
     </message>
+    <message numerus="yes">
+        <location line="+1153"/>
+        <source>%n page(s) had no free cover slot and stay in the project.</source>
+        <translation>
+            <numerusform>%n페이지는 비어 있는 표지 칸이 없어 프로젝트에 남습니다.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+44"/>
+        <location line="+140"/>
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>페이지 %n개</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="-137"/>
+        <source>&lt;b&gt;%n of %1 pages have no finished file yet.&lt;/b&gt; Process them first.</source>
+        <translation>
+            <numerusform>&lt;b&gt;페이지 %1개 중 %n개에 아직 완성된 파일이 없습니다.&lt;/b&gt; 먼저 처리하십시오.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source>&lt;b&gt;%n of %1 pages are not up to date&lt;/b&gt; and would go in as their older version.</source>
+        <translation>
+            <numerusform>&lt;b&gt;페이지 %1개 중 %n개가 최신 상태가 아니며&lt;/b&gt; 이전 버전으로 포함됩니다.</numerusform>
+        </translation>
+    </message>
     <message>
+        <location line="+133"/>
+        <source>%1: %2 and %3</source>
+        <translation>%1: %2 및 %3</translation>
+    </message>
+    <message numerus="yes">
         <location line="+1"/>
-        <location line="+65"/>
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>파일 %n개</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+0"/>
+        <source>%n cover(s)</source>
+        <translation>
+            <numerusform>표지 %n개</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+16"/>
         <source>Covers (*.jpg *.jpeg *.psd *.tif *.tiff)</source>
         <translation>표지 (*.jpg *.jpeg *.psd *.tif *.tiff)</translation>
     </message>
     <message>
-        <location line="-58"/>
+        <location line="-1344"/>
         <source>Defaults</source>
         <translation>기본값</translation>
     </message>
@@ -181,79 +228,79 @@
         <translation>새 프로젝트를 시작할 때 사용할 이름, 레이블, 형식 및 JPG 설정</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Save as default for new projects</source>
         <translation>새 프로젝트의 기본값으로 저장</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+11"/>
         <source>Saved as the default for new projects: both name patterns, labels and digits, %1, the JPG settings, Keep the JPG files and ComicInfo.xml%2.</source>
         <translation>새 프로젝트의 기본값으로 저장됨: 두 이름 패턴, 레이블 및 자릿수 %1, JPG 설정, JPG 파일 유지 및 ComicInfo.xml%2.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>, publisher %1</source>
         <translation>, 발행사 %1</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-14"/>
         <source>Reset to my defaults</source>
         <translation>내 기본값으로 초기화</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+21"/>
         <source>Back to your defaults. Covers, folder and issue details stay this project&apos;s.</source>
         <translation>기본값으로 되돌립니다. 표지, 폴더 및 발행 정보는 이 프로젝트의 설정으로 유지됩니다.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-19"/>
         <source>STA&apos;s original settings</source>
         <translation>STA 원본 설정</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+26"/>
         <source>Back to STA&apos;s original: {project} for the comic book file, {project} {n}{cover} inside.</source>
         <translation>STA 원본으로 되돌립니다: 만화책 파일은 {project}, 내부 파일은 {project} {n}{cover}.</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+48"/>
         <source>Choose the %1 cover</source>
         <translation>%1 표지를 선택하십시오</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+14"/>
         <source>&lt;b&gt;Pages&lt;/b&gt;</source>
         <translation>&lt;b&gt;페이지&lt;/b&gt;</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+7"/>
         <source>TIFF · converted</source>
         <translation>TIFF · 변환됨</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+40"/>
         <source>Drop files on a slot: several fill that slot and the empty slots after it, in name order. Dropped between the slots, STA sorts them by their names. Drag a cover onto an empty slot to move it, or onto another cover to swap the two. Empty slots are left out.</source>
         <translation>파일을 슬롯에 놓으면 여러 파일이 그 슬롯과 그 뒤의 빈 슬롯을 이름순으로 채웁니다. 슬롯 사이에 놓으면 STA가 이름순으로 정렬합니다. 표지를 빈 슬롯으로 끌어 옮기거나, 다른 표지 위로 끌어 두 표지를 바꿀 수 있습니다. 빈 슬롯은 제외됩니다.</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+23"/>
         <source>Undo</source>
         <translation>되돌리기</translation>
     </message>
     <message>
-        <location line="+15"/>
-        <location line="+800"/>
+        <location line="+18"/>
+        <location line="+908"/>
         <source>Process pages</source>
         <translation>페이지 처리</translation>
     </message>
     <message>
-        <location line="-798"/>
-        <location line="+799"/>
+        <location line="-905"/>
+        <location line="+907"/>
         <source>Process the pages that are not up to date in the background. This window stays open.</source>
         <translation>최신 상태가 아닌 페이지를 백그라운드에서 처리합니다. 이 창은 계속 열려 있습니다.</translation>
     </message>
     <message>
-        <location line="-791"/>
+        <location line="-892"/>
         <source>Stop</source>
         <translation>중지</translation>
     </message>
@@ -268,17 +315,17 @@
         <translation>백그라운드에서 &lt;b&gt;페이지를 처리하는 중&lt;/b&gt;…</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+7"/>
         <source>Issue details</source>
         <translation>발행 정보</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>Series</source>
         <translation>시리즈</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Volume</source>
         <translation>권</translation>
     </message>
@@ -288,7 +335,7 @@
         <translation>번호</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Year</source>
         <translation>연도</translation>
     </message>
@@ -298,44 +345,54 @@
         <translation>월</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Publisher</source>
         <translation>발행사</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-1"/>
         <source>Day</source>
         <translation>일</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="-610"/>
+        <source>Show in Finder</source>
+        <translation>Finder에서 보기</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Show in File Manager</source>
+        <translation>파일 관리자에서 보기</translation>
+    </message>
+    <message>
+        <location line="+638"/>
         <source>File names inside the comic</source>
         <translation>만화 안 파일 이름</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+25"/>
         <source>Pattern</source>
         <translation>패턴</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Codes ▾ lists the codes with their values. {n} is the number in reading order, {cover} a space and the cover label.</source>
         <translation>코드 ▾ 에서 코드와 값을 볼 수 있습니다. {n}은 읽기 순서의 번호이고, {cover}는 공백과 표지 레이블입니다.</translation>
     </message>
     <message>
-        <location line="+11"/>
-        <location line="+226"/>
+        <location line="+12"/>
+        <location line="+288"/>
         <source>Reset</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location line="-225"/>
-        <location line="+226"/>
+        <location line="-287"/>
+        <location line="+288"/>
         <source>Your default pattern (STA&apos;s original if you saved none)</source>
         <translation>기본 패턴 (저장한 것이 없으면 STA 원본)</translation>
     </message>
     <message>
-        <location line="-216"/>
+        <location line="-275"/>
         <source>Spaces</source>
         <translation>공백</translation>
     </message>
@@ -360,7 +417,7 @@
         <translation>- 사용</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Spaces in the names of the files inside the comic. The comic book file&apos;s own name keeps its spaces.</source>
         <translation>만화 안 파일 이름의 공백입니다. 만화책 파일 자체의 이름은 공백을 그대로 유지합니다.</translation>
     </message>
@@ -375,12 +432,12 @@
         <translation>자릿수</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+16"/>
         <source>JPG conversion</source>
         <translation>JPG 변환</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+23"/>
         <source>Profile</source>
         <translation>프로필</translation>
     </message>
@@ -390,7 +447,7 @@
         <translation>저장…</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+12"/>
         <source>Save as a new profile…</source>
         <translation>새 프로필로 저장…</translation>
     </message>
@@ -415,7 +472,7 @@
         <translation>&quot;%1&quot; 삭제</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+11"/>
         <source>Save JPG profile</source>
         <translation>JPG 프로필 저장</translation>
     </message>
@@ -425,12 +482,12 @@
         <translation>이 JPG 설정의 이름:</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="-55"/>
         <source>Changed from the profile; Save… keeps these settings.</source>
         <translation>프로필에서 변경됨. 저장…을 누르면 이 설정이 유지됩니다.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+91"/>
         <source>Quality</source>
         <translation>품질</translation>
     </message>
@@ -440,13 +497,13 @@
         <translation>JPG 품질</translation>
     </message>
     <message>
-        <location line="+14"/>
-        <location line="+40"/>
+        <location line="-91"/>
+        <location line="+148"/>
         <source>More options…</source>
         <translation>추가 옵션…</translation>
     </message>
     <message>
-        <location line="-30"/>
+        <location line="-33"/>
         <source>Limit the height to</source>
         <translation>높이 제한</translation>
     </message>
@@ -482,12 +539,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+727"/>
+        <location line="+804"/>
         <source>Convert to the project&apos;s DPI</source>
         <translation>프로젝트 DPI로 변환</translation>
     </message>
     <message>
-        <location line="-725"/>
+        <location line="-801"/>
         <source>A cover or page with a higher DPI than the project&apos;s output is scaled down to it,
 for example a 600 dpi front cover to 300 dpi. JPG covers with a higher DPI are then converted too.</source>
         <translation>프로젝트 출력보다 DPI가 높은 표지나 페이지는 그 DPI로 축소됩니다.
@@ -499,29 +556,29 @@ for example a 600 dpi front cover to 300 dpi. JPG covers with a higher DPI are t
         <translation>JPG 파일에 DPI 기록</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Stores each picture&apos;s resolution (300 dpi, 600 dpi …) in the JPG file. The pixels are not changed either way:
 a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the height.</source>
         <translation>각 그림의 해상도(300 dpi, 600 dpi …)를 JPG 파일에 저장합니다. 어느 쪽이든 픽셀은 바뀌지 않습니다:
 600 dpi PSD 표지는 600 dpi 그대로 유지됩니다. 그림 크기를 줄이려면 높이 제한을 사용하십시오.</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Fewer options</source>
         <translation>간단히 보기</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="-141"/>
         <source>Pages and PSD/TIFF covers. JPG covers are copied unchanged.</source>
         <translation>페이지 및 PSD/TIFF 표지. JPG 표지는 변경 없이 복사됩니다.</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+164"/>
         <source>Comic book file</source>
         <translation>만화책 파일</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+33"/>
         <source>RAR 4, stored: opens in every comic reader. Built into STA, no WinRAR needed.</source>
         <translation>RAR 4, 무압축 저장: 모든 만화 뷰어에서 열립니다. STA에 내장되어 있어 WinRAR이 필요 없습니다.</translation>
     </message>
@@ -531,12 +588,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>ZIP, 무압축 저장. STA에 내장되어 있습니다.</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+13"/>
         <source>Name</source>
         <translation>이름</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>The comic book file&apos;s name, without .cbr or .cbz. Codes ▾ lists the codes with their values.</source>
         <translation>만화책 파일의 이름입니다(.cbr 또는 .cbz 제외). 코드 ▾ 에서 코드와 값을 볼 수 있습니다.</translation>
     </message>
@@ -556,12 +613,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>만화책 파일을 저장할 폴더를 선택하십시오</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+32"/>
         <source>Folder for the comic book file</source>
         <translation>만화책 파일 폴더</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="-102"/>
         <source>Keep the JPG files</source>
         <translation>JPG 파일 유지</translation>
     </message>
@@ -571,7 +628,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>변환된 JPG 파일을 만화책 파일 옆 폴더에 유지합니다</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Add ComicInfo.xml</source>
         <translation>ComicInfo.xml 추가</translation>
     </message>
@@ -581,7 +638,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>만화 라이브러리 프로그램이 읽는 발행 정보가 담긴 작은 파일</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+116"/>
         <source>Convert to JPG only</source>
         <translation>JPG로만 변환</translation>
     </message>
@@ -592,12 +649,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
     </message>
     <message>
         <location line="+5"/>
-        <location line="+85"/>
+        <location line="+86"/>
         <source>Close</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location line="-70"/>
+        <location line="-72"/>
         <source>Creating the comic book file…</source>
         <translation>만화책 파일 만드는 중…</translation>
     </message>
@@ -612,7 +669,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>JPG 표지 복사</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Convert the pages to JPG</source>
         <translation>페이지를 JPG로 변환</translation>
     </message>
@@ -632,17 +689,17 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>경로 복사</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-1114"/>
         <source>Show in Explorer</source>
         <translation>탐색기에서 보기</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+1122"/>
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
     <message>
-        <location line="+112"/>
+        <location line="+127"/>
         <source>Label in file names</source>
         <translation>파일 이름의 레이블</translation>
     </message>
@@ -652,27 +709,27 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>안쪽 파일 이름에 쓰는 %1 표지 레이블 (STA 원본: %2):</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+22"/>
         <source>Could not open %1 in the image editor.</source>
         <translation>이미지 편집기에서 %1을(를) 열 수 없습니다.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+46"/>
         <source>Codes</source>
         <translation>코드</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>The codes you can use, with their value for this project; a click adds one where the cursor is</source>
         <translation>사용할 수 있는 코드와 이 프로젝트의 값입니다. 클릭하면 커서 위치에 코드가 추가됩니다</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+54"/>
         <source>Stop creating the comic book file?</source>
         <translation>만화책 파일 만들기를 중지하시겠습니까?</translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+71"/>
         <source>left out</source>
         <translation>제외됨</translation>
     </message>
@@ -682,7 +739,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>파일 없음</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>JPG · copied as is</source>
         <translation>JPG · 그대로 복사됨</translation>
     </message>
@@ -697,57 +754,46 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>백그라운드에서 &lt;b&gt;페이지 처리 중&lt;/b&gt;: %2개 중 %1개 완료.</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+11"/>
         <source> Processing was stopped.</source>
         <translation> 처리가 중지되었습니다.</translation>
     </message>
-    <message>
-        <location line="+37"/>
-        <source>1 page had no free cover slot and stays in the project.</source>
-        <translation>1페이지는 비어 있는 표지 칸이 없어 프로젝트에 남습니다.</translation>
+    <message numerus="yes">
+        <location line="+360"/>
+        <source>%n page(s) are not up to date and would go in as their older version. Continue anyway?</source>
+        <translation>
+            <numerusform>페이지 %n개가 최신 상태가 아니며 이전 버전으로 포함됩니다. 그래도 계속하시겠습니까?</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>%1 pages had no free cover slot and stay in the project.</source>
-        <translation>%1페이지는 비어 있는 표지 칸이 없어 프로젝트에 남습니다.</translation>
+        <location line="+54"/>
+        <source>Contents: %1%2</source>
+        <translation>내용: %1%2</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+16"/>
+        <source>%n cover slot(s) were empty and are not in the file.</source>
+        <translation>
+            <numerusform>빈 표지 슬롯 %n개는 파일에 포함되지 않습니다.</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+41"/>
-        <source>1 page</source>
-        <translation>페이지 1개</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>%1 pages</source>
-        <translation>페이지 %1개</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>&lt;b&gt;%1 of %2 pages have no finished file yet.&lt;/b&gt; Process them first.</source>
-        <translation>&lt;b&gt;페이지 %2개 중 %1개에 아직 완성된 파일이 없습니다.&lt;/b&gt; 먼저 처리하십시오.</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>&lt;b&gt;%1 of %2 pages are not up to date&lt;/b&gt; and would go in as their older version.</source>
-        <translation>&lt;b&gt;페이지 %2개 중 %1개가 최신 상태가 아니며&lt;/b&gt; 이전 버전으로 포함됩니다.</translation>
-    </message>
-    <message>
-        <location line="+60"/>
+        <location line="-260"/>
         <source>Custom</source>
         <translation>커스텀</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+18"/>
         <source>Convert to the project&apos;s DPI (%1 dpi)</source>
         <translation>프로젝트 DPI로 변환 (%1 dpi)</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+22"/>
         <source>CBZ: ZIP, stored. Built into STA.</source>
         <translation>CBZ: ZIP, 무압축 저장. STA에 내장되어 있습니다.</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>CBR: RAR 4, stored. Built into STA, no WinRAR needed.</source>
         <translation>CBR: RAR 4, 무압축 저장. STA에 내장되어 있어 WinRAR이 필요 없습니다.</translation>
     </message>
@@ -762,42 +808,32 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>CBR 만들기</translation>
     </message>
     <message>
-        <location line="+22"/>
-        <source>%1 files: %2 covers and %3 pages</source>
-        <translation>파일 %1개: 표지 %2개와 페이지 %3개</translation>
-    </message>
-    <message>
-        <location line="+12"/>
+        <location line="+47"/>
         <source>no free slot for %1</source>
         <translation>%1에 사용할 수 있는 빈 슬롯이 없습니다</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+58"/>
         <source>%1 does not exist.</source>
         <translation>%1이(가) 존재하지 않습니다.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Two files would get the same name, &quot;%1&quot;. Put {n} in the name pattern.</source>
         <translation>두 파일의 이름이 &quot;%1&quot;(으)로 같아집니다. 이름 패턴에 {n}을 넣으십시오.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>The project has no pages.</source>
         <translation>프로젝트에 페이지가 없습니다.</translation>
     </message>
     <message>
-        <location line="+26"/>
-        <source>%1 pages are not up to date and would go in as their older version. Continue anyway?</source>
-        <translation>페이지 %1개가 최신 상태가 아니며 이전 버전으로 포함됩니다. 그래도 계속하시겠습니까?</translation>
-    </message>
-    <message>
-        <location line="+4"/>
+        <location line="+37"/>
         <source>%1 exists. Replace it?</source>
         <translation>%1이(가) 이미 있습니다. 바꾸시겠습니까?</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Pack them into a CBZ file</source>
         <translation>CBZ 파일로 묶기</translation>
     </message>
@@ -807,17 +843,17 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>RAR 4 파일로 묶기</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>No comic book file (JPG only)</source>
         <translation>만화책 파일 없음 (JPG만)</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+19"/>
         <source>none</source>
         <translation>없음</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Comic book file created</source>
         <translation>만화책 파일이 만들어졌습니다</translation>
     </message>
@@ -827,12 +863,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>JPG 파일이 만들어졌습니다</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Contents: %1 files: %2 covers and %3 pages%4</source>
-        <translation>내용: 파일 %1개: 표지 %2개와 페이지 %3개%4</translation>
-    </message>
-    <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>, plus ComicInfo.xml</source>
         <translation>, ComicInfo.xml 포함</translation>
     </message>
@@ -842,12 +873,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>크기: %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Format: %1, stored (no compression)</source>
         <translation>형식: %1, 무압축 저장</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>JPG files kept in %1</source>
         <translation>JPG 파일이 %1에 유지됨</translation>
     </message>
@@ -856,15 +887,43 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <source>Took %1 seconds</source>
         <translation>%1초 걸렸습니다</translation>
     </message>
+</context>
+<context>
+    <name>ComicBookExporter</name>
     <message>
-        <location line="+5"/>
-        <source>1 cover slot was empty and is not in the file.</source>
-        <translation>빈 표지 슬롯 1개는 파일에 포함되지 않습니다.</translation>
+        <location filename="../app/ComicBookExporter.cpp" line="+55"/>
+        <source>Untitled</source>
+        <translation>제목 없음</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>%1 cover slots were empty and are not in the file.</source>
-        <translation>빈 표지 슬롯 %1개는 파일에 포함되지 않습니다.</translation>
+        <location line="+166"/>
+        <source>Pages can&apos;t be moved while batch processing runs.</source>
+        <translation>일괄 처리가 실행되는 동안에는 페이지를 이동할 수 없습니다.</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>This page is no longer in the project.</source>
+        <translation>이 페이지는 더 이상 프로젝트에 없습니다.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>This page is half of a split scan. Only a whole scan can become a cover.</source>
+        <translation>이 페이지는 분할 스캔의 절반입니다. 전체 스캔만 표지가 될 수 있습니다.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>This page is part of a multi-page file and can&apos;t become a cover.</source>
+        <translation>이 페이지는 여러 페이지 파일의 일부이므로 표지가 될 수 없습니다.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>A cover must be a JPG, PSD or TIFF file; this scan is %1.</source>
+        <translation>표지는 JPG, PSD 또는 TIFF 파일이어야 합니다. 이 스캔은 %1입니다.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The scan file of this page was not found.</source>
+        <translation>이 페이지의 스캔 파일을 찾을 수 없습니다.</translation>
     </message>
 </context>
 <context>
@@ -886,7 +945,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
     </message>
     <message>
         <location line="+20"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="+237"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="+268"/>
         <source>Units:</source>
         <translation>단위:</translation>
     </message>
@@ -902,7 +961,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
     </message>
     <message>
         <location line="+140"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-168"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-189"/>
         <source>Reset</source>
         <translation>초기화</translation>
     </message>
@@ -927,16 +986,16 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <location line="+11"/>
         <location line="+315"/>
         <location line="+54"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="+22"/>
-        <location line="+35"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="+32"/>
+        <location line="+40"/>
         <source>Auto</source>
         <translation>자동</translation>
     </message>
     <message>
         <location line="-353"/>
         <location line="+312"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-34"/>
-        <location line="+35"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-39"/>
+        <location line="+40"/>
         <source>Manual</source>
         <translation>수동</translation>
     </message>
@@ -1538,7 +1597,7 @@ surrounding paper</source>
         <translation>끄기</translation>
     </message>
     <message>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-71"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-96"/>
         <source>Lighter</source>
         <translation>밝게</translation>
     </message>
@@ -1548,47 +1607,47 @@ surrounding paper</source>
         <translation>어둡게</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Make the paper lighter ([).</source>
         <translation>종이를 밝게 합니다 ([).</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Make the paper darker (]).</source>
         <translation>종이를 어둡게 합니다 (]).</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Levels adjustment. Positive values darken; negative values lighten. Set 0 to reset.</source>
         <translation>레벨 조정. 양수 값은 어둡게, 음수 값은 밝게 합니다. 초기화하려면 0으로 설정하십시오.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>White point</source>
         <translation>화이트 포인트</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Input white point for Levels. Lower values lighten gray pixels. 225 gives a gentle adjustment; 255 leaves them unchanged. Black stays black. Applied after the Lighter/Darker adjustment and before background replacement.</source>
         <translation>레벨의 입력 화이트 포인트입니다. 값이 낮을수록 회색 픽셀이 밝아집니다. 225는 부드러운 조정을, 255는 변경하지 않음을 뜻합니다. 검은색은 그대로 유지됩니다. 밝게/어둡게 조정 후, 배경 교체 전에 적용됩니다.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Reset white point to 255.</source>
         <translation>화이트 포인트를 255로 초기화합니다.</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+15"/>
         <source>Built-in profiles are editable templates. OK saves an edited copy as a user profile.</source>
         <translation>기본 제공 프로필은 편집 가능한 템플릿입니다. 확인을 누르면 편집한 사본이 사용자 프로필로 저장됩니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>All settings are editable. OK saves your changes; built-in profiles are kept as templates.</source>
         <translation>모든 설정을 편집할 수 있습니다. 확인을 누르면 변경 사항이 저장되며, 기본 제공 프로필은 템플릿으로 유지됩니다.</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+16"/>
         <source>Black and white</source>
         <translation>흑백</translation>
     </message>
@@ -1603,7 +1662,7 @@ surrounding paper</source>
         <translation>컬러에서 회색조로</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+16"/>
         <source>Bradley</source>
         <translation>Bradley</translation>
     </message>
@@ -1640,12 +1699,12 @@ surrounding paper</source>
     <message>
         <location line="+8"/>
         <location line="+20"/>
-        <location line="+1038"/>
+        <location line="+1056"/>
         <source>Custom</source>
         <translation>커스텀</translation>
     </message>
     <message>
-        <location line="-1053"/>
+        <location line="-1071"/>
         <source>Marginal</source>
         <translation>테두리</translation>
     </message>
@@ -1710,17 +1769,17 @@ surrounding paper</source>
         <translation>흑백 모드에서는 사용하지 않습니다.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Available in the color and mixed modes; in mixed mode, turn on Equalize illumination first. Not used while paper cleanup converts to grayscale.</source>
         <translation>컬러 및 혼합 모드에서 사용할 수 있습니다. 혼합 모드에서는 먼저 조명 평탄화를 켜십시오. 종이 정리가 회색조로 변환하는 동안에는 사용하지 않습니다.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Turn on Color segmentation first.</source>
         <translation>먼저 색상 분할을 켜십시오.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Turn on Color segmentation first. Not used while paper cleanup converts to grayscale.</source>
         <translation>먼저 색상 분할을 켜십시오. 종이 정리가 회색조로 변환하는 동안에는 사용하지 않습니다.</translation>
     </message>
@@ -1735,7 +1794,7 @@ surrounding paper</source>
         <translation>종이 정리가 켜져 있을 때 컬러에서 회색조로 바꾸는 모드에서 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>Available in color to grayscale mode.</source>
         <translation>컬러에서 회색조로 바꾸는 모드에서 사용할 수 있습니다.</translation>
     </message>
@@ -1761,7 +1820,7 @@ surrounding paper</source>
         <translation>분할이 켜져 있고 흑백 전경일 때 사용합니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Built-in profiles are templates: OK saves your changes as a user profile.</source>
         <translation>기본 제공 프로필은 템플릿입니다. 확인을 누르면 변경 사항이 사용자 프로필로 저장됩니다.</translation>
     </message>
@@ -1776,12 +1835,12 @@ surrounding paper</source>
         <translation>프로필:</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Units of the page size and margins in this profile. Changing them converts the values; pixels use the profile&apos;s output resolution.</source>
         <translation>이 프로필에서 페이지 크기와 여백의 단위입니다. 단위를 바꾸면 값이 변환됩니다. 픽셀은 프로필의 출력 해상도를 사용합니다.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Pixels</source>
         <translation>픽셀</translation>
     </message>
@@ -1801,17 +1860,17 @@ surrounding paper</source>
         <translation>인치</translation>
     </message>
     <message>
-        <location line="+902"/>
+        <location line="+912"/>
         <location line="+6"/>
         <location line="+20"/>
         <location line="+17"/>
         <location line="+15"/>
-        <location line="+24"/>
+        <location line="+30"/>
         <source>Error</source>
         <translation>에러</translation>
     </message>
     <message>
-        <location line="-76"/>
+        <location line="-82"/>
         <source>Error loading the profile.</source>
         <translation>프로필을 불러오는데 실패했습니다.</translation>
     </message>
@@ -1836,13 +1895,13 @@ surrounding paper</source>
         <translation> (편집됨)</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+1"/>
+        <location line="+9"/>
+        <location line="+4"/>
         <source>My defaults</source>
         <translation>내 기본값</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Could not save the defaults profile. Your changes are still available in this dialog.</source>
         <translation>기본값 프로필을 저장할 수 없습니다. 변경 사항은 이 대화 상자에 그대로 남아 있습니다.</translation>
     </message>
@@ -1882,7 +1941,7 @@ surrounding paper</source>
         <translation>얼룩 제거</translation>
     </message>
     <message>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-82"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-89"/>
         <source>The profile file is not compatible with the current application version. Remove?</source>
         <translation>이 프로필은 현재 프로그램에 호환되지 않습니다. 삭제 하시겠습니까?</translation>
     </message>
@@ -1897,7 +1956,7 @@ surrounding paper</source>
         <translation>세로 모드:</translation>
     </message>
     <message>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-1042"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-1060"/>
         <source>Black</source>
         <translation>검은색</translation>
     </message>
@@ -1962,23 +2021,23 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+423"/>
+        <location line="+432"/>
         <source>All pages</source>
         <translation>모든 페이지</translation>
     </message>
     <message>
-        <location line="-420"/>
+        <location line="-429"/>
         <source>All pages have a usable DPI.</source>
         <translation>모든 페이지에 사용 가능한 DPI가 있습니다.</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+42"/>
         <location line="+2"/>
         <source>Select a file or page in the list first.</source>
         <translation>먼저 목록에서 파일 또는 페이지를 선택하십시오.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Use this DPI for the selected files and pages.</source>
         <translation>선택한 파일 및 페이지에 이 DPI를 사용합니다.</translation>
     </message>
@@ -1993,12 +2052,12 @@ surrounding paper</source>
         <translation>이 DPI는 선택 항목에 사용할 수 없습니다. 입력란 툴팁을 확인하십시오.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Some pages still need a usable DPI. Fix them on the Needs fixing tab.</source>
         <translation>일부 페이지는 아직 사용 가능한 DPI가 필요합니다. &apos;수정 필요&apos; 탭에서 수정하십시오.</translation>
     </message>
     <message>
-        <location line="+165"/>
+        <location line="+171"/>
         <source>DPI is too large and most likely wrong.</source>
         <translation>DPI가 너무 크고 잘못된 것 같습니다.</translation>
     </message>
@@ -2021,7 +2080,7 @@ surrounding paper</source>
 <context>
     <name>ImageViewBase</name>
     <message>
-        <location filename="../core/ImageViewBase.cpp" line="+192"/>
+        <location filename="../core/ImageViewBase.cpp" line="+193"/>
         <source>Mouse wheel: next or previous page. Ctrl+Wheel or +/-: zoom. When zoomed, drag to move the page.</source>
         <translation>마우스 휠: 다음 또는 이전 페이지. Ctrl+휠 또는 +/-: 확대/축소. 확대된 상태에서는 드래그하여 페이지를 이동합니다.</translation>
     </message>
@@ -2047,7 +2106,7 @@ surrounding paper</source>
 <context>
     <name>LoadFileTask</name>
     <message>
-        <location filename="../core/LoadFileTask.cpp" line="+124"/>
+        <location filename="../core/LoadFileTask.cpp" line="+134"/>
         <source>The following file could not be loaded:
 %1</source>
         <translation>이 파일을 로드할 수 없습니다:
@@ -2184,7 +2243,7 @@ surrounding paper</source>
     <message>
         <location line="+3"/>
         <location line="+981"/>
-        <location filename="../app/MainWindow.cpp" line="+3647"/>
+        <location filename="../app/MainWindow.cpp" line="+3881"/>
         <source>Go to page</source>
         <translation>페이지로 이동</translation>
     </message>
@@ -2235,7 +2294,7 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2614"/>
+        <location filename="../app/MainWindow.cpp" line="-2736"/>
         <source>Save project</source>
         <translation>프로젝트 저장</translation>
     </message>
@@ -2413,27 +2472,27 @@ surrounding paper</source>
         <translation>인치</translation>
     </message>
     <message>
-        <location filename="../app/MainWindow.cpp" line="-209"/>
+        <location filename="../app/MainWindow.cpp" line="-241"/>
         <source>Stop batch processing</source>
         <translation>일괄 작업 종료하기</translation>
     </message>
     <message>
-        <location line="+209"/>
+        <location line="+241"/>
         <source>Save the project?</source>
         <translation>프로젝트를 저장하시겠습니까?</translation>
     </message>
     <message>
-        <location line="-770"/>
+        <location line="-843"/>
         <source>Fit page to window</source>
         <translation>페이지를 창에 맞추기</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+46"/>
         <source>Select all shown pages</source>
         <translation>표시된 모든 페이지 선택</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+17"/>
         <source>Make content box higher</source>
         <translation>컨텐츠 박스 위로 올리기</translation>
     </message>
@@ -2443,46 +2502,46 @@ surrounding paper</source>
         <translation>컨텐츠 박스 아래로 내리기</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+17"/>
         <source>Darken grayscale page / wider content box</source>
         <translation>회색조 페이지 어둡게 / 컨텐츠 박스 넓히기</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Lighten grayscale page / narrower content box</source>
         <translation>회색조 페이지 밝게 / 컨텐츠 박스 좁히기</translation>
     </message>
     <message>
-        <location line="+25"/>
-        <location line="+2"/>
+        <location line="+39"/>
+        <location line="+13"/>
         <source>Sort order:</source>
         <translation>정렬 순서:</translation>
     </message>
     <message>
-        <location line="-1"/>
-        <location line="+1058"/>
+        <location line="-5"/>
+        <location line="+1115"/>
         <source>All pages</source>
         <translation>모든 페이지</translation>
     </message>
     <message>
-        <location line="-1058"/>
-        <location line="+1059"/>
+        <location line="-1115"/>
+        <location line="+1116"/>
         <source>Included in size calculation</source>
         <translation>크기 계산에 포함됨</translation>
     </message>
     <message>
-        <location line="-1059"/>
-        <location line="+1060"/>
+        <location line="-1116"/>
+        <location line="+1117"/>
         <source>Excluded from size calculation</source>
         <translation>크기 계산에서 제외됨</translation>
     </message>
     <message>
-        <location line="-1059"/>
+        <location line="-1113"/>
         <source>Filter:</source>
         <translation>필터:</translation>
     </message>
     <message>
-        <location line="+202"/>
+        <location line="+211"/>
         <source>Import PDF…</source>
         <translation>PDF 가져오기…</translation>
     </message>
@@ -2502,7 +2561,7 @@ surrounding paper</source>
         <translation>이 프로젝트의 파일, 출력, 진행률 및 설정</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+9"/>
         <source>Create comic book file…</source>
         <translation>만화책 파일 만들기…</translation>
     </message>
@@ -2512,42 +2571,37 @@ surrounding paper</source>
         <translation>완성된 페이지와 표지를 CBR 또는 CBZ 파일로 묶습니다</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+14"/>
         <source>Preview</source>
         <translation>미리 보기</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>Show the rendered pages full screen, starting at the current page</source>
-        <translation>렌더링된 페이지를 현재 페이지부터 전체 화면으로 표시합니다</translation>
-    </message>
-    <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>Preview from the start</source>
         <translation>처음부터 미리 보기</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Show the rendered pages full screen from the first page, with the comic book covers</source>
         <translation>렌더링된 페이지를 만화책 표지와 함께 첫 페이지부터 전체 화면으로 표시합니다</translation>
     </message>
     <message>
-        <location line="+291"/>
+        <location line="+275"/>
         <source>Open a project first.</source>
         <translation>먼저 프로젝트를 여십시오.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Pages can&apos;t be moved or inserted while batch processing runs.</source>
         <translation>일괄 처리가 실행 중에는 페이지를 이동하거나 삽입할 수 없습니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Pages can only be moved or inserted with Sort order set to Natural order.</source>
         <translation>페이지는 정렬 순서가 일반적인 순서대로 정렬하기로 설정된 경우에만 이동하거나 삽입할 수 있습니다.</translation>
     </message>
     <message>
-        <location line="+528"/>
+        <location line="+578"/>
         <source>%1 (%2 %3)</source>
         <translation>%1 (%2 %3)</translation>
     </message>
@@ -2562,12 +2616,12 @@ surrounding paper</source>
         <translation>페이지</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>White on black pages</source>
         <translation>검은 바탕 흰 글씨 페이지</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+263"/>
         <source>Insert before…</source>
         <translation>앞에 삽입…</translation>
     </message>
@@ -2592,18 +2646,18 @@ surrounding paper</source>
         <translation>프로젝트에서 제거…</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+37"/>
         <source>Insert here…</source>
         <translation>여기에 삽입…</translation>
     </message>
     <message>
-        <location line="+457"/>
-        <location line="+133"/>
+        <location line="+455"/>
+        <location line="+146"/>
         <source>ScanTailor projects</source>
         <translation>ScanTailor 프로젝트</translation>
     </message>
     <message>
-        <location line="-94"/>
+        <location line="-93"/>
         <location line="+19"/>
         <location line="+12"/>
         <location line="+14"/>
@@ -2631,20 +2685,20 @@ surrounding paper</source>
         <translation>페이지 %1/%2 쓰는 중…</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+56"/>
         <source>Open project</source>
         <translation>프로젝트 열기</translation>
     </message>
     <message>
         <location line="+13"/>
         <location line="+6"/>
-        <location line="+358"/>
-        <location line="+27"/>
+        <location line="+347"/>
+        <location line="+46"/>
         <source>Error</source>
         <translation>에러</translation>
     </message>
     <message>
-        <location line="-391"/>
+        <location line="-399"/>
         <source>Unable to open the project file.</source>
         <translation>프로젝트 파일을 열 수 없습니다.</translation>
     </message>
@@ -2659,14 +2713,14 @@ surrounding paper</source>
         <translation>버전 </translation>
     </message>
     <message>
-        <location line="+178"/>
+        <location line="+181"/>
         <source>Output is not yet possible, as the final size of pages is not yet known.
 To determine it, run batch processing at &quot;Select Content&quot; or &quot;Margins&quot;.</source>
         <translation>페이지의 최종 크기를 알 수 없기 때문에 출력이 불가능합니다.
 &quot;컨텐츠 선택&quot; 또는 &quot;테두리&quot; 작업을 먼저 수행해 주세요.</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+42"/>
         <source>Unnamed</source>
         <translation>이름 없음</translation>
     </message>
@@ -2675,8 +2729,15 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         <source>%2 - ScanTailor Alternative %3 [%1bit]</source>
         <translation>%2 - ScanTailor Alternative %3 [%1bit]</translation>
     </message>
+    <message numerus="yes">
+        <location line="+244"/>
+        <source>Remove %n page(s) from the project?</source>
+        <translation>
+            <numerusform>프로젝트에서 페이지 %n개를 제거하시겠습니까?</numerusform>
+        </translation>
+    </message>
     <message>
-        <location line="+621"/>
+        <location line="+480"/>
         <source>Front cover</source>
         <translation>앞표지</translation>
     </message>
@@ -2686,12 +2747,12 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         <translation>앞표지 안쪽</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+5"/>
         <source>Page %1</source>
         <translation>페이지 %1</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Inner back cover</source>
         <translation>뒤표지 안쪽</translation>
     </message>
@@ -2700,18 +2761,22 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         <source>Back cover</source>
         <translation>뒤표지</translation>
     </message>
-    <message>
-        <location line="+50"/>
-        <source>Rendering the changed fill zones…</source>
-        <translation>변경된 채우기 영역을 렌더링하는 중…</translation>
+    <message numerus="yes">
+        <location line="+56"/>
+        <source>Rendering %n page(s) with changed fill zones…</source>
+        <translation>
+            <numerusform>변경된 채우기 영역이 있는 페이지 %n개를 렌더링하는 중…</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+356"/>
+        <source>Open %n source image(s)? This may open many windows.</source>
+        <translation>
+            <numerusform>원본 이미지 %n개를 여시겠습니까? 창이 많이 열릴 수 있습니다.</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Rendering %1 pages with changed fill zones…</source>
-        <translation>변경된 채우기 영역이 있는 %1개 페이지를 렌더링하는 중…</translation>
-    </message>
-    <message>
-        <location line="+13"/>
+        <location line="-341"/>
         <source>[ and ] work on grayscale pages with &quot;Convert paper to grayscale&quot; on (Output, Paper cleanup).</source>
         <translation>[ 및 ] 키는 &quot;종이를 회색조로 변환&quot; 옵션(출력, 종이 정리)을 켠 회색조 페이지에서 작동합니다.</translation>
     </message>
@@ -2736,85 +2801,45 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         <translation>더 밝게, 톤 %1: 렌더링 중…</translation>
     </message>
     <message>
-        <location line="+27"/>
-        <source>Untitled</source>
-        <translation>제목 없음</translation>
-    </message>
-    <message>
-        <location line="+30"/>
-        <source>Pages can&apos;t be moved while batch processing runs.</source>
-        <translation>일괄 처리가 실행되는 동안에는 페이지를 이동할 수 없습니다.</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>This page is no longer in the project.</source>
-        <translation>이 페이지는 더 이상 프로젝트에 없습니다.</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>This page is half of a split scan. Only a whole scan can become a cover.</source>
-        <translation>이 페이지는 분할 스캔의 절반입니다. 전체 스캔만 표지가 될 수 있습니다.</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>This page is part of a multi-page file and can&apos;t become a cover.</source>
-        <translation>이 페이지는 여러 페이지 파일의 일부이므로 표지가 될 수 없습니다.</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>A cover must be a JPG, PSD or TIFF file; this scan is %1.</source>
-        <translation>표지는 JPG, PSD 또는 TIFF 파일이어야 합니다. 이 스캔은 %1입니다.</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>The scan file of this page was not found.</source>
-        <translation>이 페이지의 스캔 파일을 찾을 수 없습니다.</translation>
-    </message>
-    <message>
-        <location line="+123"/>
+        <location line="+140"/>
         <source>Black and white</source>
         <translation>흑백</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Color</source>
         <translation>컬러</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Mixed</source>
         <translation>혼합</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Color to grayscale</source>
         <translation>컬러를 회색조로</translation>
     </message>
     <message>
-        <location line="+168"/>
-        <location line="+6"/>
+        <location line="+176"/>
+        <location line="+11"/>
         <source>Open source images</source>
         <translation>원본 이미지 열기</translation>
     </message>
     <message>
-        <location line="-5"/>
-        <source>Open %1 source images? This may open many windows.</source>
-        <translation>원본 이미지 %1개를 여시겠습니까? 창이 많이 열릴 수 있습니다.</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="+1"/>
         <source>Some source images could not be opened. Check that the files exist. Check the image editor under Settings &gt; Miscellaneous, or the system default application for their format.</source>
         <translation>일부 원본 이미지를 열 수 없습니다. 파일이 있는지 확인하십시오. 설정 &gt; 기타에서 이미지 편집기를, 또는 해당 형식의 시스템 기본 프로그램을 확인하십시오.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Missing files:
 </source>
         <translation>누락된 파일:
 </translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>
 Open requests that failed:
 </source>
@@ -2823,18 +2848,23 @@ Open requests that failed:
 </translation>
     </message>
     <message>
-        <location line="-1029"/>
-        <location line="+27"/>
+        <location line="-1117"/>
+        <location line="+46"/>
         <source>Error saving the project file!</source>
         <translation>프로젝트를 저장하는 데 실패했습니다!</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-2190"/>
+        <source>Edit fill zones full screen, without the rest of the window (Esc or Ctrl+P leaves)</source>
+        <translation>다른 창 부분 없이 채우기 영역을 전체 화면으로 편집합니다 (Esc 또는 Ctrl+P로 나가기)</translation>
+    </message>
+    <message>
+        <location line="+2193"/>
         <source>Project saved: %1</source>
         <translation>프로젝트 저장됨: %1</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+56"/>
         <source>Files to insert</source>
         <translation>삽입할 파일</translation>
     </message>
@@ -2849,17 +2879,7 @@ Open requests that failed:
         <translation>실패한 파일 스킵</translation>
     </message>
     <message>
-        <location line="+43"/>
-        <source>Remove 1 page from the project?</source>
-        <translation>프로젝트에서 페이지 1개를 제거하시겠습니까?</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Remove %1 pages from the project?</source>
-        <translation>프로젝트에서 페이지 %1개를 제거하시겠습니까?</translation>
-    </message>
-    <message>
-        <location line="+3"/>
+        <location line="+46"/>
         <source>Remove</source>
         <translation>삭제</translation>
     </message>
@@ -2880,7 +2900,7 @@ Open requests that failed:
         <translation>현재 페이지 다시 로드</translation>
     </message>
     <message>
-        <location filename="../app/MainWindow.cpp" line="+791"/>
+        <location filename="../app/MainWindow.cpp" line="+855"/>
         <source>Enter the page number:</source>
         <translation>페이지 번호를 입력하십시오:</translation>
     </message>
@@ -2888,7 +2908,7 @@ Open requests that failed:
 <context>
     <name>NewOpenProjectPanel</name>
     <message>
-        <location filename="../app/NewOpenProjectPanel.cpp" line="+63"/>
+        <location filename="../app/NewOpenProjectPanel.cpp" line="+90"/>
         <source>Yesterday</source>
         <translation>어제</translation>
     </message>
@@ -2898,7 +2918,7 @@ Open requests that failed:
         <translation>최근 프로젝트 %1 열기</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location line="+78"/>
         <source>A boy reading on a newsstand bench next to a scanner and stacks of old magazines</source>
         <translation>뉴스 가판대 벤치에서 스캐너와 오래된 잡지 더미 옆에 앉아 책을 읽는 소년</translation>
     </message>
@@ -2913,7 +2933,7 @@ Open requests that failed:
         <translation>목록 지우기</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+15"/>
         <source>Drop a .ScanTailor file anywhere on this window to open it.</source>
         <translation>이 창 아무 곳에나 .ScanTailor 파일을 놓아 열 수 있습니다.</translation>
     </message>
@@ -2953,7 +2973,7 @@ Open requests that failed:
         <translation>PDF의 페이지를 TIFF 파일로 변환하고 이 파일로 새 프로젝트를 시작합니다.</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+30"/>
         <source>Version %1</source>
         <translation>버전 %1</translation>
     </message>
@@ -2963,7 +2983,7 @@ Open requests that failed:
         <translation>최근 프로젝트가 아직 없습니다.</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+28"/>
         <source>Clear recent projects</source>
         <translation>최근 프로젝트 지우기</translation>
     </message>
@@ -3072,7 +3092,7 @@ Open requests that failed:
         <translation>ScanTailor 프로젝트</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+28"/>
         <source>Error</source>
         <translation>에러</translation>
     </message>
@@ -3090,12 +3110,12 @@ Open requests that failed:
         <translation>미리 보기</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+34"/>
         <source>%1  ·  %2 of %3</source>
         <translation>%1  ·  %2 / %3</translation>
     </message>
     <message>
-        <location line="+79"/>
+        <location line="+85"/>
         <source>%1 rendered again</source>
         <translation>%1 다시 렌더링됨</translation>
     </message>
@@ -3105,7 +3125,7 @@ Open requests that failed:
         <translation>이 페이지를 다시 렌더링할 수 없습니다.</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+37"/>
         <source>%1
 The file cannot be read.</source>
         <translation>%1
@@ -3119,12 +3139,12 @@ Process it in the Output stage to see it here.</source>
 이 페이지를 보려면 출력 단계에서 처리하십시오.</translation>
     </message>
     <message>
-        <location line="+52"/>
+        <location line="+57"/>
         <source>Covers are shown as they are; [ and ] work on the pages.</source>
         <translation>표지는 그대로 표시되며, [ 및 ] 키는 페이지에서 작동합니다.</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+48"/>
         <source>Go to page</source>
         <translation>페이지로 이동</translation>
     </message>
@@ -3135,21 +3155,48 @@ Process it in the Output stage to see it here.</source>
     </message>
 </context>
 <context>
+    <name>PartialProjectPrompt</name>
+    <message>
+        <location filename="../app/PartialProjectPrompt.cpp" line="+8"/>
+        <source>Overwrite the project file?</source>
+        <translation>프로젝트 파일을 덮어쓰시겠습니까?</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n record(s) of this project could not be read when it was opened.</source>
+        <translation>
+            <numerusform>이 프로젝트의 레코드 %n개는 열 때 읽을 수 없었습니다.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Saving it to the same file deletes them for good. Use Save as… to keep the original file.</source>
+        <translation>같은 파일에 저장하면 해당 항목이 영구적으로 삭제됩니다. 원본 파일을 유지하려면 &apos;다른 이름으로 저장…&apos;을 사용하세요.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Save as…</source>
+        <translation>다른 이름으로 저장…</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Overwrite</source>
+        <translation>덮어쓰기</translation>
+    </message>
+</context>
+<context>
     <name>PdfImportDialog</name>
     <message>
         <location filename="../app/PdfImportDialog.cpp" line="+23"/>
         <source>Import PDF</source>
         <translation>PDF 가져오기</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <location line="+4"/>
-        <source>1 page</source>
-        <translation>페이지 1개</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>%1 pages</source>
-        <translation>페이지 %1개</translation>
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>페이지 %n개</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+1"/>
@@ -3192,7 +3239,7 @@ Process it in the Output stage to see it here.</source>
         <translation>회색조</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Automatic keeps color pages in color, saves gray pages as grayscale and pure black and white pages as 1-bit.</source>
         <translation>자동은 컬러 페이지는 컬러로, 회색조 페이지는 회색조로, 순수한 흑백 페이지는 1비트로 저장합니다.</translation>
     </message>
@@ -3227,7 +3274,7 @@ Process it in the Output stage to see it here.</source>
         <translation>페이지용 폴더</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+34"/>
         <source>Choose a folder for the pages.</source>
         <translation>페이지를 저장할 폴더를 선택하십시오.</translation>
     </message>
@@ -3246,7 +3293,7 @@ Process it in the Output stage to see it here.</source>
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../app/ProjectFilesDialog.cpp" line="+247"/>
+        <location filename="../app/ProjectFilesDialog.cpp" line="+245"/>
         <source>Input directory</source>
         <translation>입력 디렉터리</translation>
     </message>
@@ -3358,22 +3405,22 @@ You should remove them from the project.</source>
 <context>
     <name>ProjectInfoDialog</name>
     <message>
-        <location filename="../app/ProjectInfoDialog.cpp" line="+65"/>
+        <location filename="../app/ProjectInfoDialog.cpp" line="+58"/>
         <source>today %1</source>
         <translation>오늘 %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>yesterday %1</source>
         <translation>어제 %1</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+116"/>
         <source>Project info</source>
         <translation>프로젝트 정보</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+84"/>
         <source>Copied</source>
         <translation>복사됨</translation>
     </message>
@@ -3388,42 +3435,47 @@ You should remove them from the project.</source>
         <translation>%1 경로 복사</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-111"/>
         <source>Show in Explorer</source>
         <translation>탐색기에서 보기</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+117"/>
         <source>Open the folder</source>
         <translation>폴더 열기</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-105"/>
         <source>Show %1 in Explorer</source>
         <translation>탐색기에서 %1 보기</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+106"/>
         <source>Open %1</source>
         <translation>%1 열기</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+103"/>
         <source>Updating live</source>
         <translation>실시간 업데이트 중</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Progress, output and settings update while you work. Folder sizes are measured when the window opens and on Refresh.</source>
         <translation>작업하는 동안 진행률, 출력 및 설정이 업데이트됩니다. 폴더 크기는 창을 열 때와 새로 고침 시 측정됩니다.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+236"/>
+        <source>%1: %2 (%3, %4)</source>
+        <translation>%1: %2 (%3, %4)</translation>
+    </message>
+    <message>
+        <location line="+57"/>
         <source>Relink…</source>
         <translation>다시 연결…</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="-350"/>
         <source>Project</source>
         <translation>프로젝트</translation>
     </message>
@@ -3490,11 +3542,6 @@ You should remove them from the project.</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Exported</source>
-        <translation>내보냄</translation>
-    </message>
-    <message>
-        <location line="+1"/>
         <source>Page size</source>
         <translation>페이지 크기</translation>
     </message>
@@ -3504,18 +3551,18 @@ You should remove them from the project.</source>
         <translation>캐시 지우기…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete the editing cache (fill zones, paper and tone bases). STA rebuilds these files when it needs them. Your project, scans and finished pages are not touched.</source>
         <translation>편집 캐시(채우기 영역, 종이 및 톤 기준)를 삭제합니다. 필요할 때 STA가 이 파일을 다시 만듭니다. 프로젝트, 스캔 및 완성된 페이지는 변경되지 않습니다.</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <location line="+6"/>
+        <location line="+4"/>
+        <location line="+8"/>
         <source>Clear cache</source>
         <translation>캐시 지우기</translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-7"/>
         <source>Delete the editing cache (%1)?
 
 STA rebuilds these files when it needs them, so the first visit to a page in Fill Zones takes longer again. Your project, scans and finished pages are not touched.</source>
@@ -3524,7 +3571,7 @@ STA rebuilds these files when it needs them, so the first visit to a page in Fil
 STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 페이지를 처음 방문할 때 다시 시간이 걸립니다. 프로젝트, 스캔 및 완성된 페이지는 변경되지 않습니다.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>The cache can&apos;t be cleared while batch processing runs.</source>
         <translation>일괄 처리가 실행 중이면 캐시를 지울 수 없습니다.</translation>
     </message>
@@ -3534,47 +3581,116 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>디스크 사용량</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+49"/>
+        <source>Needs attention</source>
+        <translation>확인 필요</translation>
+    </message>
+    <message>
+        <location line="+17"/>
         <source>Progress</source>
         <translation>진행률</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>pages processed per stage</source>
         <translation>단계별 처리된 페이지</translation>
     </message>
     <message>
         <location line="+2"/>
+        <location line="+96"/>
         <source>1 Fix Orientation</source>
         <translation>1 방향 수정</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>2 Split Pages</source>
         <translation>2 페이지 분할</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>3 Deskew</source>
         <translation>3 기울기 보정</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-95"/>
+        <location line="+96"/>
         <source>4 Select Content</source>
         <translation>4 컨텐츠 선택</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>5 Margins</source>
         <translation>5 테두리</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>6 Output</source>
         <translation>6 출력</translation>
     </message>
+    <message numerus="yes">
+        <location line="+280"/>
+        <source>Scans come from %n folder(s):
+%1</source>
+        <translation>
+            <numerusform>스캔은 %n개 폴더에서 가져왔습니다:
+%1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+6"/>
+        <source>%n file(s) (%1) · %2%3</source>
+        <translation>
+            <numerusform>파일 %n개 (%1) · %2%3</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source> · from %n folder(s)</source>
+        <translation>
+            <numerusform> · 폴더 %n개에서</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+10"/>
+        <source>%n file(s) at %1 DPI</source>
+        <translation>
+            <numerusform>%1 DPI 파일 %n개</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+49"/>
+        <source>On for %n page(s): %1</source>
+        <translation>
+            <numerusform>켜짐, 페이지 %n개: %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+6"/>
+        <source>%n page(s)%1</source>
+        <translation>
+            <numerusform>%n페이지%1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+5"/>
+        <source>All %n page(s)</source>
+        <translation>
+            <numerusform>전체 %n페이지</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n page(s) · %1 excluded</source>
+        <translation>
+            <numerusform>%n페이지 · %1개 제외됨</numerusform>
+        </translation>
+    </message>
     <message>
-        <location line="+24"/>
+        <location line="-524"/>
         <source>Settings overview</source>
         <translation>설정 개요</translation>
     </message>
@@ -3599,7 +3715,7 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>다음에서 페이지 크기</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+99"/>
         <source>Refresh</source>
         <translation>새로 고침</translation>
     </message>
@@ -3624,45 +3740,20 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>닫기</translation>
     </message>
     <message>
-        <location line="+33"/>
-        <location line="+180"/>
+        <location line="+67"/>
+        <location line="+428"/>
         <source>Unsaved project</source>
         <translation>저장되지 않은 프로젝트</translation>
     </message>
-    <message>
-        <location line="-177"/>
-        <source>Begun %1%2</source>
-        <translation>시작됨 %1%2</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source> (estimated)</source>
-        <translation> (추정)</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>not saved yet</source>
-        <translation>아직 저장되지 않음</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>last saved %1</source>
-        <translation>마지막 저장 %1</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>unsaved changes</source>
-        <translation>저장되지 않은 변경 사항</translation>
-    </message>
     <message numerus="yes">
-        <location line="+9"/>
+        <location line="-383"/>
         <source>&lt;b&gt;%n scan(s) missing:&lt;/b&gt; %1%2</source>
         <translation>
             <numerusform>&lt;b&gt;스캔 %n개 누락:&lt;/b&gt; %1%2</numerusform>
         </translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>%1 at %2 DPI</source>
         <translation>%2 DPI의 %1</translation>
     </message>
@@ -3672,56 +3763,74 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>&lt;b&gt;혼합 스캔 해상도:&lt;/b&gt; %1.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>&lt;b&gt;Background image missing:&lt;/b&gt; %1</source>
         <translation>&lt;b&gt;배경 이미지 누락:&lt;/b&gt; %1</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>&lt;b&gt;Little free space&lt;/b&gt; on %1: %2.</source>
         <translation>&lt;b&gt;여유 공간 부족&lt;/b&gt; (%1): %2.</translation>
     </message>
     <message>
+        <location line="-58"/>
         <location line="+6"/>
-        <location line="+4"/>
         <source>Not saved yet</source>
         <translation>아직 저장되지 않음</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="-394"/>
+        <source>Show in Finder</source>
+        <translation>Finder에서 보기</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Show in File Manager</source>
+        <translation>파일 관리자에서 보기</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Show %1 in Finder</source>
+        <translation>Finder에서 %1 보기</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Show %1 in File Manager</source>
+        <translation>파일 관리자에서 %1 보기</translation>
+    </message>
+    <message>
+        <location line="+378"/>
         <source> (estimated from the project&apos;s oldest file)</source>
         <translation> (프로젝트의 가장 오래된 파일 기준 추정)</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+17"/>
+        <location line="+272"/>
         <source>Not known</source>
         <translation>알 수 없음</translation>
     </message>
     <message>
-        <location line="-15"/>
+        <location line="-269"/>
         <source> · unsaved changes since</source>
         <translation> · 이후 저장되지 않은 변경 사항</translation>
     </message>
     <message>
-        <location line="+5"/>
-        <source>Scans come from %1 folders:
-%2</source>
-        <translation>스캔은 %1개 폴더에서 가져왔습니다:
-%2</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>%1 files (%2) · %3%4</source>
-        <translation>%1개 파일 (%2) · %3%4</translation>
+        <location line="+129"/>
+        <source>Choose background…</source>
+        <translation>배경 선택…</translation>
     </message>
     <message>
         <location line="+3"/>
-        <source> · from %1 folders</source>
-        <translation> · %1개 폴더에서</translation>
+        <source>Open Fill zones</source>
+        <translation>채우기 영역 열기</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
+        <source>Open folder</source>
+        <translation>폴더 열기</translation>
+    </message>
+    <message>
+        <location line="+132"/>
         <source>%1 in the project</source>
         <translation>프로젝트에 %1개</translation>
     </message>
@@ -3731,33 +3840,13 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>%1 DPI</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>%1 files at %2 DPI</source>
-        <translation>%2 DPI 파일 %1개</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>%1 of %2 up to date · &lt;span style=&apos;color:#e0a83a&apos;&gt;%3 not up to date&lt;/span&gt;</source>
-        <translation>%2개 중 %1개 최신 상태 · &lt;span style=&apos;color:#e0a83a&apos;&gt;%3개 최신 아님&lt;/span&gt;</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>All %1 pages up to date</source>
-        <translation>전체 %1페이지가 최신 상태입니다</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>%1 of %2 pages exported</source>
-        <translation>%2페이지 중 %1페이지를 내보냈습니다</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <location line="+17"/>
+        <location line="+13"/>
+        <location line="+33"/>
         <source>Not set yet</source>
         <translation>아직 설정되지 않음</translation>
     </message>
     <message>
-        <location line="-16"/>
+        <location line="-32"/>
         <source>%1 × %2 mm</source>
         <translation>%1 × %2 mm</translation>
     </message>
@@ -3767,48 +3856,28 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation> · %1 DPI</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>%1 × %2 DPI</source>
         <translation>%1 × %2 DPI</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+28"/>
         <source>Off</source>
         <translation>끄기</translation>
     </message>
     <message>
-        <location line="+4"/>
-        <source>On for %1 pages: %2</source>
-        <translation>켜짐, %1페이지: %2</translation>
-    </message>
-    <message>
-        <location line="+3"/>
+        <location line="+10"/>
         <source>None</source>
         <translation>없음</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>%1 pages%2</source>
-        <translation>%1페이지%2</translation>
-    </message>
-    <message>
-        <location line="+0"/>
+        <location line="+4"/>
         <source> · presets: %1</source>
         <translation> · 프리셋: %1</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>All %1 pages</source>
-        <translation>전체 %1페이지</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>%1 pages · %2 excluded</source>
-        <translation>%1페이지 · %2개 제외됨</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <location line="+37"/>
+        <location line="+9"/>
+        <location line="+44"/>
         <source>Measuring…</source>
         <translation>측정 중…</translation>
     </message>
@@ -3828,7 +3897,7 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>썸네일 %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>%1 free on %2</source>
         <translation>%2에 %1 남음</translation>
     </message>
@@ -3843,14 +3912,19 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>폴더 크기를 방금 측정했습니다</translation>
     </message>
     <message numerus="yes">
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Folder sizes measured %n minute(s) ago</source>
         <translation>
             <numerusform>%n분 전에 폴더 크기를 측정했습니다</numerusform>
         </translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+9"/>
+        <source>Needs attention:</source>
+        <translation>확인 필요:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Project file: %1</source>
         <translation>프로젝트 파일: %1</translation>
     </message>
@@ -3891,11 +3965,6 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
     </message>
     <message>
         <location line="+1"/>
-        <source>Exported: %1</source>
-        <translation>내보내기: %1</translation>
-    </message>
-    <message>
-        <location line="+1"/>
         <source>Page size: %1</source>
         <translation>페이지 크기: %1</translation>
     </message>
@@ -3905,7 +3974,7 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>디스크 사용량: %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Stage %1: %2</source>
         <translation>%1단계: %2</translation>
     </message>
@@ -3929,10 +3998,103 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <source>Page size from: %1</source>
         <translation>페이지 크기 기준: %1</translation>
     </message>
+</context>
+<context>
+    <name>ProjectInfoLogic</name>
     <message>
-        <location line="+1"/>
-        <source>Warnings: %1</source>
-        <translation>경고: %1</translation>
+        <location filename="../core/ProjectInfoLogic.cpp" line="+33"/>
+        <source>Unsaved changes</source>
+        <translation>저장되지 않은 변경</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source>%n page(s) failed</source>
+        <translation>
+            <numerusform>페이지 %n개 실패</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <location line="+20"/>
+        <source>%n not up to date</source>
+        <translation>
+            <numerusform>%n개 최신 상태 아님</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="-14"/>
+        <source>All %n page(s) up to date</source>
+        <translation>
+            <numerusform>페이지 %n개 모두 최신 상태</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+0"/>
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>페이지 %n개</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>not saved yet</source>
+        <translation>아직 저장되지 않음</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+14"/>
+        <source>%n failed</source>
+        <translation>
+            <numerusform>%n개 실패</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+90"/>
+        <source>The scan is missing or cannot be read</source>
+        <translation>스캔 이미지가 없거나 읽을 수 없습니다</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The paper background image is missing</source>
+        <translation>종이 배경 이미지가 없습니다</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>A texture fill failed</source>
+        <translation>텍스처 채우기에 실패했습니다</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The output could not be written</source>
+        <translation>출력을 쓸 수 없습니다</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Processing stopped because of an error</source>
+        <translation>오류로 처리가 중지되었습니다</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source> (L)</source>
+        <translation> (L)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source> (R)</source>
+        <translation> (R)</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+54"/>
+        <source>%n page(s): %1</source>
+        <translation>
+            <numerusform>페이지 %n개: %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+4"/>
+        <source>%n file(s) in the output folder were kept because STA did not write them.</source>
+        <translation>
+            <numerusform>STA가 쓰지 않은 출력 폴더의 파일 %n개를 유지했습니다.</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -3952,6 +4114,49 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <location line="+4"/>
         <source>Unable to interpret the project file.</source>
         <translation>프로젝트 파일을 해석할 수 없습니다.</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>This project was saved by a newer version of ScanTailor Alternative than this one (%1).</source>
+        <translation>이 프로젝트는 현재 버전(%1)보다 새로운 ScanTailor Alternative 버전에서 저장되었습니다.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This project was saved by ScanTailor Alternative %1, which is newer than this version (%2).</source>
+        <translation>이 프로젝트는 현재 버전(%2)보다 새로운 ScanTailor Alternative %1에서 저장되었습니다.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Project from a newer version</source>
+        <translation>더 새로운 버전의 프로젝트</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Settings that this version does not know will be lost if you save the project here.</source>
+        <translation>이 버전이 알지 못하는 설정은 여기서 프로젝트를 저장하면 사라집니다.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+13"/>
+        <source>Open it anyway?</source>
+        <translation>그래도 여시겠습니까?</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>Project partly unreadable</source>
+        <translation>프로젝트 일부를 읽을 수 없음</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n record(s) of this project could not be read and are left out.</source>
+        <translation>
+            <numerusform>이 프로젝트의 레코드 %n개는 읽을 수 없어 제외됩니다.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Saving the project to the same file would delete them for good. Use Save project as… to keep the original file.</source>
+        <translation>같은 파일에 프로젝트를 저장하면 해당 항목이 영구적으로 삭제됩니다. 원본 파일을 유지하려면 &apos;다른 이름으로 프로젝트 저장…&apos;을 사용하세요.</translation>
     </message>
 </context>
 <context>
@@ -3977,19 +4182,21 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>in</translation>
     </message>
     <message>
-        <location filename="../app/ThumbnailSequence.cpp" line="+316"/>
+        <location filename="../app/ThumbnailSequence.cpp" line="+322"/>
         <source>Excluded from common page-size calculation</source>
         <translation>공통 페이지 크기 계산에서 제외됨</translation>
     </message>
     <message>
-        <location line="+469"/>
+        <location line="+472"/>
         <source>Canceling multi page selection</source>
         <translation>여러 페이지 선택 취소 중</translation>
     </message>
-    <message>
-        <location line="+1"/>
-        <source>%1 pages selection are going to be canceled. Continue?</source>
-        <translation>%1페이지 선택이 취소됩니다. 계속하시겠습니까?</translation>
+    <message numerus="yes">
+        <location line="+2"/>
+        <source>%n page(s) selection are going to be canceled. Continue?</source>
+        <translation>
+            <numerusform>%n페이지 선택이 취소됩니다. 계속하시겠습니까?</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+4"/>
@@ -3997,7 +4204,7 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>이 메시지를 다시 표시하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="-1560"/>
+        <location filename="../app/ComicBookDialog.cpp" line="-1841"/>
         <source>Drop a file here</source>
         <translation>여기에 파일을 놓으십시오</translation>
     </message>
@@ -4007,7 +4214,7 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>비어 있음</translation>
     </message>
     <message>
-        <location line="+73"/>
+        <location line="+86"/>
         <source>Open</source>
         <translation>열기</translation>
     </message>
@@ -4037,7 +4244,7 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>제거</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+67"/>
         <source>Drop a JPG, PSD or TIFF file here, or double-click to choose one.</source>
         <translation>JPG, PSD 또는 TIFF 파일을 여기에 놓거나 두 번 클릭하여 선택하십시오.</translation>
     </message>
@@ -4047,7 +4254,7 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>마우스 버튼을 누르고 있으면 표지를 크게 볼 수 있습니다. 두 번 클릭하면 해당 프로그램에서 엽니다. 다른 칸으로 끌어 놓으면 이동하거나 위치를 바꿉니다. 더 많은 기능은 마우스 오른쪽 버튼을 클릭하십시오.</translation>
     </message>
     <message>
-        <location filename="../app/ComicBookExport.cpp" line="+78"/>
+        <location filename="../app/ComicBookExport.cpp" line="+80"/>
         <source>There is nothing to put in the comic book file.</source>
         <translation>만화책 파일에 넣을 내용이 없습니다.</translation>
     </message>
@@ -4062,58 +4269,58 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>폴더 %1을(를) 만들 수 없습니다.</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+29"/>
         <source>Could not read %1.</source>
         <translation>%1을(를) 읽을 수 없습니다.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+27"/>
         <source>Could not copy %1.</source>
         <translation>%1을(를) 복사할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../core/ComicBook.cpp" line="+25"/>
+        <location filename="../core/ComicBook.cpp" line="+28"/>
         <source>Front</source>
         <translation>앞</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Inner front</source>
         <translation>앞 안쪽</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Inner back</source>
         <translation>뒤 안쪽</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Back</source>
         <translation>뒤</translation>
     </message>
     <message>
-        <location line="+140"/>
+        <location line="+189"/>
         <source>%1 → %2 (name)</source>
         <translation>%1 → %2 (이름)</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+58"/>
         <source>%1 → %2 (order)</source>
         <translation>%1 → %2 (순서)</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+58"/>
         <source>{%1} is not a code STA knows</source>
         <translation>{%1}은(는) STA가 인식하지 못하는 코드입니다</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+12"/>
         <source>{%1} has no value: left out</source>
         <translation>{%1}에 값이 없어 제외합니다</translation>
     </message>
     <message>
-        <location line="+56"/>
-        <location line="+2"/>
+        <location line="+58"/>
+        <location line="+3"/>
         <source>(empty)</source>
         <translation>(비어 있음)</translation>
     </message>
@@ -4133,7 +4340,7 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>fc, ifc … (페이지에는 표시하지 않음)</translation>
     </message>
     <message>
-        <location line="+132"/>
+        <location line="+98"/>
         <source>Month &quot;%1&quot; is not a month from 1 to 12: ComicInfo.xml leaves it out</source>
         <translation>월 &quot;%1&quot;은(는) 1~12 사이의 월이 아니므로 ComicInfo.xml에서 제외됩니다</translation>
     </message>
@@ -4143,7 +4350,7 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>일 &quot;%1&quot;은(는) 1~31 사이의 일이 아니므로 ComicInfo.xml에서 제외됩니다</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+48"/>
         <source>Reading copy</source>
         <translation>열람용 사본</translation>
     </message>
@@ -4153,54 +4360,65 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>보관용</translation>
     </message>
     <message>
-        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+72"/>
+        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+75"/>
         <location line="+1"/>
         <source>Triple-click to reset to the default value.</source>
         <translation>세 번 클릭하면 기본값으로 초기화합니다.</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/OutputSectionHeader.h" line="-156"/>
-        <location line="+5"/>
+        <location filename="../core/OutputSectionHeader.h" line="-273"/>
+        <location line="+25"/>
         <source>Apply to…</source>
         <translation>다른 페이지에 적용…</translation>
     </message>
     <message>
-        <location line="-3"/>
+        <location line="-17"/>
         <source>Expand or collapse section</source>
         <translation>섹션 펼치기 또는 접기</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Expand or collapse %1</source>
         <translation>%1 펼치기 또는 접기</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/Task.cpp" line="+97"/>
+        <location filename="../core/filters/output/Task.cpp" line="+121"/>
         <source>Open Fill Zones to fix sources manually</source>
         <translation>채우기 영역을 열어 원본을 수동으로 수정하십시오</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Find replacement sources and keep texture fills</source>
         <translation>대체 원본을 찾고 질감 채우기는 유지합니다</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Switch texture zones on this page back to solid fill</source>
         <translation>이 페이지의 질감 영역을 단색 채우기로 되돌립니다</translation>
     </message>
     <message>
-        <location line="+469"/>
+        <location line="+351"/>
         <source>Texture sources unchanged</source>
         <translation>질감 원본 변경 없음</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/TextureSourceInteraction.cpp" line="+14"/>
+        <location line="+359"/>
+        <source>The output could not be written to:
+%1
+
+Check that the disk has free space, that the output folder can be written to, and that no other program keeps the files open.</source>
+        <translation>출력을 다음 위치에 쓸 수 없습니다:
+%1
+
+디스크에 여유 공간이 있는지, 출력 디렉토리에 쓸 수 있는지, 다른 프로그램이 파일을 열고 있지 않은지 확인하십시오.</translation>
+    </message>
+    <message>
+        <location filename="../core/filters/output/editing/TextureSourceInteraction.cpp" line="+14"/>
         <source>Drag a rectangle over clean paper to use as texture. Avoid printed marks and damaged paper. Escape cancels.</source>
         <translation>깨끗한 종이 위에서 사각형을 드래그하여 질감으로 사용하십시오. 인쇄 자국과 손상된 종이는 피하십시오. Escape를 누르면 취소됩니다.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+69"/>
         <source>Texture source</source>
         <translation>질감 원본</translation>
     </message>
@@ -4230,8 +4448,13 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>PDF를 읽을 수 없습니다.</translation>
     </message>
     <message>
-        <location line="+157"/>
-        <location line="+52"/>
+        <location line="+5"/>
+        <source>Page %1 is too large to draw at this resolution. Choose a lower resolution.</source>
+        <translation>페이지 %1은(는) 이 해상도에서는 너무 큽니다. 더 낮은 해상도를 선택하십시오.</translation>
+    </message>
+    <message>
+        <location line="+175"/>
+        <location line="+54"/>
         <source>The PDF has no pages.</source>
         <translation>PDF에 페이지가 없습니다.</translation>
     </message>
@@ -4251,12 +4474,12 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>이 폴더에 %1이(가) 이미 있습니다. 빈 폴더를 선택하십시오.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+26"/>
         <source>Page %1 could not be written to %2.</source>
         <translation>페이지 %1을(를) %2에 저장할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../core/StageSequence.cpp" line="+29"/>
+        <location filename="../core/StageSequence.cpp" line="+31"/>
         <source>Rotation and oblique are not measured yet.</source>
         <translation>회전 각도와 기울임 각도는 아직 측정되지 않았습니다.</translation>
     </message>
@@ -4276,7 +4499,7 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>회전 %1° (%2) · 기울임 %3° (%4)</translation>
     </message>
     <message>
-        <location filename="../core/WorkerThreadPool.cpp" line="+20"/>
+        <location filename="../core/WorkerThreadPool.cpp" line="+31"/>
         <source>Page processing stopped because of an error.
 You can save the project and retry after correcting the problem.
 
@@ -4285,6 +4508,11 @@ You can save the project and retry after correcting the problem.
 프로젝트를 저장한 후 문제를 해결하고 다시 시도할 수 있습니다.
 
 %1</translation>
+    </message>
+    <message>
+        <location line="+74"/>
+        <source>An unexpected error occurred.</source>
+        <translation>예기치 않은 오류가 발생했습니다.</translation>
     </message>
 </context>
 <context>
@@ -4300,7 +4528,7 @@ You can save the project and retry after correcting the problem.
         <translation>파일 다시 연결…</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Choose the folder that now holds the selected file. Every file from the same folder moves along.</source>
         <translation>선택한 파일이 현재 들어 있는 폴더를 선택하십시오. 같은 폴더의 모든 파일이 함께 이동합니다.</translation>
     </message>
@@ -4325,22 +4553,19 @@ You can save the project and retry after correcting the problem.
         <translation>이 변경으로 여러 파일이 하나로 병합됩니다.</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+16"/>
         <source>All files were found.</source>
         <translation>모든 파일을 찾았습니다.</translation>
     </message>
-    <message>
-        <location line="+1"/>
-        <source>1 file or folder is missing.</source>
-        <translation>파일 또는 폴더 1개가 없습니다.</translation>
-    </message>
-    <message>
+    <message numerus="yes">
         <location line="+0"/>
-        <source>%1 files or folders are missing.</source>
-        <translation>파일 또는 폴더 %1개가 없습니다.</translation>
+        <source>%n file(s) or folder(s) are missing.</source>
+        <translation>
+            <numerusform>파일 또는 폴더 %n개가 없습니다.</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Select a missing one, then click the folder in its path above the list, or use Relink folder… or Relink file…. A relinked folder takes every file from that folder along. Check the result, then OK.</source>
         <translation>없는 항목을 선택한 다음 목록 위 경로에서 폴더를 클릭하거나 폴더 다시 연결… 또는 파일 다시 연결…을 사용하십시오. 다시 연결한 폴더의 모든 파일도 함께 연결됩니다. 결과를 확인한 후 확인을 누르십시오.</translation>
     </message>
@@ -4359,7 +4584,7 @@ You can save the project and retry after correcting the problem.
 <context>
     <name>RelinkingModel</name>
     <message>
-        <location filename="../app/RelinkingModel.cpp" line="+164"/>
+        <location filename="../app/RelinkingModel.cpp" line="+167"/>
         <source>Missing</source>
         <translation>누락됨</translation>
     </message>
@@ -4369,7 +4594,7 @@ You can save the project and retry after correcting the problem.
         <translation>찾음</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Checking…</source>
         <translation>확인 중…</translation>
     </message>
@@ -4520,7 +4745,7 @@ You can save the project and retry after correcting the problem.
         <translation>저장</translation>
     </message>
     <message>
-        <location filename="../app/SettingsDialog.cpp" line="+54"/>
+        <location filename="../app/SettingsDialog.cpp" line="+100"/>
         <source>Dark</source>
         <translation>다크</translation>
     </message>
@@ -4530,7 +4755,7 @@ You can save the project and retry after correcting the problem.
         <translation>라이트</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>Restart ScanTailor to apply the new color scheme.</source>
         <translation>새 색 구성표를 적용하려면 ScanTailor를 다시 시작하십시오.</translation>
     </message>
@@ -4563,68 +4788,68 @@ You can save the project and retry after correcting the problem.
         <translation>JPEG</translation>
     </message>
     <message>
-        <location line="-13"/>
-        <location line="+29"/>
+        <location line="-12"/>
+        <location line="+31"/>
         <source>Information</source>
         <translation>정보</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-92"/>
         <source>Image editor:</source>
         <translation>이미지 편집기:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Use the system default application</source>
         <translation>시스템 기본 프로그램 사용</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Browse…</source>
         <translation>찾아보기…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+3"/>
         <source>Clear</source>
         <translation>지우기</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Used when opening source images from the thumbnails. Select the editor&apos;s program file, or leave this empty to use the system default application.</source>
         <translation>썸네일에서 원본 이미지를 열 때 사용됩니다. 편집기의 프로그램 파일을 선택하거나, 비워 두면 시스템 기본 프로그램을 사용합니다.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>Experimental features</source>
         <translation>실험 기능</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Level presets</source>
         <translation>레벨 프리셋</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Adds a Level Presets panel to the Output stage that lightens Color/Grayscale and Mixed pages: Levels white point, Auto Contrast and a midtone shift, as in Photoshop. Pages that already use level presets keep them when this is turned off.</source>
         <translation>출력 단계에 레벨 프리셋 패널을 추가합니다. 이 패널은 Photoshop처럼 레벨 흰점, 자동 대비, 중간톤 이동으로 컬러/회색조 및 혼합 페이지를 밝게 합니다. 이 기능을 끄더라도 이미 레벨 프리셋을 사용하는 페이지는 그대로 유지됩니다.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+12"/>
         <source>Select image editor</source>
         <translation>이미지 편집기 선택</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Programs (*.exe);;All files (*)</source>
         <translation>프로그램 (*.exe);;모든 파일 (*)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Miscellaneous</source>
         <translation>기타</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+47"/>
         <source>Restart ScanTailor to show the new language everywhere.</source>
         <translation>모든 곳에 새 언어를 표시하려면 ScanTailor를 다시 시작하십시오.</translation>
     </message>
@@ -4659,7 +4884,7 @@ You can save the project and retry after correcting the problem.
         <translation>출력 단계에서 자동 인식 사용하기</translation>
     </message>
     <message>
-        <location filename="../app/SettingsDialog.cpp" line="-35"/>
+        <location filename="../app/SettingsDialog.cpp" line="-37"/>
         <source>Native</source>
         <translation>네이티브</translation>
     </message>
@@ -4689,7 +4914,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 설정한 페이지는 현재 설정을 유지하며, 설정이 없는 페이지는 기본 매개 변수를 사용합니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Process all pages up to this stage</source>
         <translation>이 단계까지 모든 페이지 처리</translation>
     </message>
@@ -4722,7 +4947,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>페이지 이름과 종류.</translation>
     </message>
     <message>
-        <location filename="../app/StatusBarPanel.cpp" line="+27"/>
+        <location filename="../app/StatusBarPanel.cpp" line="+30"/>
         <source>Press and hold to see page dimensions in pixels, millimeters, centimeters and inches.</source>
         <translation>길게 누르면 페이지 크기를 픽셀, 밀리미터, 센티미터, 인치 단위로 볼 수 있습니다.</translation>
     </message>
@@ -4732,7 +4957,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>페이지 크기</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+28"/>
         <source>Page %1 of %2</source>
         <translation>%2페이지 중 %1페이지</translation>
     </message>
@@ -4752,7 +4977,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>원본 파일: %1</translation>
     </message>
     <message>
-        <location line="+132"/>
+        <location line="+157"/>
         <source>Pixels</source>
         <translation>픽셀</translation>
     </message>
@@ -4830,12 +5055,12 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>TabbedImageView</name>
     <message>
-        <location filename="../core/filters/output/TabbedImageView.cpp" line="+18"/>
+        <location filename="../core/filters/output/editing/TabbedImageView.cpp" line="+18"/>
         <source>Use Alt+1 to Alt+5 to switch the tabs.</source>
         <translation>Alt+1부터 Alt+5까지 사용해 탭을 전환하십시오.</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+19"/>
         <location line="+14"/>
         <source> (Alt+%1)</source>
         <translation> (Alt+%1)</translation>
@@ -4852,7 +5077,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>ZoneContextMenuInteraction</name>
     <message>
-        <location filename="../core/zones/ZoneContextMenuInteraction.cpp" line="+121"/>
+        <location filename="../core/zones/ZoneContextMenuInteraction.cpp" line="+140"/>
         <source>Delete all fill zones on this page</source>
         <translation>이 페이지의 채우기 영역을 모두 삭제</translation>
     </message>
@@ -4862,7 +5087,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>변경 사항을 원본 이미지에 병합 (Ctrl+M)</translation>
     </message>
     <message>
-        <location line="+77"/>
+        <location line="+78"/>
         <source>Delete</source>
         <translation>삭제</translation>
     </message>
@@ -4875,7 +5100,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>ZoneCreationInteraction</name>
     <message>
-        <location filename="../core/zones/ZoneCreationInteraction.cpp" line="+321"/>
+        <location filename="../core/zones/ZoneCreationInteraction.cpp" line="+324"/>
         <source>Click to finish this rectangular zone.  ESC to cancel.</source>
         <translation>사각형 영역을 마칠려면 클릭하세요. ESC를 누르면 취소합니다.</translation>
     </message>
@@ -4928,22 +5153,22 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>클릭하여 새 영역 만들기를 시작하십시오. Ctrl+Alt+클릭하면 마지막으로 만든 영역을 복사합니다. Z, X, C 키로 영역 생성 모드를 전환하십시오.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Shift-drag for a rectangle. Ctrl+Shift-drag outside a zone fills everything outside the rectangle. Click to draw a polygon. Shift+Ctrl-drag on a zone copies it. Esc, Del or Backspace right after creating a zone removes it.</source>
         <translation>Shift 드래그로 사각형을 그립니다. 영역 밖에서 Ctrl+Shift 드래그하면 사각형 밖의 모든 부분을 채웁니다. 클릭하여 다각형을 그리십시오. 영역에서 Shift+Ctrl 드래그하면 영역을 복사합니다. 영역을 만든 직후 Esc, Del 또는 Backspace를 누르면 영역이 제거됩니다.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+6"/>
         <source>Drag to resize the fill rectangle. Release to finish. Escape cancels.</source>
         <translation>드래그하여 채우기 사각형 크기를 조절하십시오. 놓으면 완료됩니다. Escape를 누르면 취소됩니다.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Right click to edit this zone. Shift-drag creates a rectangle; Shift+Ctrl-drag copies this zone. Del deletes it.</source>
         <translation>오른쪽 클릭하여 이 영역을 편집하십시오. Shift 드래그로 사각형을 만들고, Shift+Ctrl 드래그로 이 영역을 복사합니다. Del을 누르면 삭제됩니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Shift-drag to create a rectangular fill zone.</source>
         <translation>Shift 드래그하여 사각형 채우기 영역을 만드십시오.</translation>
     </message>
@@ -4959,7 +5184,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>ZoneVertexDragInteraction</name>
     <message>
-        <location filename="../core/zones/ZoneVertexDragInteraction.cpp" line="+157"/>
+        <location filename="../core/zones/ZoneVertexDragInteraction.cpp" line="+159"/>
         <source>Merge these two vertices.</source>
         <translation>이 두 정점을 병합하세요.</translation>
     </message>
@@ -5081,7 +5306,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>이 모서리를 드래그하여 기울임 각도를 설정하십시오. 옆변을 단 가장자리에 맞추십시오.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Use Alt+Wheel to rotate or Alt+Shift+Wheel for finer rotation. Ctrl+Wheel zooms.</source>
         <translation>Alt+휠로 회전하고, 더 세밀하게 회전하려면 Alt+Shift+휠을 사용하십시오. Ctrl+휠로 확대/축소합니다.</translation>
     </message>
@@ -5099,7 +5324,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>deskew::OptionsWidget</name>
     <message>
-        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+155"/>
+        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+169"/>
         <source>Apply Deskew</source>
         <translation>기울기 보정 적용하기</translation>
     </message>
@@ -5379,7 +5604,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../core/filters/fix_orientation/OptionsWidget.cpp" line="+39"/>
+        <location filename="../core/filters/fix_orientation/OptionsWidget.cpp" line="+40"/>
         <source>Turn on Enable manual trim first.</source>
         <translation>먼저 수동 잘라내기 사용을 켜십시오.</translation>
     </message>
@@ -5422,7 +5647,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>Ctrl+클릭 / Shift+클릭으로 여러 페이지를 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/ApplyColorsDialog.cpp" line="+19"/>
+        <location filename="../core/filters/output/ApplyColorsDialog.cpp" line="+22"/>
         <source>This page only</source>
         <translation>이 페이지만</translation>
     </message>
@@ -5433,184 +5658,31 @@ Pages keep the settings you set; pages without settings use Default parameters.<
     </message>
 </context>
 <context>
-    <name>output::ChangeDewarpingDialog</name>
-    <message>
-        <location filename="../core/filters/output/ChangeDewarpingDialog.ui" line="+17"/>
-        <source>Apply dewarping mode</source>
-        <translation>왜곡 보정 모드 적용</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Mode</source>
-        <translation>모드</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Off</source>
-        <translation>끄기</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Auto (experimental)</source>
-        <translation>자동 (실험적)</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Marginal (experimental)</source>
-        <translation>테두리 (실험적)</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Manual</source>
-        <translation>수동</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Options</source>
-        <translation>옵션</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Post deskew</source>
-        <translation>기울기 보정 후</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Apply to</source>
-        <translation>다른 페이지에 적용</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>This page only</source>
-        <translation>이 페이지만</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>All pages</source>
-        <translation>모든 페이지</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>This page and the following ones</source>
-        <translation>이 페이지와 다음 페이지</translation>
-    </message>
-    <message>
-        <location line="+25"/>
-        <source>Selected pages</source>
-        <translation>선택된 페이지</translation>
-    </message>
-    <message>
-        <location line="+33"/>
-        <source>Use Ctrl+Click / Shift+Click to select multiple pages.</source>
-        <translation>Ctrl+클릭 / Shift+클릭으로 여러 페이지를 선택할 수 있습니다.</translation>
-    </message>
-    <message>
-        <location filename="../core/filters/output/ChangeDewarpingDialog.cpp" line="+32"/>
-        <source>Select 2 or more pages in Thumbnails to use this option.</source>
-        <translation>이 옵션을 사용하려면 썸네일에서 페이지를 2개 이상 선택하세요.</translation>
-    </message>
-</context>
-<context>
-    <name>output::ChangeDpiDialog</name>
-    <message>
-        <location filename="../core/filters/output/ChangeDpiDialog.cpp" line="+29"/>
-        <source>Select 2 or more pages in Thumbnails to use this option.</source>
-        <translation>이 옵션을 사용하려면 썸네일에서 페이지를 2개 이상 선택하세요.</translation>
-    </message>
-    <message>
-        <location line="+20"/>
-        <source>Custom</source>
-        <translation>커스텀</translation>
-    </message>
-    <message>
-        <location line="+40"/>
-        <location line="+6"/>
-        <location line="+5"/>
-        <source>Error</source>
-        <translation>에러</translation>
-    </message>
-    <message>
-        <location line="-11"/>
-        <source>DPI is not set.</source>
-        <translation>DPI가 설정되지 않았습니다.</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>DPI is too low!</source>
-        <translation>DPI가 너무 낮습니다.</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>DPI is too high!</source>
-        <translation>DPI가 너무 높습니다.</translation>
-    </message>
-    <message>
-        <location filename="../core/filters/output/ChangeDpiDialog.ui" line="+17"/>
-        <source>Apply output resolution</source>
-        <translation>출력 해상도 적용</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>DPI</source>
-        <translation>DPI</translation>
-    </message>
-    <message>
-        <location line="+45"/>
-        <source>Apply to</source>
-        <translation>적용 대상</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>This page only</source>
-        <translation>이 페이지만</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>All pages</source>
-        <translation>모든 페이지</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>This page and the following ones</source>
-        <translation>이 페이지와 다음 페이지</translation>
-    </message>
-    <message>
-        <location line="+25"/>
-        <source>Selected pages</source>
-        <translation>선택된 페이지</translation>
-    </message>
-    <message>
-        <location line="+33"/>
-        <source>Use Ctrl+Click / Shift+Click to select multiple pages.</source>
-        <translation>Ctrl+클릭 / Shift+클릭으로 여러 페이지를 선택할 수 있습니다.</translation>
-    </message>
-</context>
-<context>
     <name>output::FillZoneEditor</name>
     <message>
-        <location filename="../core/filters/output/FillZoneEditor.cpp" line="+114"/>
+        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+157"/>
         <source>Apply fill preset %1: %2</source>
         <translation>채우기 프리셋 %1 적용: %2</translation>
     </message>
     <message>
-        <location line="+152"/>
-        <location line="+1"/>
+        <location line="+368"/>
         <location line="+4"/>
+        <location line="+16"/>
         <source>Merge changes into source image</source>
         <translation>변경 사항을 원본 이미지에 병합</translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-20"/>
         <source>There are no fill zones on this page.</source>
         <translation>이 페이지에는 채우기 영역이 없습니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Merging into a multipage source file is not supported. The source was not changed.</source>
         <translation>여러 페이지로 된 원본 파일에는 병합할 수 없습니다. 원본은 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Merge this page&apos;s fill-zone repairs into the source image?
 
 A byte-for-byte backup will be saved beside the source. Page dimensions and visual orientation are retained. Deskew, cropping, offcut filling, grayscale conversion and background replacement are not merged. The merged zones will be cleared and STA will save the project. Image metadata may not all be retained.</source>
@@ -5619,7 +5691,7 @@ A byte-for-byte backup will be saved beside the source. Page dimensions and visu
 원본 옆에 바이트 단위로 동일한 백업이 저장됩니다. 페이지 크기와 시각적 방향은 유지됩니다. 기울기 보정, 자르기, 잘려 나간 부분 채우기, 회색조 변환, 배경 교체는 병합되지 않습니다. 병합된 영역은 지워지고 STA가 프로젝트를 저장합니다. 이미지 메타데이터가 모두 유지되지는 않을 수 있습니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+7"/>
         <source>
 
 JPEG must be recompressed, which can change pixels outside the repairs. The original JPEG will remain in the backup.</source>
@@ -5628,12 +5700,12 @@ JPEG must be recompressed, which can change pixels outside the repairs. The orig
 JPEG는 다시 압축해야 하며, 이때 복구 영역 밖의 픽셀이 바뀔 수 있습니다. 원본 JPEG는 백업에 남습니다.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+25"/>
         <source>Fill repairs merged</source>
         <translation>채우기 복구 병합 완료</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>The source image has been updated and the merged fill zones cleared.
 
 Backup:
@@ -5644,43 +5716,44 @@ Backup:
 %1</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-12"/>
+        <location line="+16"/>
         <source>Merge failed</source>
         <translation>병합 실패</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <location line="+5"/>
+        <location line="+11"/>
+        <location line="+14"/>
         <source>Delete all fill zones</source>
         <translation>모든 채우기 영역 삭제</translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-14"/>
         <source>Delete all fill zones on this page?</source>
         <translation>이 페이지의 모든 채우기 영역을 삭제하시겠습니까?</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+15"/>
         <source>Delete all fill zones from all pages? Saved fill presets will remain available.</source>
         <translation>모든 페이지에서 모든 채우기 영역을 삭제하시겠습니까? 저장된 채우기 프리셋은 계속 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+58"/>
         <source>Fill zone conflicts with a texture source</source>
         <translation>채우기 영역이 질감 원본과 충돌합니다</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>This edit was not saved because it makes a texture source invalid. Your previous zones and texture settings have been kept. Select another source first.</source>
         <translation>이 편집은 질감 원본을 잘못되게 만들어 저장되지 않았습니다. 이전 영역과 질감 설정은 유지되었습니다. 먼저 다른 원본을 선택하세요.</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+33"/>
         <source>Convert textured fills to white fills</source>
         <translation>질감 채우기를 흰색 채우기로 변환</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+61"/>
         <source>Solid fill: pick color</source>
         <translation>단색 채우기: 색 선택</translation>
     </message>
@@ -5690,55 +5763,55 @@ Backup:
         <translation>질감 채우기: 원본 영역 선택…</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Texture fill: feather…</source>
         <translation>질감 채우기: 페더링…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Regenerate texture</source>
         <translation>질감 다시 생성</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location line="+160"/>
+        <location line="+3"/>
+        <location line="+399"/>
         <source>Join connected fill zones</source>
         <translation>연결된 채우기 영역 결합</translation>
     </message>
     <message>
-        <location line="-159"/>
+        <location line="-397"/>
         <source>Save as fill preset…</source>
         <translation>채우기 프리셋으로 저장…</translation>
     </message>
     <message>
-        <location line="+120"/>
+        <location line="+304"/>
         <source>Texture fill feather</source>
         <translation>질감 채우기 페더링</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Blend width OUTSIDE the fill zone (mm):
 Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>채우기 영역 바깥의 혼합 폭(mm):
 이 띠 영역에는 텍스트와 그림이 없도록 하세요. 0이면 페더링을 사용하지 않습니다.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+17"/>
         <source>Texture fill</source>
         <translation>질감 채우기</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Texture fill is available in Color mode. Color to grayscale replaces the paper that texture fill needs to sample.</source>
         <translation>질감 채우기는 컬러 모드에서 사용할 수 있습니다. 컬러를 회색조로 변환하면 질감 채우기에 필요한 샘플 종이가 대체됩니다.</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+75"/>
         <source>No overlapping fill zones connect to this zone.</source>
         <translation>이 영역과 겹치는 채우기 영역이 연결되어 있지 않습니다.</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+25"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
@@ -5748,32 +5821,32 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>비어 있음</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location line="+2"/>
-        <location line="+26"/>
-        <location line="+168"/>
+        <location line="+3"/>
+        <location line="+5"/>
+        <location line="+71"/>
+        <location line="+313"/>
         <source>Fill preset</source>
         <translation>채우기 프리셋</translation>
     </message>
     <message>
-        <location line="-196"/>
+        <location line="-389"/>
         <source>Choose hotkey (an existing slot will be replaced):</source>
         <translation>단축키를 선택하세요(기존 슬롯은 대체됩니다):</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location line="+194"/>
-        <location line="+22"/>
+        <location line="+5"/>
+        <location line="+384"/>
+        <location line="+66"/>
         <source>Name:</source>
         <translation>이름:</translation>
     </message>
     <message>
-        <location line="-212"/>
+        <location line="-435"/>
         <source>Saved %1 on key %2. Save the project to keep it.</source>
         <translation>%1을(를) 키 %2에 저장했습니다. 유지하려면 프로젝트를 저장하세요.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+54"/>
         <source>%1 is already applied.</source>
         <translation>%1이(가) 이미 적용되어 있습니다.</translation>
     </message>
@@ -5783,27 +5856,29 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>%1이(가) 적용되었습니다.</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+34"/>
         <source>Remove %1 from pages</source>
         <translation>페이지에서 %1 제거</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Apply %1</source>
         <translation>%1 적용</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+59"/>
         <source>%1 removed from %2 page(s). %3 older page(s) will be checked when opened or output. The preset is still available.</source>
         <translation>%2개 페이지에서 %1이(가) 제거되었습니다. 이전 페이지 %3개는 열거나 출력할 때 확인됩니다. 프리셋은 계속 사용할 수 있습니다.</translation>
     </message>
-    <message>
-        <location line="+0"/>
-        <source>%1 applied. %2 incompatible page(s) skipped.</source>
-        <translation>%1이(가) 적용되었습니다. 호환되지 않는 페이지 %2개는 건너뛰었습니다.</translation>
+    <message numerus="yes">
+        <location line="+5"/>
+        <source>%1 applied. %n incompatible page(s) skipped.</source>
+        <translation>
+            <numerusform>%1이(가) 적용되었습니다. 호환되지 않는 페이지 %n개는 건너뛰었습니다.</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+83"/>
         <source>The new fill zone was removed.</source>
         <translation>새 채우기 영역이 제거되었습니다.</translation>
     </message>
@@ -5813,17 +5888,17 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>페이지 안에서 사각형을 드래그하세요. 사각형 바깥의 모든 영역이 채우기 영역이 됩니다.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+35"/>
         <source>No clean paper was found for a texture, so this zone has a solid fill.</source>
         <translation>질감에 사용할 깨끗한 종이를 찾지 못해 이 영역은 단색으로 채워집니다.</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+68"/>
         <source>Click: polygon  •  Shift-drag: rectangle  •  Ctrl+Shift-drag: fill outside rectangle  •  Ctrl-click: isolated spot</source>
         <translation>클릭: 다각형  •  Shift-드래그: 사각형  •  Ctrl+Shift-드래그: 사각형 바깥 채우기  •  Ctrl-클릭: 고립된 얼룩</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>Polygon: click to place vertices, then click the first vertex to close. Escape cancels.
 Ctrl+Shift-drag, started outside any zone: everything on the page outside the rectangle becomes one fill zone, so all four margins are filled at once.
 Right after creating a zone, Esc, Del or Backspace removes it.
@@ -5834,7 +5909,7 @@ Click inside an existing zone to select it for Add or Replace.</source>
 기존 영역 안을 클릭하면 추가 또는 바꾸기를 위해 해당 영역을 선택합니다.</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+18"/>
         <source>Replace fill preset</source>
         <translation>채우기 프리셋 바꾸기</translation>
     </message>
@@ -5844,97 +5919,97 @@ Click inside an existing zone to select it for Add or Replace.</source>
         <translation>선택한 영역으로 %1을(를) 바꾸시겠습니까?</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+18"/>
         <source>Select a fill zone</source>
         <translation>채우기 영역 선택</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Click inside an existing fill zone to select it, then use Add or Replace.</source>
         <translation>기존 채우기 영역 안을 클릭하여 선택한 다음 추가 또는 바꾸기를 사용하세요.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+12"/>
         <source>Presets</source>
         <translation>프리셋</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+16"/>
         <source>Apply %1 (key %2)</source>
         <translation>%1 적용(키 %2)</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+9"/>
         <source>Apply to…</source>
         <translation>다른 페이지에 적용…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Remove from pages…</source>
         <translation>페이지에서 제거…</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Rename…</source>
         <translation>이름 바꾸기…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+3"/>
         <source>Rename fill preset</source>
         <translation>채우기 프리셋 이름 바꾸기</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+8"/>
         <source>Replace with selected zone…</source>
         <translation>선택한 영역으로 바꾸기…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete preset…</source>
         <translation>프리셋 삭제…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Delete preset</source>
         <translation>프리셋 삭제</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Delete this saved preset? Zones already applied to pages will remain.</source>
         <translation>이 저장된 프리셋을 삭제하시겠습니까? 이미 페이지에 적용된 영역은 유지됩니다.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+15"/>
         <source>Fill zone operations</source>
         <translation>채우기 영역 작업</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+8"/>
         <source>Add</source>
         <translation>추가</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+8"/>
         <source>Delete all fill zones from this page</source>
         <translation>이 페이지의 모든 채우기 영역 삭제</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Delete all fill zones from all pages</source>
         <translation>모든 페이지의 모든 채우기 영역 삭제</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Convert textured fills to white fills…</source>
         <translation>질감 채우기를 흰색 채우기로 변환…</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+20"/>
         <source>New zones</source>
         <translation>새 영역</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Solid</source>
         <translation>단색</translation>
     </message>
@@ -5949,12 +6024,12 @@ Click inside an existing zone to select it for Add or Replace.</source>
         <translation>새 영역은 단색으로 채워집니다(기본 채우기 색은 보통 흰색).</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>New zones get a texture of paper found automatically on the page (Color mode).</source>
         <translation>새 영역은 페이지에서 자동으로 찾은 종이 질감으로 채워집니다(컬러 모드).</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+11"/>
         <source>Available in color mode. In this mode new zones get a solid fill.</source>
         <translation>컬러 모드에서만 사용할 수 있습니다. 이 모드에서 새 영역은 단색으로 채워집니다.</translation>
     </message>
@@ -5962,12 +6037,12 @@ Click inside an existing zone to select it for Add or Replace.</source>
 <context>
     <name>output::Filter</name>
     <message>
-        <location filename="../core/filters/output/Filter.cpp" line="+39"/>
+        <location filename="../core/filters/output/Filter.cpp" line="+41"/>
         <source>Output</source>
         <translation>출력</translation>
     </message>
     <message>
-        <location line="-9"/>
+        <location line="-11"/>
         <source>Natural order</source>
         <translation>자연적인 순서</translation>
     </message>
@@ -5980,7 +6055,7 @@ Click inside an existing zone to select it for Add or Replace.</source>
 <context>
     <name>output::ImageView</name>
     <message>
-        <location filename="../core/filters/output/ImageView.cpp" line="+47"/>
+        <location filename="../core/filters/output/editing/ImageView.cpp" line="+47"/>
         <source>Show guides</source>
         <translation>가이드 표시</translation>
     </message>
@@ -5999,18 +6074,18 @@ Click inside an existing zone to select it for Add or Replace.</source>
     </message>
     <message>
         <location line="+11"/>
-        <location line="+12"/>
-        <location line="+7"/>
+        <location line="+17"/>
+        <location line="+10"/>
         <source>Off</source>
         <translation>끄기</translation>
     </message>
     <message>
-        <location line="-17"/>
+        <location line="-23"/>
         <source>Step 1: the Levels white slider moved in by this much (Photoshop Levels, input white 255 minus the value). Higher values lighten more.</source>
         <translation>1단계: 레벨 흰색 슬라이더를 이만큼 안쪽으로 옮깁니다(Photoshop 레벨, 입력 흰색 255에서 이 값을 뺀 값). 값이 클수록 더 밝아집니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Lighten paper</source>
         <translation>종이 밝게</translation>
     </message>
@@ -6020,27 +6095,27 @@ Click inside an existing zone to select it for Add or Replace.</source>
         <translation>자동 대비</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Step 2: stretches the darkest ink to black, measured on each page as Photoshop&apos;s Auto Contrast does. Blank pages, which have nothing to measure, get the black point of a typical text page.</source>
         <translation>2단계: Photoshop의 자동 대비와 같이 각 페이지에서 측정한 가장 어두운 잉크를 검정으로 늘립니다. 측정할 내용이 없는 빈 페이지에는 일반적인 텍스트 페이지의 검정 기준점이 적용됩니다.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+10"/>
         <source>Step 2, after Auto contrast: the Levels middle slider moved left by this much. Higher values lighten the gray tones more.</source>
         <translation>2단계, 자동 대비 이후: 레벨 중간 슬라이더를 이만큼 왼쪽으로 옮깁니다. 값이 클수록 회색 톤이 더 밝아집니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Midtones</source>
         <translation>중간톤</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Last step: pulls dark ink towards black. Paper and light tones keep their color. Higher values darken more.</source>
         <translation>마지막 단계: 진한 잉크를 검정 쪽으로 끌어당깁니다. 종이와 밝은 톤의 색은 그대로 유지됩니다. 값이 클수록 더 진해집니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Darken ink</source>
         <translation>잉크 진하게</translation>
     </message>
@@ -6050,7 +6125,7 @@ Click inside an existing zone to select it for Add or Replace.</source>
         <translation>실험적 기능입니다. 컬러 및 혼합 출력에서 작동합니다.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Recreates a Photoshop lightening routine: Levels white point, then Auto Contrast and a midtone shift.</source>
         <translation>Photoshop의 밝게 하기 절차를 재현합니다: 레벨 흰색 기준점, 자동 대비, 그다음 중간톤 이동.</translation>
     </message>
@@ -6058,12 +6133,12 @@ Click inside an existing zone to select it for Add or Replace.</source>
 <context>
     <name>output::OptionsWidget</name>
     <message>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="+58"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="+59"/>
         <source>Apply grayscale conversion, paper cleanup and tolerance to other pages. Background settings and exclusions are kept separately.</source>
         <translation>회색조 변환, 종이 정리 및 허용 오차를 다른 페이지에 적용합니다. 배경 설정과 제외 항목은 별도로 유지됩니다.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Lighter</source>
         <translation>밝게</translation>
     </message>
@@ -6073,32 +6148,32 @@ Click inside an existing zone to select it for Add or Replace.</source>
         <translation>어둡게</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Make the paper lighter ([).</source>
         <translation>종이를 밝게 합니다 ([).</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Make the paper darker (]).</source>
         <translation>종이를 어둡게 합니다 (]).</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Levels adjustment. Positive values darken; negative values lighten. Set 0 to reset.</source>
         <translation>레벨 조정. 양수 값은 어둡게, 음수 값은 밝게 합니다. 0으로 설정하면 초기화됩니다.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>White point</source>
         <translation>흰색 기준점</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Input white point for Levels. Lower values lighten gray pixels. 225 gives a gentle adjustment; 255 leaves them unchanged. Black stays black. Applied after the Lighter/Darker adjustment and before background replacement.</source>
         <translation>레벨의 입력 흰색 기준점입니다. 값이 낮을수록 회색 픽셀이 밝아집니다. 225는 부드러운 조정이며, 255는 변경하지 않습니다. 검정은 그대로 유지됩니다. 밝게/어둡게 조정 후, 배경 교체 전에 적용됩니다.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Reset</source>
         <translation>초기화</translation>
     </message>
@@ -6108,7 +6183,7 @@ Click inside an existing zone to select it for Add or Replace.</source>
         <translation>흰색 기준점을 255로 초기화합니다.</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+13"/>
         <source>Replace background</source>
         <translation>배경 교체</translation>
     </message>
@@ -6188,12 +6263,12 @@ Click inside an existing zone to select it for Add or Replace.</source>
         <translation>채우기 영역과 채우기 색만 다른 페이지에 적용합니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Solid color for enabled offcut, margin and outside-page filling: detected paper background, white or black. This does not select a background image or texture source.</source>
         <translation>사용 중인 잘려 나간 부분, 여백 및 페이지 바깥 채우기의 단색: 감지된 종이 배경, 흰색 또는 검정. 배경 이미지나 질감 원본은 선택하지 않습니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>White</source>
         <translation>흰색</translation>
     </message>
@@ -6208,42 +6283,47 @@ Click inside an existing zone to select it for Add or Replace.</source>
         <translation>직사각형</translation>
     </message>
     <message>
-        <location line="+1105"/>
+        <location line="+751"/>
+        <source>Turn on Convert paper to grayscale to use this.</source>
+        <translation>이것을 사용하려면 먼저 종이를 회색조로 변환을 켜십시오.</translation>
+    </message>
+    <message>
+        <location line="+397"/>
         <source>Apply processing settings</source>
         <translation>처리 설정 적용</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+59"/>
         <source>Apply %1 settings</source>
         <translation>%1 설정 적용</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+32"/>
         <source>Convert textured fills</source>
         <translation>질감 채우기 변환</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>These pages contain textured fills. Convert them to white fills and continue? Zone shapes and positions will be kept. Saved fill presets will remain unchanged.</source>
         <translation>이 페이지에는 질감 채우기가 있습니다. 흰색 채우기로 변환하고 계속하시겠습니까? 영역 모양과 위치는 유지됩니다. 저장된 채우기 프리셋은 변경되지 않습니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Convert and continue</source>
         <translation>변환 후 계속</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+11"/>
         <source>Image preparation</source>
         <translation>이미지 준비</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+32"/>
         <source>Apply output resolution</source>
         <translation>출력 해상도 적용</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+9"/>
         <source>Auto (experimental)</source>
         <translation>자동 (실험적)</translation>
     </message>
@@ -6263,36 +6343,36 @@ Click inside an existing zone to select it for Add or Replace.</source>
         <translation>왜곡 보정 초기화</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Turn dewarping off for this page and forget its grid and depth perception. Choose Auto again for a freshly detected grid.</source>
         <translation>이 페이지의 왜곡 보정을 끄고 격자와 깊이 인식 정보를 삭제합니다. 새로 감지된 격자를 사용하려면 자동을 다시 선택하세요.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+17"/>
         <source>Apply dewarping settings</source>
         <translation>왜곡 보정 설정 적용</translation>
     </message>
     <message>
         <location filename="../core/filters/output/OptionsWidget.ui" line="+182"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1202"/>
-        <location line="+788"/>
-        <location line="+396"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1325"/>
+        <location line="+831"/>
+        <location line="+465"/>
         <source>Off</source>
         <translation>끄기</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-393"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-462"/>
         <source>Auto</source>
         <translation>자동</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+393"/>
+        <location line="+462"/>
         <source>Manual</source>
         <translation>수동</translation>
     </message>
     <message>
-        <location line="-390"/>
+        <location line="-459"/>
         <source>Marginal</source>
         <translation>테두리</translation>
     </message>
@@ -6348,7 +6428,7 @@ Click inside an existing zone to select it for Add or Replace.</source>
     </message>
     <message>
         <location line="+25"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="+412"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="+523"/>
         <source>Filling</source>
         <translation>채우기</translation>
     </message>
@@ -6450,7 +6530,7 @@ Click inside an existing zone to select it for Add or Replace.</source>
     </message>
     <message>
         <location line="-1523"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-2"/>
         <source>Paper cleanup</source>
         <translation>종이 정리</translation>
     </message>
@@ -6538,7 +6618,7 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+66"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1270"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1425"/>
         <source>Color</source>
         <translation>컬러</translation>
     </message>
@@ -6598,7 +6678,7 @@ surrounding paper</source>
         <location line="+143"/>
         <location line="+93"/>
         <location line="+77"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-50"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-65"/>
         <source>Apply to…</source>
         <translation>다른 페이지에 적용…</translation>
     </message>
@@ -6658,17 +6738,17 @@ surrounding paper</source>
         <translation>왜곡 보정</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="+69"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="+86"/>
         <source>Black</source>
         <translation>검정</translation>
     </message>
     <message>
-        <location line="+125"/>
+        <location line="+144"/>
         <source>Apply Color to grayscale settings</source>
         <translation>컬러를 회색조로 설정 적용</translation>
     </message>
     <message>
-        <location line="+212"/>
+        <location line="+200"/>
         <source>Apply splitting settings</source>
         <translation>분할 설정 적용</translation>
     </message>
@@ -6683,37 +6763,37 @@ surrounding paper</source>
         <translation>깊이 인식 적용</translation>
     </message>
     <message>
-        <location line="+136"/>
+        <location line="+143"/>
         <source>Not used in color to grayscale mode: Paper cleanup replaces it.</source>
         <translation>컬러를 회색조로 모드에서는 사용되지 않습니다. 종이 정리가 이를 대체합니다.</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+23"/>
         <source>Available in color mode.</source>
         <translation>컬러 모드에서 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Turn on Fill offcut first.</source>
         <translation>먼저 “잘려 나간 부분 채우기”를 켜세요.</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Not available while Fill outside page box is on.</source>
         <translation>“페이지 박스 바깥 채우기”가 켜져 있으면 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+73"/>
         <source>Available in color and mixed modes.</source>
         <translation>컬러 및 혼합 모드에서 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Available in Color to grayscale mode with Convert paper to grayscale turned on.</source>
         <translation>“컬러를 회색조로” 모드에서 “종이를 회색조로 변환”을 켠 경우에 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location line="+81"/>
+        <location line="+98"/>
         <source>deskew</source>
         <translation>기울기 보정</translation>
     </message>
@@ -6846,27 +6926,27 @@ surrounding paper</source>
 <context>
     <name>output::PaperTextureWidget</name>
     <message>
-        <location filename="../core/filters/output/PaperTextureWidget.cpp" line="+16"/>
+        <location filename="../core/filters/output/PaperTextureWidget.cpp" line="+17"/>
         <source>Replace background</source>
         <translation>배경 교체</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Enable background replacement</source>
         <translation>배경 교체 사용</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Background images are shared by all pages in this project.</source>
         <translation>배경 이미지는 이 프로젝트의 모든 페이지가 공유합니다.</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+4"/>
         <source>Enable or disable replacement for this page. Use Apply to… to copy this choice and ink opacity to other pages.</source>
         <translation>이 페이지의 배경 교체를 켜거나 끕니다. 이 선택과 잉크 불투명도를 다른 페이지에 복사하려면 ‘다른 페이지에 적용…’을 사용하세요.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+11"/>
         <source>One background image</source>
         <translation>배경 이미지 하나</translation>
     </message>
@@ -6881,62 +6961,63 @@ surrounding paper</source>
         <translation>배경 교체를 사용하는 모든 페이지에 이미지 1을 사용합니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Alternate images by project page order: image 1 for odd pages, image 2 for even pages. The first project page is odd.</source>
         <translation>프로젝트 페이지 순서에 따라 이미지를 번갈아 사용합니다. 홀수 페이지에는 이미지 1, 짝수 페이지에는 이미지 2를 사용합니다. 첫 번째 프로젝트 페이지는 홀수입니다.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+15"/>
         <source>Choose background…</source>
         <translation>배경 선택…</translation>
     </message>
     <message>
+        <location line="+8"/>
         <location line="+1"/>
         <source>Choose background image %1</source>
         <translation>배경 이미지 %1 선택</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Background image %1</source>
         <translation>배경 이미지 %1</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Choose background image</source>
         <translation>배경 이미지 선택</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Background images (*.tif *.tiff *.png *.jpg *.jpeg *.bmp *.psd)</source>
         <translation>배경 이미지 (*.tif *.tiff *.png *.jpg *.jpeg *.bmp *.psd)</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+20"/>
         <source>Ink opacity</source>
         <translation>잉크 불투명도</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>89% follows the Photoshop action. Higher values keep ink darker.</source>
         <translation>89%는 Photoshop 액션을 따릅니다. 값이 높을수록 잉크가 더 진하게 유지됩니다.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Background images are shared by the whole project. Enable replacement and ink opacity are per-page settings. Fits the whole page without stretching. First project page is odd. Output with a background image is 24-bit RGB.</source>
         <translation>배경 이미지는 프로젝트 전체가 공유합니다. 배경 교체 사용과 잉크 불투명도는 페이지별 설정입니다. 늘이지 않고 페이지 전체에 맞춥니다. 첫 번째 프로젝트 페이지는 홀수입니다. 배경 이미지를 사용한 출력은 24비트 RGB입니다.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Apply to…</source>
         <translation>다른 페이지에 적용…</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+22"/>
         <source>Available in color to grayscale mode, with Paper cleanup turned on.</source>
         <translation>“컬러를 회색조로” 모드에서 “종이 정리”를 켰을 때 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Turn on “Enable background replacement” first.</source>
         <translation>먼저 “배경 교체 사용”을 켜세요.</translation>
     </message>
@@ -6944,7 +7025,7 @@ surrounding paper</source>
 <context>
     <name>output::PictureZonePropDialog</name>
     <message>
-        <location filename="../core/filters/output/PictureZonePropDialog.ui" line="+14"/>
+        <location filename="../core/filters/output/editing/PictureZonePropDialog.ui" line="+14"/>
         <source>Zone properties</source>
         <translation>영역 속성</translation>
     </message>
@@ -6977,33 +7058,33 @@ surrounding paper</source>
 <context>
     <name>output::Task::UiUpdater</name>
     <message>
-        <location filename="../core/filters/output/Task.cpp" line="+346"/>
-        <location line="+143"/>
+        <location filename="../core/filters/output/Task.cpp" line="+520"/>
+        <location line="+233"/>
         <source>Picture zones are only available in Mixed mode.</source>
         <translation>그림 영역은 혼합 모드에서만 사용 가능합니다.</translation>
     </message>
     <message>
-        <location line="-8"/>
+        <location line="-7"/>
         <source>Output</source>
         <translation>출력</translation>
     </message>
     <message>
-        <location line="-178"/>
+        <location line="-256"/>
         <source>Click a blue curve to add a point  •  Drag a point (Ctrl or Shift: along an axis)  •  D deletes the point under the cursor  •  Editing switches to Manual</source>
         <translation>파란색 곡선을 클릭해 점 추가  •  점 드래그(Ctrl 또는 Shift: 축을 따라 이동)  •  D는 커서 아래의 점 삭제  •  편집하면 수동으로 전환됩니다</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Showing the dewarped page. Switch to Grid to edit the curves.</source>
         <translation>왜곡 보정된 페이지를 표시하고 있습니다. 곡선을 편집하려면 격자 보기로 전환하세요.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-97"/>
         <source>Mode</source>
         <translation>모드</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Off</source>
         <translation>끄기</translation>
     </message>
@@ -7033,7 +7114,7 @@ surrounding paper</source>
         <translation>텍스트 줄에서 페이지 곡선을 감지합니다(실험적).</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Detect the curve from the page edges (experimental).</source>
         <translation>페이지 가장자리에서 곡선을 감지합니다(실험적).</translation>
     </message>
@@ -7048,18 +7129,18 @@ surrounding paper</source>
         <translation>깊이</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+8"/>
         <source>How deep the page curves away near the spine. Higher stretches the text near the spine more.</source>
         <translation>제본선 근처에서 페이지가 휘어지는 정도입니다. 값을 높이면 제본선 근처의 텍스트가 더 많이 늘어납니다.</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <location line="+3"/>
+        <location line="+6"/>
+        <location line="+16"/>
         <source>Used when dewarping is Auto or Manual.</source>
         <translation>왜곡 보정이 자동 또는 수동일 때 사용됩니다.</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-4"/>
         <source>Post deskew</source>
         <translation>왜곡 보정 후 기울기 보정</translation>
     </message>
@@ -7069,22 +7150,22 @@ surrounding paper</source>
         <translation>왜곡 보정 후 페이지 기울기를 다시 보정합니다.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+9"/>
         <source>Reset</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Turn dewarping off for this page and forget its grid and depth. Choose Auto again for a freshly detected grid.</source>
         <translation>이 페이지의 왜곡 보정을 끄고 격자와 깊이를 지웁니다. 새로 감지된 격자를 사용하려면 자동을 다시 선택하세요.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+14"/>
         <source>View</source>
         <translation>보기</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Grid</source>
         <translation>격자</translation>
     </message>
@@ -7094,7 +7175,7 @@ surrounding paper</source>
         <translation>결과</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>The scan with the dewarping grid; drag the curves here.</source>
         <translation>왜곡 보정 격자가 표시된 스캔 이미지입니다. 곡선을 여기에서 드래그하세요.</translation>
     </message>
@@ -7104,23 +7185,23 @@ surrounding paper</source>
         <translation>저장될 왜곡 보정된 페이지입니다.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+7"/>
         <source>Apply to…</source>
         <translation>다른 페이지에 적용…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Copy this page&apos;s dewarping mode and Post deskew to other pages.</source>
         <translation>이 페이지의 왜곡 보정 모드와 왜곡 보정 후 기울기 보정을 다른 페이지에 복사합니다.</translation>
     </message>
     <message>
-        <location line="+75"/>
-        <location line="+86"/>
+        <location line="+150"/>
+        <location line="+142"/>
         <source>Despeckling is available in black and white or mixed mode.</source>
         <translation>얼룩 제거는 흑백 또는 혼합 모드에서만 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-79"/>
         <source>Fill preset key %1 is empty.</source>
         <translation>채우기 프리셋 키(%1)가 비어 있습니다.</translation>
     </message>
@@ -7135,17 +7216,17 @@ surrounding paper</source>
         <translation>%1이(가) 이미 적용되어 있습니다.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>%1 applied. Esc, Del or Backspace removes it.</source>
         <translation>%1 적용됨. Esc, Del 또는 Backspace로 제거합니다.</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+14"/>
         <source>%1 was removed.</source>
         <translation>%1이(가) 제거되었습니다.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+40"/>
         <source>Picture zones</source>
         <translation>사진 영역</translation>
     </message>
@@ -7356,7 +7437,7 @@ surrounding paper</source>
         <translation>왼쪽 버튼을 떼면 드래그가 종료됩니다.</translation>
     </message>
     <message>
-        <location line="+562"/>
+        <location line="+564"/>
         <source>Add a horizontal guide</source>
         <translation>가로 안내선 추가하기</translation>
     </message>
@@ -7381,7 +7462,7 @@ surrounding paper</source>
         <translation>두꺼운 여백 사각형 표시</translation>
     </message>
     <message>
-        <location line="+208"/>
+        <location line="+216"/>
         <source>Drag the guide.</source>
         <translation>가이드 드래그.</translation>
     </message>
@@ -7389,12 +7470,12 @@ surrounding paper</source>
 <context>
     <name>page_layout::OptionsWidget</name>
     <message>
-        <location filename="../core/filters/page_layout/OptionsWidget.cpp" line="+66"/>
+        <location filename="../core/filters/page_layout/OptionsWidget.cpp" line="+71"/>
         <source>Triple-click to set to 0.</source>
         <translation>세 번 클릭하면 0으로 설정합니다.</translation>
     </message>
     <message>
-        <location line="+364"/>
+        <location line="+372"/>
         <source>Apply Margins</source>
         <translation>테두리 적용</translation>
     </message>
@@ -7404,7 +7485,7 @@ surrounding paper</source>
         <translation>위치 조정 적용</translation>
     </message>
     <message>
-        <location line="+225"/>
+        <location line="+227"/>
         <source>Custom</source>
         <translation>커스텀</translation>
     </message>
@@ -7429,7 +7510,7 @@ surrounding paper</source>
         <translation>페이지를 스캔한 해상도(DPI, 가로와 세로 동일)입니다. 직접 입력하려면 커스텀을 선택하세요.</translation>
     </message>
     <message>
-        <location line="+78"/>
+        <location line="+79"/>
         <source>DPI is too large and most likely wrong.</source>
         <translation>DPI가 너무 크고 잘못된 값일 가능성이 높습니다.</translation>
     </message>
@@ -7833,7 +7914,7 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="+48"/>
+        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="+55"/>
         <source>Apply page box</source>
         <translation>페이지 박스 적용</translation>
     </message>
@@ -7896,12 +7977,12 @@ surrounding paper</source>
         <translation>현재 페이지도 포함됩니다.</translation>
     </message>
     <message>
-        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="-29"/>
+        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="-30"/>
         <source>Apply page size calculation</source>
         <translation>페이지 크기 계산 적용</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <location line="+4"/>
         <source>Select 2 or more pages in Thumbnails to use this option.</source>
         <translation>이 옵션을 사용하려면 썸네일에서 페이지를 2개 이상 선택하세요.</translation>
@@ -7930,7 +8011,7 @@ surrounding paper</source>
         <translation>편차가 높은 순서대로 정렬하기</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+18"/>
         <source>Select Content</source>
         <translation>컨텐츠 선택</translation>
     </message>
@@ -8031,9 +8112,9 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+69"/>
-        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="+84"/>
-        <location line="+66"/>
-        <location line="+88"/>
+        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="+105"/>
+        <location line="+92"/>
+        <location line="+89"/>
         <source>Apply to…</source>
         <translation>다른 페이지에 적용…</translation>
     </message>
@@ -8048,24 +8129,24 @@ surrounding paper</source>
         <translation>높이</translation>
     </message>
     <message>
-        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="-157"/>
+        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="-194"/>
         <source>Page size calculation</source>
         <translation>페이지 크기 계산</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Use this page to determine
 the common page size</source>
         <translation>이 페이지로
 공통 페이지 크기를 결정합니다</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Excluded pages still use the common output size, but do not determine its dimensions.</source>
         <translation>제외된 페이지도 공통 출력 크기를 사용하지만, 크기를 결정하지는 않습니다.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+37"/>
         <source>Deskew</source>
         <translation>기울기 보정</translation>
     </message>
@@ -8080,7 +8161,7 @@ the common page size</source>
         <translation>기울기 보정 단계로 이동해 각도를 직접 설정하세요.</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+12"/>
         <source>Auto deskew</source>
         <translation>자동 기울기 보정</translation>
     </message>
@@ -8095,7 +8176,7 @@ the common page size</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Detect rotation and oblique for this page, as Auto in the Deskew stage.</source>
         <translation>기울기 보정 단계의 자동과 같이 이 페이지의 회전 각도와 기울임 각도를 감지합니다.</translation>
     </message>
@@ -8120,7 +8201,7 @@ the common page size</source>
         <translation>회전 각도나 기울임 각도를 바꾼 후에는 컨텐츠 박스를 자동으로 설정하고 다시 감지하세요.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>Apply Deskew</source>
         <translation>기울기 보정 적용하기</translation>
     </message>
@@ -8135,7 +8216,7 @@ the common page size</source>
         <translation>컨텐츠 박스의 각 면을 밀리미터 단위로 잘라냅니다. 음수 값은 박스를 넓힙니다.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+38"/>
         <source>Link top and bottom: changing one changes both</source>
         <translation>위와 아래 연결: 한쪽을 바꾸면 양쪽이 함께 바뀝니다</translation>
     </message>
@@ -8166,7 +8247,7 @@ the common page size</source>
     </message>
     <message>
         <location line="+13"/>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Apply trim</source>
         <translation>잘라내기 적용</translation>
     </message>
@@ -8178,7 +8259,7 @@ the common page size</source>
         </translation>
     </message>
     <message>
-        <location line="+136"/>
+        <location line="+138"/>
         <source> or </source>
         <translation> 또는 </translation>
     </message>

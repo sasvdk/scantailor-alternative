@@ -9,4 +9,8 @@ add_subdirectory(app)
 
 if (BUILD_TESTS)
   add_subdirectory(qt_tests)
+  # Production code names no test class as friend and includes no *TestAccess.h (no build needed).
+  add_test(NAME test_access_isolation_checks
+           COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}
+                   -P ${CMAKE_SOURCE_DIR}/cmake/CheckTestAccessIsolation.cmake)
 endif()

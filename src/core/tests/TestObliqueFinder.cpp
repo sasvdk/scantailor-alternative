@@ -46,7 +46,10 @@ BinaryImage leanedColumns(double k) {
   const int w = 1200, h = 1600;
   BinaryImage img(w, h, WHITE);
   unsigned seed = 12345;
-  auto next = [&seed] { seed = seed * 1103515245u + 12345u; return (seed >> 16) & 0x7fff; };
+  auto next = [&seed] {
+    seed = seed * 1103515245u + 12345u;
+    return (seed >> 16) & 0x7fff;
+  };
   for (int y = 100; y + 12 < h - 100; y += 20) {
     for (const auto& column : {std::pair<int, int>{100, 560}, std::pair<int, int>{640, 1100}}) {
       int x = column.first;

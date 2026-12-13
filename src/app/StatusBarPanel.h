@@ -44,11 +44,11 @@ class StatusBarPanel : public QWidget, public UnitsListener, public ImageViewInf
   void onZoneModeProviderStopped() override;
 
  private:
-  bool eventFilter(QObject* watched,QEvent* event) override;
+  bool eventFilter(QObject* watched, QEvent* event) override;
   void showDimensionsPopup();
   void hideDimensionsPopup();
-  QWidget* m_dimensionsPopup=nullptr;
-  bool m_dimensionsHeld=false;
+  QWidget* m_dimensionsPopup = nullptr;
+  bool m_dimensionsHeld = false;
   void mousePosChanged();
 
   void physSizeChanged();

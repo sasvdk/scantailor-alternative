@@ -3,7 +3,10 @@
 
 #include "Grayscale.h"
 
+#include <algorithm>
+#include <cstring>
 #include <stdexcept>
+#include <vector>
 
 #include "BinaryImage.h"
 #include "BitOps.h"
@@ -91,6 +94,38 @@ static QImage monoLsbToGrayscale(const QImage& src) {
   return dst;
 }  // monoLsbToGrayscale
 
+// Converts one row of the common formats without the per-pixel QImage::pixel() call. It gives the
+// same values as qGray(src.pixel(x, y)). pixel() returns a premultiplied pixel as it is stored (Qt
+// 6.8 does not un-premultiply it), so the gray level of a translucent pixel is computed from the
+// premultiplied color; keep it that way, because output pixels depend on it. Returns false for
+// formats that still go through pixel().
+static bool convertRowToGray(const QImage& src, const int y, uint8_t* dst) {
+  const int width = src.width();
+  switch (src.format()) {
+    case QImage::Format_RGB32:
+    case QImage::Format_ARGB32:
+    case QImage::Format_ARGB32_Premultiplied: {
+      const QRgb* line = reinterpret_cast<const QRgb*>(src.constScanLine(y));
+      for (int x = 0; x < width; ++x) {
+        dst[x] = static_cast<uint8_t>(qGray(line[x]));
+      }
+      return true;
+    }
+    case QImage::Format_RGB888: {
+      const uint8_t* line = src.constScanLine(y);
+      for (int x = 0; x < width; ++x, line += 3) {
+        dst[x] = static_cast<uint8_t>(qGray(line[0], line[1], line[2]));
+      }
+      return true;
+    }
+    case QImage::Format_Grayscale8:
+      std::memcpy(dst, src.constScanLine(y), static_cast<size_t>(width));
+      return true;
+    default:
+      return false;
+  }
+}
+
 static QImage anyToGrayscale(const QImage& src) {
   const int width = src.width();
   const int height = src.height();
@@ -105,8 +140,10 @@ static QImage anyToGrayscale(const QImage& src) {
   const int dstBpl = dst.bytesPerLine();
 
   for (int y = 0; y < height; ++y) {
-    for (int x = 0; x < width; ++x) {
-      dstLine[x] = static_cast<uint8_t>(qGray(src.pixel(x, y)));
+    if (!convertRowToGray(src, y, dstLine)) {
+      for (int x = 0; x < width; ++x) {
+        dstLine[x] = static_cast<uint8_t>(qGray(src.pixel(x, y)));
+      }
     }
     dstLine += dstBpl;
   }
@@ -248,11 +285,12 @@ GrayImage createFramedImage(const QSize& size, const unsigned char innerColor, c
 unsigned char darkestGrayLevel(const QImage& image) {
   const QImage gray(toGrayscale(image));
 
-  const int width = image.width();
-  const int height = image.height();
+  const int width = gray.width();
+  const int height = gray.height();
 
-  const unsigned char* line = image.bits();
-  const int bpl = image.bytesPerLine();
+  // Scan the gray copy: the source can be a color image whose bytes are not gray levels.
+  const unsigned char* line = gray.bits();
+  const int bpl = gray.bytesPerLine();
 
   unsigned char darkest = 0xff;
 
@@ -423,7 +461,14 @@ void GrayscaleHistogram::fromAnyImage(const QImage& img) {
   const int w = img.width();
   const int h = img.height();
 
+  std::vector<uint8_t> grayRow(static_cast<size_t>(std::max(w, 0)));
   for (int y = 0; y < h; ++y) {
+    if (convertRowToGray(img, y, grayRow.data())) {
+      for (int x = 0; x < w; ++x) {
+        ++m_pixels[grayRow[x]];
+      }
+      continue;
+    }
     for (int x = 0; x < w; ++x) {
       ++m_pixels[qGray(img.pixel(x, y))];
     }

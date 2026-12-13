@@ -10,6 +10,7 @@
 
 #include "AbstractCommand.h"
 #include "FilterResult.h"
+#include "PageId.h"
 #include "TaskStatus.h"
 
 class BackgroundTask : public AbstractCommand<FilterResultPtr>, public TaskStatus {
@@ -27,19 +28,11 @@ class BackgroundTask : public AbstractCommand<FilterResultPtr>, public TaskStatu
   Type type() const { return m_type; }
 
   void cancel() override {
-#if QT_VERSION_MAJOR == 5 && QT_VERSION_MINOR < 14
-    m_cancelFlag.store(1);
-#else
     m_cancelFlag.storeRelaxed(1);
-#endif
   }
 
   bool isCancelled() const override {
-#if QT_VERSION_MAJOR == 5 && QT_VERSION_MINOR < 14
-    return m_cancelFlag.load() != 0;
-#else
     return m_cancelFlag.loadRelaxed() != 0;
-#endif
   }
 
   /**
@@ -47,8 +40,21 @@ class BackgroundTask : public AbstractCommand<FilterResultPtr>, public TaskStatu
    */
   void throwIfCancelled() const override;
 
+  /**
+   * \brief The page this task processes and the last stage it runs (0-5).
+   * \note Set where the task is made, before it is submitted. Project info uses it to say where a page failed.
+   */
+  void setPageContext(const PageId& page, int lastStage) {
+    m_page = page;
+    m_lastStage = lastStage;
+  }
+  const PageId& processedPage() const { return m_page; }
+  int lastStage() const { return m_lastStage; }
+
  private:
   QAtomicInt m_cancelFlag;
+  PageId m_page;
+  int m_lastStage = 0;
   const Type m_type;
 };
 

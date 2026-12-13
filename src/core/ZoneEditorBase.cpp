@@ -70,19 +70,22 @@ ZoneEditorBase::ZoneEditorBase(const QImage& image,
   m_shortcutRectangular = new QShortcut(Qt::Key_C, this);
   m_shortcutRectangular->setAutoRepeat(false);
   connect(m_shortcutPolygonal, &QShortcut::activated, [this]() {
-    if (m_context.rectangleDragEnabled()) return; // Fill zones use modifiers for rectangles.
+    if (m_context.rectangleDragEnabled())
+      return;  // Fill zones use modifiers for rectangles.
     m_context.setZoneCreationMode(ZoneCreationMode::POLYGONAL);
     ApplicationSettings::getInstance().setDefaultZoneCreationMode(0);
     m_zoneModeProvider->updateZoneMode();
   });
   connect(m_shortcutLasso, &QShortcut::activated, [this]() {
-    if (m_context.rectangleDragEnabled()) return; // Fill zones use modifiers for rectangles.
+    if (m_context.rectangleDragEnabled())
+      return;  // Fill zones use modifiers for rectangles.
     m_context.setZoneCreationMode(ZoneCreationMode::LASSO);
     ApplicationSettings::getInstance().setDefaultZoneCreationMode(1);
     m_zoneModeProvider->updateZoneMode();
   });
   connect(m_shortcutRectangular, &QShortcut::activated, [this]() {
-    if (m_context.rectangleDragEnabled()) return; // Fill zones use modifiers for rectangles.
+    if (m_context.rectangleDragEnabled())
+      return;  // Fill zones use modifiers for rectangles.
     m_context.setZoneCreationMode(ZoneCreationMode::RECTANGULAR);
     ApplicationSettings::getInstance().setDefaultZoneCreationMode(2);
     m_zoneModeProvider->updateZoneMode();

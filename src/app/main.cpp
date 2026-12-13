@@ -2,7 +2,7 @@
 // Use of this source code is governed by the GNU GPLv3 license that can be found in the LICENSE file.
 
 #include <config.h>
-#include <version.h>
+#include <core/AppLog.h>
 #include <core/Application.h>
 #include <core/ApplicationSettings.h>
 #include <core/ColorSchemeFactory.h>
@@ -10,30 +10,22 @@
 #include <core/FontIconPack.h>
 #include <core/IconProvider.h>
 #include <core/StyledIconPack.h>
+#include <filters/output/restoration/MatBufferCache.h>
+#include <version.h>
 
+#include <QFileInfo>
 #include <QGuiApplication>
 #include <QSettings>
 #include <QStringList>
+#include <QSysInfo>
 
 #include "MainWindow.h"
 #include "PerformanceDiagnostics.h"
 
 int main(int argc, char* argv[]) {
-#if QT_VERSION_MAJOR == 5
-  // Issue #97: Qt5 on Wayland can corrupt dialogs; use X11 unless opted out.
-  if (!qEnvironmentVariableIsSet("SCANTAILOR_NO_XCB_FALLBACK")) {
-    if (qgetenv("XDG_SESSION_TYPE") == "wayland" && qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) {
-      qputenv("QT_QPA_PLATFORM", QByteArrayLiteral("xcb"));
-    }
-  }
-  QApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
-  QApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
-  // Issue #99: better quality with fractional UI scaling (125%, 150%, etc.)
-  QGuiApplication::setHighDpiScaleFactorRoundingPolicy(Qt::HighDpiScaleFactorRoundingPolicy::PassThrough);
-#endif
-#endif
   Application app(argc, argv);
+  // Before any page processing starts, so every worker thread allocates through the cache.
+  output::matcache::install();
   PerformanceDiagnostics::startSampling();
 
 #ifdef _WIN32
@@ -53,9 +45,16 @@ int main(int argc, char* argv[]) {
   if (app.isPortableVersion()) {
     QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, app.getPortableConfigPath());
   }
-  QSettings settings;
+  // This is the first use of ApplicationSettings: the format and path above must be set before it exists.
+  ApplicationSettings& settings = ApplicationSettings::getInstance();
 
-  app.installLanguage(ApplicationSettings::getInstance().getLanguage());
+  // The log file lives next to the settings file.
+  AppLog::start(QFileInfo(settings.settingsFilePath()).absolutePath());
+  AppLog::write(QStringLiteral("info"),
+                QStringLiteral("ScanTailor Alternative %1 started (Qt %2, %3)")
+                    .arg(QStringLiteral(VERSION), QString::fromLatin1(qVersion()), QSysInfo::prettyProductName()));
+
+  app.installLanguage(settings.getLanguage());
 
   {
     std::unique_ptr<ColorScheme> scheme
@@ -67,7 +66,7 @@ int main(int argc, char* argv[]) {
 
   auto* mainWnd = new MainWindow();
   mainWnd->setAttribute(Qt::WA_DeleteOnClose);
-  if (settings.value("mainWindow/maximized") == false) {
+  if (settings.wasMainWindowNormal()) {
     mainWnd->show();
   } else {
     // mainWnd->showMaximized();  // Doesn't work for Windows.
@@ -77,5 +76,8 @@ int main(int argc, char* argv[]) {
   if (args.size() > 1) {
     mainWnd->openProject(args.at(1));
   }
+  // A project double-clicked in the Mac Finder arrives as an event; the connection ends with the window.
+  QObject::connect(&app, &Application::fileOpenRequested, mainWnd,
+                   [mainWnd](const QString& path) { mainWnd->openProject(path); });
   return Application::exec();
 }  // main

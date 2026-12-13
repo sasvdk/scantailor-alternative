@@ -27,7 +27,6 @@ set(sources
     GaussBlur.cpp GaussBlur.h
     WienerFilter.cpp WienerFilter.h
     Sobel.h
-    MorphGradientDetect.cpp MorphGradientDetect.h
     PolynomialLine.cpp PolynomialLine.h
     PolynomialSurface.cpp PolynomialSurface.h
     SavGolKernel.cpp SavGolKernel.h
@@ -42,9 +41,7 @@ set(sources
     ColorInterpolation.cpp ColorInterpolation.h
     LocalMinMaxGeneric.h
     SeedFillGeneric.cpp SeedFillGeneric.h
-    FindPeaksGeneric.h
     ColorMixer.h
-    ColorForId.h
     BackgroundColorCalculator.cpp BackgroundColorCalculator.h
     BadAllocIfNull.cpp BadAllocIfNull.h
     ColorSegmenter.cpp ColorSegmenter.h

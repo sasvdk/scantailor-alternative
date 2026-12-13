@@ -55,19 +55,19 @@ class ColorCommonOptions {
 
   ColorCommonOptions();
   const PaperTextureOptions& paperTexture() const { return m_paperTexture; }
-  void setPaperTexture(const PaperTextureOptions& value) { m_paperTexture=value; }
+  void setPaperTexture(const PaperTextureOptions& value) { m_paperTexture = value; }
   const LevelPresetOptions& levelPresets() const { return m_levelPresets; }
-  void setLevelPresets(const LevelPresetOptions& value) { m_levelPresets=value; }
+  void setLevelPresets(const LevelPresetOptions& value) { m_levelPresets = value; }
 
   const PaperRestorationOptions& paperRestoration() const { return m_paperRestoration; }
-  void setPaperRestoration(const PaperRestorationOptions& value) { m_paperRestoration=value; }
+  void setPaperRestoration(const PaperRestorationOptions& value) { m_paperRestoration = value; }
 
   explicit ColorCommonOptions(const QDomElement& el);
 
   QDomElement toXml(QDomDocument& doc, const QString& name) const;
 
   bool fillOffcutFromPaper() const { return m_fillOffcutFromPaper; }
-  void setFillOffcutFromPaper(bool value) { m_fillOffcutFromPaper=value; }
+  void setFillOffcutFromPaper(bool value) { m_fillOffcutFromPaper = value; }
   bool fillOffcut() const;
 
   void setFillOffcut(bool fillOffcut);
@@ -110,7 +110,7 @@ class ColorCommonOptions {
   PaperTextureOptions m_paperTexture;
   PaperRestorationOptions m_paperRestoration;
   LevelPresetOptions m_levelPresets;
-  bool m_fillOffcutFromPaper=false;
+  bool m_fillOffcutFromPaper = false;
   bool m_fillOffcut;
   bool m_fillOutsidePageBox;
   bool m_fillMargins;

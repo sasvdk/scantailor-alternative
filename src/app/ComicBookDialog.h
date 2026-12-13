@@ -29,6 +29,9 @@ class QToolButton;
 class QWidget;
 class QScrollArea;
 class QHBoxLayout;
+class QVBoxLayout;
+class QGridLayout;
+class QMenu;
 
 namespace comic_ui {
 class CoverTile;
@@ -45,7 +48,8 @@ class PathEdit : public QLineEdit {
     m_path = path;
     setToolTip(path);
     if (hasFocus()) {
-      if (QLineEdit::text() != path) QLineEdit::setText(path);
+      if (QLineEdit::text() != path)
+        QLineEdit::setText(path);
     } else {
       showElided();
     }
@@ -62,7 +66,8 @@ class PathEdit : public QLineEdit {
     if (typed != m_path) {
       m_path = typed;
       setToolTip(m_path);
-      if (edited) edited(m_path);
+      if (edited)
+        edited(m_path);
     }
     showElided();
   }
@@ -75,7 +80,8 @@ class PathEdit : public QLineEdit {
   }
   void resizeEvent(QResizeEvent* e) override {
     QLineEdit::resizeEvent(e);
-    if (!hasFocus()) showElided();
+    if (!hasFocus())
+      showElided();
   }
 
  private:
@@ -94,14 +100,16 @@ class PathEdit : public QLineEdit {
  */
 class ComicBookDialog : public QDialog {
   Q_OBJECT
-  friend class HomeScreenChecks;
 
  public:
+  // Check programs reach private state only through this class (ComicBookDialogTestAccess.h).
+  class TestAccess;
+
   struct Context {
     std::function<QString()> projectName;
     std::function<QString()> projectFolder;
-    std::function<QStringList()> pageFiles;     // finished pages in project order
-    std::function<int()> pagesNotCurrent;       // pages whose output is not up to date, -1 unknown
+    std::function<QStringList()> pageFiles;  // finished pages in project order
+    std::function<int()> pagesNotCurrent;    // pages whose output is not up to date, -1 unknown
     std::function<comic::Settings()> settings;
     std::function<void(const comic::Settings&)> setSettings;
     std::function<void()> processPages;  // renders the pages that are not up to date, in the background
@@ -117,6 +125,9 @@ class ComicBookDialog : public QDialog {
   // The same actions as dropping files or dragging a tile (used by the checks too).
   void addCoverFiles(const QStringList& files, int startSlot = -1);
   void setCoverFile(int slot, const QString& file);
+  // The file dialog filter for covers. It stays one translated string, so keep it in step with
+  // comic::coverExtensions().
+  QString coverFileFilter() const;
   void moveCover(int from, int to);
   void undoCovers();
 
@@ -147,6 +158,44 @@ class ComicBookDialog : public QDialog {
  private:
   void build();
   QWidget* buildSetupPage();
+  // The pieces of the setup page, in the order buildSetupPage calls them.
+  QLabel* sectionLabel(const QString& title, QWidget* parent) const;
+  QFont previewFont() const;
+  void addCoversHeader(QWidget* content, QVBoxLayout* v);
+  void createDefaultsButton(QWidget* content);
+  void chooseCoverFiles();
+  void saveAsDefaultForNewProjects();
+  void resetToMyDefaults();
+  void resetToOriginalSettings();
+  void addCoverRow(QWidget* content, QVBoxLayout* v);
+  void createCoverTile(int slot, QWidget* row, QHBoxLayout* rowLayout);
+  void onCoverFilesDropped(int target, const QStringList& files);
+  void chooseCoverFile(int slot);
+  QFrame* buildPagesCard(QWidget* row);
+  QPixmap pagesStackPixmap() const;
+  void addCoverStatusFrames(QWidget* content, QVBoxLayout* v);
+  void createAssignedFrame(QWidget* content);
+  void createWarningFrame(QWidget* content);
+  void onProcessButtonClicked();
+  void addIssueDetails(QWidget* content, QVBoxLayout* v);
+  QVBoxLayout* buildNamesColumn(QWidget* content);
+  QHBoxLayout* buildPatternRow(QWidget* content);
+  QHBoxLayout* buildSpacesRow(QWidget* content);
+  QVBoxLayout* buildJpgColumn(QWidget* content);
+  QHBoxLayout* buildProfileRow(QWidget* content);
+  QMenu* buildProfileMenu();
+  void saveProfileAsNew();
+  void updateCurrentProfile();
+  void deleteCurrentProfile();
+  QHBoxLayout* buildQualityRow(QWidget* content);
+  QWidget* buildMoreOptions(QWidget* content);
+  void onJpegOptionsChanged();
+  void addArchiveSection(QWidget* content, QVBoxLayout* v);
+  void createFormatButtons(QWidget* content);
+  QGridLayout* buildFileGrid(QWidget* content);
+  void browseForFolder();
+  void createFilePreviewLabels(QWidget* content);
+  void addFooter(QWidget* page, QVBoxLayout* pageLayout);
   QWidget* buildProgressPage();
   QWidget* buildDonePage();
   void loadFromProject();
@@ -158,6 +207,8 @@ class ComicBookDialog : public QDialog {
   void refreshJpeg();
   void refreshFormat();
   void refreshCount();
+  // "3 files: 1 cover and 2 pages", the one wording of the size of a comic book file.
+  static QString contentsText(int files, int covers, int pages);
   void applyProfile(int index);
   void startExport(bool makeArchive);
   void onProgress(int step, int done, int total, const QString& current);
@@ -166,8 +217,8 @@ class ComicBookDialog : public QDialog {
   QPixmap previewPixmap(const QString& path, const QSize& box);
   void showCoverPreview(int slot, bool show);
   void openCover(int slot);
-  void editCover(int slot);  // in the image editor from Settings
-  void editLabel(int slot);  // the cover's label in the file names inside
+  void editCover(int slot);    // in the image editor from Settings
+  void editLabel(int slot);    // the cover's label in the file names inside
   QString saveFolder() const;  // the folder of the comic book file
   QString projectFolder() const;
   QString projectName() const;
@@ -176,7 +227,7 @@ class ComicBookDialog : public QDialog {
   void showNotice(const QString& text);
   void syncFields();  // every field from m_s
   void scheduleFit();
-  void fitToContent();  // the window never smaller than its content (while the screen allows)
+  void fitToContent();                    // the window never smaller than its content (while the screen allows)
   std::vector<int> readingOrder() const;  // slots and -1 (pages), only what is present
   QColor accent() const;
   QColor muted() const;
@@ -219,7 +270,8 @@ class ComicBookDialog : public QDialog {
   QLabel* m_qualityValue = nullptr;
   QPushButton* m_more = nullptr;
   QWidget* m_moreOptions = nullptr;
-  QCheckBox *m_limitHeight = nullptr, *m_noSubsampling = nullptr, *m_gray = nullptr, *m_progressive = nullptr, *m_dpi = nullptr, *m_projectDpi = nullptr;
+  QCheckBox *m_limitHeight = nullptr, *m_noSubsampling = nullptr, *m_gray = nullptr, *m_progressive = nullptr,
+            *m_dpi = nullptr, *m_projectDpi = nullptr;
   QSpinBox* m_maxHeight = nullptr;
   QToolButton *m_cbr = nullptr, *m_cbz = nullptr;
   comic_ui::PathEdit* m_folder = nullptr;
@@ -231,7 +283,8 @@ class ComicBookDialog : public QDialog {
   QHBoxLayout* m_footerLayout = nullptr;
   QLabel* m_formatNote = nullptr;
   QCheckBox *m_keepJpg = nullptr, *m_comicInfo = nullptr;
-  QLineEdit *m_series = nullptr, *m_volume = nullptr, *m_number = nullptr, *m_year = nullptr, *m_month = nullptr, *m_day = nullptr, *m_publisher = nullptr;
+  QLineEdit *m_series = nullptr, *m_volume = nullptr, *m_number = nullptr, *m_year = nullptr, *m_month = nullptr,
+            *m_day = nullptr, *m_publisher = nullptr;
   QLabel* m_count = nullptr;
   QPushButton *m_jpgOnly = nullptr, *m_create = nullptr;
 

@@ -5,11 +5,11 @@
 
 #include <foundation/ScopedIncDec.h>
 
-#include <QSettings>
 #include <QtCore/QEvent>
 #include <QtGui/QShowEvent>
 
 #include "Accent.h"
+#include "ApplicationSettings.h"
 #include "IconProvider.h"
 
 CollapsibleGroupBox::CollapsibleGroupBox(QWidget* parent) : QGroupBox(parent) {
@@ -43,7 +43,8 @@ void CollapsibleGroupBox::initialize() {
 }
 
 void CollapsibleGroupBox::setCollapsed(const bool collapse) {
-  if (!m_collapsible && collapse) return;
+  if (!m_collapsible && collapse)
+    return;
   const bool changed = (collapse != m_collapsed);
 
   if (changed) {
@@ -105,9 +106,11 @@ void CollapsibleGroupBox::updateWidgets() {
 }
 
 void CollapsibleGroupBox::restoreState() {
-  if (m_shown) return;
+  if (m_shown)
+    return;
   m_shown = true;  // the first show then has nothing left to restore
-  if (m_collapsible) loadState();
+  if (m_collapsible)
+    loadState();
 }
 
 void CollapsibleGroupBox::showEvent(QShowEvent* event) {
@@ -118,7 +121,8 @@ void CollapsibleGroupBox::showEvent(QShowEvent* event) {
   }
   m_shown = true;
 
-  if (m_collapsible) loadState();
+  if (m_collapsible)
+    loadState();
 
   QWidget::showEvent(event);
 }
@@ -145,14 +149,17 @@ void CollapsibleGroupBox::childEvent(QChildEvent* event) {
   }
 
   // Reparented controls belong to their new section, not this collapse state.
-  if(childWidget && event->type()==QEvent::ChildRemoved){childWidget->removeEventFilter(this);m_collapsedWidgets.erase(childWidget);}
+  if (childWidget && event->type() == QEvent::ChildRemoved) {
+    childWidget->removeEventFilter(this);
+    m_collapsedWidgets.erase(childWidget);
+  }
   QGroupBox::childEvent(event);
 }
 
 bool CollapsibleGroupBox::eventFilter(QObject* watched, QEvent* event) {
   if (m_collapsed && !m_ignoreVisibilityEvents) {
     auto* childWidget = dynamic_cast<QWidget*>(watched);
-    if (childWidget && childWidget->parentWidget()==this && childWidget != m_collapseButton) {
+    if (childWidget && childWidget->parentWidget() == this && childWidget != m_collapseButton) {
       if (event->type() == QEvent::ShowToParent) {
         const ScopedIncDec<int> guard(m_ignoreVisibilityEvents);
 
@@ -175,24 +182,24 @@ void CollapsibleGroupBox::loadState() {
     return;
   }
 
-  const QString key = getSettingsKey();
-  if (key.isEmpty()) {
+  const QString name = objectName();
+  if (name.isEmpty()) {
     return;
   }
 
   setUpdatesEnabled(false);
 
-  QSettings settings;
+  ApplicationSettings& settings = ApplicationSettings::getInstance();
 
   if (isCheckable()) {
-    QVariant val = settings.value(key + "/checked");
+    QVariant val = settings.getSectionChecked(name);
     if (!val.isNull()) {
       setChecked(val.toBool());
     }
   }
 
   {
-    QVariant val = settings.value(key + "/collapsed");
+    QVariant val = settings.getSectionCollapsed(name);
     if (!val.isNull()) {
       setCollapsed(val.toBool());
     }
@@ -206,31 +213,22 @@ void CollapsibleGroupBox::saveState() {
     return;
   }
 
-  const QString key = getSettingsKey();
-  if (key.isEmpty()) {
+  const QString name = objectName();
+  if (name.isEmpty()) {
     return;
   }
 
-  QSettings settings;
+  ApplicationSettings& settings = ApplicationSettings::getInstance();
 
   if (isCheckable()) {
-    settings.setValue(key + "/checked", isChecked());
+    settings.setSectionChecked(name, isChecked());
   }
-  settings.setValue(key + "/collapsed", isCollapsed());
-}
-
-QString CollapsibleGroupBox::getSettingsKey() const {
-  if (objectName().isEmpty()) {
-    return QString();
-  }
-
-  QString saveKey = '/' + objectName();
-  saveKey = "CollapsibleGroupBox" + saveKey;
-  return saveKey;
+  settings.setSectionCollapsed(name, isCollapsed());
 }
 
 void CollapsibleGroupBox::setCollapsible(bool enabled) {
-  if (!enabled) setCollapsed(false);
+  if (!enabled)
+    setCollapsed(false);
   m_collapsible = enabled;
   m_collapseButton->setVisible(enabled);
   setFocusProxy(enabled ? m_collapseButton : nullptr);

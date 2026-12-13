@@ -1,8 +1,10 @@
 set(sources
     main.cpp
+    TestBlockCache.cpp
     TestConstants.cpp
     TestLineIntersectionScalar.cpp
     TestProximity.cpp
+    TestSystemInfoParsing.cpp
     TestUtils.cpp)
 
 add_executable(foundation_tests ${sources})

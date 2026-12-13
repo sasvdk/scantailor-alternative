@@ -4,6 +4,8 @@
 #ifndef SCANTAILOR_CORE_TIFFREADER_H_
 #define SCANTAILOR_CORE_TIFFREADER_H_
 
+#include <QtGlobal>
+
 #include "ImageMetadataLoader.h"
 #include "VirtualFunction.h"
 
@@ -30,6 +32,19 @@ class TiffReader {
    */
   static QImage readImage(QIODevice& device, int pageNum = 0);
 
+  // A TIFF can claim any size in its header. A buffer larger than this is refused (as a null
+  // image) rather than allocated; it is also what a QImage can address.
+  static constexpr qint64 kMaxImageBytes = 0x7fffffffLL;
+
+  /**
+   * \brief The size in bytes of width x height pixels of samples x bits each, rows padded to
+   *        whole bytes, computed in 64 bits.
+   *
+   * \return The size, or -1 when a value is not positive, the bits per pixel are beyond any
+   *         real TIFF, or the result is larger than kMaxImageBytes.
+   */
+  static qint64 checkedImageBytes(qint64 width, qint64 height, qint64 samplesPerPixel, qint64 bitsPerSample);
+
  private:
   class TiffHeader;
   class TiffHandle;
@@ -38,6 +53,8 @@ class TiffReader {
 
   template <typename T>
   class TiffBuffer;
+
+  static bool declaredSizeIsSafe(const TiffInfo& info);
 
   static TiffHeader readHeader(QIODevice& device);
 

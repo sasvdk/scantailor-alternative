@@ -12,6 +12,7 @@
 
 class QDomDocument;
 class QDomElement;
+class AbstractRelinker;
 
 // Tools > Create comic book file: the project's comic settings and the logic behind them.
 namespace comic {
@@ -22,11 +23,12 @@ constexpr int kSlots = 4;
 struct Settings {
   std::array<QString, kSlots> covers;  // cover files; empty: not set
   QString pattern = QStringLiteral("{project} {n}{cover}");
-  std::array<QString, kSlots> labels{QStringLiteral("fc"), QStringLiteral("ifc"), QStringLiteral("ibc"), QStringLiteral("bc")};
+  std::array<QString, kSlots> labels{QStringLiteral("fc"), QStringLiteral("ifc"), QStringLiteral("ibc"),
+                                     QStringLiteral("bc")};
   int digits = 3;
   int spaces = 0;  // in the files inside: 0 keep, 1 remove, 2 "_", 3 "-"
   bool cbz = false;
-  QString folder;  // where the comic file goes; empty: next to the project
+  QString folder;                                     // where the comic file goes; empty: next to the project
   QString filePattern = QStringLiteral("{project}");  // the comic file's name, without .cbr or .cbz
   bool keepJpg = false;
   bool comicInfo = false;
@@ -44,6 +46,10 @@ struct Settings {
   static Settings fromXml(const QDomElement& el, const std::function<QString(const QString&)>& resolve);
 };
 
+// Follows a relinking of the project's files: the cover files and the comic folder go where the relinker
+// moves them (paths it does not move keep their spelling).
+void relinkPaths(Settings& settings, const AbstractRelinker& relinker);
+
 // Names from patterns. Codes: {project} {series} {volume} {number} {year} {month} {day} {publisher},
 // for the files inside also {n} (the number in reading order) and {cover} (a space and the cover
 // label; nothing for a page). {code:2} pads a number with zeros. A code without a value is left
@@ -53,8 +59,12 @@ struct Expansion {
   QString text;
   QStringList warnings;  // codes without a value, codes STA does not know
 };
-Expansion expandPattern(const QString& pattern, const Settings& s, const QString& project, bool inner,
-                        const QString& n = QString(), const QString& coverLabel = QString());
+Expansion expandPattern(const QString& pattern,
+                        const Settings& s,
+                        const QString& project,
+                        bool inner,
+                        const QString& n = QString(),
+                        const QString& coverLabel = QString());
 QString comicFileName(const Settings& s, const QString& project);  // without .cbr or .cbz
 // The resolution a picture file states (its horizontal DPI), or 0.
 int statedDpi(const QString& path);
@@ -81,8 +91,8 @@ Settings withDefaults(Settings s, const Settings& d);
 struct Assignment {
   std::array<QString, kSlots> covers;  // the result (current covers with the new ones placed)
   std::array<bool, kSlots> changed{};
-  QStringList unplaced;                // files that found no free slot
-  QStringList notes;                   // "front.jpg → FC (name)" lines
+  QStringList unplaced;  // files that found no free slot
+  QStringList notes;     // "front.jpg → FC (name)" lines
 };
 Assignment assignCovers(const QStringList& files, const std::array<QString, kSlots>& current, int startSlot = -1);
 
@@ -104,7 +114,7 @@ void comicInfoDate(const Settings& s, int* month, int* day);
 // Notes on a month or day that ComicInfo.xml cannot hold.
 QStringList comicInfoWarnings(const Settings& s);
 
-// Named JPG settings, shared by all projects (QSettings).
+// Named JPG settings, shared by all projects (ApplicationSettings).
 struct Profile {
   QString name;
   JpegOptions options;
@@ -114,6 +124,11 @@ void saveProfiles(const std::vector<Profile>& profiles);
 
 QString slotCode(int slot);   // "fc", ... (the fixed short name, not the user's label)
 QString slotTitle(int slot);  // "Front", ...
+
+// The file types that can be a cover (lower case, no dot), defined once for the dialog, the drop
+// handler and the "make this page a cover" check. Unlike the scan types, PNG is not a cover type.
+const QStringList& coverExtensions();
+bool isCoverExtension(const QString& suffix);  // any case, no dot
 }  // namespace comic
 
 #endif  // SCANTAILOR_CORE_COMICBOOK_H_

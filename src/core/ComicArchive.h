@@ -3,7 +3,7 @@
 
 #include <QByteArray>
 #include <QDateTime>
-#include <QFile>
+#include <QSaveFile>
 #include <QString>
 #include <vector>
 
@@ -16,8 +16,10 @@
  * JPG need anyway. Non-ASCII names are written in the UTF-8 form unrar reads (the Unicode flag
  * with no encoded part after the name).
  *
- * The archive is written to "<path>.part" and renamed to <path> by finish(); abort() or a failed
- * finish() removes the partial file.
+ * The archive is written to a uniquely named temporary file in the same folder and replaces <path>
+ * only when finish() has flushed it to disk (QSaveFile). An archive that already exists at <path>
+ * therefore survives every failure, and so does any other file next to it; abort() or a failed
+ * finish() removes the temporary file.
  */
 class ComicArchiveWriter {
  public:
@@ -40,10 +42,11 @@ class ComicArchiveWriter {
   };
 
   bool writeRaw(const QByteArray& bytes, QString* error);
+  void discardTemporaryFile();
 
   Format m_format;
   QString m_path;
-  QFile m_file;
+  QSaveFile m_file;
   bool m_open = false;
   std::vector<ZipEntry> m_zipEntries;
 };

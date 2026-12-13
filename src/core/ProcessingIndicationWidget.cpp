@@ -31,19 +31,25 @@ void ProcessingIndicationWidget::resetAnimation() {
   m_distinctionDelta = distinctionIncrease;
 }
 
-void ProcessingIndicationWidget::showEvent(QShowEvent* event){
-  QWidget::showEvent(event);m_started.start();QTimer::singleShot(180,this,[this]{update();});
+void ProcessingIndicationWidget::showEvent(QShowEvent* event) {
+  QWidget::showEvent(event);
+  m_started.start();
+  QTimer::singleShot(180, this, [this] { update(); });
 }
 void ProcessingIndicationWidget::processingRestartedEffect() {
-  m_started.restart();QTimer::singleShot(180,this,[this]{update();});update();
+  m_started.restart();
+  QTimer::singleShot(180, this, [this] { update(); });
+  update();
   m_distinction = 1.0;
   m_distinctionDelta = distinctionDecrease;
 }
 
 void ProcessingIndicationWidget::paintEvent(QPaintEvent* event) {
   QPainter painter(this);
-  if(!m_backdrop.isNull())painter.drawPixmap(0,0,m_backdrop);
-  if(m_started.isValid()&&m_started.elapsed()<180)return;
+  if (!m_backdrop.isNull())
+    painter.drawPixmap(0, 0, m_backdrop);
+  if (m_started.isValid() && m_started.elapsed() < 180)
+    return;
   QRect animationRect(this->animationRect());
   if (!event->rect().contains(animationRect)) {
     update(animationRect);
@@ -65,8 +71,9 @@ void ProcessingIndicationWidget::paintEvent(QPaintEvent* event) {
   fadeColor.setAlpha(127);
   // Keep the retained page stable during slower navigation. Only the indicator
   // receives a backing panel; fading the full view creates a visible flash.
-  painter.setPen(Qt::NoPen);painter.setBrush(fadeColor);
-  painter.drawRoundedRect(animationRect,8,8);
+  painter.setPen(Qt::NoPen);
+  painter.setBrush(fadeColor);
+  painter.drawRoundedRect(animationRect, 8, 8);
 
   m_animation.nextFrame(headColor, m_tailColor, &painter, animationRect);
 

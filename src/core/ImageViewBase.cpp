@@ -189,7 +189,8 @@ ImageViewBase::ImageViewBase(const QImage& image,
 
   updateWidgetTransformAndFixFocalPoint(CENTER_IF_FITS);
 
-  interactionState().setDefaultStatusTip(tr("Mouse wheel: next or previous page. Ctrl+Wheel or +/-: zoom. When zoomed, drag to move the page."));
+  interactionState().setDefaultStatusTip(
+      tr("Mouse wheel: next or previous page. Ctrl+Wheel or +/-: zoom. When zoomed, drag to move the page."));
   ensureStatusTip(interactionState().statusTip());
 
   connect(horizontalScrollBar(), SIGNAL(sliderReleased()), SLOT(updateScrollBars()));
@@ -208,7 +209,8 @@ bool ImageViewBase::replaceImage(const QImage& image, const QImage& downscaledIm
     return false;
   }
   const QPixmap pixmap = QPixmap::fromImage(downscaledImage);
-  if (pixmap.isNull()) return false;
+  if (pixmap.isNull())
+    return false;
 
   m_timer.stop();
   if (m_hqTransformTask) {
@@ -219,8 +221,8 @@ bool ImageViewBase::replaceImage(const QImage& image, const QImage& downscaledIm
   }
   m_image = image;
   m_pixmap = pixmap;
-  m_pixmapToImage = QTransform::fromScale(double(image.width()) / pixmap.width(),
-                                        double(image.height()) / pixmap.height());
+  m_pixmapToImage
+      = QTransform::fromScale(double(image.width()) / pixmap.width(), double(image.height()) / pixmap.height());
   m_hqPixmap = QPixmap();
   m_hqSourceId = 0;
   // All focal points and presentation transforms stay intact. The next paint
@@ -252,9 +254,14 @@ void ImageViewBase::hqTransformSetEnabled(const bool enabled) {
 QImage ImageViewBase::createDownscaledImage(const QImage& image) {
   assert(!image.isNull());
   static QMutex cacheMutex;
-  static QCache<QString,QImage> cache(96*1024); // KiB, independent of decoded-image cache.
-  const auto key=QString::number(image.cacheKey())+":"+QString::number(image.dotsPerMeterX())+":"+QString::number(image.dotsPerMeterY());
-  {QMutexLocker lock(&cacheMutex);if(auto* cached=cache.object(key))return *cached;}
+  static QCache<QString, QImage> cache(96 * 1024);  // KiB, independent of decoded-image cache.
+  const auto key = QString::number(image.cacheKey()) + ":" + QString::number(image.dotsPerMeterX()) + ":"
+                   + QString::number(image.dotsPerMeterY());
+  {
+    QMutexLocker lock(&cacheMutex);
+    if (auto* cached = cache.object(key))
+      return *cached;
+  }
 
   // Original and downscaled DPM.
   const Dpm oDpm(image);
@@ -275,9 +282,12 @@ QImage ImageViewBase::createDownscaledImage(const QImage& image) {
 
   QTransform xform;
   xform.scale((double) dW / oW, (double) dH / oH);
-  QImage result=transform(image, xform, QRect(0, 0, dW, dH), OutsidePixels::assumeColor(Qt::white));
-  const qint64 cost=(result.sizeInBytes()+1023)/1024;
-  if(cost<=96*1024){QMutexLocker lock(&cacheMutex);cache.insert(key,new QImage(result),int(cost));}
+  QImage result = transform(image, xform, QRect(0, 0, dW, dH), OutsidePixels::assumeColor(Qt::white));
+  const qint64 cost = (result.sizeInBytes() + 1023) / 1024;
+  if (cost <= 96 * 1024) {
+    QMutexLocker lock(&cacheMutex);
+    cache.insert(key, new QImage(result), int(cost));
+  }
   return result;
 }
 
@@ -334,9 +344,9 @@ void ImageViewBase::adjustAndSetWidgetFocalPoint(const QPointF& widgetFp) {
 }
 
 void ImageViewBase::resetView() {
-  m_zoom=1.;
-  m_widgetFocalPoint=centeredWidgetFocalPoint();
-  m_pixmapFocalPoint=m_virtualToImage.map(virtualDisplayRect().center());
+  m_zoom = 1.;
+  m_widgetFocalPoint = centeredWidgetFocalPoint();
+  m_pixmapFocalPoint = m_virtualToImage.map(virtualDisplayRect().center());
   updateWidgetTransformAndFixFocalPoint(CENTER_IF_FITS);
   update();
 }
@@ -449,8 +459,17 @@ void ImageViewBase::ensureStatusTip(const QString& statusTip) {
 void ImageViewBase::paintEvent(QPaintEvent* event) {
   QPainter painter(viewport());
 
-  // Fill the background as Qt::WA_OpaquePaintEvent attribute is enabled.
-  painter.fillRect(viewport()->rect(), palette().color(backgroundRole()));
+  // Fill the background as Qt::WA_OpaquePaintEvent attribute is enabled. Black around the page
+  // while the main window shows it full screen (Preview, Ctrl+P; 1.0.97): a widget above sets
+  // the "fullScreenPage" property.
+  QColor background = palette().color(backgroundRole());
+  for (const QWidget* w = parentWidget(); w; w = w->parentWidget()) {
+    if (w->property("fullScreenPage").toBool()) {
+      background = Qt::black;
+      break;
+    }
+  }
+  painter.fillRect(viewport()->rect(), background);
 
   painter.save();
 
@@ -574,11 +593,7 @@ void ImageViewBase::mouseMoveEvent(QMouseEvent* event) {
   event->setAccepted(true);
   updateStatusTipAndCursor();
   maybeQueueRedraw();
-#if QT_VERSION_MAJOR == 5
-  updateCursorPos(event->localPos());
-#else
   updateCursorPos(event->position());
-#endif
 }
 
 void ImageViewBase::wheelEvent(QWheelEvent* event) {
@@ -617,11 +632,7 @@ void ImageViewBase::resizeEvent(QResizeEvent* event) {
   }
 }
 
-#if QT_VERSION_MAJOR == 5
-void ImageViewBase::enterEvent(QEvent* event) {
-#else
 void ImageViewBase::enterEvent(QEnterEvent* event) {
-#endif
   viewport()->setFocus();
   QAbstractScrollArea::enterEvent(event);
 }
@@ -1002,8 +1013,8 @@ void ImageViewBase::ensurePreviewPixmap() {
     return;
   }
   m_pixmap = QPixmap::fromImage(createDownscaledImage(m_image));
-  m_pixmapToImage = QTransform::fromScale(double(m_image.width()) / m_pixmap.width(),
-                                          double(m_image.height()) / m_pixmap.height());
+  m_pixmapToImage
+      = QTransform::fromScale(double(m_image.width()) / m_pixmap.width(), double(m_image.height()) / m_pixmap.height());
 }
 
 const QPixmap& ImageViewBase::downscaledPixmap() {
@@ -1035,8 +1046,8 @@ bool ImageViewBase::buildHqVersionNow() {
   m_timer.stop();
 
   QImage hqImage(transform(m_image, xform, targetRect, OutsidePixels::assumeWeakColor(Qt::white), QSizeF(0.0, 0.0)));
-  hqImage = hqImage.convertToFormat(hqImage.hasAlphaChannel() ? QImage::Format_ARGB32_Premultiplied
-                                                              : QImage::Format_RGB32);
+  hqImage
+      = hqImage.convertToFormat(hqImage.hasAlphaChannel() ? QImage::Format_ARGB32_Premultiplied : QImage::Format_RGB32);
   m_hqPixmap = QPixmap::fromImage(hqImage);
   m_hqPixmapPos = targetRect.topLeft();
   m_hqXform = xform;

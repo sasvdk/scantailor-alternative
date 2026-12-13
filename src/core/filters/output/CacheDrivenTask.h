@@ -20,10 +20,9 @@ class Settings;
 // A read-only export check: no source/output decoding or thumbnail work.
 class OutputReadinessCollector : public AbstractFilterDataCollector {
  public:
-
-  bool reachedOutput=false;
-  bool current=false;
-  bool sourceUnchanged=false;
+  bool reachedOutput = false;
+  bool current = false;
+  bool sourceUnchanged = false;
 };
 
 class CacheDrivenTask {

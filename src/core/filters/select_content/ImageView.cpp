@@ -191,10 +191,14 @@ void ImageView::adjustContentBoxSize(const int dw, const int dh) {
   r.setHeight(std::clamp(r.height() + dh, minSize, limits.height()));
   r.moveCenter(center);
   // Stay inside the page: shift back in when an edge would cross it.
-  if (r.left() < limits.left()) r.moveLeft(limits.left());
-  if (r.right() > limits.right()) r.moveRight(limits.right());
-  if (r.top() < limits.top()) r.moveTop(limits.top());
-  if (r.bottom() > limits.bottom()) r.moveBottom(limits.bottom());
+  if (r.left() < limits.left())
+    r.moveLeft(limits.left());
+  if (r.right() > limits.right())
+    r.moveRight(limits.right());
+  if (r.top() < limits.top())
+    r.moveTop(limits.top());
+  if (r.bottom() > limits.bottom())
+    r.moveBottom(limits.bottom());
   if (r == m_contentRect) {
     return;
   }

@@ -67,10 +67,6 @@ class VertLineFinder {
   };
 
 
-  static imageproc::GrayImage removeDarkVertBorders(const imageproc::GrayImage& src);
-
-  static void selectVertBorders(imageproc::GrayImage& image);
-
   static void buildWeightTable(unsigned weight_table[]);
 };
 }  // namespace page_split

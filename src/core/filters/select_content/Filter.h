@@ -74,7 +74,7 @@ class Filter : public AbstractFilter {
   OptionsWidget* optionsWidget();
 
   QWidget* optionsPanel() override;
-  void setSizeReferenceProvider(std::function<bool(const PageId&)> get,std::function<void(const PageId&,bool)> set);
+  void setSizeReferenceProvider(std::function<bool(const PageId&)> get, std::function<void(const PageId&, bool)> set);
 
   /** Lets the Geometry buttons change the Deskew settings: action 0 auto deskew, 1 auto oblique, 2 reset. */
   void setGeometryHandler(std::function<void(const std::set<PageId>&, int)> handler);

@@ -32,12 +32,19 @@ ZoneDefaultInteraction::ZoneDefaultInteraction(ZoneInteractionContext& context)
   m_context.imageView().interactionState().setDefaultStatusTip(
       tr("Click to start creating a new zone. Ctrl+Alt+Click to copy the latest created zone. Use Z, X and C keys to "
          "switch zone creation mode."));
-  if(m_context.rectangleDragEnabled())m_context.imageView().interactionState().setDefaultStatusTip(tr("Shift-drag for a rectangle. Ctrl+Shift-drag outside a zone fills everything outside the rectangle. Click to draw a polygon. Shift+Ctrl-drag on a zone copies it. Esc, Del or Backspace right after creating a zone removes it."));
+  if (m_context.rectangleDragEnabled())
+    m_context.imageView().interactionState().setDefaultStatusTip(
+        tr("Shift-drag for a rectangle. Ctrl+Shift-drag outside a zone fills everything outside the rectangle. Click "
+           "to draw a polygon. Shift+Ctrl-drag on a zone copies it. Esc, Del or Backspace right after creating a zone "
+           "removes it."));
 
   m_rectangleCapture.setInteractionCursor(Qt::CrossCursor);
-  m_rectangleCapture.setInteractionStatusTip(tr("Drag to resize the fill rectangle. Release to finish. Escape cancels."));
-  if(m_context.rectangleDragEnabled()){
-    m_zoneAreaProximity.setProximityStatusTip(tr("Right click to edit this zone. Shift-drag creates a rectangle; Shift+Ctrl-drag copies this zone. Del deletes it."));
+  m_rectangleCapture.setInteractionStatusTip(
+      tr("Drag to resize the fill rectangle. Release to finish. Escape cancels."));
+  if (m_context.rectangleDragEnabled()) {
+    m_zoneAreaProximity.setProximityStatusTip(
+        tr("Right click to edit this zone. Shift-drag creates a rectangle; Shift+Ctrl-drag copies this zone. Del "
+           "deletes it."));
     m_zoneAreaDragProximity.setProximityStatusTip(tr("Shift-drag to create a rectangular fill zone."));
     m_zoneAreaDragProximity.setProximityCursor(Qt::CrossCursor);
   }
@@ -53,17 +60,19 @@ void ZoneDefaultInteraction::onPaint(QPainter& painter, const InteractionState& 
   painter.setWorldMatrixEnabled(false);
   painter.setRenderHint(QPainter::Antialiasing);
 
-  if(m_rectangleActive){
-    const QRectF rect=QRectF(m_rectangleStart,m_rectangleEnd).normalized();
-    painter.setPen(QPen(QColor(255,170,0),1,Qt::DashLine));
-    if(m_inverseRectangle && m_context.pageAreaProvider){
+  if (m_rectangleActive) {
+    const QRectF rect = QRectF(m_rectangleStart, m_rectangleEnd).normalized();
+    painter.setPen(QPen(QColor(255, 170, 0), 1, Qt::DashLine));
+    if (m_inverseRectangle && m_context.pageAreaProvider) {
       // Shade what will be filled: the page outside the rectangle.
-      QPainterPath outside;outside.addPolygon(m_context.imageView().imageToWidget().map(QPolygonF(m_context.pageAreaProvider())));
-      QPainterPath inside;inside.addRect(rect);
-      painter.fillPath(outside.subtracted(inside),QColor(255,170,0,60));
+      QPainterPath outside;
+      outside.addPolygon(m_context.imageView().imageToWidget().map(QPolygonF(m_context.pageAreaProvider())));
+      QPainterPath inside;
+      inside.addRect(rect);
+      painter.fillPath(outside.subtracted(inside), QColor(255, 170, 0, 60));
       painter.setBrush(Qt::NoBrush);
     } else {
-      painter.setBrush(QColor(255,170,0,35));
+      painter.setBrush(QColor(255, 170, 0, 35));
     }
     painter.drawRect(rect);
   }
@@ -71,6 +80,8 @@ void ZoneDefaultInteraction::onPaint(QPainter& painter, const InteractionState& 
 
   for (const EditableZoneSet::Zone& zone : m_context.zones()) {
     const EditableSpline::Ptr& spline = zone.spline();
+    if (m_context.isOutlineHidden(spline))
+      continue;
     m_visualizer.prepareForSpline(painter, spline);
     QPolygonF points;
 
@@ -80,7 +91,7 @@ void ZoneDefaultInteraction::onPaint(QPainter& painter, const InteractionState& 
       for (; vertex != m_nearestVertex; vertex = vertex->next(SplineVertex::LOOP)) {
         points.push_back(toScreen.map(vertex->point()));
       }
-      drawZonePolyline(painter,points,toScreen.map(spline->toPolygon()));
+      drawZonePolyline(painter, points, toScreen.map(spline->toPolygon()));
     } else if (!interaction.captured() && interaction.proximityLeader(m_segmentProximity)
                && (spline == m_nearestSegmentSpline)) {
       SplineVertex::Ptr vertex(m_nearestSegment.prev);
@@ -88,7 +99,7 @@ void ZoneDefaultInteraction::onPaint(QPainter& painter, const InteractionState& 
         vertex = vertex->next(SplineVertex::LOOP);
         points.push_back(toScreen.map(vertex->point()));
       } while (vertex != m_nearestSegment.prev);
-      drawZonePolyline(painter,points,toScreen.map(spline->toPolygon()));
+      drawZonePolyline(painter, points, toScreen.map(spline->toPolygon()));
     } else {
       m_visualizer.drawSpline(painter, toScreen, spline);
     }
@@ -110,12 +121,14 @@ void ZoneDefaultInteraction::onPaint(QPainter& painter, const InteractionState& 
     gradient.setFinalStop(pt);
     pen.setBrush(gradient);
     painter.setPen(pen);
-    if(!zoneBridgeEdge(toScreen.map(m_nearestVertexSpline->toPolygon()),prev,pt))painter.drawLine(prev, pt);
+    if (!zoneBridgeEdge(toScreen.map(m_nearestVertexSpline->toPolygon()), prev, pt))
+      painter.drawLine(prev, pt);
 
     gradient.setStart(next);
     pen.setBrush(gradient);
     painter.setPen(pen);
-    if(!zoneBridgeEdge(toScreen.map(m_nearestVertexSpline->toPolygon()),next,pt))painter.drawLine(next, pt);
+    if (!zoneBridgeEdge(toScreen.map(m_nearestVertexSpline->toPolygon()), next, pt))
+      painter.drawLine(next, pt);
 
     // Visualize the highlighted vertex.
     const QPointF screenVertex(toScreen.map(m_nearestVertex->point()));
@@ -152,6 +165,8 @@ void ZoneDefaultInteraction::onProximityUpdate(const QPointF& mousePos, Interact
 
   for (const EditableZoneSet::Zone& zone : m_context.zones()) {
     const EditableSpline::Ptr& spline = zone.spline();
+    if (m_context.isOutlineHidden(spline))
+      continue;
 
     if (spline->toPolygon().containsPoint(imageMousePos, Qt::WindingFill)) {
       m_splineUnderMouse = spline;
@@ -169,7 +184,8 @@ void ZoneDefaultInteraction::onProximityUpdate(const QPointF& mousePos, Interact
     // Process segments.
     for (EditableSpline::SegmentIterator it(*spline); it.hasNext();) {
       const SplineSegment segment(it.next());
-      if(zoneBridgeEdge(spline->toPolygon(),segment.toLine().p1(),segment.toLine().p2()))continue;
+      if (zoneBridgeEdge(spline->toPolygon(), segment.toLine().p1(), segment.toLine().p2()))
+        continue;
       const QLineF line(toScreen.map(segment.toLine()));
       QPointF pointOnSegment;
       const Proximity proximity(Proximity::pointAndLineSegment(mousePos, line, &pointOnSegment));
@@ -197,14 +213,27 @@ void ZoneDefaultInteraction::onProximityUpdate(const QPointF& mousePos, Interact
 }  // ZoneDefaultInteraction::onProximityUpdate
 
 void ZoneDefaultInteraction::onMousePressEvent(QMouseEvent* event, InteractionState& interaction) {
-  if(m_rectangleActive && event->button()==Qt::RightButton){m_rectangleActive=false;m_rectangleCapture.release();event->accept();m_context.imageView().update();return;}
+  if (m_rectangleActive && event->button() == Qt::RightButton) {
+    m_rectangleActive = false;
+    m_rectangleCapture.release();
+    event->accept();
+    m_context.imageView().update();
+    return;
+  }
   if (interaction.captured()) {
     return;
   }
-  const bool inverse=event->modifiers()==(Qt::ShiftModifier|Qt::ControlModifier) && m_context.inverseRectangleCommand && !m_splineUnderMouse;
-  if(m_context.rectangleDragEnabled() && event->button()==Qt::LeftButton && (event->modifiers()==Qt::ShiftModifier || inverse)){
-    m_inverseRectangle=inverse;
-    m_rectangleStart=m_rectangleEnd=event->position();m_rectangleActive=true;interaction.capture(m_rectangleCapture);event->accept();m_context.imageView().update();return;
+  const bool inverse = event->modifiers() == (Qt::ShiftModifier | Qt::ControlModifier)
+                       && m_context.inverseRectangleCommand && !m_splineUnderMouse;
+  if (m_context.rectangleDragEnabled() && event->button() == Qt::LeftButton
+      && (event->modifiers() == Qt::ShiftModifier || inverse)) {
+    m_inverseRectangle = inverse;
+    m_rectangleStart = m_rectangleEnd = event->position();
+    m_rectangleActive = true;
+    interaction.capture(m_rectangleCapture);
+    event->accept();
+    m_context.imageView().update();
+    return;
   }
   if (event->button() != Qt::LeftButton) {
     return;
@@ -238,14 +267,28 @@ void ZoneDefaultInteraction::onMousePressEvent(QMouseEvent* event, InteractionSt
 }
 
 void ZoneDefaultInteraction::onMouseReleaseEvent(QMouseEvent* event, InteractionState& interaction) {
-  if(m_rectangleActive && event->button()==Qt::LeftButton){
-    m_rectangleEnd=event->position();QRectF rect=QRectF(m_rectangleStart,m_rectangleEnd).normalized();
-    m_rectangleActive=false;m_rectangleCapture.release();
-    if(rect.width()>=4 && rect.height()>=4){QPolygonF points{rect.topLeft(),rect.topRight(),rect.bottomRight(),rect.bottomLeft()};
-      points=m_context.imageView().widgetToImage().map(points);
-      if(m_inverseRectangle)m_context.inverseRectangleCommand(points);
-      else {auto spline=std::make_shared<EditableSpline>(SerializableSpline(points));if(m_context.newZoneProperties)m_context.zones().addZone(spline,m_context.newZoneProperties(points));else m_context.zones().addZone(spline);m_context.zones().commit();}}
-    event->accept();m_context.imageView().update();return;
+  if (m_rectangleActive && event->button() == Qt::LeftButton) {
+    m_rectangleEnd = event->position();
+    QRectF rect = QRectF(m_rectangleStart, m_rectangleEnd).normalized();
+    m_rectangleActive = false;
+    m_rectangleCapture.release();
+    if (rect.width() >= 4 && rect.height() >= 4) {
+      QPolygonF points{rect.topLeft(), rect.topRight(), rect.bottomRight(), rect.bottomLeft()};
+      points = m_context.imageView().widgetToImage().map(points);
+      if (m_inverseRectangle)
+        m_context.inverseRectangleCommand(points);
+      else {
+        auto spline = std::make_shared<EditableSpline>(SerializableSpline(points));
+        if (m_context.newZoneProperties)
+          m_context.zones().addZone(spline, m_context.newZoneProperties(points));
+        else
+          m_context.zones().addZone(spline);
+        m_context.zones().commit();
+      }
+    }
+    event->accept();
+    m_context.imageView().update();
+    return;
   }
   if (event->button() != Qt::LeftButton) {
     return;
@@ -286,7 +329,12 @@ void ZoneDefaultInteraction::onMouseReleaseEvent(QMouseEvent* event, Interaction
 }
 
 void ZoneDefaultInteraction::onMouseMoveEvent(QMouseEvent* event, InteractionState& interaction) {
-  if(m_rectangleActive){m_rectangleEnd=event->position();event->accept();m_context.imageView().update();return;}
+  if (m_rectangleActive) {
+    m_rectangleEnd = event->position();
+    event->accept();
+    m_context.imageView().update();
+    return;
+  }
   const QTransform toScreen(m_context.imageView().imageToWidget());
 
   m_screenMousePos = toScreen.map(event->pos() + QPointF(0.5, 0.5));
@@ -294,10 +342,16 @@ void ZoneDefaultInteraction::onMouseMoveEvent(QMouseEvent* event, InteractionSta
 }
 
 void ZoneDefaultInteraction::onKeyPressEvent(QKeyEvent* event, InteractionState& interaction) {
-  if(m_rectangleActive && event->key()==Qt::Key_Escape){m_rectangleActive=false;m_rectangleCapture.release();event->accept();m_context.imageView().update();return;}
-  if(!m_rectangleActive && !interaction.captured() && event->modifiers()==Qt::NoModifier
-     && (event->key()==Qt::Key_Escape || event->key()==Qt::Key_Backspace)
-     && m_context.removeLastCreatedZone && m_context.removeLastCreatedZone()){
+  if (m_rectangleActive && event->key() == Qt::Key_Escape) {
+    m_rectangleActive = false;
+    m_rectangleCapture.release();
+    event->accept();
+    m_context.imageView().update();
+    return;
+  }
+  if (!m_rectangleActive && !interaction.captured() && event->modifiers() == Qt::NoModifier
+      && (event->key() == Qt::Key_Escape || event->key() == Qt::Key_Backspace) && m_context.removeLastCreatedZone
+      && m_context.removeLastCreatedZone()) {
     event->accept();
     m_context.imageView().update();
   }
@@ -306,7 +360,13 @@ void ZoneDefaultInteraction::onKeyPressEvent(QKeyEvent* event, InteractionState&
 void ZoneDefaultInteraction::onKeyReleaseEvent(QKeyEvent* event, InteractionState& interaction) {}
 
 void ZoneDefaultInteraction::onContextMenuEvent(QContextMenuEvent* event, InteractionState& interaction) {
-  if(m_rectangleActive){m_rectangleActive=false;m_rectangleCapture.release();event->accept();m_context.imageView().update();return;}
+  if (m_rectangleActive) {
+    m_rectangleActive = false;
+    m_rectangleCapture.release();
+    event->accept();
+    m_context.imageView().update();
+    return;
+  }
   event->accept();
   m_context.setLastContextMenuScreenPos(event->globalPos());  // Multi-monitor: use event position (issue #75).
 

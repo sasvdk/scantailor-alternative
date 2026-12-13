@@ -119,7 +119,7 @@ class ThumbnailPixmapCache {
    *
    * \note This function may be called from any thread, even concurrently.
    */
-  void publishEditingThumbnail(const ImageId& imageId,const QImage& thumbnail);
+  void publishEditingThumbnail(const ImageId& imageId, const QImage& thumbnail);
 
   void recreateThumbnail(const ImageId& imageId, const QImage& image);
 

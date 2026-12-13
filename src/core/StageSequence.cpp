@@ -18,7 +18,8 @@ StageSequence::StageSequence(const std::shared_ptr<ProjectPages>& pages,
       m_selectContentFilter(std::make_shared<select_content::Filter>(pageSelectionAccessor)),
       m_pageLayoutFilter(std::make_shared<page_layout::Filter>(pages, pageSelectionAccessor)),
       m_outputFilter(std::make_shared<output::Filter>(pageSelectionAccessor)) {
-  m_outputFilter->setContentLayoutProvider([layout=m_pageLayoutFilter](const PageId& page){return layout->hasSimilarContentBoxes(page);});
+  m_outputFilter->setContentLayoutProvider(
+      [layout = m_pageLayoutFilter](const PageId& page) { return layout->hasSimilarContentBoxes(page); });
   m_selectContentFilter->setGeometryHandler([deskew = m_deskewFilter](const std::set<PageId>& pages, const int action) {
     deskew->applyGeometry(pages, static_cast<deskew::Filter::GeometryAction>(action));
   });
@@ -26,14 +27,17 @@ StageSequence::StageSequence(const std::shared_ptr<ProjectPages>& pages,
   // the Deskew panel shows them (rotation with the panel's sign).
   m_selectContentFilter->setGeometryInfoProvider([deskew = m_deskewFilter](const PageId& page) {
     const std::unique_ptr<deskew::Params> params = deskew->settings()->getPageParams(page);
-    if (!params) return QObject::tr("Rotation and oblique are not measured yet.");
+    if (!params)
+      return QObject::tr("Rotation and oblique are not measured yet.");
     auto mode = [](AutoManualMode m) { return m == MODE_AUTO ? QObject::tr("Auto") : QObject::tr("Manual"); };
     const QLocale locale;
     return QObject::tr("Rotation %1° (%2) · Oblique %3° (%4)")
         .arg(locale.toString(-params->deskewAngle(), 'f', 2), mode(params->mode()),
              locale.toString(params->obliqueAngle(), 'f', 2), mode(params->obliqueMode()));
   });
-  m_selectContentFilter->setSizeReferenceProvider([layout=m_pageLayoutFilter](const PageId& p){return layout->useForSize(p);},[layout=m_pageLayoutFilter](const PageId& p,bool v){layout->setUseForSize(p,v);});
+  m_selectContentFilter->setSizeReferenceProvider(
+      [layout = m_pageLayoutFilter](const PageId& p) { return layout->useForSize(p); },
+      [layout = m_pageLayoutFilter](const PageId& p, bool v) { layout->setUseForSize(p, v); });
   m_fixOrientationFilterIdx = static_cast<int>(m_filters.size());
   m_filters.emplace_back(m_fixOrientationFilter);
 

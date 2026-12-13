@@ -37,7 +37,8 @@ ZoneContextMenuInteraction* ZoneContextMenuInteraction::create(ZoneInteractionCo
                                                                const MenuCustomizer& menuCustomizer) {
   std::vector<Zone> selectableZones(zonesUnderMouse(context));
 
-  if (selectableZones.empty() && !context.deleteAllZonesCommand && !context.mergeSourceCommand && !context.pageMenuItems) {
+  if (selectableZones.empty() && !context.deleteAllZonesCommand && !context.mergeSourceCommand
+      && !context.pageMenuItems) {
     return nullptr;
   } else {
     return new ZoneContextMenuInteraction(context, interaction, menuCustomizer, selectableZones);
@@ -110,21 +111,40 @@ ZoneContextMenuInteraction::ZoneContextMenuInteraction(ZoneInteractionContext& c
 
     m_menu->addSeparator();
   }
-  auto pageAction=[&](const QString& label,const std::function<void()>& command){if(!command)return;auto* action=m_menu->addAction(label);action->setEnabled(context.zones().begin()!=context.zones().end());
-    connect(action,&QAction::triggered,this,[this,&interaction,command]{menuItemTriggered(interaction,[this,command](InteractionState&)->InteractionHandler*{command();return m_context.createDefaultInteraction();});});
-    connect(action,&QAction::hovered,this,[this]{m_highlightedZoneIdx=-1;m_context.imageView().update();});};
-  if(context.pageMenuItems)for(const auto& item:context.pageMenuItems()){
-    auto* action=m_menu->addAction(item.label());
-    connect(action,&QAction::triggered,this,[this,&interaction,callback=item.callback()]{menuItemTriggered(interaction,callback);});
-    connect(action,&QAction::hovered,this,[this]{m_highlightedZoneIdx=-1;m_context.imageView().update();});
-  }
-  pageAction(tr("Delete all fill zones on this page"),context.deleteAllZonesCommand);
-  pageAction(tr("Merge changes into source image (Ctrl+M)"),context.mergeSourceCommand);
+  auto pageAction = [&](const QString& label, const std::function<void()>& command) {
+    if (!command)
+      return;
+    auto* action = m_menu->addAction(label);
+    action->setEnabled(context.zones().begin() != context.zones().end());
+    connect(action, &QAction::triggered, this, [this, &interaction, command] {
+      menuItemTriggered(interaction, [this, command](InteractionState&) -> InteractionHandler* {
+        command();
+        return m_context.createDefaultInteraction();
+      });
+    });
+    connect(action, &QAction::hovered, this, [this] {
+      m_highlightedZoneIdx = -1;
+      m_context.imageView().update();
+    });
+  };
+  if (context.pageMenuItems)
+    for (const auto& item : context.pageMenuItems()) {
+      auto* action = m_menu->addAction(item.label());
+      connect(action, &QAction::triggered, this,
+              [this, &interaction, callback = item.callback()] { menuItemTriggered(interaction, callback); });
+      connect(action, &QAction::hovered, this, [this] {
+        m_highlightedZoneIdx = -1;
+        m_context.imageView().update();
+      });
+    }
+  pageAction(tr("Delete all fill zones on this page"), context.deleteAllZonesCommand);
+  pageAction(tr("Merge changes into source image (Ctrl+M)"), context.mergeSourceCommand);
   // The queued connection is used to ensure it gets called *after*
   // QAction::triggered().
   connect(m_menu.get(), SIGNAL(aboutToHide()), SLOT(menuAboutToHide()), Qt::QueuedConnection);
 
-  if(!m_selectableZones.empty())highlightItem(0);
+  if (!m_selectableZones.empty())
+    highlightItem(0);
   const QPoint menuPos
       = context.lastContextMenuScreenPos().isNull() ? QCursor::pos() : context.lastContextMenuScreenPos();
   m_menu->popup(menuPos);  // Use event position for multi-monitor (issue #75).

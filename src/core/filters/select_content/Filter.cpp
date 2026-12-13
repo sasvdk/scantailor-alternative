@@ -48,7 +48,10 @@ void Filter::setGeometryHandler(std::function<void(const std::set<PageId>&, int)
   m_optionsWidget->setGeometryHandler(std::move(handler));
 }
 
-void Filter::setSizeReferenceProvider(std::function<bool(const PageId&)> get,std::function<void(const PageId&,bool)> set){m_optionsWidget->setSizeReferenceProvider(std::move(get),std::move(set));}
+void Filter::setSizeReferenceProvider(std::function<bool(const PageId&)> get,
+                                      std::function<void(const PageId&, bool)> set) {
+  m_optionsWidget->setSizeReferenceProvider(std::move(get), std::move(set));
+}
 
 QString Filter::getName() const {
   return tr("Select Content");

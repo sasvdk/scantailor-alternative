@@ -9,43 +9,52 @@
 #include <boost/bind/bind.hpp>
 #include <utility>
 
-#include "ApplyDialog.h"
-#include "../output/OutputSectionHeader.h"
-#include "../output/PanelInputLock.h"
-#include "Settings.h"
+#include <core/IconProvider.h>
+#include <QAction>
+#include <QApplication>
 #include <QGridLayout>
+#include <QLabel>
 #include <QMenu>
 #include <QMessageBox>
 #include <QResizeEvent>
 #include <QShortcut>
-#include <QAction>
-#include <QApplication>
-#include <QLabel>
-#include <core/IconProvider.h>
+#include "../../OutputSectionHeader.h"
+#include "../../PanelInputLock.h"
+#include "ApplyDialog.h"
+#include "Settings.h"
 
 namespace select_content {
 namespace {
-class WrappingExplanation final:public QLabel {
- public:using QLabel::QLabel;
- protected:void resizeEvent(QResizeEvent* event)override{
-  QLabel::resizeEvent(event);
-  if(m_resizing||width()<=0)return;
-  m_resizing=true;
-  const int available=qMax(1,contentsRect().width()-2*margin());
-  const int needed=fontMetrics().boundingRect(QRect(0,0,available,16777215),Qt::TextWordWrap,text()).height()+2*margin()+8;
-  if(minimumHeight()!=needed)setMinimumHeight(needed);
-  m_resizing=false;
- }
- private:bool m_resizing=false;
+class WrappingExplanation final : public QLabel {
+ public:
+  using QLabel::QLabel;
+
+ protected:
+  void resizeEvent(QResizeEvent* event) override {
+    QLabel::resizeEvent(event);
+    if (m_resizing || width() <= 0)
+      return;
+    m_resizing = true;
+    const int available = qMax(1, contentsRect().width() - 2 * margin());
+    const int needed = fontMetrics().boundingRect(QRect(0, 0, available, 16777215), Qt::TextWordWrap, text()).height()
+                       + 2 * margin() + 8;
+    if (minimumHeight() != needed)
+      setMinimumHeight(needed);
+    m_resizing = false;
+  }
+
+ private:
+  bool m_resizing = false;
 };
-}
+}  // namespace
 
 OptionsWidget::OptionsWidget(std::shared_ptr<Settings> settings, const PageSelectionAccessor& pageSelectionAccessor)
     : m_settings(std::move(settings)),
       m_pageSelectionAccessor(pageSelectionAccessor),
       m_connectionManager(std::bind(&OptionsWidget::setupUiConnections, this)) {
   setupUi(this);
-  installTabOrderByPosition(this);  // (1.0.93) Tab follows the layout: Auto, Manual, Disable; Width before Height; both Apply to... in order
+  installTabOrderByPosition(
+      this);  // (1.0.93) Tab follows the layout: Auto, Manual, Disable; Width before Height; both Apply to... in order
   m_showBusyOptions.setSingleShot(true);
   connect(&m_showBusyOptions, &QTimer::timeout, this, [this] { setBoxesUpdatesEnabled(true); });
   {
@@ -73,17 +82,53 @@ OptionsWidget::OptionsWidget(std::shared_ptr<Settings> settings, const PageSelec
     gridLayout_2->removeWidget(contentDetectManualBtn);
     QHBoxLayout* contentRow = centredRow({contentDetectAutoBtn, contentDetectManualBtn, contentDetectDisableBtn});
     gridLayout_2->addLayout(contentRow, 0, 1, 1, 2);
-    compactEqualWidths(this, {pageDetectAutoBtn, pageDetectManualBtn, pageDetectDisableBtn, contentDetectAutoBtn,
-                              contentDetectManualBtn, contentDetectDisableBtn}, 20, {pageRow, contentRow});
+    compactEqualWidths(this,
+                       {pageDetectAutoBtn, pageDetectManualBtn, pageDetectDisableBtn, contentDetectAutoBtn,
+                        contentDetectManualBtn, contentDetectDisableBtn},
+                       20, {pageRow, contentRow});
   }
   buildTrimPanel();  // between the Page Box / Content Box group and Page Size Calculation
 
-  auto* section=new CollapsibleGroupBox(tr("Page size calculation"),this);section->setObjectName("pageSizeCalculationGroup");auto* body=new QVBoxLayout(section);
-  m_reference=new QCheckBox(tr("Use this page to determine\nthe common page size"),section);m_reference->setObjectName("sizeReferenceCheck");body->addWidget(m_reference);
-  auto* explanation=new WrappingExplanation(tr("Excluded pages still use the common output size, but do not determine its dimensions."),section);explanation->setObjectName("sizeReferenceExplanation");explanation->setWordWrap(true);explanation->setSizePolicy(QSizePolicy::Preferred,QSizePolicy::Minimum);body->setSizeConstraint(QLayout::SetMinimumSize);body->addWidget(explanation);
-  auto* apply=new QPushButton(tr("Apply to…"),this);apply->setObjectName("applySizeReferenceButton");auto* shell=outputSectionHeader(section,apply,this);auto* root=qobject_cast<QVBoxLayout*>(layout());root->insertWidget(root->count()-1,shell);
-  connect(apply,&QPushButton::clicked,this,[this]{auto* dialog=new ApplyDialog(this,m_pageId,m_pageSelectionAccessor,true);dialog->setAttribute(Qt::WA_DeleteOnClose);const bool value=m_reference->isChecked();connect(dialog,&ApplyDialog::applySelection,this,[this,value](const std::set<PageId>& pages,bool,bool){if(!m_setReference)return;for(const auto& page:pages)m_setReference(page,value);emit invalidateAllThumbnails();if(pages.count(m_pageId))emit reloadRequested();});dialog->show();});
-  connect(m_reference,&QCheckBox::clicked,this,[this](bool checked){if(m_setReference){m_setReference(m_pageId,checked);emit invalidateAllThumbnails();emit reloadRequested();}});
+  auto* section = new CollapsibleGroupBox(tr("Page size calculation"), this);
+  section->setObjectName("pageSizeCalculationGroup");
+  auto* body = new QVBoxLayout(section);
+  m_reference = new QCheckBox(tr("Use this page to determine\nthe common page size"), section);
+  m_reference->setObjectName("sizeReferenceCheck");
+  body->addWidget(m_reference);
+  auto* explanation = new WrappingExplanation(
+      tr("Excluded pages still use the common output size, but do not determine its dimensions."), section);
+  explanation->setObjectName("sizeReferenceExplanation");
+  explanation->setWordWrap(true);
+  explanation->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Minimum);
+  body->setSizeConstraint(QLayout::SetMinimumSize);
+  body->addWidget(explanation);
+  auto* apply = new QPushButton(tr("Apply to…"), this);
+  apply->setObjectName("applySizeReferenceButton");
+  auto* shell = outputSectionHeader(section, apply, this);
+  auto* root = qobject_cast<QVBoxLayout*>(layout());
+  root->insertWidget(root->count() - 1, shell);
+  connect(apply, &QPushButton::clicked, this, [this] {
+    auto* dialog = new ApplyDialog(this, m_pageId, m_pageSelectionAccessor, true);
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    const bool value = m_reference->isChecked();
+    connect(dialog, &ApplyDialog::applySelection, this, [this, value](const std::set<PageId>& pages, bool, bool) {
+      if (!m_setReference)
+        return;
+      for (const auto& page : pages)
+        m_setReference(page, value);
+      emit invalidateAllThumbnails();
+      if (pages.count(m_pageId))
+        emit reloadRequested();
+    });
+    dialog->show();
+  });
+  connect(m_reference, &QCheckBox::clicked, this, [this](bool checked) {
+    if (m_setReference) {
+      m_setReference(m_pageId, checked);
+      emit invalidateAllThumbnails();
+      emit reloadRequested();
+    }
+  });
 
   // Geometry: run Deskew's automatic rotation / oblique, or reset them, without
   // leaving Select Content, then detect the content box again.
@@ -109,7 +154,10 @@ OptionsWidget::OptionsWidget(std::shared_ptr<Settings> settings, const PageSelec
       edit->setToolTip(tr("Go to the Deskew stage to set the angles by hand."));
       connect(edit, &QLabel::linkActivated, this, [this] {
         for (QWidget* top : QApplication::topLevelWidgets())
-          if (QAction* action = top->findChild<QAction*>("actionSwitchFilter3")) { action->trigger(); return; }
+          if (QAction* action = top->findChild<QAction*>("actionSwitchFilter3")) {
+            action->trigger();
+            return;
+          }
       });
       body->addWidget(edit);
     }
@@ -117,10 +165,9 @@ OptionsWidget::OptionsWidget(std::shared_ptr<Settings> settings, const PageSelec
     QPushButton* buttons[3] = {};
     const QString names[] = {tr("Auto deskew"), tr("Auto oblique"), tr("Reset")};
     const char* keys[] = {"Ctrl+Shift+A", "Ctrl+Shift+O", "Ctrl+Shift+R"};
-    const QString tips[] = {
-        tr("Detect rotation and oblique for this page, as Auto in the Deskew stage."),
-        tr("Keep the rotation and detect the oblique for this page."),
-        tr("Set rotation and oblique to 0 for this page.")};
+    const QString tips[] = {tr("Detect rotation and oblique for this page, as Auto in the Deskew stage."),
+                            tr("Keep the rotation and detect the oblique for this page."),
+                            tr("Set rotation and oblique to 0 for this page.")};
     const char* objectNames[] = {"geometryAutoDeskewButton", "geometryAutoObliqueButton", "geometryResetButton"};
     for (int action = 0; action < 3; ++action) {
       auto* button = new QPushButton(names[action], geometry);
@@ -151,15 +198,14 @@ OptionsWidget::OptionsWidget(std::shared_ptr<Settings> settings, const PageSelec
     applyGeometry->setObjectName("applyGeometryButton");
     auto* menu = new QMenu(applyGeometry);
     for (int action = 0; action < 3; ++action) {
-      connect(menu->addAction(names[action] + QChar(0x2026)), &QAction::triggered, this,
-              [this, action] {
-                auto* dialog = new ApplyDialog(this, m_pageId, m_pageSelectionAccessor, true);
-                dialog->setAttribute(Qt::WA_DeleteOnClose);
-                dialog->setWindowTitle(tr("Apply Deskew"));
-                connect(dialog, &ApplyDialog::applySelection, this,
-                        [this, action](const std::set<PageId>& pages, bool, bool) { runGeometry(pages, action); });
-                dialog->show();
-              });
+      connect(menu->addAction(names[action] + QChar(0x2026)), &QAction::triggered, this, [this, action] {
+        auto* dialog = new ApplyDialog(this, m_pageId, m_pageSelectionAccessor, true);
+        dialog->setAttribute(Qt::WA_DeleteOnClose);
+        dialog->setWindowTitle(tr("Apply Deskew"));
+        connect(dialog, &ApplyDialog::applySelection, this,
+                [this, action](const std::set<PageId>& pages, bool, bool) { runGeometry(pages, action); });
+        dialog->show();
+      });
     }
     applyGeometry->setMenu(menu);
     auto* geometryShell = outputSectionHeader(geometry, applyGeometry, this);
@@ -195,7 +241,8 @@ void OptionsWidget::buildTrimPanel() {
     text->setBuddy(box);
     grid->addWidget(text, row, 0);
     grid->addWidget(box, row, 1);
-    connect(box, qOverload<double>(&QDoubleSpinBox::valueChanged), this, [this, box](double) { trimFieldChanged(box); });
+    connect(box, qOverload<double>(&QDoubleSpinBox::valueChanged), this,
+            [this, box](double) { trimFieldChanged(box); });
     return box;
   };
   auto link = [&](const char* name, int row, bool* linked) {
@@ -208,7 +255,8 @@ void OptionsWidget::buildTrimPanel() {
     button->setStyleSheet(QStringLiteral(
         "QToolButton:!hover { padding: 0; border: none; background-color: transparent; }\n"
         "QToolButton:hover { padding: 0; border: 1px solid palette(highlight); background-color: palette(base); }\n"
-        "QToolButton:pressed { padding: 0; border: 1px solid palette(highlight); background-color: palette(alternative-base); }"));
+        "QToolButton:pressed { padding: 0; border: 1px solid palette(highlight); background-color: "
+        "palette(alternative-base); }"));
     // The same wording as the Margins chains; also the accessible name (icon-only, 1.0.65).
     const QString tip = row == 0 ? tr("Link top and bottom: changing one changes both")
                                  : tr("Link left and right: changing one changes both");
@@ -246,9 +294,9 @@ void OptionsWidget::buildTrimPanel() {
       const int skipped = applyTrim(pages, value);
       emit invalidateAllThumbnails();
       if (skipped > 0) {
-        QMessageBox::information(this, tr("Apply trim"),
-                                 tr("%n page(s) were skipped: their content box is not detected yet or is disabled.",
-                                    nullptr, skipped));
+        QMessageBox::information(
+            this, tr("Apply trim"),
+            tr("%n page(s) were skipped: their content box is not detected yet or is disabled.", nullptr, skipped));
       }
       if (pages.count(m_pageId)) {
         emit reloadRequested();
@@ -313,7 +361,8 @@ void OptionsWidget::applyTrimToCurrentPage() {
   // in the meantime still gets the trim that was typed for it.
   if (applyTrim({page}, m_trimValue) == 0) {
     emit invalidateThumbnail(page);
-    if (page == m_pageId) emit contentRectChangedLocally(m_uiData.contentRect());
+    if (page == m_pageId)
+      emit contentRectChangedLocally(m_uiData.contentRect());
   }
 }
 
@@ -379,21 +428,25 @@ void OptionsWidget::updateGeometryInfo() {
   if (m_editInDeskew) {
     QAction* toDeskew = nullptr;
     for (QWidget* top : QApplication::topLevelWidgets())
-      if (!toDeskew) toDeskew = top->findChild<QAction*>("actionSwitchFilter3");
+      if (!toDeskew)
+        toDeskew = top->findChild<QAction*>("actionSwitchFilter3");
     QStringList keys;  // the stage has two: its letter and Ctrl+3
     if (toDeskew)
-      for (const QKeySequence& sequence : toDeskew->shortcuts()) keys << sequence.toString(QKeySequence::NativeText);
+      for (const QKeySequence& sequence : toDeskew->shortcuts())
+        keys << sequence.toString(QKeySequence::NativeText);
     const QString key = keys.join(tr(" or "));
     m_editInDeskew->setText(QStringLiteral("<a href=\"#deskew\">%1</a>").arg(tr("Edit in Deskew"))
                             + (key.isEmpty() ? QString() : QStringLiteral(" (%1)").arg(key)));
   }
-  if (m_geometryValues) m_geometryValues->setText(m_geometryInfo && !m_pageId.isNull() ? m_geometryInfo(m_pageId) : QString());
+  if (m_geometryValues)
+    m_geometryValues->setText(m_geometryInfo && !m_pageId.isNull() ? m_geometryInfo(m_pageId) : QString());
 }
 
 namespace {
 // One input lock per panel (1.0.91), made on first use.
 PanelInputLock* inputLock(QObject* panel) {
-  if (auto* found = panel->findChild<QObject*>(QStringLiteral("panelInputLock"), Qt::FindDirectChildrenOnly)) return static_cast<PanelInputLock*>(found);
+  if (auto* found = panel->findChild<QObject*>(QStringLiteral("panelInputLock"), Qt::FindDirectChildrenOnly))
+    return static_cast<PanelInputLock*>(found);
   auto* lock = new PanelInputLock(panel);
   lock->setObjectName(QStringLiteral("panelInputLock"));
   return lock;
@@ -414,7 +467,7 @@ void OptionsWidget::preUpdateUI(const PageInfo& pageInfo) {
   }
   m_pageId = pageInfo.id();
   updateGeometryInfo();
-  m_reference->setChecked(!m_getReference||m_getReference(m_pageId));
+  m_reference->setChecked(!m_getReference || m_getReference(m_pageId));
   m_dpi = pageInfo.metadata().dpi();
 
   inputLock(this)->lock({contentBoxGroup, pageBoxGroup});  // looks final at once (1.0.91)
@@ -600,7 +653,8 @@ void OptionsWidget::updateDependenciesIfNecessary() {
 
 void OptionsWidget::setBoxesUpdatesEnabled(const bool enabled) {
   for (QWidget* section : {m_pageBoxSection, m_contentBoxSection}) {
-    if (section) section->setUpdatesEnabled(enabled);
+    if (section)
+      section->setUpdatesEnabled(enabled);
   }
 }
 

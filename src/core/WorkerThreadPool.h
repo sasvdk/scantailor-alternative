@@ -5,7 +5,6 @@
 #define SCANTAILOR_CORE_WORKERTHREADPOOL_H_
 
 #include <QObject>
-#include <QSettings>
 #include <memory>
 
 #include "BackgroundTask.h"
@@ -28,13 +27,27 @@ class WorkerThreadPool : public QObject {
    */
   void shutdown();
 
-  bool hasSpareCapacity() const;
+  // The most tasks that run at once.
+  int maxThreads() const;
+
+  // The most workers this PC can have: its logical threads (2 at most in a 32-bit build).
+  static int maxThreadsOfThisPc();
+
+  // The workers used when the user has not chosen a number; see BatchMemoryPlan::defaultWorkerCount.
+  static int defaultThreadsOfThisPc();
 
   void submitTask(const BackgroundTaskPtr& task);
 
  signals:
 
   void taskResult(const BackgroundTaskPtr& task, const FilterResultPtr& result);
+
+  /**
+   * \brief A cancelled task ended without a result.
+   *
+   * It may still have stored part of its work before it noticed the cancellation.
+   */
+  void taskDropped(const BackgroundTaskPtr& task);
 
  private:
   class TaskResultEvent;
@@ -44,7 +57,6 @@ class WorkerThreadPool : public QObject {
   void updateNumberOfThreads();
 
   QThreadPool* m_pool;
-  QSettings m_settings;
 };
 
 

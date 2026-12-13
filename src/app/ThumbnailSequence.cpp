@@ -311,10 +311,19 @@ class ThumbnailSequence::CompositeItem : public QGraphicsItemGroup {
                 std::unique_ptr<LabelGroup> labelGroup);
 
   void setItem(const Item* item) {
-    m_item=item;
-    const bool excluded=item&&m_owner.m_owner.sizeExcluded&&m_owner.m_owner.sizeExcluded(item->pageId());
-    if(excluded&&!m_sizeMarker){m_sizeMarker=new QGraphicsPolygonItem(QPolygonF(QVector<QPointF>{{0,7},{7,0},{14,7},{7,14}}),this);m_sizeMarker->setPos(m_thumb->boundingRect().width()-18,3);m_sizeMarker->setPen(QPen(Qt::white,2));m_sizeMarker->setBrush(QColor(35,135,230));m_sizeMarker->setZValue(100);m_sizeMarker->setToolTip(QObject::tr("Excluded from common page-size calculation"));m_sizeMarker->setAcceptedMouseButtons(Qt::NoButton);}
-    if(m_sizeMarker)m_sizeMarker->setVisible(excluded);
+    m_item = item;
+    const bool excluded = item && m_owner.m_owner.sizeExcluded && m_owner.m_owner.sizeExcluded(item->pageId());
+    if (excluded && !m_sizeMarker) {
+      m_sizeMarker = new QGraphicsPolygonItem(QPolygonF(QVector<QPointF>{{0, 7}, {7, 0}, {14, 7}, {7, 14}}), this);
+      m_sizeMarker->setPos(m_thumb->boundingRect().width() - 18, 3);
+      m_sizeMarker->setPen(QPen(Qt::white, 2));
+      m_sizeMarker->setBrush(QColor(35, 135, 230));
+      m_sizeMarker->setZValue(100);
+      m_sizeMarker->setToolTip(QObject::tr("Excluded from common page-size calculation"));
+      m_sizeMarker->setAcceptedMouseButtons(Qt::NoButton);
+    }
+    if (m_sizeMarker)
+      m_sizeMarker->setVisible(excluded);
   }
 
   const Item* item() { return m_item; }
@@ -346,7 +355,7 @@ class ThumbnailSequence::CompositeItem : public QGraphicsItemGroup {
   const ThumbnailSequence::Item* m_item;
   QGraphicsItem* m_thumb;
   LabelGroup* m_labelGroup;
-  QGraphicsPolygonItem* m_sizeMarker=nullptr;
+  QGraphicsPolygonItem* m_sizeMarker = nullptr;
 };
 
 
@@ -635,8 +644,8 @@ int ThumbnailSequence::Impl::getGraphicsViewWidth() const {
     // The list width without the frame and the vertical scroll bar. The style sheet draws a wider
     // scroll bar than the style's metric says; using the metric centered the thumbnails in a
     // wider area than the visible one, so the scroll bar covered their right-hand margin.
-    const int scrollBar = std::max(gv->style()->pixelMetric(QStyle::PM_ScrollBarExtent),
-                                   gv->verticalScrollBar()->sizeHint().width());
+    const int scrollBar
+        = std::max(gv->style()->pixelMetric(QStyle::PM_ScrollBarExtent), gv->verticalScrollBar()->sizeHint().width());
     viewWidth = gv->maximumViewportSize().width() - scrollBar;
   }
   return viewWidth;
@@ -783,7 +792,8 @@ bool ThumbnailSequence::Impl::cancelingSelectionAccepted() {
 
     QMessageBox msgBox;
     msgBox.setWindowTitle(QObject::tr("Canceling multi page selection"));
-    msgBox.setText(QObject::tr("%1 pages selection are going to be canceled. Continue?").arg(selectedPages.size()));
+    msgBox.setText(
+        QObject::tr("%n page(s) selection are going to be canceled. Continue?", nullptr, int(selectedPages.size())));
     msgBox.setIcon(QMessageBox::Question);
     msgBox.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
     msgBox.setDefaultButton(QMessageBox::Ok);
@@ -1720,7 +1730,8 @@ void ThumbnailSequence::CompositeItem::paint(QPainter* painter,
   const bool leader = m_item->isSelectionLeader();
   const qreal pen = leader ? 2.0 : 1.0;
   QColor outline = accent::mark();
-  if (!leader) outline.setAlpha(150);
+  if (!leader)
+    outline.setAlpha(150);
   painter->setPen(QPen(outline, pen));
   painter->setBrush(leader ? selectionLeaderBackgroundColor : selectedItemBackgroundColor);
   painter->drawRoundedRect(boundingRect().adjusted(pen / 2, pen / 2, -pen / 2, -pen / 2), 6, 6);

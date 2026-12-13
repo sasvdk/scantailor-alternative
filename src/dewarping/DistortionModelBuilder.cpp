@@ -6,9 +6,7 @@
 #include <QDebug>
 #include <QImage>
 #include <QPainter>
-#if QT_VERSION_MAJOR > 5 || QT_VERSION_MINOR > 9
 #include <QRandomGenerator>
-#endif
 #include <boost/foreach.hpp>
 
 #include "CylindricalSurfaceDewarper.h"
@@ -159,20 +157,11 @@ DistortionModel DistortionModelBuilder::tryBuildModel(DebugImages* dbg, const QI
     }
   }
   // Continue by throwing in some random pairs of lines.
-#if QT_VERSION_MAJOR == 5 && QT_VERSION_MINOR <= 9
-  qsrand(0);  // Repeatablity is important.
-#else
   QRandomGenerator prng(0);  // Repeatablity is important.
-#endif
   int randomPairsRemaining = 10;
   while (randomPairsRemaining-- > 0) {
-#if QT_VERSION_MAJOR == 5 && QT_VERSION_MINOR <= 9
-    int i = qrand() % numCurves;
-    int j = qrand() % numCurves;
-#else
     int i = prng.generate() % numCurves;
     int j = prng.generate() % numCurves;
-#endif
     if (i > j) {
       std::swap(i, j);
     }
@@ -296,11 +285,7 @@ void DistortionModelBuilder::intersectFront(std::deque<QPointF>& polyline, const
 
   const QLineF frontSegment(polyline.front(), polyline[1]);
   QPointF intersection;
-#if QT_VERSION_MAJOR == 5 && QT_VERSION_MINOR < 14
-  auto intersect = bound.intersect(frontSegment, &intersection);
-#else
   auto intersect = bound.intersects(frontSegment, &intersection);
-#endif
   if (intersect != QLineF::NoIntersection) {
     polyline.front() = intersection;
   }
@@ -311,11 +296,7 @@ void DistortionModelBuilder::intersectBack(std::deque<QPointF>& polyline, const 
 
   const QLineF backSegment(polyline[polyline.size() - 2], polyline.back());
   QPointF intersection;
-#if QT_VERSION_MAJOR == 5 && QT_VERSION_MINOR < 14
-  auto intersect = bound.intersect(backSegment, &intersection);
-#else
   auto intersect = bound.intersects(backSegment, &intersection);
-#endif
   if (intersect != QLineF::NoIntersection) {
     polyline.back() = intersection;
   }
@@ -497,17 +478,6 @@ catch (const std::runtime_error&) {
   // Probably CylindricalSurfaceDewarper didn't like something.
 }
 
-#if 0
-    double DistortionModelBuilder::RansacAlgo::calcReferenceHeight(const CylindricalSurfaceDewarper& dewarper,
-                                                                   const QPointF& loc) {
-    // TODO: ideally, we would use the counterpart of CylindricalSurfaceDewarper::mapGeneratrix(),
-    // that would map it the other way, and which doesn't currently exist.
-
-        const QPointF pt1(dewarper.mapToDewarpedSpace(loc + QPointF(0.0, -10)));
-        const QPointF pt2(dewarper.mapToDewarpedSpace(loc + QPointF(0.0, 10)));
-        return std::fabs(pt1.y() - pt2.y());
-    }
-#endif
 
 QImage DistortionModelBuilder::visualizeTrimmedPolylines(const QImage& background,
                                                          const std::vector<TracedCurve>& curves) const {

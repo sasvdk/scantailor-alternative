@@ -84,7 +84,7 @@ class Filter : public AbstractFilter {
 
   QWidget* optionsPanel() override;
   bool useForSize(const PageId& page) const;
-  void setUseForSize(const PageId& page,bool value);
+  void setUseForSize(const PageId& page, bool value);
 
  private:
   void writePageSettings(QDomDocument& doc, QDomElement& filterEl, const PageId& pageId, int numericId) const;

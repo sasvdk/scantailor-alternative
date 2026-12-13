@@ -14,9 +14,9 @@
 // One run of Tools > Create comic book file (or Convert to JPG only).
 struct ComicExportJob {
   struct Entry {
-    QString source;   // a finished page (TIFF) or a cover (JPG, PSD, TIFF)
-    QString name;     // its name inside the comic, "<project> 001 fc.jpg"
-    int slot = -1;    // cover slot, -1 for a page
+    QString source;         // a finished page (TIFF) or a cover (JPG, PSD, TIFF)
+    QString name;           // its name inside the comic, "<project> 001 fc.jpg"
+    int slot = -1;          // cover slot, -1 for a page
     bool copyAsIs = false;  // JPG covers are copied byte for byte
   };
   std::vector<Entry> entries;  // in reading order
@@ -24,7 +24,7 @@ struct ComicExportJob {
   bool makeArchive = true;
   bool cbz = false;
   QString archivePath;
-  QString jpgFolder;  // where the JPG files stay (kept, or Convert to JPG only); empty: a temporary folder
+  QString jpgFolder;     // where the JPG files stay (kept, or Convert to JPG only); empty: a temporary folder
   QByteArray comicInfo;  // ComicInfo.xml; empty: none
   int projectDpi = 0;    // for JpegOptions::toProjectDpi; 0: unknown
 };
@@ -53,8 +53,10 @@ class ComicBookExport : public QObject {
   bool running() const { return m_running; }
 
   // The same work, on the calling thread (checks and tests).
-  static ComicExportResult run(const ComicExportJob& job, const std::atomic<bool>& cancelled,
-                               const std::function<void(int step, int done, int total, const QString& current)>& progress);
+  static ComicExportResult run(
+      const ComicExportJob& job,
+      const std::atomic<bool>& cancelled,
+      const std::function<void(int step, int done, int total, const QString& current)>& progress);
 
  signals:
   void progress(int step, int done, int total, const QString& current);

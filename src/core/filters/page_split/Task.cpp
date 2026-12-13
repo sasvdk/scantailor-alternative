@@ -208,7 +208,8 @@ Task::UiUpdater::UiUpdater(std::shared_ptr<Filter> filter,
       m_pages(std::move(pages)),
       m_dbg(std::move(dbgImg)),
       m_image(image),
-      m_downscaledImage(batchProcessing ? QImage() : ImageView::createDownscaledImage(image)),  // not shown in batch (1.0.87)
+      m_downscaledImage(batchProcessing ? QImage()
+                                        : ImageView::createDownscaledImage(image)),  // not shown in batch (1.0.87)
       m_pageInfo(pageInfo),
       m_xform(xform),
       m_uiData(uiData),

@@ -17,12 +17,16 @@
 #include "OrthogonalRotation.h"
 #include "ui_DefaultParamsDialog.h"
 
-namespace output { class PaperTextureWidget; }
+namespace output {
+class PaperTextureWidget;
+}
 
 class DefaultParamsDialog : public QDialog, private Ui::DefaultParamsDialog {
-  friend class DefaultParamsRestorationChecks;
   Q_OBJECT
  public:
+  // Check programs reach private state only through this class (DefaultParamsDialogTestAccess.h).
+  class TestAccess;
+
   explicit DefaultParamsDialog(QWidget* parent = nullptr, const QString& profileDirectory = QString());
 
   ~DefaultParamsDialog() override = default;
@@ -151,8 +155,8 @@ class DefaultParamsDialog : public QDialog, private Ui::DefaultParamsDialog {
 
   void setupIcons();
 
-  QSpinBox* m_toneSpin=nullptr;
-  QSpinBox* m_whitePointSpin=nullptr;
+  QSpinBox* m_toneSpin = nullptr;
+  QSpinBox* m_whitePointSpin = nullptr;
   output::PaperTextureWidget* m_textureWidget;
   QIcon m_chainIcon;
   QIcon m_brokenChainIcon;

@@ -15,7 +15,7 @@
 
 class ProjectFilesDialog : public QDialog, private Ui::ProjectFilesDialog {
   Q_OBJECT
-  friend class HomeScreenChecks;
+
  public:
   explicit ProjectFilesDialog(QWidget* parent = nullptr);
 

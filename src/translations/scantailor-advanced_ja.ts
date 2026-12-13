@@ -97,12 +97,12 @@
 <context>
     <name>AltReset</name>
     <message>
-        <location filename="../core/filters/output/OutputSectionHeader.h" line="+196"/>
+        <location filename="../core/OutputSectionHeader.h" line="+319"/>
         <source>Alt+click: reset this section to the default settings.</source>
         <translation>Alt+クリック: このセクションを既定の設定に戻します。</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+39"/>
         <source>Reset</source>
         <translation>リセット</translation>
     </message>
@@ -132,7 +132,7 @@
 <context>
     <name>ColorPickupInteraction</name>
     <message>
-        <location filename="../core/filters/output/ColorPickupInteraction.cpp" line="+18"/>
+        <location filename="../core/filters/output/editing/ColorPickupInteraction.cpp" line="+18"/>
         <source>Click on an area to pick up its color, or ESC to cancel.</source>
         <translation>領域をクリックして色を取得するか、ESC でキャンセルします。</translation>
     </message>
@@ -140,12 +140,12 @@
 <context>
     <name>ComicBookDialog</name>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="+332"/>
+        <location filename="../app/ComicBookDialog.cpp" line="+373"/>
         <source>Create comic book file</source>
         <translation>コミックファイルを作成</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+89"/>
         <source>Covers and reading order</source>
         <translation>表紙と読む順序</translation>
     </message>
@@ -160,18 +160,65 @@
         <translation>表紙ファイルを 1 つから 4 つ選択してください。STA はファイル名順に並べます。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+18"/>
         <source>Add covers</source>
         <translation>表紙を追加</translation>
     </message>
+    <message numerus="yes">
+        <location line="+1153"/>
+        <source>%n page(s) had no free cover slot and stay in the project.</source>
+        <translation>
+            <numerusform>%n ページは空いている表紙の枠がなかったため、プロジェクトに残ります。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+44"/>
+        <location line="+140"/>
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>%n ページ</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="-137"/>
+        <source>&lt;b&gt;%n of %1 pages have no finished file yet.&lt;/b&gt; Process them first.</source>
+        <translation>
+            <numerusform>&lt;b&gt;%1 ページ中 %n ページは完成ファイルがまだありません。&lt;/b&gt;先に処理してください。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source>&lt;b&gt;%n of %1 pages are not up to date&lt;/b&gt; and would go in as their older version.</source>
+        <translation>
+            <numerusform>&lt;b&gt;%1 ページ中 %n ページは最新ではありません&lt;/b&gt;。古いバージョンのまま含まれます。</numerusform>
+        </translation>
+    </message>
     <message>
+        <location line="+133"/>
+        <source>%1: %2 and %3</source>
+        <translation>%1: %2 と %3</translation>
+    </message>
+    <message numerus="yes">
         <location line="+1"/>
-        <location line="+65"/>
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n 個のファイル</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+0"/>
+        <source>%n cover(s)</source>
+        <translation>
+            <numerusform>表紙 %n 枚</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+16"/>
         <source>Covers (*.jpg *.jpeg *.psd *.tif *.tiff)</source>
         <translation>表紙 (*.jpg *.jpeg *.psd *.tif *.tiff)</translation>
     </message>
     <message>
-        <location line="-58"/>
+        <location line="-1344"/>
         <source>Defaults</source>
         <translation>既定値</translation>
     </message>
@@ -181,79 +228,79 @@
         <translation>新しいプロジェクトの開始時に使われる、名前、ラベル、形式、JPG 設定</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Save as default for new projects</source>
         <translation>新しいプロジェクトの既定として保存</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+11"/>
         <source>Saved as the default for new projects: both name patterns, labels and digits, %1, the JPG settings, Keep the JPG files and ComicInfo.xml%2.</source>
         <translation>新しいプロジェクトの既定として保存される内容: 両方の名前パターン、ラベルと桁数、%1、JPG 設定、JPG ファイルの保持と ComicInfo.xml%2。</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>, publisher %1</source>
         <translation>、出版社 %1</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-14"/>
         <source>Reset to my defaults</source>
         <translation>自分の既定値にリセット</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+21"/>
         <source>Back to your defaults. Covers, folder and issue details stay this project&apos;s.</source>
         <translation>既定値に戻します。表紙、フォルダー、号の詳細は、このプロジェクトのものとして残ります。</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-19"/>
         <source>STA&apos;s original settings</source>
         <translation>STA の初期設定</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+26"/>
         <source>Back to STA&apos;s original: {project} for the comic book file, {project} {n}{cover} inside.</source>
         <translation>STA の初期設定に戻します: コミックファイルは {project}、内部のファイルは {project} {n}{cover}。</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+48"/>
         <source>Choose the %1 cover</source>
         <translation>%1 の表紙を選択</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+14"/>
         <source>&lt;b&gt;Pages&lt;/b&gt;</source>
         <translation>&lt;b&gt;ページ&lt;/b&gt;</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+7"/>
         <source>TIFF · converted</source>
         <translation>TIFF · 変換済み</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+40"/>
         <source>Drop files on a slot: several fill that slot and the empty slots after it, in name order. Dropped between the slots, STA sorts them by their names. Drag a cover onto an empty slot to move it, or onto another cover to swap the two. Empty slots are left out.</source>
         <translation>スロットにファイルをドロップすると、複数のファイルでそのスロットと後ろの空のスロットを名前順に埋めます。スロットの間にドロップすると、STA はファイル名順に並べます。表紙を空のスロットにドラッグすると移動し、別の表紙の上にドラッグすると 2 つが入れ替わります。空のスロットはファイルに含まれません。</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+23"/>
         <source>Undo</source>
         <translation>元に戻す</translation>
     </message>
     <message>
-        <location line="+15"/>
-        <location line="+800"/>
+        <location line="+18"/>
+        <location line="+908"/>
         <source>Process pages</source>
         <translation>ページを処理</translation>
     </message>
     <message>
-        <location line="-798"/>
-        <location line="+799"/>
+        <location line="-905"/>
+        <location line="+907"/>
         <source>Process the pages that are not up to date in the background. This window stays open.</source>
         <translation>最新でないページをバックグラウンドで処理します。このウィンドウは開いたままになります。</translation>
     </message>
     <message>
-        <location line="-791"/>
+        <location line="-892"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
@@ -268,17 +315,17 @@
         <translation>&lt;b&gt;ページを処理中&lt;/b&gt;（バックグラウンド）…</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+7"/>
         <source>Issue details</source>
         <translation>号の詳細</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>Series</source>
         <translation>シリーズ</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Volume</source>
         <translation>巻</translation>
     </message>
@@ -288,7 +335,7 @@
         <translation>号</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Year</source>
         <translation>年</translation>
     </message>
@@ -298,44 +345,54 @@
         <translation>月</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Publisher</source>
         <translation>出版社</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-1"/>
         <source>Day</source>
         <translation>日</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="-610"/>
+        <source>Show in Finder</source>
+        <translation>Finderで表示</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Show in File Manager</source>
+        <translation>ファイルマネージャーで表示</translation>
+    </message>
+    <message>
+        <location line="+638"/>
         <source>File names inside the comic</source>
         <translation>コミック内のファイル名</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+25"/>
         <source>Pattern</source>
         <translation>パターン</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Codes ▾ lists the codes with their values. {n} is the number in reading order, {cover} a space and the cover label.</source>
         <translation>コード ▾ には、コードとその値が一覧表示されます。{n} は読む順の番号、{cover} は空白と表紙のラベルです。</translation>
     </message>
     <message>
-        <location line="+11"/>
-        <location line="+226"/>
+        <location line="+12"/>
+        <location line="+288"/>
         <source>Reset</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location line="-225"/>
-        <location line="+226"/>
+        <location line="-287"/>
+        <location line="+288"/>
         <source>Your default pattern (STA&apos;s original if you saved none)</source>
         <translation>既定のパターン（保存していない場合は STA の初期設定）</translation>
     </message>
     <message>
-        <location line="-216"/>
+        <location line="-275"/>
         <source>Spaces</source>
         <translation>スペース</translation>
     </message>
@@ -360,7 +417,7 @@
         <translation>- を使う</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Spaces in the names of the files inside the comic. The comic book file&apos;s own name keeps its spaces.</source>
         <translation>コミック内のファイル名に含まれるスペースです。コミックファイル自体の名前では、スペースはそのまま残ります。</translation>
     </message>
@@ -375,12 +432,12 @@
         <translation>桁数</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+16"/>
         <source>JPG conversion</source>
         <translation>JPG 変換</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+23"/>
         <source>Profile</source>
         <translation>プロファイル</translation>
     </message>
@@ -390,7 +447,7 @@
         <translation>保存…</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+12"/>
         <source>Save as a new profile…</source>
         <translation>新しいプロファイルとして保存…</translation>
     </message>
@@ -415,7 +472,7 @@
         <translation>「%1」を削除</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+11"/>
         <source>Save JPG profile</source>
         <translation>JPG プロファイルを保存</translation>
     </message>
@@ -425,12 +482,12 @@
         <translation>この JPG 設定の名前:</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="-55"/>
         <source>Changed from the profile; Save… keeps these settings.</source>
         <translation>プロファイルから変更されています。保存…を選ぶと、この設定が保存されます。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+91"/>
         <source>Quality</source>
         <translation>品質</translation>
     </message>
@@ -440,13 +497,13 @@
         <translation>JPG 品質</translation>
     </message>
     <message>
-        <location line="+14"/>
-        <location line="+40"/>
+        <location line="-91"/>
+        <location line="+148"/>
         <source>More options…</source>
         <translation>その他のオプション…</translation>
     </message>
     <message>
-        <location line="-30"/>
+        <location line="-33"/>
         <source>Limit the height to</source>
         <translation>高さを次の値に制限</translation>
     </message>
@@ -482,12 +539,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+727"/>
+        <location line="+804"/>
         <source>Convert to the project&apos;s DPI</source>
         <translation>プロジェクトの DPI に変換</translation>
     </message>
     <message>
-        <location line="-725"/>
+        <location line="-801"/>
         <source>A cover or page with a higher DPI than the project&apos;s output is scaled down to it,
 for example a 600 dpi front cover to 300 dpi. JPG covers with a higher DPI are then converted too.</source>
         <translation>プロジェクトの出力より高い DPI の表紙またはページは、その DPI に縮小されます。
@@ -499,29 +556,29 @@ for example a 600 dpi front cover to 300 dpi. JPG covers with a higher DPI are t
         <translation>JPG ファイルに DPI を書き込む</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Stores each picture&apos;s resolution (300 dpi, 600 dpi …) in the JPG file. The pixels are not changed either way:
 a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the height.</source>
         <translation>各画像の解像度（300 dpi、600 dpi など）を JPG ファイルに保存します。どちらの場合もピクセルは変更されません。
 例: 600 dpi の PSD 表紙は 600 dpi のままです。画像を小さくするには、「高さを次の値に制限」を使ってください。</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Fewer options</source>
         <translation>オプションを減らす</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="-141"/>
         <source>Pages and PSD/TIFF covers. JPG covers are copied unchanged.</source>
         <translation>ページと PSD/TIFF 表紙。JPG 表紙はそのままコピーされます。</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+164"/>
         <source>Comic book file</source>
         <translation>コミックファイル</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+33"/>
         <source>RAR 4, stored: opens in every comic reader. Built into STA, no WinRAR needed.</source>
         <translation>RAR 4、無圧縮: すべてのコミックリーダーで開けます。STA に内蔵されており、WinRAR は不要です。</translation>
     </message>
@@ -531,12 +588,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>ZIP、無圧縮。STA に内蔵。</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+13"/>
         <source>Name</source>
         <translation>名前</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>The comic book file&apos;s name, without .cbr or .cbz. Codes ▾ lists the codes with their values.</source>
         <translation>コミックファイルの名前（.cbr や .cbz は除く）。コード ▾ には、コードとその値が一覧表示されます。</translation>
     </message>
@@ -556,12 +613,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>コミックファイルのフォルダーを選択</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+32"/>
         <source>Folder for the comic book file</source>
         <translation>コミックファイルのフォルダー</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="-102"/>
         <source>Keep the JPG files</source>
         <translation>JPG ファイルを保持</translation>
     </message>
@@ -571,7 +628,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>変換済みの JPG ファイルを、コミックファイルと同じ場所のフォルダーに保持します</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Add ComicInfo.xml</source>
         <translation>ComicInfo.xml を追加</translation>
     </message>
@@ -581,7 +638,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>コミックライブラリープログラムが読み取る号の詳細を記した小さなファイル</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+116"/>
         <source>Convert to JPG only</source>
         <translation>JPG のみに変換</translation>
     </message>
@@ -592,12 +649,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
     </message>
     <message>
         <location line="+5"/>
-        <location line="+85"/>
+        <location line="+86"/>
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
     <message>
-        <location line="-70"/>
+        <location line="-72"/>
         <source>Creating the comic book file…</source>
         <translation>コミックファイルを作成中…</translation>
     </message>
@@ -612,7 +669,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>JPG の表紙をコピー</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Convert the pages to JPG</source>
         <translation>ページを JPG に変換</translation>
     </message>
@@ -632,17 +689,17 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>パスをコピー</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-1114"/>
         <source>Show in Explorer</source>
         <translation>エクスプローラーで表示</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+1122"/>
         <source>Back</source>
         <translation>戻る</translation>
     </message>
     <message>
-        <location line="+112"/>
+        <location line="+127"/>
         <source>Label in file names</source>
         <translation>ファイル名のラベル</translation>
     </message>
@@ -652,27 +709,27 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>内部ファイル名での %1 表紙のラベル (STA の初期設定: %2):</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+22"/>
         <source>Could not open %1 in the image editor.</source>
         <translation>画像エディターで %1 を開けませんでした。</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+46"/>
         <source>Codes</source>
         <translation>コード</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>The codes you can use, with their value for this project; a click adds one where the cursor is</source>
         <translation>このプロジェクトで使用できるコードと、その値。クリックするとカーソル位置にコードが追加されます</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+54"/>
         <source>Stop creating the comic book file?</source>
         <translation>コミックファイルの作成を中止しますか？</translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+71"/>
         <source>left out</source>
         <translation>除外済み</translation>
     </message>
@@ -682,7 +739,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>ファイルがありません</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>JPG · copied as is</source>
         <translation>JPG · そのままコピー</translation>
     </message>
@@ -697,57 +754,46 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>&lt;b&gt;ページを処理中&lt;/b&gt;（バックグラウンド）: %2 件中 %1 件完了。</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+11"/>
         <source> Processing was stopped.</source>
         <translation> 処理を停止しました。</translation>
     </message>
-    <message>
-        <location line="+37"/>
-        <source>1 page had no free cover slot and stays in the project.</source>
-        <translation>1 ページは空いている表紙の枠がなかったため、プロジェクトに残ります。</translation>
+    <message numerus="yes">
+        <location line="+360"/>
+        <source>%n page(s) are not up to date and would go in as their older version. Continue anyway?</source>
+        <translation>
+            <numerusform>%n ページは最新ではなく、古いバージョンのまま含まれます。このまま続行しますか？</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>%1 pages had no free cover slot and stay in the project.</source>
-        <translation>%1 ページは空いている表紙の枠がなかったため、プロジェクトに残ります。</translation>
+        <location line="+54"/>
+        <source>Contents: %1%2</source>
+        <translation>内容: %1%2</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+16"/>
+        <source>%n cover slot(s) were empty and are not in the file.</source>
+        <translation>
+            <numerusform>空だった表紙スロットが %n つあり、ファイルには含まれていません。</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+41"/>
-        <source>1 page</source>
-        <translation>1 ページ</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>%1 pages</source>
-        <translation>%1 ページ</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>&lt;b&gt;%1 of %2 pages have no finished file yet.&lt;/b&gt; Process them first.</source>
-        <translation>&lt;b&gt;%2 ページ中 %1 ページは完成ファイルがまだありません。&lt;/b&gt;先に処理してください。</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>&lt;b&gt;%1 of %2 pages are not up to date&lt;/b&gt; and would go in as their older version.</source>
-        <translation>&lt;b&gt;%2 ページ中 %1 ページは最新ではありません&lt;/b&gt;。古いバージョンのまま含まれます。</translation>
-    </message>
-    <message>
-        <location line="+60"/>
+        <location line="-260"/>
         <source>Custom</source>
         <translation>カスタム</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+18"/>
         <source>Convert to the project&apos;s DPI (%1 dpi)</source>
         <translation>プロジェクトの DPI に変換（%1 dpi）</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+22"/>
         <source>CBZ: ZIP, stored. Built into STA.</source>
         <translation>CBZ: ZIP、無圧縮。STA に内蔵。</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>CBR: RAR 4, stored. Built into STA, no WinRAR needed.</source>
         <translation>CBR: RAR 4、無圧縮。STA に内蔵されており、WinRAR は不要です。</translation>
     </message>
@@ -762,42 +808,32 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>CBR を作成</translation>
     </message>
     <message>
-        <location line="+22"/>
-        <source>%1 files: %2 covers and %3 pages</source>
-        <translation>%1 個のファイル: 表紙 %2 枚、ページ %3 枚</translation>
-    </message>
-    <message>
-        <location line="+12"/>
+        <location line="+47"/>
         <source>no free slot for %1</source>
         <translation>%1 の空きスロットがありません</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+58"/>
         <source>%1 does not exist.</source>
         <translation>%1 は存在しません。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Two files would get the same name, &quot;%1&quot;. Put {n} in the name pattern.</source>
         <translation>2 つのファイルが同じ名前「%1」になります。名前パターンに {n} を入れてください。</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>The project has no pages.</source>
         <translation>プロジェクトにページがありません。</translation>
     </message>
     <message>
-        <location line="+26"/>
-        <source>%1 pages are not up to date and would go in as their older version. Continue anyway?</source>
-        <translation>%1 ページは最新ではなく、古いバージョンのまま含まれます。このまま続行しますか？</translation>
-    </message>
-    <message>
-        <location line="+4"/>
+        <location line="+37"/>
         <source>%1 exists. Replace it?</source>
         <translation>%1 は既に存在します。置き換えますか？</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Pack them into a CBZ file</source>
         <translation>CBZ ファイルにまとめる</translation>
     </message>
@@ -807,17 +843,17 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>RAR 4 ファイルにまとめる</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>No comic book file (JPG only)</source>
         <translation>コミックファイルなし（JPG のみ）</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+19"/>
         <source>none</source>
         <translation>なし</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Comic book file created</source>
         <translation>コミックファイルを作成しました</translation>
     </message>
@@ -827,12 +863,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>JPG ファイルを作成しました</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Contents: %1 files: %2 covers and %3 pages%4</source>
-        <translation>内容: %1 個のファイル: 表紙 %2 枚、ページ %3 枚%4</translation>
-    </message>
-    <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>, plus ComicInfo.xml</source>
         <translation>、ComicInfo.xml を含む</translation>
     </message>
@@ -842,12 +873,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>サイズ: %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Format: %1, stored (no compression)</source>
         <translation>形式: %1、無圧縮</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>JPG files kept in %1</source>
         <translation>JPG ファイルは %1 に保持されました</translation>
     </message>
@@ -856,15 +887,43 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <source>Took %1 seconds</source>
         <translation>%1 秒かかりました</translation>
     </message>
+</context>
+<context>
+    <name>ComicBookExporter</name>
     <message>
-        <location line="+5"/>
-        <source>1 cover slot was empty and is not in the file.</source>
-        <translation>空だった表紙スロットが 1 つあり、ファイルには含まれていません。</translation>
+        <location filename="../app/ComicBookExporter.cpp" line="+55"/>
+        <source>Untitled</source>
+        <translation>無題</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>%1 cover slots were empty and are not in the file.</source>
-        <translation>空だった表紙スロットが %1 つあり、ファイルには含まれていません。</translation>
+        <location line="+166"/>
+        <source>Pages can&apos;t be moved while batch processing runs.</source>
+        <translation>バッチ処理の実行中は、ページを移動できません。</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>This page is no longer in the project.</source>
+        <translation>このページはプロジェクトにもう含まれていません。</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>This page is half of a split scan. Only a whole scan can become a cover.</source>
+        <translation>このページは分割されたスキャンの片方です。表紙にできるのは分割されていないスキャンのみです。</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>This page is part of a multi-page file and can&apos;t become a cover.</source>
+        <translation>このページは複数ページのファイルの一部のため、表紙にできません。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>A cover must be a JPG, PSD or TIFF file; this scan is %1.</source>
+        <translation>表紙にできるのは JPG、PSD、TIFF ファイルのみです。このスキャンは %1 です。</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The scan file of this page was not found.</source>
+        <translation>このページのスキャンファイルが見つかりません。</translation>
     </message>
 </context>
 <context>
@@ -886,7 +945,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
     </message>
     <message>
         <location line="+20"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="+237"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="+268"/>
         <source>Units:</source>
         <translation>単位:</translation>
     </message>
@@ -914,7 +973,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
     </message>
     <message>
         <location line="+90"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-168"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-189"/>
         <source>Reset</source>
         <translation>リセット</translation>
     </message>
@@ -962,16 +1021,16 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <location line="+11"/>
         <location line="+315"/>
         <location line="+54"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="+22"/>
-        <location line="+35"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="+32"/>
+        <location line="+40"/>
         <source>Auto</source>
         <translation>自動</translation>
     </message>
     <message>
         <location line="-353"/>
         <location line="+312"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-34"/>
-        <location line="+35"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-39"/>
+        <location line="+40"/>
         <source>Manual</source>
         <translation>手動</translation>
     </message>
@@ -1553,7 +1612,7 @@ surrounding paper</source>
         <translation>奥行き感</translation>
     </message>
     <message>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-71"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-96"/>
         <source>Lighter</source>
         <translation>明るく</translation>
     </message>
@@ -1563,47 +1622,47 @@ surrounding paper</source>
         <translation>暗く</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Make the paper lighter ([).</source>
         <translation>紙を明るくします ([)。</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Make the paper darker (]).</source>
         <translation>紙を暗くします (])。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Levels adjustment. Positive values darken; negative values lighten. Set 0 to reset.</source>
         <translation>レベル補正。正の値で暗く、負の値で明るくなります。0 に設定するとリセットされます。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>White point</source>
         <translation>白色点</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Input white point for Levels. Lower values lighten gray pixels. 225 gives a gentle adjustment; 255 leaves them unchanged. Black stays black. Applied after the Lighter/Darker adjustment and before background replacement.</source>
         <translation>レベル補正の入力白色点。値を下げるほどグレーのピクセルが明るくなります。225 では穏やかに補正され、255 では変化しません。黒は黒のままです。明るく/暗くの補正の後、背景の置き換えの前に適用されます。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Reset white point to 255.</source>
         <translation>白色点を 255 にリセットします。</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+15"/>
         <source>Built-in profiles are editable templates. OK saves an edited copy as a user profile.</source>
         <translation>内蔵プロファイルは編集可能なテンプレートです。OK を押すと、編集したコピーがユーザープロファイルとして保存されます。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>All settings are editable. OK saves your changes; built-in profiles are kept as templates.</source>
         <translation>すべての設定は編集できます。OK を押すと変更が保存され、内蔵プロファイルはテンプレートとして残ります。</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+16"/>
         <source>Black and white</source>
         <translation>白黒</translation>
     </message>
@@ -1618,7 +1677,7 @@ surrounding paper</source>
         <translation>カラーからグレースケール</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+7"/>
         <source>Mixed</source>
         <translation>混在</translation>
     </message>
@@ -1690,12 +1749,12 @@ surrounding paper</source>
     <message>
         <location line="+8"/>
         <location line="+20"/>
-        <location line="+1038"/>
+        <location line="+1056"/>
         <source>Custom</source>
         <translation>カスタム</translation>
     </message>
     <message>
-        <location line="-1053"/>
+        <location line="-1071"/>
         <source>Marginal</source>
         <translation>余白</translation>
     </message>
@@ -1760,17 +1819,17 @@ surrounding paper</source>
         <translation>白黒モードでは使用しません。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Available in the color and mixed modes; in mixed mode, turn on Equalize illumination first. Not used while paper cleanup converts to grayscale.</source>
         <translation>カラーモードと混在モードで使用できます。混在モードでは、先に「照明の均一化」を有効にしてください。紙の白化でグレースケールに変換している間は使用しません。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Turn on Color segmentation first.</source>
         <translation>先に「色の領域分割」を有効にしてください。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Turn on Color segmentation first. Not used while paper cleanup converts to grayscale.</source>
         <translation>先に「色の領域分割」を有効にしてください。紙の白化でグレースケールに変換している間は使用しません。</translation>
     </message>
@@ -1785,7 +1844,7 @@ surrounding paper</source>
         <translation>紙の白化を有効にすると、カラーからグレースケールモードで使用できます。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>Available in color to grayscale mode.</source>
         <translation>カラーからグレースケールモードで使用できます。</translation>
     </message>
@@ -1811,7 +1870,7 @@ surrounding paper</source>
         <translation>分割を有効にし、前景が白黒のときに使用します。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Built-in profiles are templates: OK saves your changes as a user profile.</source>
         <translation>内蔵プロファイルはテンプレートです。OK を押すと、変更がユーザープロファイルとして保存されます。</translation>
     </message>
@@ -1826,12 +1885,12 @@ surrounding paper</source>
         <translation>プロファイル:</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Units of the page size and margins in this profile. Changing them converts the values; pixels use the profile&apos;s output resolution.</source>
         <translation>このプロファイルでページサイズと余白に使う単位です。変更すると値が変換されます。ピクセルの場合は、プロファイルの出力解像度が使われます。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Pixels</source>
         <translation>ピクセル</translation>
     </message>
@@ -1851,17 +1910,17 @@ surrounding paper</source>
         <translation>インチ</translation>
     </message>
     <message>
-        <location line="+902"/>
+        <location line="+912"/>
         <location line="+6"/>
         <location line="+20"/>
         <location line="+17"/>
         <location line="+15"/>
-        <location line="+24"/>
+        <location line="+30"/>
         <source>Error</source>
         <translation>エラー</translation>
     </message>
     <message>
-        <location line="-82"/>
+        <location line="-88"/>
         <source>The profile file is not compatible with the current application version. Remove?</source>
         <translation>このプロファイルファイルは現在のアプリケーションのバージョンと互換性がありません。削除しますか？</translation>
     </message>
@@ -1891,13 +1950,13 @@ surrounding paper</source>
         <translation> (編集済み)</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+1"/>
+        <location line="+9"/>
+        <location line="+4"/>
         <source>My defaults</source>
         <translation>マイ既定値</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Could not save the defaults profile. Your changes are still available in this dialog.</source>
         <translation>既定のプロファイルを保存できませんでした。変更内容はこのダイアログに残っています。</translation>
     </message>
@@ -1962,23 +2021,23 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+423"/>
+        <location line="+432"/>
         <source>All pages</source>
         <translation>すべてのページ</translation>
     </message>
     <message>
-        <location line="-420"/>
+        <location line="-429"/>
         <source>All pages have a usable DPI.</source>
         <translation>すべてのページで使用可能な DPI が設定されています。</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+42"/>
         <location line="+2"/>
         <source>Select a file or page in the list first.</source>
         <translation>先にリストでファイルまたはページを選択してください。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Use this DPI for the selected files and pages.</source>
         <translation>選択したファイルとページにこの DPI を使用します。</translation>
     </message>
@@ -1993,12 +2052,12 @@ surrounding paper</source>
         <translation>この DPI は選択範囲では使用できません。フィールドのツールヒントを参照してください。</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Some pages still need a usable DPI. Fix them on the Needs fixing tab.</source>
         <translation>一部のページでは、まだ使用可能な DPI の設定が必要です。「修正が必要」タブで修正してください。</translation>
     </message>
     <message>
-        <location line="+165"/>
+        <location line="+171"/>
         <source>DPI is too large and most likely wrong.</source>
         <translation>DPI が大きすぎます。おそらく誤りです。</translation>
     </message>
@@ -2021,7 +2080,7 @@ surrounding paper</source>
 <context>
     <name>ImageViewBase</name>
     <message>
-        <location filename="../core/ImageViewBase.cpp" line="+192"/>
+        <location filename="../core/ImageViewBase.cpp" line="+193"/>
         <source>Mouse wheel: next or previous page. Ctrl+Wheel or +/-: zoom. When zoomed, drag to move the page.</source>
         <translation>マウスホイール: 次/前のページ。Ctrl+ホイールまたは +/-: 拡大縮小。拡大時はドラッグしてページを移動します。</translation>
     </message>
@@ -2047,7 +2106,7 @@ surrounding paper</source>
 <context>
     <name>LoadFileTask</name>
     <message>
-        <location filename="../core/LoadFileTask.cpp" line="+124"/>
+        <location filename="../core/LoadFileTask.cpp" line="+134"/>
         <source>The following file could not be loaded:
 %1</source>
         <translation>次のファイルを読み込めませんでした:
@@ -2184,7 +2243,7 @@ surrounding paper</source>
     <message>
         <location line="+3"/>
         <location line="+981"/>
-        <location filename="../app/MainWindow.cpp" line="+3647"/>
+        <location filename="../app/MainWindow.cpp" line="+3881"/>
         <source>Go to page</source>
         <translation>ページ指定</translation>
     </message>
@@ -2235,7 +2294,7 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2614"/>
+        <location filename="../app/MainWindow.cpp" line="-2736"/>
         <source>Save project</source>
         <translation>プロジェクトを保存</translation>
     </message>
@@ -2429,17 +2488,17 @@ surrounding paper</source>
         <translation>現在のページを再読み込み</translation>
     </message>
     <message>
-        <location filename="../app/MainWindow.cpp" line="-770"/>
+        <location filename="../app/MainWindow.cpp" line="-843"/>
         <source>Fit page to window</source>
         <translation>ページをウィンドウに合わせる</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+46"/>
         <source>Select all shown pages</source>
         <translation>表示中のすべてのページを選択</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+17"/>
         <source>Make content box higher</source>
         <translation>内容枠を上に移動</translation>
     </message>
@@ -2449,46 +2508,46 @@ surrounding paper</source>
         <translation>内容枠を下に移動</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+17"/>
         <source>Darken grayscale page / wider content box</source>
         <translation>グレースケールのページを濃くする / 内容枠を広げる</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Lighten grayscale page / narrower content box</source>
         <translation>グレースケールのページを明るくする / 内容枠を狭くする</translation>
     </message>
     <message>
-        <location line="+25"/>
-        <location line="+2"/>
+        <location line="+39"/>
+        <location line="+13"/>
         <source>Sort order:</source>
         <translation>並べ替え順:</translation>
     </message>
     <message>
-        <location line="-1"/>
-        <location line="+1058"/>
+        <location line="-5"/>
+        <location line="+1115"/>
         <source>All pages</source>
         <translation>すべてのページ</translation>
     </message>
     <message>
-        <location line="-1058"/>
-        <location line="+1059"/>
+        <location line="-1115"/>
+        <location line="+1116"/>
         <source>Included in size calculation</source>
         <translation>サイズ計算に含める</translation>
     </message>
     <message>
-        <location line="-1059"/>
-        <location line="+1060"/>
+        <location line="-1116"/>
+        <location line="+1117"/>
         <source>Excluded from size calculation</source>
         <translation>サイズ計算から除外</translation>
     </message>
     <message>
-        <location line="-1059"/>
+        <location line="-1113"/>
         <source>Filter:</source>
         <translation>フィルター:</translation>
     </message>
     <message>
-        <location line="+202"/>
+        <location line="+211"/>
         <source>Import PDF…</source>
         <translation>PDF をインポート…</translation>
     </message>
@@ -2508,7 +2567,7 @@ surrounding paper</source>
         <translation>このプロジェクトのファイル、出力、進捗、設定</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+9"/>
         <source>Create comic book file…</source>
         <translation>コミックファイルを作成…</translation>
     </message>
@@ -2518,14 +2577,14 @@ surrounding paper</source>
         <translation>処理済みのページと表紙を CBR または CBZ ファイルにまとめます</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+14"/>
         <source>Preview</source>
         <translation>プレビュー</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>Show the rendered pages full screen, starting at the current page</source>
-        <translation>処理済みのページを全画面で、現在のページから表示します</translation>
+        <location line="+3"/>
+        <source>Edit fill zones full screen, without the rest of the window (Esc or Ctrl+P leaves)</source>
+        <translation>塗りつぶし領域を、ウィンドウの他の部分を表示せず全画面で編集します（Esc または Ctrl+P で終了）</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -2533,37 +2592,37 @@ surrounding paper</source>
         <translation>最初からプレビュー</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Show the rendered pages full screen from the first page, with the comic book covers</source>
         <translation>処理済みのページを、コミックの表紙を含めて最初のページから全画面で表示します</translation>
     </message>
     <message>
-        <location line="+235"/>
+        <location line="+218"/>
         <source>Stop batch processing</source>
         <translation>一括処理を停止</translation>
     </message>
     <message>
-        <location line="+56"/>
+        <location line="+57"/>
         <source>Open a project first.</source>
         <translation>まずプロジェクトを開いてください。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Pages can&apos;t be moved or inserted while batch processing runs.</source>
         <translation>一括処理の実行中は、ページを移動または挿入できません。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Pages can only be moved or inserted with Sort order set to Natural order.</source>
         <translation>並べ替え順が「通常の順序」の場合にのみ、ページを移動または挿入できます。</translation>
     </message>
     <message>
-        <location line="+151"/>
+        <location line="+180"/>
         <source>Save the project?</source>
         <translation>プロジェクトを保存しますか？</translation>
     </message>
     <message>
-        <location line="+377"/>
+        <location line="+398"/>
         <source>%1 (%2 %3)</source>
         <translation>%1 (%2 %3)</translation>
     </message>
@@ -2578,12 +2637,12 @@ surrounding paper</source>
         <translation>ページ</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>White on black pages</source>
         <translation>黒地に白のページ</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+263"/>
         <source>Insert before…</source>
         <translation>前に挿入…</translation>
     </message>
@@ -2608,18 +2667,18 @@ surrounding paper</source>
         <translation>プロジェクトから削除…</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+37"/>
         <source>Insert here…</source>
         <translation>ここに挿入…</translation>
     </message>
     <message>
-        <location line="+457"/>
-        <location line="+133"/>
+        <location line="+455"/>
+        <location line="+146"/>
         <source>ScanTailor projects</source>
         <translation>ScanTailor プロジェクト</translation>
     </message>
     <message>
-        <location line="-94"/>
+        <location line="-93"/>
         <location line="+19"/>
         <location line="+12"/>
         <location line="+14"/>
@@ -2647,20 +2706,20 @@ surrounding paper</source>
         <translation>ページ %1 / %2 を書き出し中…</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+56"/>
         <source>Open project</source>
         <translation>プロジェクトを開く</translation>
     </message>
     <message>
         <location line="+13"/>
         <location line="+6"/>
-        <location line="+358"/>
-        <location line="+27"/>
+        <location line="+347"/>
+        <location line="+46"/>
         <source>Error</source>
         <translation>エラー</translation>
     </message>
     <message>
-        <location line="-391"/>
+        <location line="-399"/>
         <source>Unable to open the project file.</source>
         <translation>プロジェクトファイルを開けません。</translation>
     </message>
@@ -2675,14 +2734,14 @@ surrounding paper</source>
         <translation>バージョン </translation>
     </message>
     <message>
-        <location line="+178"/>
+        <location line="+181"/>
         <source>Output is not yet possible, as the final size of pages is not yet known.
 To determine it, run batch processing at &quot;Select Content&quot; or &quot;Margins&quot;.</source>
         <translation>ページの最終サイズがまだ決まっていないため、出力はまだできません。
 サイズを決めるには、「内容の選択」または「余白」で一括処理を実行してください。</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+42"/>
         <source>Unnamed</source>
         <translation>無題</translation>
     </message>
@@ -2692,18 +2751,18 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         <translation>%2 - ScanTailor Alternative %3 [%1bit]</translation>
     </message>
     <message>
-        <location line="+61"/>
-        <location line="+27"/>
+        <location line="+46"/>
+        <location line="+46"/>
         <source>Error saving the project file!</source>
         <translation>プロジェクトファイルの保存中にエラーが発生しました！</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+3"/>
         <source>Project saved: %1</source>
         <translation>プロジェクトを保存しました: %1</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+56"/>
         <source>Files to insert</source>
         <translation>挿入するファイル</translation>
     </message>
@@ -2717,23 +2776,34 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         <source>Skip failed files</source>
         <translation>失敗したファイルをスキップ</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <location line="+43"/>
-        <source>Remove 1 page from the project?</source>
-        <translation>1 ページをプロジェクトから削除しますか？</translation>
+        <source>Remove %n page(s) from the project?</source>
+        <translation>
+            <numerusform>%n ページをプロジェクトから削除しますか？</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+545"/>
+        <source>Rendering %n page(s) with changed fill zones…</source>
+        <translation>
+            <numerusform>変更された塗りつぶし領域を含む %n ページをレンダリングしています…</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+356"/>
+        <source>Open %n source image(s)? This may open many windows.</source>
+        <translation>
+            <numerusform>%n 個の元のスキャンを開きますか？多数のウィンドウが開く可能性があります。</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Remove %1 pages from the project?</source>
-        <translation>%1 ページをプロジェクトから削除しますか？</translation>
-    </message>
-    <message>
-        <location line="+3"/>
+        <location line="-898"/>
         <source>Remove</source>
         <translation>削除</translation>
     </message>
     <message>
-        <location line="+378"/>
+        <location line="+477"/>
         <source>Front cover</source>
         <translation>表紙</translation>
     </message>
@@ -2743,12 +2813,12 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         <translation>表紙の裏</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+5"/>
         <source>Page %1</source>
         <translation>ページ %1</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Inner back cover</source>
         <translation>裏表紙の裏</translation>
     </message>
@@ -2758,17 +2828,7 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         <translation>裏表紙</translation>
     </message>
     <message>
-        <location line="+50"/>
-        <source>Rendering the changed fill zones…</source>
-        <translation>変更された塗りつぶし領域をレンダリングしています…</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Rendering %1 pages with changed fill zones…</source>
-        <translation>変更された塗りつぶし領域を含む%1ページをレンダリングしています…</translation>
-    </message>
-    <message>
-        <location line="+13"/>
+        <location line="+71"/>
         <source>[ and ] work on grayscale pages with &quot;Convert paper to grayscale&quot; on (Output, Paper cleanup).</source>
         <translation>「紙をグレースケールに変換」をオンにすると、グレースケールのページで [ と ] が使えます（出力、紙の白化）。</translation>
     </message>
@@ -2793,90 +2853,50 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         <translation>より明るく、階調 %1：描画中…</translation>
     </message>
     <message>
-        <location line="+27"/>
-        <source>Untitled</source>
-        <translation>無題</translation>
-    </message>
-    <message>
-        <location line="+30"/>
-        <source>Pages can&apos;t be moved while batch processing runs.</source>
-        <translation>バッチ処理の実行中は、ページを移動できません。</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>This page is no longer in the project.</source>
-        <translation>このページはプロジェクトにもう含まれていません。</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>This page is half of a split scan. Only a whole scan can become a cover.</source>
-        <translation>このページは分割されたスキャンの片方です。表紙にできるのは分割されていないスキャンのみです。</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>This page is part of a multi-page file and can&apos;t become a cover.</source>
-        <translation>このページは複数ページのファイルの一部のため、表紙にできません。</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>A cover must be a JPG, PSD or TIFF file; this scan is %1.</source>
-        <translation>表紙にできるのは JPG、PSD、TIFF ファイルのみです。このスキャンは %1 です。</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>The scan file of this page was not found.</source>
-        <translation>このページのスキャンファイルが見つかりません。</translation>
-    </message>
-    <message>
-        <location line="+123"/>
+        <location line="+140"/>
         <source>Black and white</source>
         <translation>白黒</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Color</source>
         <translation>カラー</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Mixed</source>
         <translation>混在</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Color to grayscale</source>
         <translation>カラーからグレースケールへ</translation>
     </message>
     <message>
-        <location line="+123"/>
+        <location line="+134"/>
         <source>Enter the page number:</source>
         <translation>ページ番号を入力してください：</translation>
     </message>
     <message>
-        <location line="+45"/>
-        <location line="+6"/>
+        <location line="+42"/>
+        <location line="+11"/>
         <source>Open source images</source>
         <translation>元のスキャンを開く</translation>
     </message>
     <message>
-        <location line="-5"/>
-        <source>Open %1 source images? This may open many windows.</source>
-        <translation>%1 個の元のスキャンを開きますか？多数のウィンドウが開く可能性があります。</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="+1"/>
         <source>Some source images could not be opened. Check that the files exist. Check the image editor under Settings &gt; Miscellaneous, or the system default application for their format.</source>
         <translation>一部の元のスキャンを開けませんでした。ファイルが存在するか確認してください。設定 &gt; その他 の画像エディター、またはその形式の既定のシステムアプリケーションを確認してください。</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Missing files:
 </source>
         <translation>見つからないファイル：
 </translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>
 Open requests that failed:
 </source>
@@ -2888,7 +2908,7 @@ Open requests that failed:
 <context>
     <name>NewOpenProjectPanel</name>
     <message>
-        <location filename="../app/NewOpenProjectPanel.cpp" line="+63"/>
+        <location filename="../app/NewOpenProjectPanel.cpp" line="+90"/>
         <source>Yesterday</source>
         <translation>昨日</translation>
     </message>
@@ -2898,7 +2918,7 @@ Open requests that failed:
         <translation>最近のプロジェクト %1 を開く</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location line="+78"/>
         <source>A boy reading on a newsstand bench next to a scanner and stacks of old magazines</source>
         <translation>スキャナーと古い雑誌の山の横、キオスクのベンチで読書をする少年</translation>
     </message>
@@ -2913,7 +2933,7 @@ Open requests that failed:
         <translation>リストを消去</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+15"/>
         <source>Drop a .ScanTailor file anywhere on this window to open it.</source>
         <translation>.ScanTailor ファイルをこのウィンドウのどこかにドロップすると開きます。</translation>
     </message>
@@ -2953,7 +2973,7 @@ Open requests that failed:
         <translation>PDF のページを TIFF ファイルに変換し、それらを使って新規プロジェクトを開始します。</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+30"/>
         <source>Version %1</source>
         <translation>バージョン %1</translation>
     </message>
@@ -2963,7 +2983,7 @@ Open requests that failed:
         <translation>最近のプロジェクトはまだありません。</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+28"/>
         <source>Clear recent projects</source>
         <translation>最近のプロジェクトを消去</translation>
     </message>
@@ -3072,7 +3092,7 @@ Open requests that failed:
         <translation>ScanTailor プロジェクト</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+28"/>
         <source>Error</source>
         <translation>エラー</translation>
     </message>
@@ -3090,12 +3110,12 @@ Open requests that failed:
         <translation>プレビュー</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+34"/>
         <source>%1  ·  %2 of %3</source>
         <translation>%1  ·  %2 / %3</translation>
     </message>
     <message>
-        <location line="+79"/>
+        <location line="+85"/>
         <source>%1 rendered again</source>
         <translation>%1 を再描画しました</translation>
     </message>
@@ -3105,7 +3125,7 @@ Open requests that failed:
         <translation>このページを再描画できませんでした。</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+37"/>
         <source>%1
 The file cannot be read.</source>
         <translation>%1
@@ -3119,12 +3139,12 @@ Process it in the Output stage to see it here.</source>
 出力工程で処理すると、ここに表示されます。</translation>
     </message>
     <message>
-        <location line="+52"/>
+        <location line="+57"/>
         <source>Covers are shown as they are; [ and ] work on the pages.</source>
         <translation>表紙はそのまま表示されます。[ と ] はページで使えます。</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+48"/>
         <source>Go to page</source>
         <translation>ページへ移動</translation>
     </message>
@@ -3135,21 +3155,48 @@ Process it in the Output stage to see it here.</source>
     </message>
 </context>
 <context>
+    <name>PartialProjectPrompt</name>
+    <message>
+        <location filename="../app/PartialProjectPrompt.cpp" line="+8"/>
+        <source>Overwrite the project file?</source>
+        <translation>プロジェクトファイルを上書きしますか？</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n record(s) of this project could not be read when it was opened.</source>
+        <translation>
+            <numerusform>このプロジェクトの %n 件のレコードは、開いたときに読み込めませんでした。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Saving it to the same file deletes them for good. Use Save as… to keep the original file.</source>
+        <translation>同じファイルに保存すると、それらは完全に失われます。元のファイルを残すには「名前を付けて保存…」を使用してください。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Save as…</source>
+        <translation>名前を付けて保存…</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Overwrite</source>
+        <translation>上書き</translation>
+    </message>
+</context>
+<context>
     <name>PdfImportDialog</name>
     <message>
         <location filename="../app/PdfImportDialog.cpp" line="+23"/>
         <source>Import PDF</source>
         <translation>PDF をインポート</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <location line="+4"/>
-        <source>1 page</source>
-        <translation>1 ページ</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>%1 pages</source>
-        <translation>%1 ページ</translation>
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>%n ページ</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+1"/>
@@ -3192,7 +3239,7 @@ Process it in the Output stage to see it here.</source>
         <translation>グレースケール</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Automatic keeps color pages in color, saves gray pages as grayscale and pure black and white pages as 1-bit.</source>
         <translation>「自動」では、カラーのページはカラーのまま、グレーのページはグレースケールで、純粋な白黒のページは 1 ビットで保存されます。</translation>
     </message>
@@ -3227,7 +3274,7 @@ Process it in the Output stage to see it here.</source>
         <translation>ページ用のフォルダー</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+34"/>
         <source>Choose a folder for the pages.</source>
         <translation>ページ用のフォルダーを選択してください。</translation>
     </message>
@@ -3246,7 +3293,7 @@ Process it in the Output stage to see it here.</source>
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../app/ProjectFilesDialog.cpp" line="+247"/>
+        <location filename="../app/ProjectFilesDialog.cpp" line="+245"/>
         <source>Input directory</source>
         <translation>入力フォルダー</translation>
     </message>
@@ -3358,22 +3405,22 @@ You should remove them from the project.</source>
 <context>
     <name>ProjectInfoDialog</name>
     <message>
-        <location filename="../app/ProjectInfoDialog.cpp" line="+65"/>
+        <location filename="../app/ProjectInfoDialog.cpp" line="+58"/>
         <source>today %1</source>
         <translation>今日 %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>yesterday %1</source>
         <translation>昨日 %1</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+116"/>
         <source>Project info</source>
         <translation>プロジェクト情報</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+84"/>
         <source>Copied</source>
         <translation>コピーしました</translation>
     </message>
@@ -3388,42 +3435,47 @@ You should remove them from the project.</source>
         <translation>%1 のパスをコピー</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-111"/>
         <source>Show in Explorer</source>
         <translation>エクスプローラーで表示</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+117"/>
         <source>Open the folder</source>
         <translation>フォルダーを開く</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-105"/>
         <source>Show %1 in Explorer</source>
         <translation>%1 をエクスプローラーで表示</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+106"/>
         <source>Open %1</source>
         <translation>%1 を開く</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+103"/>
         <source>Updating live</source>
         <translation>リアルタイムで更新中</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Progress, output and settings update while you work. Folder sizes are measured when the window opens and on Refresh.</source>
         <translation>作業中、進捗、出力、設定はリアルタイムで更新されます。フォルダーサイズは、ウィンドウを開いたときと「更新」を実行したときに計測されます。</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+236"/>
+        <source>%1: %2 (%3, %4)</source>
+        <translation>%1: %2 (%3, %4)</translation>
+    </message>
+    <message>
+        <location line="+57"/>
         <source>Relink…</source>
         <translation>再リンク…</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="-350"/>
         <source>Project</source>
         <translation>プロジェクト</translation>
     </message>
@@ -3490,11 +3542,6 @@ You should remove them from the project.</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Exported</source>
-        <translation>書き出し済み</translation>
-    </message>
-    <message>
-        <location line="+1"/>
         <source>Page size</source>
         <translation>ページサイズ</translation>
     </message>
@@ -3504,18 +3551,18 @@ You should remove them from the project.</source>
         <translation>キャッシュを消去…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete the editing cache (fill zones, paper and tone bases). STA rebuilds these files when it needs them. Your project, scans and finished pages are not touched.</source>
         <translation>編集用キャッシュ（塗りつぶし領域、紙と階調のベース）を削除します。STA は必要に応じてこれらのファイルを再作成します。プロジェクト、スキャン、完成したページは変更されません。</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <location line="+6"/>
+        <location line="+4"/>
+        <location line="+8"/>
         <source>Clear cache</source>
         <translation>キャッシュを消去</translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-7"/>
         <source>Delete the editing cache (%1)?
 
 STA rebuilds these files when it needs them, so the first visit to a page in Fill Zones takes longer again. Your project, scans and finished pages are not touched.</source>
@@ -3524,7 +3571,7 @@ STA rebuilds these files when it needs them, so the first visit to a page in Fil
 STA は必要に応じてこれらのファイルを再作成するため、「塗りつぶし領域」でページを初めて開くとき、再び時間がかかります。プロジェクト、スキャン、完成したページは変更されません。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>The cache can&apos;t be cleared while batch processing runs.</source>
         <translation>一括処理の実行中は、キャッシュを消去できません。</translation>
     </message>
@@ -3534,47 +3581,116 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>ディスク上のサイズ</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+49"/>
+        <source>Needs attention</source>
+        <translation>要確認</translation>
+    </message>
+    <message>
+        <location line="+17"/>
         <source>Progress</source>
         <translation>進捗</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>pages processed per stage</source>
         <translation>工程ごとに処理したページ数</translation>
     </message>
     <message>
         <location line="+2"/>
+        <location line="+96"/>
         <source>1 Fix Orientation</source>
         <translation>1 向きの修正</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>2 Split Pages</source>
         <translation>2 ページ分割</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>3 Deskew</source>
         <translation>3 傾き補正</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-95"/>
+        <location line="+96"/>
         <source>4 Select Content</source>
         <translation>4 内容の選択</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>5 Margins</source>
         <translation>5 余白</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>6 Output</source>
         <translation>6 出力</translation>
     </message>
+    <message numerus="yes">
+        <location line="+280"/>
+        <source>Scans come from %n folder(s):
+%1</source>
+        <translation>
+            <numerusform>スキャンは %n 個のフォルダーから取得されています：
+%1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+6"/>
+        <source>%n file(s) (%1) · %2%3</source>
+        <translation>
+            <numerusform>%n 個のファイル（%1）· %2%3</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source> · from %n folder(s)</source>
+        <translation>
+            <numerusform> · %n 個のフォルダーから</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+10"/>
+        <source>%n file(s) at %1 DPI</source>
+        <translation>
+            <numerusform>%n 個のファイル、%1 DPI</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+49"/>
+        <source>On for %n page(s): %1</source>
+        <translation>
+            <numerusform>%n ページでオン：%1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+6"/>
+        <source>%n page(s)%1</source>
+        <translation>
+            <numerusform>%n ページ%1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+5"/>
+        <source>All %n page(s)</source>
+        <translation>
+            <numerusform>全 %n ページ</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n page(s) · %1 excluded</source>
+        <translation>
+            <numerusform>%n ページ · %1 除外</numerusform>
+        </translation>
+    </message>
     <message>
-        <location line="+24"/>
+        <location line="-524"/>
         <source>Settings overview</source>
         <translation>設定の概要</translation>
     </message>
@@ -3599,7 +3715,7 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>ページサイズの基準</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+99"/>
         <source>Refresh</source>
         <translation>更新</translation>
     </message>
@@ -3624,45 +3740,20 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>閉じる</translation>
     </message>
     <message>
-        <location line="+33"/>
-        <location line="+180"/>
+        <location line="+67"/>
+        <location line="+428"/>
         <source>Unsaved project</source>
         <translation>未保存のプロジェクト</translation>
     </message>
-    <message>
-        <location line="-177"/>
-        <source>Begun %1%2</source>
-        <translation>開始：%1%2</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source> (estimated)</source>
-        <translation> (推定)</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>not saved yet</source>
-        <translation>未保存</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>last saved %1</source>
-        <translation>最終保存：%1</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>unsaved changes</source>
-        <translation>未保存の変更</translation>
-    </message>
     <message numerus="yes">
-        <location line="+9"/>
+        <location line="-383"/>
         <source>&lt;b&gt;%n scan(s) missing:&lt;/b&gt; %1%2</source>
         <translation>
             <numerusform>&lt;b&gt;%n 件のスキャンが見つかりません：&lt;/b&gt; %1%2</numerusform>
         </translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>%1 at %2 DPI</source>
         <translation>%1、%2 DPI</translation>
     </message>
@@ -3672,56 +3763,74 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>&lt;b&gt;スキャンの解像度が混在しています：&lt;/b&gt; %1。</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>&lt;b&gt;Background image missing:&lt;/b&gt; %1</source>
         <translation>&lt;b&gt;背景画像がありません：&lt;/b&gt; %1</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>&lt;b&gt;Little free space&lt;/b&gt; on %1: %2.</source>
         <translation>%1 の&lt;b&gt;空き容量が少なくなっています&lt;/b&gt;：%2。</translation>
     </message>
     <message>
+        <location line="-58"/>
         <location line="+6"/>
-        <location line="+4"/>
         <source>Not saved yet</source>
         <translation>未保存</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="-394"/>
+        <source>Show in Finder</source>
+        <translation>Finderで表示</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Show in File Manager</source>
+        <translation>ファイルマネージャーで表示</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Show %1 in Finder</source>
+        <translation>%1 をFinderで表示</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Show %1 in File Manager</source>
+        <translation>%1 をファイルマネージャーで表示</translation>
+    </message>
+    <message>
+        <location line="+378"/>
         <source> (estimated from the project&apos;s oldest file)</source>
         <translation> (プロジェクト内の最も古いファイルから推定)</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+17"/>
+        <location line="+272"/>
         <source>Not known</source>
         <translation>不明</translation>
     </message>
     <message>
-        <location line="-15"/>
+        <location line="-269"/>
         <source> · unsaved changes since</source>
         <translation> · 以降の未保存の変更</translation>
     </message>
     <message>
-        <location line="+5"/>
-        <source>Scans come from %1 folders:
-%2</source>
-        <translation>スキャンは %1 個のフォルダーから取得されています：
-%2</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>%1 files (%2) · %3%4</source>
-        <translation>%1 個のファイル（%2）· %3%4</translation>
+        <location line="+129"/>
+        <source>Choose background…</source>
+        <translation>背景を選択…</translation>
     </message>
     <message>
         <location line="+3"/>
-        <source> · from %1 folders</source>
-        <translation> · %1 個のフォルダーから</translation>
+        <source>Open Fill zones</source>
+        <translation>塗りつぶし領域を開く</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
+        <source>Open folder</source>
+        <translation>フォルダーを開く</translation>
+    </message>
+    <message>
+        <location line="+132"/>
         <source>%1 in the project</source>
         <translation>プロジェクト内 %1</translation>
     </message>
@@ -3731,33 +3840,13 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>%1 DPI</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>%1 files at %2 DPI</source>
-        <translation>%1 個のファイル、%2 DPI</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>%1 of %2 up to date · &lt;span style=&apos;color:#e0a83a&apos;&gt;%3 not up to date&lt;/span&gt;</source>
-        <translation>%1 / %2 件が最新 · &lt;span style=&apos;color:#e0a83a&apos;&gt;%3 件が最新ではありません&lt;/span&gt;</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>All %1 pages up to date</source>
-        <translation>すべての %1 ページが最新です</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>%1 of %2 pages exported</source>
-        <translation>%2 ページ中 %1 ページを書き出し済み</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <location line="+17"/>
+        <location line="+13"/>
+        <location line="+33"/>
         <source>Not set yet</source>
         <translation>未設定</translation>
     </message>
     <message>
-        <location line="-16"/>
+        <location line="-32"/>
         <source>%1 × %2 mm</source>
         <translation>%1 × %2 mm</translation>
     </message>
@@ -3767,48 +3856,28 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation> · %1 DPI</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>%1 × %2 DPI</source>
         <translation>%1 × %2 DPI</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+28"/>
         <source>Off</source>
         <translation>オフ</translation>
     </message>
     <message>
-        <location line="+4"/>
-        <source>On for %1 pages: %2</source>
-        <translation>%1 ページでオン：%2</translation>
-    </message>
-    <message>
-        <location line="+3"/>
+        <location line="+10"/>
         <source>None</source>
         <translation>なし</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>%1 pages%2</source>
-        <translation>%1 ページ%2</translation>
-    </message>
-    <message>
-        <location line="+0"/>
+        <location line="+4"/>
         <source> · presets: %1</source>
         <translation> · プリセット：%1</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>All %1 pages</source>
-        <translation>すべての %1 ページ</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>%1 pages · %2 excluded</source>
-        <translation>%1 ページ · %2 除外</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <location line="+37"/>
+        <location line="+9"/>
+        <location line="+44"/>
         <source>Measuring…</source>
         <translation>計測中…</translation>
     </message>
@@ -3828,7 +3897,7 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>サムネイル %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>%1 free on %2</source>
         <translation>%2 の空き容量 %1</translation>
     </message>
@@ -3843,14 +3912,19 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>フォルダーサイズはたった今計測されました</translation>
     </message>
     <message numerus="yes">
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Folder sizes measured %n minute(s) ago</source>
         <translation>
             <numerusform>フォルダーサイズは %n 分前に計測されました</numerusform>
         </translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+9"/>
+        <source>Needs attention:</source>
+        <translation>要確認:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Project file: %1</source>
         <translation>プロジェクトファイル：%1</translation>
     </message>
@@ -3891,11 +3965,6 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
     </message>
     <message>
         <location line="+1"/>
-        <source>Exported: %1</source>
-        <translation>書き出し済み：%1</translation>
-    </message>
-    <message>
-        <location line="+1"/>
         <source>Page size: %1</source>
         <translation>ページサイズ：%1</translation>
     </message>
@@ -3905,7 +3974,7 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>ディスク上のサイズ：%1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Stage %1: %2</source>
         <translation>工程 %1：%2</translation>
     </message>
@@ -3929,10 +3998,103 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <source>Page size from: %1</source>
         <translation>ページサイズの基準：%1</translation>
     </message>
+</context>
+<context>
+    <name>ProjectInfoLogic</name>
     <message>
-        <location line="+1"/>
-        <source>Warnings: %1</source>
-        <translation>警告：%1</translation>
+        <location filename="../core/ProjectInfoLogic.cpp" line="+33"/>
+        <source>Unsaved changes</source>
+        <translation>未保存の変更</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source>%n page(s) failed</source>
+        <translation>
+            <numerusform>%n ページが失敗</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <location line="+20"/>
+        <source>%n not up to date</source>
+        <translation>
+            <numerusform>%n 件が最新でない</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="-14"/>
+        <source>All %n page(s) up to date</source>
+        <translation>
+            <numerusform>すべての %n ページが最新です</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+0"/>
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>%n ページ</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>not saved yet</source>
+        <translation>未保存</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+14"/>
+        <source>%n failed</source>
+        <translation>
+            <numerusform>%n 件失敗</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+90"/>
+        <source>The scan is missing or cannot be read</source>
+        <translation>スキャン画像がないか、読み込めません</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The paper background image is missing</source>
+        <translation>用紙の背景画像がありません</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>A texture fill failed</source>
+        <translation>テクスチャーの塗りつぶしに失敗しました</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The output could not be written</source>
+        <translation>出力を書き込めませんでした</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Processing stopped because of an error</source>
+        <translation>エラーのため処理を停止しました</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source> (L)</source>
+        <translation> (L)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source> (R)</source>
+        <translation> (R)</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+54"/>
+        <source>%n page(s): %1</source>
+        <translation>
+            <numerusform>%n ページ: %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+4"/>
+        <source>%n file(s) in the output folder were kept because STA did not write them.</source>
+        <translation>
+            <numerusform>STA が書き込まなかったため、出力フォルダーの %n 個のファイルを残しました。</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -3953,11 +4115,54 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <source>Unable to interpret the project file.</source>
         <translation>プロジェクトファイルを読み取れません。</translation>
     </message>
+    <message>
+        <location line="+28"/>
+        <source>This project was saved by a newer version of ScanTailor Alternative than this one (%1).</source>
+        <translation>このプロジェクトは、このバージョン（%1）より新しい ScanTailor Alternative で保存されています。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This project was saved by ScanTailor Alternative %1, which is newer than this version (%2).</source>
+        <translation>このプロジェクトは、このバージョン（%2）より新しい ScanTailor Alternative %1 で保存されています。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Project from a newer version</source>
+        <translation>新しいバージョンのプロジェクト</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Settings that this version does not know will be lost if you save the project here.</source>
+        <translation>このバージョンが認識しない設定は、ここでプロジェクトを保存すると失われます。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+13"/>
+        <source>Open it anyway?</source>
+        <translation>それでも開きますか？</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>Project partly unreadable</source>
+        <translation>プロジェクトの一部を読み込めません</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n record(s) of this project could not be read and are left out.</source>
+        <translation>
+            <numerusform>このプロジェクトの %n 件のレコードは読み込めず、除外されます。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Saving the project to the same file would delete them for good. Use Save project as… to keep the original file.</source>
+        <translation>同じファイルにプロジェクトを保存すると、それらは完全に失われます。元のファイルを残すには「名前を付けてプロジェクトを保存…」を使用してください。</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="-1560"/>
+        <location filename="../app/ComicBookDialog.cpp" line="-1841"/>
         <source>Drop a file here</source>
         <translation>ここにファイルをドロップ</translation>
     </message>
@@ -3967,7 +4172,7 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>空</translation>
     </message>
     <message>
-        <location line="+73"/>
+        <location line="+86"/>
         <source>Open</source>
         <translation>開く</translation>
     </message>
@@ -3997,7 +4202,7 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>削除</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+67"/>
         <source>Drop a JPG, PSD or TIFF file here, or double-click to choose one.</source>
         <translation>JPG、PSD、TIFF ファイルをここにドロップするか、ダブルクリックして選択してください。</translation>
     </message>
@@ -4007,7 +4212,7 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>マウスボタンを押したままにすると表紙を大きく表示します。ダブルクリックで対応するプログラムで開きます。別のスロットにドラッグすると移動または入れ替えます。詳細は右クリックしてください。</translation>
     </message>
     <message>
-        <location filename="../app/ComicBookExport.cpp" line="+78"/>
+        <location filename="../app/ComicBookExport.cpp" line="+80"/>
         <source>There is nothing to put in the comic book file.</source>
         <translation>コミックファイルに入れるものがありません。</translation>
     </message>
@@ -4022,29 +4227,31 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>フォルダー %1 を作成できませんでした。</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+29"/>
         <source>Could not read %1.</source>
         <translation>%1 を読み取れませんでした。</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+27"/>
         <source>Could not copy %1.</source>
         <translation>%1 をコピーできませんでした。</translation>
     </message>
     <message>
-        <location filename="../app/ThumbnailSequence.cpp" line="+316"/>
+        <location filename="../app/ThumbnailSequence.cpp" line="+322"/>
         <source>Excluded from common page-size calculation</source>
         <translation>共通のページサイズ計算から除外</translation>
     </message>
     <message>
-        <location line="+469"/>
+        <location line="+472"/>
         <source>Canceling multi page selection</source>
         <translation>複数ページの選択を取り消しています</translation>
     </message>
-    <message>
-        <location line="+1"/>
-        <source>%1 pages selection are going to be canceled. Continue?</source>
-        <translation>%1 ページの選択を取り消します。続行しますか？</translation>
+    <message numerus="yes">
+        <location line="+2"/>
+        <source>%n page(s) selection are going to be canceled. Continue?</source>
+        <translation>
+            <numerusform>%n ページの選択を取り消します。続行しますか？</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+4"/>
@@ -4052,48 +4259,48 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>今後このメッセージを表示しない</translation>
     </message>
     <message>
-        <location filename="../core/ComicBook.cpp" line="+25"/>
+        <location filename="../core/ComicBook.cpp" line="+28"/>
         <source>Front</source>
         <translation>表紙</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Inner front</source>
         <translation>表紙の裏</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Inner back</source>
         <translation>裏表紙の裏</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Back</source>
         <translation>裏表紙</translation>
     </message>
     <message>
-        <location line="+140"/>
+        <location line="+189"/>
         <source>%1 → %2 (name)</source>
         <translation>%1 → %2（名前）</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+58"/>
         <source>%1 → %2 (order)</source>
         <translation>%1 → %2（順序）</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+58"/>
         <source>{%1} is not a code STA knows</source>
         <translation>{%1} は STA が認識しないコードです</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+12"/>
         <source>{%1} has no value: left out</source>
         <translation>{%1} には値がないため除外しました</translation>
     </message>
     <message>
-        <location line="+56"/>
-        <location line="+2"/>
+        <location line="+58"/>
+        <location line="+3"/>
         <source>(empty)</source>
         <translation>（空）</translation>
     </message>
@@ -4113,7 +4320,7 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>fc、ifc …（ページの場合は何も付けない）</translation>
     </message>
     <message>
-        <location line="+132"/>
+        <location line="+98"/>
         <source>Month &quot;%1&quot; is not a month from 1 to 12: ComicInfo.xml leaves it out</source>
         <translation>月「%1」は 1～12 の月ではないため、ComicInfo.xml には含めません</translation>
     </message>
@@ -4123,7 +4330,7 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>日「%1」は 1～31 の日ではないため、ComicInfo.xml には含めません</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+48"/>
         <source>Reading copy</source>
         <translation>閲覧用</translation>
     </message>
@@ -4133,54 +4340,65 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>アーカイブ</translation>
     </message>
     <message>
-        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+72"/>
+        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+75"/>
         <location line="+1"/>
         <source>Triple-click to reset to the default value.</source>
         <translation>トリプルクリックで既定値にリセットします。</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/OutputSectionHeader.h" line="-156"/>
-        <location line="+5"/>
+        <location filename="../core/OutputSectionHeader.h" line="-273"/>
+        <location line="+25"/>
         <source>Apply to…</source>
         <translation>適用先…</translation>
     </message>
     <message>
-        <location line="-3"/>
+        <location line="-17"/>
         <source>Expand or collapse section</source>
         <translation>セクションを展開または折りたたむ</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Expand or collapse %1</source>
         <translation>%1 を展開または折りたたむ</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/Task.cpp" line="+97"/>
+        <location filename="../core/filters/output/Task.cpp" line="+121"/>
         <source>Open Fill Zones to fix sources manually</source>
         <translation>「塗りつぶし領域」を開いてソースを手動で修正</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Find replacement sources and keep texture fills</source>
         <translation>代わりのソースを探し、テクスチャによる塗りつぶしを維持</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Switch texture zones on this page back to solid fill</source>
         <translation>このページのテクスチャ領域を単色の塗りつぶしに戻す</translation>
     </message>
     <message>
-        <location line="+469"/>
+        <location line="+351"/>
         <source>Texture sources unchanged</source>
         <translation>テクスチャのソースは変更されていません</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/TextureSourceInteraction.cpp" line="+14"/>
+        <location line="+359"/>
+        <source>The output could not be written to:
+%1
+
+Check that the disk has free space, that the output folder can be written to, and that no other program keeps the files open.</source>
+        <translation>出力を次の場所に書き込めませんでした：
+%1
+
+ディスクに空き容量があるか、出力フォルダーに書き込めるか、ほかのプログラムがファイルを開いていないかを確認してください。</translation>
+    </message>
+    <message>
+        <location filename="../core/filters/output/editing/TextureSourceInteraction.cpp" line="+14"/>
         <source>Drag a rectangle over clean paper to use as texture. Avoid printed marks and damaged paper. Escape cancels.</source>
         <translation>テクスチャとして使用するため、きれいな紙の上で矩形をドラッグしてください。印刷の跡や傷んだ紙は避けてください。Esc でキャンセルします。</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+69"/>
         <source>Texture source</source>
         <translation>テクスチャの元画像</translation>
     </message>
@@ -4210,8 +4428,13 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>PDF を読み込めませんでした。</translation>
     </message>
     <message>
-        <location line="+157"/>
-        <location line="+52"/>
+        <location line="+5"/>
+        <source>Page %1 is too large to draw at this resolution. Choose a lower resolution.</source>
+        <translation>ページ %1 はこの解像度では大きすぎます。より低い解像度を選択してください。</translation>
+    </message>
+    <message>
+        <location line="+175"/>
+        <location line="+54"/>
         <source>The PDF has no pages.</source>
         <translation>PDF にページがありません。</translation>
     </message>
@@ -4231,12 +4454,12 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>%1 はこのフォルダーに既に存在します。空のフォルダーを選択してください。</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+26"/>
         <source>Page %1 could not be written to %2.</source>
         <translation>ページ %1 を %2 に書き込めませんでした。</translation>
     </message>
     <message>
-        <location filename="../core/StageSequence.cpp" line="+29"/>
+        <location filename="../core/StageSequence.cpp" line="+31"/>
         <source>Rotation and oblique are not measured yet.</source>
         <translation>回転と斜め補正はまだ測定されていません。</translation>
     </message>
@@ -4276,7 +4499,7 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>in</translation>
     </message>
     <message>
-        <location filename="../core/WorkerThreadPool.cpp" line="+20"/>
+        <location filename="../core/WorkerThreadPool.cpp" line="+31"/>
         <source>Page processing stopped because of an error.
 You can save the project and retry after correcting the problem.
 
@@ -4285,6 +4508,11 @@ You can save the project and retry after correcting the problem.
 プロジェクトを保存し、問題を修正してから再試行できます。
 
 %1</translation>
+    </message>
+    <message>
+        <location line="+74"/>
+        <source>An unexpected error occurred.</source>
+        <translation>予期しないエラーが発生しました。</translation>
     </message>
 </context>
 <context>
@@ -4311,7 +4539,7 @@ You can save the project and retry after correcting the problem.
         <translation>ファイルを再リンク…</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Choose the folder that now holds the selected file. Every file from the same folder moves along.</source>
         <translation>選択したファイルが現在あるフォルダーを選択してください。同じフォルダーのファイルはすべて一緒に移動します。</translation>
     </message>
@@ -4336,22 +4564,19 @@ You can save the project and retry after correcting the problem.
         <translation>この変更により、複数のファイルが1つにまとめられます。</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+16"/>
         <source>All files were found.</source>
         <translation>すべてのファイルが見つかりました。</translation>
     </message>
-    <message>
-        <location line="+1"/>
-        <source>1 file or folder is missing.</source>
-        <translation>1 個のファイルまたはフォルダーが見つかりません。</translation>
-    </message>
-    <message>
+    <message numerus="yes">
         <location line="+0"/>
-        <source>%1 files or folders are missing.</source>
-        <translation>%1 個のファイルまたはフォルダーが見つかりません。</translation>
+        <source>%n file(s) or folder(s) are missing.</source>
+        <translation>
+            <numerusform>%n 個のファイルまたはフォルダーが見つかりません。</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Select a missing one, then click the folder in its path above the list, or use Relink folder… or Relink file…. A relinked folder takes every file from that folder along. Check the result, then OK.</source>
         <translation>見つからない項目を選択し、リスト上のパスにあるフォルダーをクリックするか、「フォルダーを再リンク…」または「ファイルを再リンク…」を使用してください。再リンクしたフォルダーには、そのフォルダーのすべてのファイルが含まれます。結果を確認してから OK を押してください。</translation>
     </message>
@@ -4359,7 +4584,7 @@ You can save the project and retry after correcting the problem.
 <context>
     <name>RelinkingModel</name>
     <message>
-        <location filename="../app/RelinkingModel.cpp" line="+164"/>
+        <location filename="../app/RelinkingModel.cpp" line="+167"/>
         <source>Missing</source>
         <translation>見つからない</translation>
     </message>
@@ -4369,7 +4594,7 @@ You can save the project and retry after correcting the problem.
         <translation>見つかった</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Checking…</source>
         <translation>確認中…</translation>
     </message>
@@ -4555,62 +4780,62 @@ You can save the project and retry after correcting the problem.
         <translation>強調表示する最小の偏差です。</translation>
     </message>
     <message>
-        <location filename="../app/SettingsDialog.cpp" line="+32"/>
+        <location filename="../app/SettingsDialog.cpp" line="+44"/>
         <source>Image editor:</source>
         <translation>画像エディター:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Use the system default application</source>
         <translation>システムの既定のアプリケーションを使用</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Browse…</source>
         <translation>参照…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+3"/>
         <source>Clear</source>
         <translation>クリア</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Used when opening source images from the thumbnails. Select the editor&apos;s program file, or leave this empty to use the system default application.</source>
         <translation>サムネイルから元の画像を開くときに使用されます。エディターのプログラム ファイルを選択するか、空のままにするとシステムの既定のアプリケーションを使用します。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>Experimental features</source>
         <translation>試験的な機能</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Level presets</source>
         <translation>レベルのプリセット</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Adds a Level Presets panel to the Output stage that lightens Color/Grayscale and Mixed pages: Levels white point, Auto Contrast and a midtone shift, as in Photoshop. Pages that already use level presets keep them when this is turned off.</source>
         <translation>出力工程に「レベルのプリセット」パネルを追加します。このパネルでは、Photoshop と同様に、レベルの白点、自動コントラスト、中間調のシフトを使って、カラー/グレースケールおよび混在ページを明るくできます。既にレベルのプリセットを使用しているページは、この機能をオフにしても設定が保持されます。</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+12"/>
         <source>Select image editor</source>
         <translation>画像エディターを選択</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Programs (*.exe);;All files (*)</source>
         <translation>プログラム (*.exe);;すべてのファイル (*)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Miscellaneous</source>
         <translation>その他</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+11"/>
         <source>Dark</source>
         <translation>ダーク</translation>
     </message>
@@ -4626,12 +4851,12 @@ You can save the project and retry after correcting the problem.
     </message>
     <message>
         <location line="+3"/>
-        <location line="+29"/>
+        <location line="+31"/>
         <source>Information</source>
         <translation>情報</translation>
     </message>
     <message>
-        <location line="-28"/>
+        <location line="-31"/>
         <source>Restart ScanTailor to apply the new color scheme.</source>
         <translation>新しい配色を適用するには ScanTailor を再起動してください。</translation>
     </message>
@@ -4664,7 +4889,7 @@ You can save the project and retry after correcting the problem.
         <translation>JPEG</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <source>Restart ScanTailor to show the new language everywhere.</source>
         <translation>新しい言語をすべての画面に表示するには ScanTailor を再起動してください。</translation>
     </message>
@@ -4689,7 +4914,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 設定済みのページは現在の設定を維持し、未設定のページは既定のパラメータを使用します。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Process all pages up to this stage</source>
         <translation>この工程までのすべてのページを処理</translation>
     </message>
@@ -4752,7 +4977,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>ページ名と種類。</translation>
     </message>
     <message>
-        <location filename="../app/StatusBarPanel.cpp" line="+27"/>
+        <location filename="../app/StatusBarPanel.cpp" line="+30"/>
         <source>Press and hold to see page dimensions in pixels, millimeters, centimeters and inches.</source>
         <translation>長押しすると、ページの寸法をピクセル、ミリメートル、センチメートル、インチで表示します。</translation>
     </message>
@@ -4762,7 +4987,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>ページの寸法</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+28"/>
         <source>Page %1 of %2</source>
         <translation>ページ %1 / %2</translation>
     </message>
@@ -4782,7 +5007,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>元のファイル: %1</translation>
     </message>
     <message>
-        <location line="+132"/>
+        <location line="+157"/>
         <source>Pixels</source>
         <translation>ピクセル</translation>
     </message>
@@ -4830,12 +5055,12 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>TabbedImageView</name>
     <message>
-        <location filename="../core/filters/output/TabbedImageView.cpp" line="+18"/>
+        <location filename="../core/filters/output/editing/TabbedImageView.cpp" line="+18"/>
         <source>Use Alt+1 to Alt+5 to switch the tabs.</source>
         <translation>Alt+1 から Alt+5 でタブを切り替えます。</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+19"/>
         <location line="+14"/>
         <source> (Alt+%1)</source>
         <translation> (Alt+%1)</translation>
@@ -4852,7 +5077,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>ZoneContextMenuInteraction</name>
     <message>
-        <location filename="../core/zones/ZoneContextMenuInteraction.cpp" line="+121"/>
+        <location filename="../core/zones/ZoneContextMenuInteraction.cpp" line="+140"/>
         <source>Delete all fill zones on this page</source>
         <translation>このページのすべての塗りつぶし領域を削除</translation>
     </message>
@@ -4862,7 +5087,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>変更を元の画像に統合 (Ctrl+M)</translation>
     </message>
     <message>
-        <location line="+77"/>
+        <location line="+78"/>
         <source>Delete</source>
         <translation>削除</translation>
     </message>
@@ -4875,7 +5100,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>ZoneCreationInteraction</name>
     <message>
-        <location filename="../core/zones/ZoneCreationInteraction.cpp" line="+321"/>
+        <location filename="../core/zones/ZoneCreationInteraction.cpp" line="+324"/>
         <source>Click to finish this rectangular zone.  ESC to cancel.</source>
         <translation>クリックして、この矩形領域を完成させます。キャンセルするには ESC を押します。</translation>
     </message>
@@ -4928,22 +5153,22 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>クリックして新しい領域の作成を開始します。Ctrl+Alt+クリックで直前に作成した領域をコピーします。Z、X、C キーで領域の作成モードを切り替えます。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Shift-drag for a rectangle. Ctrl+Shift-drag outside a zone fills everything outside the rectangle. Click to draw a polygon. Shift+Ctrl-drag on a zone copies it. Esc, Del or Backspace right after creating a zone removes it.</source>
         <translation>Shift を押しながらドラッグすると矩形を作成します。領域の外側で Ctrl+Shift を押しながらドラッグすると、矩形の外側がすべて塗りつぶされます。クリックすると多角形を描画します。領域上で Shift+Ctrl を押しながらドラッグするとコピーします。領域を作成した直後に Esc、Del、または Backspace を押すと、その領域を削除します。</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+6"/>
         <source>Drag to resize the fill rectangle. Release to finish. Escape cancels.</source>
         <translation>ドラッグして塗りつぶしの矩形のサイズを変更します。離すと確定します。Escape でキャンセルします。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Right click to edit this zone. Shift-drag creates a rectangle; Shift+Ctrl-drag copies this zone. Del deletes it.</source>
         <translation>右クリックでこの領域を編集します。Shift を押しながらドラッグすると矩形を作成し、Shift+Ctrl を押しながらドラッグするとこの領域をコピーします。Del で削除します。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Shift-drag to create a rectangular fill zone.</source>
         <translation>Shift を押しながらドラッグして、矩形の塗りつぶし領域を作成します。</translation>
     </message>
@@ -4959,7 +5184,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>ZoneVertexDragInteraction</name>
     <message>
-        <location filename="../core/zones/ZoneVertexDragInteraction.cpp" line="+157"/>
+        <location filename="../core/zones/ZoneVertexDragInteraction.cpp" line="+159"/>
         <source>Merge these two vertices.</source>
         <translation>これら2つの頂点を結合します。</translation>
     </message>
@@ -5081,7 +5306,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>この角をドラッグして斜め補正を設定します。辺を段組みの縁に合わせます。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Use Alt+Wheel to rotate or Alt+Shift+Wheel for finer rotation. Ctrl+Wheel zooms.</source>
         <translation>Alt+ホイールで回転、Alt+Shift+ホイールで細かく回転します。Ctrl+ホイールで拡大・縮小します。</translation>
     </message>
@@ -5207,7 +5432,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>適用先…</translation>
     </message>
     <message>
-        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+155"/>
+        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+169"/>
         <source>Apply Deskew</source>
         <translation>傾き補正を適用</translation>
     </message>
@@ -5379,7 +5604,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>適用先…</translation>
     </message>
     <message>
-        <location filename="../core/filters/fix_orientation/OptionsWidget.cpp" line="+39"/>
+        <location filename="../core/filters/fix_orientation/OptionsWidget.cpp" line="+40"/>
         <source>Turn on Enable manual trim first.</source>
         <translation>先に「手動トリミングを有効にする」をオンにしてください。</translation>
     </message>
@@ -5422,7 +5647,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>Ctrl+クリックまたは Shift+クリックで複数のページを選択します。</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/ApplyColorsDialog.cpp" line="+19"/>
+        <location filename="../core/filters/output/ApplyColorsDialog.cpp" line="+22"/>
         <source>This page only</source>
         <translation>このページのみ</translation>
     </message>
@@ -5433,184 +5658,31 @@ Pages keep the settings you set; pages without settings use Default parameters.<
     </message>
 </context>
 <context>
-    <name>output::ChangeDewarpingDialog</name>
-    <message>
-        <location filename="../core/filters/output/ChangeDewarpingDialog.ui" line="+17"/>
-        <source>Apply dewarping mode</source>
-        <translation>歪み補正モードを適用</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Mode</source>
-        <translation>モード</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Off</source>
-        <translation>オフ</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Auto (experimental)</source>
-        <translation>自動（試験的）</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Marginal (experimental)</source>
-        <translation>余白基準（試験的）</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Manual</source>
-        <translation>手動</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Options</source>
-        <translation>オプション</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Post deskew</source>
-        <translation>傾き補正後</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Apply to</source>
-        <translation>適用先</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>This page only</source>
-        <translation>このページのみ</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>All pages</source>
-        <translation>すべてのページ</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>This page and the following ones</source>
-        <translation>このページ以降すべて</translation>
-    </message>
-    <message>
-        <location line="+25"/>
-        <source>Selected pages</source>
-        <translation>選択したページ</translation>
-    </message>
-    <message>
-        <location line="+33"/>
-        <source>Use Ctrl+Click / Shift+Click to select multiple pages.</source>
-        <translation>Ctrl+クリックまたは Shift+クリックで複数のページを選択します。</translation>
-    </message>
-    <message>
-        <location filename="../core/filters/output/ChangeDewarpingDialog.cpp" line="+32"/>
-        <source>Select 2 or more pages in Thumbnails to use this option.</source>
-        <translation>このオプションを使用するには、サムネイルで2ページ以上を選択してください。</translation>
-    </message>
-</context>
-<context>
-    <name>output::ChangeDpiDialog</name>
-    <message>
-        <location filename="../core/filters/output/ChangeDpiDialog.ui" line="+17"/>
-        <source>Apply output resolution</source>
-        <translation>出力解像度を適用</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>DPI</source>
-        <translation>DPI</translation>
-    </message>
-    <message>
-        <location line="+45"/>
-        <source>Apply to</source>
-        <translation>適用先</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>This page only</source>
-        <translation>このページのみ</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>All pages</source>
-        <translation>すべてのページ</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>This page and the following ones</source>
-        <translation>このページ以降すべて</translation>
-    </message>
-    <message>
-        <location line="+25"/>
-        <source>Selected pages</source>
-        <translation>選択したページ</translation>
-    </message>
-    <message>
-        <location line="+33"/>
-        <source>Use Ctrl+Click / Shift+Click to select multiple pages.</source>
-        <translation>Ctrl+クリックまたは Shift+クリックで複数のページを選択します。</translation>
-    </message>
-    <message>
-        <location filename="../core/filters/output/ChangeDpiDialog.cpp" line="+29"/>
-        <source>Select 2 or more pages in Thumbnails to use this option.</source>
-        <translation>このオプションを使用するには、サムネイルで2ページ以上を選択してください。</translation>
-    </message>
-    <message>
-        <location line="+20"/>
-        <source>Custom</source>
-        <translation>カスタム</translation>
-    </message>
-    <message>
-        <location line="+40"/>
-        <location line="+6"/>
-        <location line="+5"/>
-        <source>Error</source>
-        <translation>エラー</translation>
-    </message>
-    <message>
-        <location line="-11"/>
-        <source>DPI is not set.</source>
-        <translation>DPI が設定されていません。</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>DPI is too low!</source>
-        <translation>DPI が低すぎます！</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>DPI is too high!</source>
-        <translation>DPI が高すぎます！</translation>
-    </message>
-</context>
-<context>
     <name>output::FillZoneEditor</name>
     <message>
-        <location filename="../core/filters/output/FillZoneEditor.cpp" line="+114"/>
+        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+157"/>
         <source>Apply fill preset %1: %2</source>
         <translation>塗りつぶしプリセット %1 を適用: %2</translation>
     </message>
     <message>
-        <location line="+152"/>
-        <location line="+1"/>
+        <location line="+368"/>
         <location line="+4"/>
+        <location line="+16"/>
         <source>Merge changes into source image</source>
         <translation>変更を元の画像に統合</translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-20"/>
         <source>There are no fill zones on this page.</source>
         <translation>このページには塗りつぶし領域がありません。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Merging into a multipage source file is not supported. The source was not changed.</source>
         <translation>複数ページの元ファイルへの統合はサポートされていません。元のファイルは変更されていません。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Merge this page&apos;s fill-zone repairs into the source image?
 
 A byte-for-byte backup will be saved beside the source. Page dimensions and visual orientation are retained. Deskew, cropping, offcut filling, grayscale conversion and background replacement are not merged. The merged zones will be cleared and STA will save the project. Image metadata may not all be retained.</source>
@@ -5619,7 +5691,7 @@ A byte-for-byte backup will be saved beside the source. Page dimensions and visu
 元の画像の隣に、バイト単位で同一のバックアップが保存されます。ページの寸法と表示時の向きは保持されます。傾き補正、トリミング、はみ出し部分の塗りつぶし、グレースケール変換、背景の置き換えは統合されません。統合された領域は消去され、STA がプロジェクトを保存します。画像のメタデータは一部が保持されない場合があります。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+7"/>
         <source>
 
 JPEG must be recompressed, which can change pixels outside the repairs. The original JPEG will remain in the backup.</source>
@@ -5628,12 +5700,12 @@ JPEG must be recompressed, which can change pixels outside the repairs. The orig
 JPEG は再圧縮が必要で、修正箇所の外側のピクセルも変わる場合があります。元の JPEG はバックアップに残ります。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+25"/>
         <source>Fill repairs merged</source>
         <translation>塗りつぶしの修正を統合しました</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>The source image has been updated and the merged fill zones cleared.
 
 Backup:
@@ -5644,43 +5716,44 @@ Backup:
 %1</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-12"/>
+        <location line="+16"/>
         <source>Merge failed</source>
         <translation>統合に失敗しました</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <location line="+5"/>
+        <location line="+11"/>
+        <location line="+14"/>
         <source>Delete all fill zones</source>
         <translation>すべての塗りつぶし領域を削除</translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-14"/>
         <source>Delete all fill zones on this page?</source>
         <translation>このページのすべての塗りつぶし領域を削除しますか？</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+15"/>
         <source>Delete all fill zones from all pages? Saved fill presets will remain available.</source>
         <translation>すべてのページのすべての塗りつぶし領域を削除しますか？保存済みの塗りつぶしプリセットは引き続き使用できます。</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+58"/>
         <source>Fill zone conflicts with a texture source</source>
         <translation>塗りつぶし領域がテクスチャのソースと競合しています</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>This edit was not saved because it makes a texture source invalid. Your previous zones and texture settings have been kept. Select another source first.</source>
         <translation>テクスチャのソースが無効になるため、この編集は保存されませんでした。以前の領域とテクスチャの設定は保持されています。先に別のソースを選択してください。</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+33"/>
         <source>Convert textured fills to white fills</source>
         <translation>テクスチャの塗りつぶしを白の塗りつぶしに変換</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+61"/>
         <source>Solid fill: pick color</source>
         <translation>単色の塗りつぶし: 色を選択</translation>
     </message>
@@ -5690,55 +5763,55 @@ Backup:
         <translation>テクスチャの塗りつぶし: 元となる領域を選択…</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Texture fill: feather…</source>
         <translation>テクスチャの塗りつぶし: ぼかし…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Regenerate texture</source>
         <translation>テクスチャを再生成</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location line="+160"/>
+        <location line="+3"/>
+        <location line="+399"/>
         <source>Join connected fill zones</source>
         <translation>接続している塗りつぶし領域を結合</translation>
     </message>
     <message>
-        <location line="-159"/>
+        <location line="-397"/>
         <source>Save as fill preset…</source>
         <translation>塗りつぶしプリセットとして保存…</translation>
     </message>
     <message>
-        <location line="+120"/>
+        <location line="+304"/>
         <source>Texture fill feather</source>
         <translation>テクスチャの塗りつぶしのぼかし</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Blend width OUTSIDE the fill zone (mm):
 Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>塗りつぶし領域の外側のぼかし幅 (mm):
 この帯の範囲にテキストや図版がないようにしてください。0 にすると、ぼかしは無効になります。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+17"/>
         <source>Texture fill</source>
         <translation>テクスチャの塗りつぶし</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Texture fill is available in Color mode. Color to grayscale replaces the paper that texture fill needs to sample.</source>
         <translation>テクスチャの塗りつぶしはカラーモードで使用できます。カラーからグレースケールに変換すると、テクスチャの塗りつぶしに必要な紙のサンプルが置き換えられます。</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+75"/>
         <source>No overlapping fill zones connect to this zone.</source>
         <translation>この領域に接続している重なり合う塗りつぶし領域はありません。</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+25"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
@@ -5748,32 +5821,32 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>空</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location line="+2"/>
-        <location line="+26"/>
-        <location line="+168"/>
+        <location line="+3"/>
+        <location line="+5"/>
+        <location line="+71"/>
+        <location line="+313"/>
         <source>Fill preset</source>
         <translation>塗りつぶしプリセット</translation>
     </message>
     <message>
-        <location line="-196"/>
+        <location line="-389"/>
         <source>Choose hotkey (an existing slot will be replaced):</source>
         <translation>ホットキーを選択 (既存のスロットは置き換えられます):</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location line="+194"/>
-        <location line="+22"/>
+        <location line="+5"/>
+        <location line="+384"/>
+        <location line="+66"/>
         <source>Name:</source>
         <translation>名前:</translation>
     </message>
     <message>
-        <location line="-212"/>
+        <location line="-435"/>
         <source>Saved %1 on key %2. Save the project to keep it.</source>
         <translation>%1 をキー %2 に保存しました。保持するにはプロジェクトを保存してください。</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+54"/>
         <source>%1 is already applied.</source>
         <translation>%1 は適用済みです。</translation>
     </message>
@@ -5783,27 +5856,29 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>%1 を適用しました。</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+34"/>
         <source>Remove %1 from pages</source>
         <translation>ページから %1 を削除</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Apply %1</source>
         <translation>%1 を適用</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+59"/>
         <source>%1 removed from %2 page(s). %3 older page(s) will be checked when opened or output. The preset is still available.</source>
         <translation>%2 ページから %1 を削除しました。%3 ページ以前のページは、開いたとき、または出力するときに確認されます。プリセットは引き続き利用できます。</translation>
     </message>
-    <message>
-        <location line="+0"/>
-        <source>%1 applied. %2 incompatible page(s) skipped.</source>
-        <translation>%1 を適用しました。対象外の %2 ページはスキップされました。</translation>
+    <message numerus="yes">
+        <location line="+5"/>
+        <source>%1 applied. %n incompatible page(s) skipped.</source>
+        <translation>
+            <numerusform>%1 を適用しました。対象外の %n ページはスキップされました。</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+83"/>
         <source>The new fill zone was removed.</source>
         <translation>新しい塗りつぶし領域を削除しました。</translation>
     </message>
@@ -5813,17 +5888,17 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>ページ内の矩形をドラッグしてください。矩形の外側がすべて塗りつぶし領域になります。</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+35"/>
         <source>No clean paper was found for a texture, so this zone has a solid fill.</source>
         <translation>テクスチャに使える白紙部分が見つからなかったため、この領域は単色で塗りつぶされます。</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+68"/>
         <source>Click: polygon  •  Shift-drag: rectangle  •  Ctrl+Shift-drag: fill outside rectangle  •  Ctrl-click: isolated spot</source>
         <translation>クリック: 多角形  •  Shift-ドラッグ: 矩形  •  Ctrl+Shift-ドラッグ: 矩形の外側を塗りつぶす  •  Ctrl-クリック: 孤立したスポット</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>Polygon: click to place vertices, then click the first vertex to close. Escape cancels.
 Ctrl+Shift-drag, started outside any zone: everything on the page outside the rectangle becomes one fill zone, so all four margins are filled at once.
 Right after creating a zone, Esc, Del or Backspace removes it.
@@ -5834,7 +5909,7 @@ Ctrl+Shift-ドラッグ (既存の領域の外側から開始): ページ上で�
 既存の領域の内側をクリックすると、「追加」または「置き換え」のためにその領域が選択されます。</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+18"/>
         <source>Replace fill preset</source>
         <translation>塗りつぶしプリセットを置き換え</translation>
     </message>
@@ -5844,97 +5919,97 @@ Ctrl+Shift-ドラッグ (既存の領域の外側から開始): ページ上で�
         <translation>選択した領域で %1 を置き換えますか?</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+18"/>
         <source>Select a fill zone</source>
         <translation>塗りつぶし領域を選択</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Click inside an existing fill zone to select it, then use Add or Replace.</source>
         <translation>既存の塗りつぶし領域の内側をクリックして選択してから、「追加」または「置き換え」を使用してください。</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+12"/>
         <source>Presets</source>
         <translation>プリセット</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+16"/>
         <source>Apply %1 (key %2)</source>
         <translation>%1 を適用 (キー %2)</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+9"/>
         <source>Apply to…</source>
         <translation>適用先…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Remove from pages…</source>
         <translation>ページから削除…</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Rename…</source>
         <translation>名前を変更…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+3"/>
         <source>Rename fill preset</source>
         <translation>塗りつぶしプリセットの名前を変更</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+8"/>
         <source>Replace with selected zone…</source>
         <translation>選択した領域で置き換え…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete preset…</source>
         <translation>プリセットを削除…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Delete preset</source>
         <translation>プリセットを削除</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Delete this saved preset? Zones already applied to pages will remain.</source>
         <translation>この保存済みプリセットを削除しますか? ページにすでに適用されている領域は残ります。</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+15"/>
         <source>Fill zone operations</source>
         <translation>塗りつぶし領域の操作</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+8"/>
         <source>Add</source>
         <translation>追加</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+8"/>
         <source>Delete all fill zones from this page</source>
         <translation>このページのすべての塗りつぶし領域を削除</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Delete all fill zones from all pages</source>
         <translation>すべてのページのすべての塗りつぶし領域を削除</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Convert textured fills to white fills…</source>
         <translation>テクスチャの塗りつぶしを白の塗りつぶしに変換…</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+20"/>
         <source>New zones</source>
         <translation>新しい領域</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Solid</source>
         <translation>単色</translation>
     </message>
@@ -5949,12 +6024,12 @@ Ctrl+Shift-ドラッグ (既存の領域の外側から開始): ページ上で�
         <translation>新しい領域には単色の塗りつぶし (既定の塗りつぶし色、通常は白) が適用されます。</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>New zones get a texture of paper found automatically on the page (Color mode).</source>
         <translation>新しい領域には、ページ上で自動的に検出された紙のテクスチャが適用されます (カラーモード)。</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+11"/>
         <source>Available in color mode. In this mode new zones get a solid fill.</source>
         <translation>カラーモードで使用できます。このモードでは、新しい領域に単色の塗りつぶしが適用されます。</translation>
     </message>
@@ -5972,7 +6047,7 @@ Ctrl+Shift-ドラッグ (既存の領域の外側から開始): ページ上で�
         <translation>完成度順</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+10"/>
         <source>Output</source>
         <translation>出力</translation>
     </message>
@@ -5980,7 +6055,7 @@ Ctrl+Shift-ドラッグ (既存の領域の外側から開始): ページ上で�
 <context>
     <name>output::ImageView</name>
     <message>
-        <location filename="../core/filters/output/ImageView.cpp" line="+47"/>
+        <location filename="../core/filters/output/editing/ImageView.cpp" line="+47"/>
         <source>Show guides</source>
         <translation>ガイドを表示</translation>
     </message>
@@ -5999,18 +6074,18 @@ Ctrl+Shift-ドラッグ (既存の領域の外側から開始): ページ上で�
     </message>
     <message>
         <location line="+11"/>
-        <location line="+12"/>
-        <location line="+7"/>
+        <location line="+17"/>
+        <location line="+10"/>
         <source>Off</source>
         <translation>オフ</translation>
     </message>
     <message>
-        <location line="-17"/>
+        <location line="-23"/>
         <source>Step 1: the Levels white slider moved in by this much (Photoshop Levels, input white 255 minus the value). Higher values lighten more.</source>
         <translation>手順 1: レベルの白スライダーをこの値だけ内側に移動します (Photoshop のレベル補正で、入力の白 255 から値を引いた位置)。値が大きいほど明るくなります。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Lighten paper</source>
         <translation>紙を明るくする</translation>
     </message>
@@ -6020,27 +6095,27 @@ Ctrl+Shift-ドラッグ (既存の領域の外側から開始): ページ上で�
         <translation>自動コントラスト</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Step 2: stretches the darkest ink to black, measured on each page as Photoshop&apos;s Auto Contrast does. Blank pages, which have nothing to measure, get the black point of a typical text page.</source>
         <translation>手順 2: 各ページで測定した最も濃いインクを黒まで伸ばします (Photoshop の自動コントラストと同じ方法)。測定する内容がない白紙ページには、一般的なテキストページの黒点が使われます。</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+10"/>
         <source>Step 2, after Auto contrast: the Levels middle slider moved left by this much. Higher values lighten the gray tones more.</source>
         <translation>手順 2 (自動コントラストの後): レベルの中間調スライダーをこの値だけ左に移動します。値が大きいほど灰色の階調が明るくなります。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Midtones</source>
         <translation>中間調</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Last step: pulls dark ink towards black. Paper and light tones keep their color. Higher values darken more.</source>
         <translation>最後の手順: 濃いインクを黒に近づけます。紙と明るい階調の色は保持されます。値が大きいほど濃くなります。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Darken ink</source>
         <translation>インクを濃くする</translation>
     </message>
@@ -6050,7 +6125,7 @@ Ctrl+Shift-ドラッグ (既存の領域の外側から開始): ページ上で�
         <translation>実験的な機能です。カラーおよび混在の出力で動作します。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Recreates a Photoshop lightening routine: Levels white point, then Auto Contrast and a midtone shift.</source>
         <translation>Photoshop の明るくする手順を再現します: レベルの白点を設定し、続いて自動コントラストと中間調の調整を行います。</translation>
     </message>
@@ -6080,7 +6155,7 @@ Ctrl+Shift-ドラッグ (既存の領域の外側から開始): ページ上で�
     </message>
     <message>
         <location line="+47"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="+1376"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="+1546"/>
         <source>Paper cleanup</source>
         <translation>紙の白化</translation>
     </message>
@@ -6116,9 +6191,9 @@ Ctrl+Shift-ドラッグ (既存の領域の外側から開始): ページ上で�
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1218"/>
-        <location line="+788"/>
-        <location line="+396"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1371"/>
+        <location line="+831"/>
+        <location line="+465"/>
         <source>Off</source>
         <translation>オフ</translation>
     </message>
@@ -6211,13 +6286,13 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+25"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="+35"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="+77"/>
         <source>Filling</source>
         <translation>塗りつぶし</translation>
     </message>
     <message>
         <location line="+27"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1271"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1427"/>
         <source>Color</source>
         <translation>カラー</translation>
     </message>
@@ -6352,7 +6427,7 @@ surrounding paper</source>
         <location line="+143"/>
         <location line="+93"/>
         <location line="+77"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-50"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-65"/>
         <source>Apply to…</source>
         <translation>適用先…</translation>
     </message>
@@ -6422,12 +6497,12 @@ surrounding paper</source>
         <translation>歪み補正</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="+2"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="+3"/>
         <source>Apply grayscale conversion, paper cleanup and tolerance to other pages. Background settings and exclusions are kept separately.</source>
         <translation>グレースケール変換、紙の白化、紙色の許容範囲を他のページに適用します。背景の設定と除外設定は別々に保持されます。</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Lighter</source>
         <translation>明るく</translation>
     </message>
@@ -6437,32 +6512,32 @@ surrounding paper</source>
         <translation>暗く</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Make the paper lighter ([).</source>
         <translation>紙を明るくします ([)。</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Make the paper darker (]).</source>
         <translation>紙を暗くします (])。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Levels adjustment. Positive values darken; negative values lighten. Set 0 to reset.</source>
         <translation>レベル補正の値です。正の値では暗くなり、負の値では明るくなります。0 に設定するとリセットされます。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>White point</source>
         <translation>白点</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Input white point for Levels. Lower values lighten gray pixels. 225 gives a gentle adjustment; 255 leaves them unchanged. Black stays black. Applied after the Lighter/Darker adjustment and before background replacement.</source>
         <translation>レベル補正の入力白点です。値を小さくすると灰色のピクセルが明るくなります。225 では穏やかに調整され、255 では変更されません。黒は黒のままです。明るく/暗くの調整の後、背景の置き換えの前に適用されます。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Reset</source>
         <translation>リセット</translation>
     </message>
@@ -6472,7 +6547,7 @@ surrounding paper</source>
         <translation>白点を 255 にリセットします。</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+13"/>
         <source>Replace background</source>
         <translation>背景を置き換え</translation>
     </message>
@@ -6552,12 +6627,12 @@ surrounding paper</source>
         <translation>他のページには、塗りつぶし領域と塗りつぶしの色のみを適用します。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Solid color for enabled offcut, margin and outside-page filling: detected paper background, white or black. This does not select a background image or texture source.</source>
         <translation>有効なはみ出し部分、余白、ページ外の塗りつぶしに使う単色です。検出された紙の背景、白、または黒を使用します。背景画像やテクスチャのソースは選択されません。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>White</source>
         <translation>白</translation>
     </message>
@@ -6577,12 +6652,12 @@ surrounding paper</source>
         <translation>矩形</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+109"/>
         <source>Apply Color to grayscale settings</source>
         <translation>カラーからグレースケールの設定を適用</translation>
     </message>
     <message>
-        <location line="+212"/>
+        <location line="+200"/>
         <source>Apply splitting settings</source>
         <translation>分割の設定を適用</translation>
     </message>
@@ -6597,48 +6672,53 @@ surrounding paper</source>
         <translation>奥行き知覚を適用</translation>
     </message>
     <message>
-        <location line="+136"/>
+        <location line="+143"/>
         <source>Not used in color to grayscale mode: Paper cleanup replaces it.</source>
         <translation>カラーからグレースケールモードでは使用されません: 紙の白化がこの役割を果たします。</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+23"/>
         <source>Available in color mode.</source>
         <translation>カラーモードで使用できます。</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Turn on Fill offcut first.</source>
         <translation>先に「はみ出し部分を塗りつぶす」を有効にしてください。</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Not available while Fill outside page box is on.</source>
         <translation>「ページ枠の外側を塗りつぶす」が有効な間は使用できません。</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+73"/>
         <source>Available in color and mixed modes.</source>
         <translation>カラーモードと混在モードで使用できます。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Available in Color to grayscale mode with Convert paper to grayscale turned on.</source>
         <translation>「紙をグレースケールに変換」を有効にした、カラーからグレースケールモードで使用できます。</translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+3"/>
+        <source>Turn on Convert paper to grayscale to use this.</source>
+        <translation>これを使用するには、先に「紙をグレースケールに変換」を有効にしてください。</translation>
+    </message>
+    <message>
+        <location line="+81"/>
         <source>Auto</source>
         <translation>自動</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+393"/>
+        <location line="+462"/>
         <source>Manual</source>
         <translation>手動</translation>
     </message>
     <message>
-        <location line="-390"/>
+        <location line="-459"/>
         <source>Marginal</source>
         <translation>周縁</translation>
     </message>
@@ -6658,37 +6738,37 @@ surrounding paper</source>
         <translation>処理の設定を適用</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+59"/>
         <source>Apply %1 settings</source>
         <translation>%1 の設定を適用</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+32"/>
         <source>Convert textured fills</source>
         <translation>テクスチャの塗りつぶしを変換</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>These pages contain textured fills. Convert them to white fills and continue? Zone shapes and positions will be kept. Saved fill presets will remain unchanged.</source>
         <translation>これらのページにはテクスチャの塗りつぶしが含まれています。白の塗りつぶしに変換して続行しますか? 領域の形状と位置は保持されます。保存済みの塗りつぶしプリセットは変更されません。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Convert and continue</source>
         <translation>変換して続行</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+11"/>
         <source>Image preparation</source>
         <translation>画像の準備</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+32"/>
         <source>Apply output resolution</source>
         <translation>出力解像度を適用</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+9"/>
         <source>Auto (experimental)</source>
         <translation>自動 (実験的)</translation>
     </message>
@@ -6708,12 +6788,12 @@ surrounding paper</source>
         <translation>歪み補正をリセット</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Turn dewarping off for this page and forget its grid and depth perception. Choose Auto again for a freshly detected grid.</source>
         <translation>このページの歪み補正をオフにし、そのグリッドと奥行き知覚を破棄します。新しいグリッドを検出するには、もう一度「自動」を選択してください。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+17"/>
         <source>Apply dewarping settings</source>
         <translation>歪み補正の設定を適用</translation>
     </message>
@@ -6846,27 +6926,27 @@ surrounding paper</source>
 <context>
     <name>output::PaperTextureWidget</name>
     <message>
-        <location filename="../core/filters/output/PaperTextureWidget.cpp" line="+16"/>
+        <location filename="../core/filters/output/PaperTextureWidget.cpp" line="+17"/>
         <source>Replace background</source>
         <translation>背景を置き換え</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Enable background replacement</source>
         <translation>背景の置き換えを有効にする</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Background images are shared by all pages in this project.</source>
         <translation>背景画像は、このプロジェクトのすべてのページで共有されます。</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+4"/>
         <source>Enable or disable replacement for this page. Use Apply to… to copy this choice and ink opacity to other pages.</source>
         <translation>このページの置き換えを有効または無効にします。この設定とインクの不透明度を他のページにコピーするには、「適用先…」を使用してください。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+11"/>
         <source>One background image</source>
         <translation>背景画像 1 枚</translation>
     </message>
@@ -6881,62 +6961,63 @@ surrounding paper</source>
         <translation>背景の置き換えが有効なすべてのページで画像 1 を使用します。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Alternate images by project page order: image 1 for odd pages, image 2 for even pages. The first project page is odd.</source>
         <translation>プロジェクトのページ順に画像を交互に使用します。奇数ページは画像 1、偶数ページは画像 2 です。プロジェクトの最初のページは奇数ページです。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+15"/>
         <source>Choose background…</source>
         <translation>背景を選択…</translation>
     </message>
     <message>
+        <location line="+8"/>
         <location line="+1"/>
         <source>Choose background image %1</source>
         <translation>背景画像 %1 を選択</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Background image %1</source>
         <translation>背景画像 %1</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Choose background image</source>
         <translation>背景画像を選択</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Background images (*.tif *.tiff *.png *.jpg *.jpeg *.bmp *.psd)</source>
         <translation>背景画像 (*.tif *.tiff *.png *.jpg *.jpeg *.bmp *.psd)</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+20"/>
         <source>Ink opacity</source>
         <translation>インクの不透明度</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>89% follows the Photoshop action. Higher values keep ink darker.</source>
         <translation>89% は Photoshop のアクションに準拠しています。値を大きくすると、インクがより濃く残ります。</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Background images are shared by the whole project. Enable replacement and ink opacity are per-page settings. Fits the whole page without stretching. First project page is odd. Output with a background image is 24-bit RGB.</source>
         <translation>背景画像はプロジェクト全体で共有されます。背景の置き換えの有効化とインクの不透明度はページごとの設定です。ページ全体に、引き伸ばさずに収まるように配置されます。プロジェクトの最初のページは奇数ページです。背景画像を使用した出力は 24 ビット RGB になります。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Apply to…</source>
         <translation>適用先…</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+22"/>
         <source>Available in color to grayscale mode, with Paper cleanup turned on.</source>
         <translation>「紙の白化」を有効にした、カラーからグレースケールモードで使用できます。</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Turn on “Enable background replacement” first.</source>
         <translation>先に「背景の置き換えを有効にする」を有効にしてください。</translation>
     </message>
@@ -6944,7 +7025,7 @@ surrounding paper</source>
 <context>
     <name>output::PictureZonePropDialog</name>
     <message>
-        <location filename="../core/filters/output/PictureZonePropDialog.ui" line="+14"/>
+        <location filename="../core/filters/output/editing/PictureZonePropDialog.ui" line="+14"/>
         <source>Zone properties</source>
         <translation>領域のプロパティ</translation>
     </message>
@@ -6977,22 +7058,22 @@ surrounding paper</source>
 <context>
     <name>output::Task::UiUpdater</name>
     <message>
-        <location filename="../core/filters/output/Task.cpp" line="+303"/>
+        <location filename="../core/filters/output/Task.cpp" line="+490"/>
         <source>Click a blue curve to add a point  •  Drag a point (Ctrl or Shift: along an axis)  •  D deletes the point under the cursor  •  Editing switches to Manual</source>
         <translation>青い曲線をクリックして点を追加  •  点をドラッグ (Ctrl または Shift: 軸に沿って)  •  D で カーソル下の点を削除  •  編集すると手動に切り替わります</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Showing the dewarped page. Switch to Grid to edit the curves.</source>
         <translation>歪み補正後のページを表示しています。曲線を編集するには「グリッド」に切り替えてください。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-97"/>
         <source>Mode</source>
         <translation>モード</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Off</source>
         <translation>オフ</translation>
     </message>
@@ -7022,7 +7103,7 @@ surrounding paper</source>
         <translation>テキスト行からページの湾曲を検出します (実験的)。</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Detect the curve from the page edges (experimental).</source>
         <translation>ページの端から湾曲を検出します (実験的)。</translation>
     </message>
@@ -7037,18 +7118,18 @@ surrounding paper</source>
         <translation>深さ</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+8"/>
         <source>How deep the page curves away near the spine. Higher stretches the text near the spine more.</source>
         <translation>ページがのど付近で湾曲する深さです。値を大きくすると、のど付近の文字がより大きく引き伸ばされます。</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <location line="+3"/>
+        <location line="+6"/>
+        <location line="+16"/>
         <source>Used when dewarping is Auto or Manual.</source>
         <translation>歪み補正が自動または手動のときに使用されます。</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-4"/>
         <source>Post deskew</source>
         <translation>歪み補正後の傾き補正</translation>
     </message>
@@ -7058,22 +7139,22 @@ surrounding paper</source>
         <translation>歪み補正後に、ページの傾きを再度補正します。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+9"/>
         <source>Reset</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Turn dewarping off for this page and forget its grid and depth. Choose Auto again for a freshly detected grid.</source>
         <translation>このページの歪み補正をオフにし、グリッドと深さを破棄します。新たに検出したグリッドを使うには、「自動」を再度選択してください。</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+14"/>
         <source>View</source>
         <translation>表示</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Grid</source>
         <translation>グリッド</translation>
     </message>
@@ -7083,7 +7164,7 @@ surrounding paper</source>
         <translation>結果</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>The scan with the dewarping grid; drag the curves here.</source>
         <translation>歪み補正グリッドを重ねたスキャン画像です。ここでカーブをドラッグしてください。</translation>
     </message>
@@ -7093,29 +7174,29 @@ surrounding paper</source>
         <translation>保存時の歪み補正後のページです。</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+7"/>
         <source>Apply to…</source>
         <translation>適用先…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Copy this page&apos;s dewarping mode and Post deskew to other pages.</source>
         <translation>このページの歪み補正モードと後処理の傾き補正を、他のページにコピーします。</translation>
     </message>
     <message>
-        <location line="+16"/>
-        <location line="+143"/>
+        <location line="+57"/>
+        <location line="+233"/>
         <source>Picture zones are only available in Mixed mode.</source>
         <translation>画像領域は「混在」モードでのみ使用できます。</translation>
     </message>
     <message>
-        <location line="-84"/>
-        <location line="+86"/>
+        <location line="-140"/>
+        <location line="+142"/>
         <source>Despeckling is available in black and white or mixed mode.</source>
         <translation>ゴミ除去は「白黒」または「混在」モードで使用できます。</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-79"/>
         <source>Fill preset key %1 is empty.</source>
         <translation>塗りつぶしプリセットのキー %1 は空です。</translation>
     </message>
@@ -7130,17 +7211,17 @@ surrounding paper</source>
         <translation>%1 は既に適用されています。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>%1 applied. Esc, Del or Backspace removes it.</source>
         <translation>%1 を適用しました。Esc、Del、または Backspace で削除できます。</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+14"/>
         <source>%1 was removed.</source>
         <translation>%1 を削除しました。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+39"/>
         <source>Output</source>
         <translation>出力</translation>
     </message>
@@ -7356,7 +7437,7 @@ surrounding paper</source>
         <translation>マウスの左ボタンを離すとドラッグが終了します。</translation>
     </message>
     <message>
-        <location line="+562"/>
+        <location line="+564"/>
         <source>Add a horizontal guide</source>
         <translation>水平ガイドを追加</translation>
     </message>
@@ -7381,7 +7462,7 @@ surrounding paper</source>
         <translation>ハードマージンの枠を表示</translation>
     </message>
     <message>
-        <location line="+208"/>
+        <location line="+216"/>
         <source>Drag the guide.</source>
         <translation>ガイドをドラッグします。</translation>
     </message>
@@ -7572,12 +7653,12 @@ surrounding paper</source>
         <translation>&lt;html&gt;&lt;body&gt;&lt;p style=&quot;margin:0 0 4px 0&quot;&gt;• ページを右クリックし、メニューからガイドを追加または削除します。&lt;/p&gt;&lt;p style=&quot;margin:0 0 4px 0&quot;&gt;• ガイドを右クリックすると削除されます。&lt;/p&gt;&lt;p style=&quot;margin:0 0 4px 0&quot;&gt;• Ctrl+Alt+ドラッグでガイドを移動します。&lt;/p&gt;&lt;p style=&quot;margin:0 0 4px 0&quot;&gt;• 内容枠の内側で Shift+ドラッグ（または Ctrl+ドラッグ）すると内容を移動できます。Shift だけでは水平方向、Ctrl だけでは垂直方向のみに移動します。Shift+Ctrl で自由に移動できます。&lt;/p&gt;&lt;p style=&quot;margin:0 0 4px 0&quot;&gt;• 内容をダブルクリックすると、最も近いガイドに合わせます。Shift を押すと垂直ガイドのみ、Ctrl を押すと水平ガイドのみ、Shift+Ctrl で両方に合わせます。&lt;/p&gt;&lt;p style=&quot;margin:0 0 4px 0&quot;&gt;• 右クリックメニューから、ハードマージンの矩形を表示または非表示にできます。&lt;/p&gt;&lt;p style=&quot;margin:4px 0 0 0&quot;&gt;• Alt を押したままにすると「適用先…」がリセットに変わります。クリックすると、このページのそのセクションが既定の設定に戻ります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../core/filters/page_layout/OptionsWidget.cpp" line="+66"/>
+        <location filename="../core/filters/page_layout/OptionsWidget.cpp" line="+71"/>
         <source>Triple-click to set to 0.</source>
         <translation>トリプルクリックで 0 に設定します。</translation>
     </message>
     <message>
-        <location line="+364"/>
+        <location line="+372"/>
         <source>Apply Margins</source>
         <translation>余白を適用</translation>
     </message>
@@ -7587,7 +7668,7 @@ surrounding paper</source>
         <translation>配置を適用</translation>
     </message>
     <message>
-        <location line="+225"/>
+        <location line="+227"/>
         <source>Custom</source>
         <translation>カスタム</translation>
     </message>
@@ -7612,7 +7693,7 @@ surrounding paper</source>
         <translation>ページのスキャン時の解像度（DPI、水平と垂直で同じ値）です。直接入力するには「カスタム」を選択してください。</translation>
     </message>
     <message>
-        <location line="+78"/>
+        <location line="+79"/>
         <source>DPI is too large and most likely wrong.</source>
         <translation>DPI が大きすぎるため、誤っている可能性が高いです。</translation>
     </message>
@@ -7833,7 +7914,7 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="+48"/>
+        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="+55"/>
         <source>Apply page box</source>
         <translation>ページ枠を適用</translation>
     </message>
@@ -7896,12 +7977,12 @@ surrounding paper</source>
         <translation>現在のページも含まれます。</translation>
     </message>
     <message>
-        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="-29"/>
+        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="-30"/>
         <source>Apply page size calculation</source>
         <translation>ページサイズ計算を適用</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <location line="+4"/>
         <source>Select 2 or more pages in Thumbnails to use this option.</source>
         <translation>このオプションを使用するには、サムネイルで 2 ページ以上を選択してください。</translation>
@@ -7930,7 +8011,7 @@ surrounding paper</source>
         <translation>ずれの降順で並べ替え</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+18"/>
         <source>Select Content</source>
         <translation>内容の選択</translation>
     </message>
@@ -8041,31 +8122,31 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+69"/>
-        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="+84"/>
-        <location line="+66"/>
-        <location line="+88"/>
+        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="+105"/>
+        <location line="+92"/>
+        <location line="+89"/>
         <source>Apply to…</source>
         <translation>適用先…</translation>
     </message>
     <message>
-        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="-157"/>
+        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="-194"/>
         <source>Page size calculation</source>
         <translation>ページサイズ計算</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Use this page to determine
 the common page size</source>
         <translation>このページを基準に
 共通のページサイズを決定</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Excluded pages still use the common output size, but do not determine its dimensions.</source>
         <translation>除外されたページも共通の出力サイズを使用しますが、そのサイズの決定には使用されません。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+37"/>
         <source>Deskew</source>
         <translation>傾き補正</translation>
     </message>
@@ -8080,7 +8161,7 @@ the common page size</source>
         <translation>角度を手動で設定するには、傾き補正工程に移動してください。</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+12"/>
         <source>Auto deskew</source>
         <translation>傾きを自動補正</translation>
     </message>
@@ -8095,7 +8176,7 @@ the common page size</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Detect rotation and oblique for this page, as Auto in the Deskew stage.</source>
         <translation>傾き補正工程の「自動」と同じように、このページの回転と斜めを検出します。</translation>
     </message>
@@ -8120,7 +8201,7 @@ the common page size</source>
         <translation>回転または斜めを変更した後は、内容枠を「自動」に設定して再検出してください。</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>Apply Deskew</source>
         <translation>傾き補正を適用</translation>
     </message>
@@ -8135,7 +8216,7 @@ the common page size</source>
         <translation>内容枠の各辺を、ミリメートル単位でトリミングします。負の値を指定すると、内容枠が大きくなります。</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+38"/>
         <source>Link top and bottom: changing one changes both</source>
         <translation>上下をリンク: 一方を変更すると両方が変わります</translation>
     </message>
@@ -8166,7 +8247,7 @@ the common page size</source>
     </message>
     <message>
         <location line="+13"/>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Apply trim</source>
         <translation>トリミングを適用</translation>
     </message>
@@ -8178,7 +8259,7 @@ the common page size</source>
         </translation>
     </message>
     <message>
-        <location line="+136"/>
+        <location line="+138"/>
         <source> or </source>
         <translation> または </translation>
     </message>

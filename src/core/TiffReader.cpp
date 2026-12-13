@@ -145,9 +145,9 @@ bool TiffReader::TiffInfo::mapsToBinaryOrIndexed8() const {
 
 static tsize_t deviceRead(thandle_t context, tdata_t data, tsize_t size) {
   auto* dev = (QIODevice*) context;
-  const auto actual=dev->read(static_cast<char*>(data), size);
-  PerformanceDiagnostics::addBytes(false,actual);
-  return (tsize_t)actual;
+  const auto actual = dev->read(static_cast<char*>(data), size);
+  PerformanceDiagnostics::addBytes(false, actual);
+  return (tsize_t) actual;
 }
 
 static tsize_t deviceWrite(thandle_t context, tdata_t data, tsize_t size) {
@@ -244,6 +244,37 @@ static void convertAbgrToArgb(const uint32_t* src, uint32_t* dst, int count) {
   }
 }
 
+qint64 TiffReader::checkedImageBytes(const qint64 width,
+                                     const qint64 height,
+                                     const qint64 samplesPerPixel,
+                                     const qint64 bitsPerSample) {
+  // A TIFF header holds 32-bit sizes and 16-bit sample counts. The bounds below keep every
+  // product under 2^63 so the 64-bit math cannot wrap; real files stay far inside them.
+  if (width <= 0 || height <= 0 || samplesPerPixel <= 0 || bitsPerSample <= 0) {
+    return -1;
+  }
+  if (width > 0x7fffffffLL || height > 0x7fffffffLL || samplesPerPixel > 64 || bitsPerSample > 64) {
+    return -1;
+  }
+  const qint64 rowBytes = (width * samplesPerPixel * bitsPerSample + 7) / 8;
+  if (rowBytes > kMaxImageBytes / height) {
+    return -1;
+  }
+  return rowBytes * height;
+}
+
+// The raw data (as the file stores it) must fit. The general path also decodes to 32-bit
+// pixels, and that buffer must fit too.
+bool TiffReader::declaredSizeIsSafe(const TiffInfo& info) {
+  if (checkedImageBytes(info.width, info.height, info.samplesPerPixel, info.bitsPerSample) < 0) {
+    return false;
+  }
+  if (info.mapsToBinaryOrIndexed8()) {
+    return true;
+  }
+  return checkedImageBytes(info.width, info.height, 1, 32) >= 0;
+}
+
 QImage TiffReader::readImage(QIODevice& device, const int pageNum) {
   if (!device.isReadable()) {
     return QImage();
@@ -269,6 +300,9 @@ QImage TiffReader::readImage(QIODevice& device, const int pageNum) {
   }
 
   const TiffInfo info(tif, header);
+  if (!declaredSizeIsSafe(info)) {
+    return QImage();
+  }
 
   const ImageMetadata metadata(currentPageMetadata(tif));
 

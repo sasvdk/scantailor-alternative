@@ -3,9 +3,10 @@
 
 #include "OutOfMemoryDialog.h"
 
+#include <core/ApplicationSettings.h>
+
 #include <QFileDialog>
 #include <QMessageBox>
-#include <QSettings>
 #include <utility>
 
 #include "ProjectWriter.h"
@@ -59,8 +60,7 @@ void OutOfMemoryDialog::saveProjectAs() {
   if (!m_projectFile.isEmpty()) {
     projectDir = QFileInfo(m_projectFile).absolutePath();
   } else {
-    QSettings settings;
-    projectDir = settings.value("project/lastDir").toString();
+    projectDir = ApplicationSettings::getInstance().getLastProjectDir();
   }
 
   QString projectFile(
@@ -77,8 +77,7 @@ void OutOfMemoryDialog::saveProjectAs() {
     m_projectFile = projectFile;
     showSaveSuccessScreen();
 
-    QSettings settings;
-    settings.setValue("project/lastDir", QFileInfo(m_projectFile).absolutePath());
+    ApplicationSettings::getInstance().setLastProjectDir(QFileInfo(m_projectFile).absolutePath());
 
     RecentProjects rp;
     rp.read();

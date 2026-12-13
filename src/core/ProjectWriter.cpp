@@ -17,6 +17,7 @@
 #include "PageInfo.h"
 #include "PageView.h"
 #include "ProjectPages.h"
+#include "Utils.h"
 #include "version.h"
 
 #ifndef Q_MOC_RUN
@@ -79,11 +80,9 @@ static QString toRelativeIfPossible(const QString& projectDirPath, const QString
 
 bool ProjectWriter::write(const QString& filePath, const std::vector<FilterPtr>& filters) const {
   const QByteArray bytes = toBytes(filePath, filters);
-  QFile file(filePath);
-  if (file.open(QIODevice::WriteOnly)) {
-    return file.write(bytes) == bytes.size();
-  }
-  return false;
+  // A failed or interrupted save leaves the previous project file whole.
+  return core::Utils::writeFileAtomically(filePath,
+                                          [&bytes](QIODevice& file) { return file.write(bytes) == bytes.size(); });
 }
 
 QByteArray ProjectWriter::toBytes(const QString& filePath, const std::vector<FilterPtr>& filters) const {
@@ -93,6 +92,10 @@ QByteArray ProjectWriter::toBytes(const QString& filePath, const std::vector<Fil
   QDomElement rootEl(doc.createElement("project"));
   doc.appendChild(rootEl);
   rootEl.setAttribute("version", PROJECT_VERSION);
+  // STA's own format revision and the build that saved the file (1.0.99). Older readers
+  // ignore attributes they do not know.
+  rootEl.setAttribute("staRevision", STA_PROJECT_REVISION);
+  rootEl.setAttribute("staVersion", VERSION);
   rootEl.setAttribute("outputDirectory", toRelativeIfPossible(projectDirPath, m_outFileNameGen.outDir()));
   rootEl.setAttribute("layoutDirection", m_layoutDirection == Qt::LeftToRight ? "LTR" : "RTL");
   if (m_created.isValid()) {
@@ -107,7 +110,8 @@ QByteArray ProjectWriter::toBytes(const QString& filePath, const std::vector<Fil
       doc, "file-name-disambiguation", boost::bind(&ProjectWriter::packFilePath, this, boost::placeholders::_1)));
 
   if (!m_comicBook.isDefault()) {
-    rootEl.appendChild(m_comicBook.toXml(doc, [&](const QString& path) { return toRelativeIfPossible(projectDirPath, path); }));
+    rootEl.appendChild(
+        m_comicBook.toXml(doc, [&](const QString& path) { return toRelativeIfPossible(projectDirPath, path); }));
   }
 
   QDomElement filtersEl(doc.createElement("filters"));

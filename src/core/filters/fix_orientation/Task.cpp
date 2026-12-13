@@ -100,7 +100,8 @@ Task::UiUpdater::UiUpdater(std::shared_ptr<Filter> filter,
                            const bool batchProcessing)
     : m_filter(std::move(filter)),
       m_image(image),
-      m_downscaledImage(batchProcessing ? QImage() : ImageView::createDownscaledImage(image)),  // not shown in batch (1.0.87)
+      m_downscaledImage(batchProcessing ? QImage()
+                                        : ImageView::createDownscaledImage(image)),  // not shown in batch (1.0.87)
       m_imageId(imageId),
       m_xform(xform),
       m_batchProcessing(batchProcessing) {}

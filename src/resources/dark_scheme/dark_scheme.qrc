@@ -1,6 +1,6 @@
 <RCC>
   <qresource prefix="/dark_scheme">
-    <file>stylesheet/stylesheet.qss</file>
+    <file>stylesheet/values.txt</file>
     <file>icons/branch_closed.svg</file>
     <file>icons/branch_end.svg</file>
     <file>icons/branch_more.svg</file>

@@ -40,15 +40,6 @@
   <icon name="insert-before" styled="on">
     <file>:/icons/insert-before.svg</file>
   </icon>
-  <icon name="play-hovered" styled="on">
-    <file>:/icons/play-hovered.svg</file>
-  </icon>
-  <icon name="play" styled="on">
-    <file>:/icons/play.svg</file>
-  </icon>
-  <icon name="play-pressed" styled="on">
-    <file>:/icons/play-pressed.svg</file>
-  </icon>
   <icon name="stop">
     <file>:/icons/stop.svg</file>
   </icon>
@@ -126,9 +117,6 @@
   </icon>
   <icon name="single_page_uncut" styled="on">
     <file>:/icons/single_page_uncut.svg</file>
-  </icon>
-  <icon name="left_page_plus_offcut" styled="on">
-    <file>:/icons/left_page_plus_offcut.svg</file>
   </icon>
   <icon name="right_page_plus_offcut" styled="on">
     <file>:/icons/right_page_plus_offcut.svg</file>

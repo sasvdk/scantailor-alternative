@@ -15,7 +15,6 @@ class QSpinBox;
 // Asks how a PDF's pages become TIFF files: resolution, colour and the folder they go to.
 class PdfImportDialog : public QDialog {
   Q_OBJECT
-  friend class HomeScreenChecks;
 
  public:
   PdfImportDialog(const QString& pdfPath, const pdf_import::Info& info, QWidget* parent = nullptr);

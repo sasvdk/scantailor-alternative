@@ -8,6 +8,7 @@
 
 #include <QBrush>
 #include <QColor>
+#include <QPalette>
 #include <memory>
 
 #include "ColorScheme.h"
@@ -19,6 +20,9 @@ class ColorSchemeManager {
 
  public:
   static ColorSchemeManager& instance();
+
+  // The one test for "this widget is on a dark scheme": a window background darker than mid gray.
+  static bool isDarkPalette(const QPalette& palette);
 
   void setColorScheme(const ColorScheme& colorScheme);
 

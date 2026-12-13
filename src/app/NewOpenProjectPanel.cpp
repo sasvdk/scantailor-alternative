@@ -19,6 +19,7 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 
+#include "ColorSchemeManager.h"
 #include "RecentProjects.h"
 #include "version.h"
 
@@ -29,19 +30,45 @@ using Theme = NewOpenProjectPanel::Theme;
 const int kMaxRecent = 10;
 
 Theme themeFor(const QPalette& palette) {
-  const bool dark = palette.color(QPalette::Window).lightness() < 128;
+  const bool dark = ColorSchemeManager::isDarkPalette(palette);
   if (dark) {
     return {true,
-            QColor("#15191c"), QColor("#1b2024"), QColor("#2b3237"), QColor("#e6eaec"), QColor("#a2abb0"),
-            QColor("#3aa3ae"), QColor("#23808a"), QColor("#ffffff"), QColor("#3a454b"), QColor("#222a2f"),
-            QColor("#1f3438"), QColor("#2c5156"), QColor("#d6c49c"), QColor("#e2d2ad"), QColor("#2e261f"),
-            QColor("#7d6849"), QColor("#6b7479")};
+            QColor("#15191c"),
+            QColor("#1b2024"),
+            QColor("#2b3237"),
+            QColor("#e6eaec"),
+            QColor("#a2abb0"),
+            QColor("#3aa3ae"),
+            QColor("#23808a"),
+            QColor("#ffffff"),
+            QColor("#3a454b"),
+            QColor("#222a2f"),
+            QColor("#1f3438"),
+            QColor("#2c5156"),
+            QColor("#d6c49c"),
+            QColor("#e2d2ad"),
+            QColor("#2e261f"),
+            QColor("#7d6849"),
+            QColor("#6b7479")};
   }
   return {false,
-          QColor("#f4f2ee"), QColor("#fbfaf7"), QColor("#dedad2"), QColor("#1e2326"), QColor("#5d6467"),
-          QColor("#1d6a73"), QColor("#175961"), QColor("#ffffff"), QColor("#c9cfd0"), QColor("#efeee9"),
-          QColor("#e5f0f1"), QColor("#c4dcdf"), QColor("#ecdcb6"), QColor("#f1e3c1"), QColor("#3a3027"),
-          QColor("#8c7550"), QColor("#9aa3a6")};
+          QColor("#f4f2ee"),
+          QColor("#fbfaf7"),
+          QColor("#dedad2"),
+          QColor("#1e2326"),
+          QColor("#5d6467"),
+          QColor("#1d6a73"),
+          QColor("#175961"),
+          QColor("#ffffff"),
+          QColor("#c9cfd0"),
+          QColor("#efeee9"),
+          QColor("#e5f0f1"),
+          QColor("#c4dcdf"),
+          QColor("#ecdcb6"),
+          QColor("#f1e3c1"),
+          QColor("#3a3027"),
+          QColor("#8c7550"),
+          QColor("#9aa3a6")};
 }
 
 QString cssColor(const QColor& color) {
@@ -115,12 +142,13 @@ class RecentRow : public QPushButton {
                      Qt::AlignRight | Qt::AlignVCenter, m_when);
     painter.setFont(bold);
     painter.setPen(m_theme.text);
-    painter.drawText(QRect(inner.left(), inner.top(), nameWidth, boldMetrics.height()), Qt::AlignLeft | Qt::AlignVCenter,
-                     boldMetrics.elidedText(m_name, Qt::ElideRight, nameWidth));
+    painter.drawText(QRect(inner.left(), inner.top(), nameWidth, boldMetrics.height()),
+                     Qt::AlignLeft | Qt::AlignVCenter, boldMetrics.elidedText(m_name, Qt::ElideRight, nameWidth));
     painter.setFont(font());
     painter.setPen(m_theme.muted);
     painter.drawText(QRect(inner.left(), inner.top() + boldMetrics.height() + 3, inner.width(), fontMetrics().height()),
-                     Qt::AlignLeft | Qt::AlignVCenter, fontMetrics().elidedText(m_folder, Qt::ElideMiddle, inner.width()));
+                     Qt::AlignLeft | Qt::AlignVCenter,
+                     fontMetrics().elidedText(m_folder, Qt::ElideMiddle, inner.width()));
   }
 
   void enterEvent(QEnterEvent* event) override {
@@ -152,7 +180,8 @@ class HomePhoto : public QWidget {
     // so the home screen fits half of a 1920-pixel screen.
     setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Maximum);
     setMinimumSize(240, 180);
-    setAccessibleName(NewOpenProjectPanel::tr("A boy reading on a newsstand bench next to a scanner and stacks of old magazines"));
+    setAccessibleName(
+        NewOpenProjectPanel::tr("A boy reading on a newsstand bench next to a scanner and stacks of old magazines"));
     if (QFile::exists(QStringLiteral(":/home/newsstand.gif"))) {
       m_movie = new QMovie(QStringLiteral(":/home/newsstand.gif"), QByteArray(), this);
       m_movie->setCacheMode(QMovie::CacheAll);
@@ -238,9 +267,10 @@ NewOpenProjectPanel::NewOpenProjectPanel(QWidget* parent) : QWidget(parent), m_t
   m_clearButton->setObjectName("clearRecentProjects");
   m_clearButton->setFlat(true);
   m_clearButton->setCursor(Qt::PointingHandCursor);
-  m_clearButton->setStyleSheet(QStringLiteral("QPushButton { color: %1; background: transparent; border: none; padding: 2px 4px; }"
-                                              "QPushButton:hover { text-decoration: underline; }")
-                                   .arg(cssColor(t.accent)));
+  m_clearButton->setStyleSheet(
+      QStringLiteral("QPushButton { color: %1; background: transparent; border: none; padding: 2px 4px; }"
+                     "QPushButton:hover { text-decoration: underline; }")
+          .arg(cssColor(t.accent)));
   header->addWidget(m_clearButton);
   side->addLayout(header);
   m_recentList = new QVBoxLayout();
@@ -307,12 +337,13 @@ NewOpenProjectPanel::NewOpenProjectPanel(QWidget* parent) : QWidget(parent), m_t
                                           "QPushButton:focus { border-color: %4; }")
                                .arg(cssColor(t.dark ? t.accentHover : t.accent), cssColor(t.onAccent),
                                     cssColor(t.dark ? t.accentHover.darker(120) : t.accentHover), cssColor(t.text)));
-  const QString secondaryStyle = QStringLiteral("QPushButton { background: %1; color: %2; border: 1px solid %3;"
-                                           " border-radius: 10px; padding: 0 26px; min-height: 44px; }"
-                                           "QPushButton:hover { border-color: %4; }"
-                                           "QPushButton:focus { border: 2px solid %4; }")
-                                .arg(cssColor(t.dark ? t.sidebar : QColor("#ffffff")), cssColor(t.text),
-                                     cssColor(t.outline), cssColor(t.accent));
+  const QString secondaryStyle = QStringLiteral(
+                                     "QPushButton { background: %1; color: %2; border: 1px solid %3;"
+                                     " border-radius: 10px; padding: 0 26px; min-height: 44px; }"
+                                     "QPushButton:hover { border-color: %4; }"
+                                     "QPushButton:focus { border: 2px solid %4; }")
+                                     .arg(cssColor(t.dark ? t.sidebar : QColor("#ffffff")), cssColor(t.text),
+                                          cssColor(t.outline), cssColor(t.accent));
   openButton->setStyleSheet(secondaryStyle);
   pdfButton->setStyleSheet(secondaryStyle);
   buttons->addStretch(1);
@@ -356,10 +387,10 @@ void NewOpenProjectPanel::fillRecentProjects() {
   bool first = true;
   rp.enumerate(
       [this, &first](const QString& filePath) {
-    auto* row = new RecentRow(filePath, first, m_theme, m_sidebar);
-    first = false;
-    m_recentList->addWidget(row);
-    connect(row, &QPushButton::clicked, this, [this, filePath] { emit openRecentProject(filePath); });
+        auto* row = new RecentRow(filePath, first, m_theme, m_sidebar);
+        first = false;
+        m_recentList->addWidget(row);
+        connect(row, &QPushButton::clicked, this, [this, filePath] { emit openRecentProject(filePath); });
       },
       kMaxRecent);
   // (1.0.93) Tab order as drawn: Clear list, the recent rows (they are created after the buttons,
@@ -371,7 +402,8 @@ void NewOpenProjectPanel::fillRecentProjects() {
       previous = row;
     }
   }
-  if (auto* newButton = findChild<QPushButton*>(QStringLiteral("newProjectButton"))) QWidget::setTabOrder(previous, newButton);
+  if (auto* newButton = findChild<QPushButton*>(QStringLiteral("newProjectButton")))
+    QWidget::setTabOrder(previous, newButton);
 }
 
 void NewOpenProjectPanel::clearRecentProjects() {
@@ -392,7 +424,8 @@ void NewOpenProjectPanel::paintEvent(QPaintEvent*) {
   painter.fillRect(rect(), m_theme.ground);
   // The recent-projects card: rounded, with a thin border.
   painter.setRenderHint(QPainter::Antialiasing, true);
-  const QRectF card(QRectF(QRect(m_sidebar->mapTo(this, QPoint(0, 0)), m_sidebar->size())).adjusted(0.5, 0.5, -0.5, -0.5));
+  const QRectF card(
+      QRectF(QRect(m_sidebar->mapTo(this, QPoint(0, 0)), m_sidebar->size())).adjusted(0.5, 0.5, -0.5, -0.5));
   QPainterPath path;
   path.addRoundedRect(card, 12, 12);
   painter.fillPath(path, m_theme.sidebar);

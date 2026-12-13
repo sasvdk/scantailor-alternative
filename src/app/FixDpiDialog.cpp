@@ -214,8 +214,9 @@ FixDpiDialog::FixDpiDialog(const std::vector<ImageFileInfo>& files, QWidget* par
   m_emptyLabel->setAlignment(Qt::AlignCenter);
   m_emptyLabel->setWordWrap(true);
   undefinedDpiView->parentWidget()->layout()->addWidget(m_emptyLabel);
-  for (const char* signal : {SIGNAL(rowsInserted(const QModelIndex&, int, int)), SIGNAL(rowsRemoved(const QModelIndex&, int, int)),
-                             SIGNAL(modelReset()), SIGNAL(layoutChanged())})
+  for (const char* signal :
+       {SIGNAL(rowsInserted(const QModelIndex&, int, int)), SIGNAL(rowsRemoved(const QModelIndex&, int, int)),
+        SIGNAL(modelReset()), SIGNAL(layoutChanged())})
     connect(m_undefinedDpiPages->model(), signal, this, SLOT(updateEmptyState()));
   allPagesView->header()->hide();
 
@@ -252,7 +253,8 @@ void FixDpiDialog::updateEmptyState() {
 void FixDpiDialog::updateReasons() {
   const QString select = dpiCombo->isEnabled() ? QString() : tr("Select a file or page in the list first.");
   for (QWidget* w : {static_cast<QWidget*>(dpiCombo), static_cast<QWidget*>(xDpi), static_cast<QWidget*>(yDpi)})
-    if (!w->isEnabled() || w->toolTip() == tr("Select a file or page in the list first.")) w->setToolTip(select);
+    if (!w->isEnabled() || w->toolTip() == tr("Select a file or page in the list first."))
+      w->setToolTip(select);
   if (applyBtn->isEnabled()) {
     applyBtn->setToolTip(tr("Use this DPI for the selected files and pages."));
   } else if (!dpiCombo->isEnabled()) {
@@ -263,7 +265,8 @@ void FixDpiDialog::updateReasons() {
                                    : tr("This DPI is not usable for the selection; see the field tooltips."));
   }
   if (QPushButton* ok = buttonBox->button(QDialogButtonBox::Ok))
-    ok->setToolTip(ok->isEnabled() ? QString() : tr("Some pages still need a usable DPI. Fix them on the Needs fixing tab."));
+    ok->setToolTip(ok->isEnabled() ? QString()
+                                   : tr("Some pages still need a usable DPI. Fix them on the Needs fixing tab."));
 }
 
 FixDpiDialog::~FixDpiDialog() = default;
@@ -294,7 +297,10 @@ void FixDpiDialog::dpiComboChangedByUser(const int index) {
 }
 
 void FixDpiDialog::dpiValueChanged() {
-  struct Reasons { FixDpiDialog* d; ~Reasons() { d->updateReasons(); } } reasons{this};  // on every return
+  struct Reasons {
+    FixDpiDialog* d;
+    ~Reasons() { d->updateReasons(); }
+  } reasons{this};  // on every return
   updateDpiCombo();
 
   const Dpi dpi(xDpi->text().toInt(), yDpi->text().toInt());
@@ -347,7 +353,10 @@ void FixDpiDialog::enableDisableOkButton() {
  * It is assumed that only a single item is selected.
  */
 void FixDpiDialog::updateDpiFromSelection(const QItemSelection& selection) {
-  struct Reasons { FixDpiDialog* d; ~Reasons() { d->updateReasons(); } } reasons{this};  // on every return
+  struct Reasons {
+    FixDpiDialog* d;
+    ~Reasons() { d->updateReasons(); }
+  } reasons{this};  // on every return
   if (selection.isEmpty()) {
     resetDpiForm();
     dpiCombo->setEnabled(false);

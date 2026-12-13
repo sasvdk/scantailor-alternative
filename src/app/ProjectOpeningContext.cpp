@@ -31,6 +31,16 @@ void ProjectOpeningContext::proceed() {
     return;
   }
 
+  if (m_reader.savedByNewerBuild() && !confirmNewerProject()) {
+    deleteLater();
+    return;
+  }
+
+  if (m_reader.skippedRecords().any() && !confirmSkippedRecords()) {
+    deleteLater();
+    return;
+  }
+
   if (m_reader.pages()->validateDpis()) {
     deleteLater();
     emit done(this);
@@ -38,6 +48,37 @@ void ProjectOpeningContext::proceed() {
   }
 
   showFixDpiDialog();
+}
+
+bool ProjectOpeningContext::confirmNewerProject() {
+  const QString savedBy = m_reader.savedByVersion();
+  const QString current = QStringLiteral(VERSION);
+  const QString origin
+      = savedBy.isEmpty()
+            ? tr("This project was saved by a newer version of ScanTailor Alternative than this one (%1).").arg(current)
+            : tr("This project was saved by ScanTailor Alternative %1, which is newer than this version (%2).")
+                  .arg(savedBy, current);
+  QMessageBox box(QMessageBox::Warning, tr("Project from a newer version"),
+                  origin + "\n\n"
+                      + tr("Settings that this version does not know will be lost if you save the project here.")
+                      + "\n\n" + tr("Open it anyway?"),
+                  QMessageBox::Open | QMessageBox::Cancel, m_parent);
+  box.setObjectName("newerProjectWarning");
+  box.setDefaultButton(QMessageBox::Cancel);
+  return box.exec() == QMessageBox::Open;
+}
+
+bool ProjectOpeningContext::confirmSkippedRecords() {
+  const int skipped = m_reader.skippedRecords().total();
+  QMessageBox box(QMessageBox::Warning, tr("Project partly unreadable"),
+                  tr("%n record(s) of this project could not be read and are left out.", nullptr, skipped) + "\n\n"
+                      + tr("Saving the project to the same file would delete them for good. Use Save project as… to "
+                           "keep the original file.")
+                      + "\n\n" + tr("Open it anyway?"),
+                  QMessageBox::Open | QMessageBox::Cancel, m_parent);
+  box.setObjectName("skippedRecordsWarning");
+  box.setDefaultButton(QMessageBox::Cancel);
+  return box.exec() == QMessageBox::Open;
 }
 
 void ProjectOpeningContext::fixedDpiSubmitted() {

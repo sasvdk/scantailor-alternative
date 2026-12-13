@@ -25,7 +25,7 @@ class ProcessingIndicationWidget : public QWidget {
    * \brief Resets animation to the state it had just after
    *        constructing this object.
    */
-  void setBackdrop(const QPixmap& image) { m_backdrop=image; }
+  void setBackdrop(const QPixmap& image) { m_backdrop = image; }
   void resetAnimation();
 
   /**

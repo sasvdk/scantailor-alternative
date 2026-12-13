@@ -18,7 +18,6 @@
 #include "OutputApplyScope.h"
 #include <QHash>
 #include "DepthPerception.h"
-#include "DespeckleLevel.h"
 #include "DewarpingOptions.h"
 #include "Dpi.h"
 #include "FilterOptionsWidget.h"
@@ -57,6 +56,10 @@ class OptionsWidget : public FilterOptionsWidget, private Ui::OptionsWidget {
 
   ImageViewTab lastTab() const;
 
+  // Chooses the tab the next page shows, without reloading anything (for a stage that is not on
+  // screen); the tab bar of the shown Output view does this with tabChanged().
+  void setLastTab(ImageViewTab tab) { m_lastTab = tab; }
+
   const DepthPerception& depthPerception() const;
 
   // The Dewarping tab bar drives these (the side panel no longer shows Dewarping).
@@ -74,7 +77,7 @@ class OptionsWidget : public FilterOptionsWidget, private Ui::OptionsWidget {
   void despeckleLevelChanged(double level, bool* handled);
 
   void depthPerceptionChanged(double val);
-  void grayscaleToneRequested(const PageId& page,int tone,int whitePoint,bool* handled);
+  void grayscaleToneRequested(const PageId& page, int tone, int whitePoint, bool* handled);
   // Fill zones of this page were edited in the Fill Zones tab; its exported output is stale.
   void fillZonesEdited(const PageId& page);
 
@@ -86,13 +89,9 @@ class OptionsWidget : public FilterOptionsWidget, private Ui::OptionsWidget {
 
  private slots:
 
-  void applyColorsButtonClicked();
-
   void applySplittingButtonClicked();
 
   void dpiChanged(const std::set<PageId>& pages, const Dpi& dpi);
-
-  void applyColorsConfirmed(const std::set<PageId>& pages);
 
   void applySplittingOptionsConfirmed(const std::set<PageId>& pages);
 
@@ -191,11 +190,11 @@ class OptionsWidget : public FilterOptionsWidget, private Ui::OptionsWidget {
   bool m_dewarpResultView = false;
   void configureOutputSections();
   bool confirmTextureConversion(const std::set<PageId>& pages);
-  void applySection(ApplyScope scope,const QString& title);
-  void showSection(QWidget* body,bool visible);
+  void applySection(ApplyScope scope, const QString& title);
+  void showSection(QWidget* body, bool visible);
   // reason: shown as the header tooltip while the section is unavailable.
-  void setSectionAvailable(CollapsibleGroupBox* body,bool available,const QString& reason=QString());
-  QHash<QWidget*,QWidget*> m_sections;
+  void setSectionAvailable(CollapsibleGroupBox* body, bool available, const QString& reason = QString());
+  QHash<QWidget*, QWidget*> m_sections;
   void handleDespeckleLevelChange(double level, bool delay = false);
 
   void reloadIfNecessary();
@@ -212,14 +211,14 @@ class OptionsWidget : public FilterOptionsWidget, private Ui::OptionsWidget {
 
   void setupUiConnections();
 
-  QComboBox* m_outputDpiSelector=nullptr;
-  QComboBox* m_dewarpingModeSelector=nullptr;
-  QCheckBox* m_postDeskewCheck=nullptr;
-  QSpinBox* m_toneSpin=nullptr;
-  QSpinBox* m_whitePointSpin=nullptr;
+  QComboBox* m_outputDpiSelector = nullptr;
+  QComboBox* m_dewarpingModeSelector = nullptr;
+  QCheckBox* m_postDeskewCheck = nullptr;
+  QSpinBox* m_toneSpin = nullptr;
+  QSpinBox* m_whitePointSpin = nullptr;
   PaperTextureWidget* m_textureWidget;
   void textureChanged();
-  LevelPresetsWidget* m_levelPresetsWidget=nullptr;
+  LevelPresetsWidget* m_levelPresetsWidget = nullptr;
   void levelPresetsChanged();
   void applyPaperConversion();
   std::shared_ptr<Settings> m_settings;

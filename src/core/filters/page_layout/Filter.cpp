@@ -121,7 +121,9 @@ void Filter::loadSettings(const ProjectReader& reader, const QDomElement& filter
       if (!node.isElement() || (node.nodeName() != "guide")) {
         continue;
       }
-      auto guides=m_settings->guides();guides.emplace_back(node.toElement());m_settings->setGuides(std::move(guides));
+      auto guides = m_settings->guides();
+      guides.emplace_back(node.toElement());
+      m_settings->setGuides(std::move(guides));
     }
   }
 
@@ -157,8 +159,14 @@ void Filter::loadSettings(const ProjectReader& reader, const QDomElement& filter
   }
 }  // Filter::loadSettings
 
-bool Filter::useForSize(const PageId& page) const{return m_settings->getPageAlignment(page).useForSize();}
-void Filter::setUseForSize(const PageId& page,bool value){auto alignment=m_settings->getPageAlignment(page);alignment.setUseForSize(value);m_settings->setPageAlignment(page,alignment);}
+bool Filter::useForSize(const PageId& page) const {
+  return m_settings->getPageAlignment(page).useForSize();
+}
+void Filter::setUseForSize(const PageId& page, bool value) {
+  auto alignment = m_settings->getPageAlignment(page);
+  alignment.setUseForSize(value);
+  m_settings->setPageAlignment(page, alignment);
+}
 void Filter::setContentBox(const PageId& pageId, const ImageTransformation& xform, const QRectF& contentRect) {
   const QSizeF contentSizeMm(Utils::calcRectSizeMM(xform, contentRect));
   m_settings->setContentSizeMM(pageId, contentSizeMm);
@@ -168,7 +176,9 @@ void Filter::invalidateContentBox(const PageId& pageId) {
   m_settings->invalidateContentSize(pageId);
 }
 
-QString Filter::hasSimilarContentBoxes(const PageId& page) const {return m_settings->hasSimilarContentBoxes(page,m_pages->toPageSequence(PAGE_VIEW));}
+QString Filter::hasSimilarContentBoxes(const PageId& page) const {
+  return m_settings->hasSimilarContentBoxes(page, m_pages->toPageSequence(PAGE_VIEW));
+}
 
 bool Filter::checkReadyForOutput(const ProjectPages& pages, const PageId* ignore) {
   const PageSequence snapshot(pages.toPageSequence(PAGE_VIEW));

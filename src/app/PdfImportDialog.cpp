@@ -24,7 +24,7 @@ PdfImportDialog::PdfImportDialog(const QString& pdfPath, const pdf_import::Info&
   auto* layout = new QVBoxLayout(this);
 
   const QSizeF inches = info.firstPageSizePt / 72.0;
-  const QString pages = info.pageCount == 1 ? tr("1 page") : tr("%1 pages").arg(info.pageCount);
+  const QString pages = tr("%n page(s)", nullptr, int(info.pageCount));
   auto* about = new QLabel(tr("<b>%1</b><br>%4, %2 × %3 in")
                                .arg(QFileInfo(pdfPath).fileName().toHtmlEscaped())
                                .arg(inches.width(), 0, 'f', 2)
@@ -57,8 +57,9 @@ PdfImportDialog::PdfImportDialog(const QString& pdfPath, const pdf_import::Info&
   m_color->addItem(tr("Automatic"), int(pdf_import::ColorMode::Automatic));
   m_color->addItem(tr("Color"), int(pdf_import::ColorMode::Color));
   m_color->addItem(tr("Grayscale"), int(pdf_import::ColorMode::Grayscale));
-  m_color->setToolTip(tr("Automatic keeps color pages in color, saves gray pages as grayscale and pure black "
-                         "and white pages as 1-bit."));
+  m_color->setToolTip(
+      tr("Automatic keeps color pages in color, saves gray pages as grayscale and pure black "
+         "and white pages as 1-bit."));
   form->addRow(tr("Color:"), m_color);
 
   auto* folderRow = new QHBoxLayout();
@@ -86,7 +87,8 @@ PdfImportDialog::PdfImportDialog(const QString& pdfPath, const pdf_import::Info&
   connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
   connect(browse, &QPushButton::clicked, this, [this] {
     const QString dir = QFileDialog::getExistingDirectory(this, tr("Folder for the pages"), m_folder->text());
-    if (!dir.isEmpty()) m_folder->setText(QDir::toNativeSeparators(dir));
+    if (!dir.isEmpty())
+      m_folder->setText(QDir::toNativeSeparators(dir));
   });
   setMinimumWidth(560);
 }

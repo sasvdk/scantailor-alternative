@@ -12,7 +12,6 @@
 
 #include "ColorParams.h"
 #include "DepthPerception.h"
-#include "DespeckleLevel.h"
 #include "DewarpingOptions.h"
 #include "Dpi.h"
 #include "OutputProcessingParams.h"
@@ -147,10 +146,11 @@ class OutputImageParams {
   /** Whether the page has dark content on light background */
   bool m_blackOnWhite;
   QString m_textureSignature;
-  int m_paperCleanupRevision=0,m_grayscaleToneRevision=0;
-  int m_offcutTextureRevision=0;
+  int m_paperCleanupRevision = 0, m_grayscaleToneRevision = 0;
+  int m_offcutTextureRevision = 0;
+
  public:
-  void setTextureSignature(const QString& value) { m_textureSignature=value; }
+  void setTextureSignature(const QString& value) { m_textureSignature = value; }
 };
 
 

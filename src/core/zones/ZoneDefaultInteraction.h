@@ -45,7 +45,7 @@ class ZoneDefaultInteraction : public InteractionHandler {
 
  private:
   InteractionState::Captor m_rectangleCapture;
-  bool m_rectangleActive=false,m_inverseRectangle=false;
+  bool m_rectangleActive = false, m_inverseRectangle = false;
   QPointF m_rectangleStart, m_rectangleEnd;
   void removeZoneUnderMouse();
 

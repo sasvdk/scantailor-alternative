@@ -579,33 +579,6 @@ std::vector<QPoint> TopBottomEdgeTracer::locateBestPathEndpoints(const Grid<Grid
   return bestEndpoints;
 }  // TopBottomEdgeTracer::locateBestPathEndpoints
 
-std::vector<QPoint> TopBottomEdgeTracer::tracePathFromEndpoint(const Grid<GridNode>& grid, const QPoint& endpoint) {
-  static const int dx[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
-  static const int dy[8] = {-1, -1, -1, 0, 0, 1, 1, 1};
-
-  const int stride = grid.stride();
-  const int grid_offsets[8] = {-stride - 1, -stride, -stride + 1, -1, +1, +stride - 1, +stride, +stride + 1};
-
-  const GridNode* const data = grid.data();
-  std::vector<QPoint> path;
-
-  QPoint pt(endpoint);
-  int gridOffset = pt.x() + pt.y() * stride;
-  while (true) {
-    path.push_back(pt);
-
-    const GridNode* node = data + gridOffset;
-    if (!node->hasPathContinuation()) {
-      break;
-    }
-
-    const int nbhIdx = node->prevNeighbourIdx();
-    gridOffset += grid_offsets[nbhIdx];
-    pt += QPoint(dx[nbhIdx], dy[nbhIdx]);
-  }
-  return path;
-}  // TopBottomEdgeTracer::tracePathFromEndpoint
-
 std::vector<QPointF> TopBottomEdgeTracer::pathToSnake(const Grid<GridNode>& grid, const QPoint& endpoint) {
   const int maxDist = 15;  // Maximum distance between two snake knots.
   const int maxDistSq = maxDist * maxDist;

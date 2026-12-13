@@ -7,6 +7,7 @@
 #include <QStyle>
 #include <QStyleFactory>
 
+#include "StyleSheetTemplate.h"
 #include "Utils.h"
 
 using namespace core;
@@ -67,11 +68,7 @@ void DarkColorScheme::loadPalette() {
 }
 
 void DarkColorScheme::loadStyleSheet() {
-  QFile styleSheetFile(QString::fromUtf8(":/dark_scheme/stylesheet/stylesheet.qss"));
-  if (styleSheetFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
-    m_styleSheet = styleSheetFile.readAll();
-    styleSheetFile.close();
-  }
+  m_styleSheet = loadSchemeStyleSheet(QStringLiteral(":/dark_scheme"));
 
 #ifdef _WIN32
   m_styleSheet = Utils::qssConvertPxToEm(m_styleSheet, 13, 4);

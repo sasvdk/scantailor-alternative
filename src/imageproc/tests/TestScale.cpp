@@ -6,6 +6,7 @@
 
 #include <QImage>
 #include <QSize>
+#include <algorithm>
 #include <boost/test/unit_test.hpp>
 #include <cmath>
 #include <cstdint>
@@ -24,53 +25,59 @@ BOOST_AUTO_TEST_CASE(test_null_image) {
   BOOST_CHECK(scaleToGray(nullImg, QSize(1, 1)).isNull());
 }
 
-static bool fuzzyCompare(const QImage& img1, const QImage& img2) {
-  BOOST_REQUIRE(img1.size() == img2.size());
-
-  const int width = img1.width();
-  const int height = img1.height();
-  const uint8_t* line1 = img1.bits();
-  const uint8_t* line2 = img2.bits();
-  const int line1Bpl = img1.bytesPerLine();
-  const int line2Bpl = img2.bytesPerLine();
-
-  for (int y = 0; y < height; ++y) {
-    for (int x = 0; x < width; ++x) {
-      if (std::abs(int(line1[x]) - int(line2[x])) > 1) {
-        return false;
+// The largest difference between scaleToGray() and the exact area average: every destination
+// pixel is the mean of the source area it covers, with partly covered pixels weighted by the
+// covered part. QImage::scaled() was the reference here until Qt 6 changed its smooth scaling
+// (it differs from an area average by up to 81 levels on noise), so the reference is computed.
+static int maxDifferenceFromAreaAverage(const GrayImage& img, const QSize& newSize) {
+  const GrayImage scaled(scaleToGray(img, newSize));
+  BOOST_REQUIRE(scaled.size() == newSize);
+  const double xStep = double(img.width()) / newSize.width();
+  const double yStep = double(img.height()) / newSize.height();
+  int maxDifference = 0;
+  for (int y = 0; y < newSize.height(); ++y) {
+    for (int x = 0; x < newSize.width(); ++x) {
+      const double left = x * xStep, right = (x + 1) * xStep, top = y * yStep, bottom = (y + 1) * yStep;
+      double sum = 0;
+      double area = 0;
+      for (int v = int(top); v < img.height() && v < bottom; ++v) {
+        for (int u = int(left); u < img.width() && u < right; ++u) {
+          const double weight = (std::min<double>(u + 1, right) - std::max<double>(u, left))
+                                * (std::min<double>(v + 1, bottom) - std::max<double>(v, top));
+          sum += weight * img.data()[v * img.stride() + u];
+          area += weight;
+        }
       }
+      const int exact = int(sum / area + 0.5);
+      const int actual = scaled.data()[y * scaled.stride() + x];
+      maxDifference = std::max(maxDifference, std::abs(actual - exact));
     }
-    line1 += line1Bpl;
-    line2 += line2Bpl;
   }
-  return true;
+  return maxDifference;
 }
 
-static bool checkScale(const GrayImage& img, const QSize& newSize) {
-  const GrayImage scaled1(scaleToGray(img, newSize));
-  const GrayImage scaled2(img.toQImage().scaled(newSize, Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
-  return fuzzyCompare(scaled1, scaled2);
-}
-
-BOOST_AUTO_TEST_CASE(test_random_image) {
+BOOST_AUTO_TEST_CASE(test_noise_image_downscaled) {
+  // Noise is the hardest input: neighboring pixels are unrelated, so any error in the
+  // weights shows. The values come from a fixed sequence, the same on every platform.
   GrayImage img(QSize(100, 100));
   uint8_t* line = img.data();
+  uint32_t state = 12345;
   for (int y = 0; y < img.height(); ++y) {
     for (int x = 0; x < img.width(); ++x) {
-      line[x] = static_cast<uint8_t>(rand() % 256);
+      state = state * 1664525u + 1013904223u;
+      line[x] = static_cast<uint8_t>(state >> 24);
     }
     line += img.stride();
   }
 
-  // Unfortunately scaleToGray() and QImage::scaled()
-  // produce too different results when upscaling.
-
-  BOOST_CHECK(checkScale(img, QSize(50, 50)));
-  // BOOST_CHECK(checkScale(img, QSize(200, 200)));
-  BOOST_CHECK(checkScale(img, QSize(80, 80)));
-  // BOOST_CHECK(checkScale(img, QSize(140, 140)));
-  // BOOST_CHECK(checkScale(img, QSize(55, 145)));
-  // BOOST_CHECK(checkScale(img, QSize(145, 55)));
+  // Whole-number ratios are exact.
+  BOOST_CHECK_EQUAL(maxDifferenceFromAreaAverage(img, QSize(50, 50)), 0);
+  BOOST_CHECK_EQUAL(maxDifferenceFromAreaAverage(img, QSize(25, 20)), 0);
+  // Simple fractions stay within rounding.
+  BOOST_CHECK_LE(maxDifferenceFromAreaAverage(img, QSize(80, 80)), 1);
+  BOOST_CHECK_LE(maxDifferenceFromAreaAverage(img, QSize(64, 100)), 1);
+  // Other ratios use weights in steps of 1/32 of a pixel, which costs a few levels on noise.
+  BOOST_CHECK_LE(maxDifferenceFromAreaAverage(img, QSize(33, 77)), 5);
 }
 
 BOOST_AUTO_TEST_SUITE_END()

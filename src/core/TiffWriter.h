@@ -34,7 +34,7 @@ class TiffWriter {
    * \return True on success, false on failure.
    */
   // Cache callers may trade disk space for faster reads; final output defaults are unchanged.
-  static bool writeImage(QIODevice& device, const QImage& image, bool uncompressed=false);
+  static bool writeImage(QIODevice& device, const QImage& image, bool uncompressed = false);
 
  private:
   class TiffHandle;

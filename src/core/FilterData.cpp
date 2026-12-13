@@ -15,18 +15,23 @@ using namespace imageproc;
 namespace {
 imageproc::GrayImage cachedGrayscale(const QImage& image) {
   static QMutex mutex;
-  static QCache<QString, imageproc::GrayImage> cache(96*1024); // KiB.
-  const QString key=QString::number(image.cacheKey())+":"+QString::number(image.dotsPerMeterX())
-      +":"+QString::number(image.dotsPerMeterY());
-  {QMutexLocker lock(&mutex);if(auto* gray=cache.object(key))return *gray;}
+  static QCache<QString, imageproc::GrayImage> cache(96 * 1024);  // KiB.
+  const QString key = QString::number(image.cacheKey()) + ":" + QString::number(image.dotsPerMeterX()) + ":"
+                      + QString::number(image.dotsPerMeterY());
+  {
+    QMutexLocker lock(&mutex);
+    if (auto* gray = cache.object(key))
+      return *gray;
+  }
   imageproc::GrayImage gray(toGrayscale(image));
-  const qint64 cost=(qint64(gray.stride())*gray.height()+1023)/1024;
-  if(cost>0 && cost<=96*1024) {
-    QMutexLocker lock(&mutex);cache.insert(key,new imageproc::GrayImage(gray),int(cost));
+  const qint64 cost = (qint64(gray.stride()) * gray.height() + 1023) / 1024;
+  if (cost > 0 && cost <= 96 * 1024) {
+    QMutexLocker lock(&mutex);
+    cache.insert(key, new imageproc::GrayImage(gray), int(cost));
   }
   return gray;
 }
-}
+}  // namespace
 
 FilterData::FilterData(const QImage& image)
     : m_origImage(image), m_grayImage(cachedGrayscale(m_origImage)), m_xform(image.rect(), Dpm(image)) {}

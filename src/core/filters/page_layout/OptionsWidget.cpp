@@ -8,11 +8,17 @@
 #include <UnitsProvider.h>
 #include <core/IconProvider.h>
 
+#include <core/ApplicationSettings.h>
 #include <QIntValidator>
 #include <QLineEdit>
-#include <QSettings>
 #include <utility>
 
+#include <UnitsConverter.h>
+#include <core/DefaultParams.h>
+#include <core/DefaultParamsProvider.h>
+#include <QAction>
+#include "../../OutputSectionHeader.h"
+#include "../../PanelInputLock.h"
 #include "../../Utils.h"
 #include "ApplyDialog.h"
 #include "ApplyMarginsDialog.h"
@@ -20,12 +26,6 @@
 #include "PageView.h"
 #include "ProjectPages.h"
 #include "Settings.h"
-#include "../output/OutputSectionHeader.h"
-#include "../output/PanelInputLock.h"
-#include <core/DefaultParams.h>
-#include <core/DefaultParamsProvider.h>
-#include <UnitsConverter.h>
-#include <QAction>
 
 using namespace core;
 
@@ -41,13 +41,14 @@ OptionsWidget::OptionsWidget(std::shared_ptr<Settings> settings,
       m_connectionManager(std::bind(&OptionsWidget::setupUiConnections, this)),
       m_sourceDpiFocusWidget(nullptr) {
   {
-    QSettings appSettings;
-    m_leftRightLinked = appSettings.value("margins/leftRightLinked", true).toBool();
-    m_topBottomLinked = appSettings.value("margins/topBottomLinked", true).toBool();
+    const ApplicationSettings& appSettings = ApplicationSettings::getInstance();
+    m_leftRightLinked = appSettings.isMarginsLeftRightLinked();
+    m_topBottomLinked = appSettings.isMarginsTopBottomLinked();
   }
 
   setupUi(this);
-  installTabOrderByPosition(this);  // (1.0.93) Tab follows the layout: Apply to... and Fix DPI... in their drawn places; each chain button right after the field beside it
+  installTabOrderByPosition(this);  // (1.0.93) Tab follows the layout: Apply to... and Fix DPI... in their drawn
+                                    // places; each chain button right after the field beside it
   setupIcons();
   setupSourceDpiControls();
   // Sections in the same style as Output (1.0.60). Fix DPI… stays inside Margins.
@@ -59,11 +60,15 @@ OptionsWidget::OptionsWidget(std::shared_ptr<Settings> settings,
   installAltReset(applyAlignmentBtn, [this] { resetAlignmentToDefaults(); });
   // Triple-click in a margin field sets it to 0 (1.0.75); a linked field follows, as when typing.
   for (QDoubleSpinBox* box : {topMarginSpinBox, bottomMarginSpinBox, leftMarginSpinBox, rightMarginSpinBox}) {
-    output_section::installTripleClick(box, [box] {
-      if (!box->isEnabled()) return;
-      box->setValue(0.0);
-      box->selectAll();
-    }, tr("Triple-click to set to 0."));
+    output_section::installTripleClick(
+        box,
+        [box] {
+          if (!box->isEnabled())
+            return;
+          box->setValue(0.0);
+          box->selectAll();
+        },
+        tr("Triple-click to set to 0."));
   }
   {
     // DPI and Fix DPI… share one centred row (1.0.61): the dropdown is only as wide as its
@@ -75,7 +80,8 @@ OptionsWidget::OptionsWidget(std::shared_ptr<Settings> settings,
       holder->removeWidget(fixDpiBtn);
       if (holderParent && output_section::onlySpacers(holder)) {
         const int i = holderParent->indexOf(holder);
-        if (i >= 0) delete holderParent->takeAt(i);
+        if (i >= 0)
+          delete holderParent->takeAt(i);
       }
     }
     fixDpiBtn->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);  // its normal size: the text is never cut
@@ -109,7 +115,8 @@ OptionsWidget::~OptionsWidget() = default;
 namespace {
 // One input lock per panel (1.0.91), made on first use.
 PanelInputLock* inputLock(QObject* panel) {
-  if (auto* found = panel->findChild<QObject*>(QStringLiteral("panelInputLock"), Qt::FindDirectChildrenOnly)) return static_cast<PanelInputLock*>(found);
+  if (auto* found = panel->findChild<QObject*>(QStringLiteral("panelInputLock"), Qt::FindDirectChildrenOnly))
+    return static_cast<PanelInputLock*>(found);
   auto* lock = new PanelInputLock(panel);
   lock->setObjectName(QStringLiteral("panelInputLock"));
   return lock;
@@ -157,7 +164,7 @@ void OptionsWidget::showAlignment(const Alignment& alignment) {
         button->setChecked(true);
         break;
       }
-    } else if (btnAlignment.horizontal()==alignment.horizontal() && btnAlignment.vertical()==alignment.vertical()) {
+    } else if (btnAlignment.horizontal() == alignment.horizontal() && btnAlignment.vertical() == alignment.vertical()) {
       button->setChecked(true);
       break;
     }
@@ -242,7 +249,8 @@ void OptionsWidget::onUnitsChanged(Units units) {
   // No unit in the fields (the status bar shows it); keep them just wide enough for the value.
   for (QDoubleSpinBox* box : {topMarginSpinBox, bottomMarginSpinBox, leftMarginSpinBox, rightMarginSpinBox}) {
     box->setSuffix(QString());
-    box->setFixedWidth(box->fontMetrics().horizontalAdvance(QStringLiteral("88,88")) + 34);  // compact: margins are small values
+    box->setFixedWidth(box->fontMetrics().horizontalAdvance(QStringLiteral("88,88"))
+                       + 34);  // compact: margins are small values
   }
 
   updateMarginsDisplay();
@@ -288,14 +296,14 @@ void OptionsWidget::vertMarginsChanged(const double val) {
 
 void OptionsWidget::topBottomLinkClicked() {
   m_topBottomLinked = !m_topBottomLinked;
-  QSettings().setValue("margins/topBottomLinked", m_topBottomLinked);
+  ApplicationSettings::getInstance().setMarginsTopBottomLinked(m_topBottomLinked);
   updateLinkDisplay(topBottomLink, m_topBottomLinked);
   topBottomLinkToggled(m_topBottomLinked);
 }
 
 void OptionsWidget::leftRightLinkClicked() {
   m_leftRightLinked = !m_leftRightLinked;
-  QSettings().setValue("margins/leftRightLinked", m_leftRightLinked);
+  ApplicationSettings::getInstance().setMarginsLeftRightLinked(m_leftRightLinked);
   updateLinkDisplay(leftRightLink, m_leftRightLinked);
   leftRightLinkToggled(m_leftRightLinked);
 }
@@ -367,7 +375,9 @@ void OptionsWidget::alignmentButtonClicked() {
   } else if (m_alignment.isAutoHorizontal()) {
     m_alignment.setVertical(alignment.vertical());
   } else {
-    const bool reference=m_alignment.useForSize();m_alignment = alignment;m_alignment.setUseForSize(reference);
+    const bool reference = m_alignment.useForSize();
+    m_alignment = alignment;
+    m_alignment.setUseForSize(reference);
   }
 
   emit alignmentChanged(m_alignment);
@@ -398,8 +408,10 @@ void OptionsWidget::resetMarginsToDefaults() {
     const bool topBottom = m_topBottomLinked, leftRight = m_leftRightLinked;
     m_marginsMM = marginsMm;
     updateMarginsDisplay();
-    if (topBottom != m_topBottomLinked) emit topBottomLinkToggled(m_topBottomLinked);
-    if (leftRight != m_leftRightLinked) emit leftRightLinkToggled(m_leftRightLinked);
+    if (topBottom != m_topBottomLinked)
+      emit topBottomLinkToggled(m_topBottomLinked);
+    if (leftRight != m_leftRightLinked)
+      emit leftRightLinkToggled(m_leftRightLinked);
     emit marginsSetLocally(m_marginsMM);
   }
   fitPage();
@@ -420,7 +432,8 @@ void OptionsWidget::resetAlignmentToDefaults() {
 
 void OptionsWidget::fitPage() {
   if (QWidget* top = window()) {
-    if (auto* fit = top->findChild<QAction*>(QStringLiteral("actionFitPage"))) fit->trigger();
+    if (auto* fit = top->findChild<QAction*>(QStringLiteral("actionFitPage")))
+      fit->trigger();
   }
 }
 
@@ -487,7 +500,9 @@ void OptionsWidget::applyAlignment(const std::set<PageId>& pages) {
       continue;
     }
 
-    auto target=m_alignment;target.setUseForSize(m_settings->getPageAlignment(pageId).useForSize());m_settings->setPageAlignment(pageId, target);
+    auto target = m_alignment;
+    target.setUseForSize(m_settings->getPageAlignment(pageId).useForSize());
+    m_settings->setPageAlignment(pageId, target);
   }
 
   emit invalidateAllThumbnails();
@@ -675,7 +690,8 @@ void OptionsWidget::setupSourceDpiControls() {
   sourceDpiFieldsLayout->insertStretch(0);
   sourceXDpi->setToolTip(tr("Horizontal DPI of the scan. Press Enter to apply."));
   sourceYDpi->setToolTip(tr("Vertical DPI of the scan. Press Enter to apply."));
-  sourceDpiCombo->setToolTip(tr("Resolution the page was scanned at, in DPI (the same horizontally and vertically). Choose Custom to type it."));
+  sourceDpiCombo->setToolTip(tr(
+      "Resolution the page was scanned at, in DPI (the same horizontally and vertically). Choose Custom to type it."));
   sourceXDpi->setMaxLength(4);
   sourceYDpi->setMaxLength(4);
   sourceXDpi->setValidator(new QIntValidator(sourceXDpi));
@@ -796,15 +812,6 @@ void OptionsWidget::updateSourceDpiFieldsVisibility() {
   sourceXDpi->setVisible(custom);
   sourceDpiTimesLabel->setVisible(custom);
   sourceYDpi->setVisible(custom);
-}
-
-void OptionsWidget::keepSourceDpiFieldsEnabled() {
-  sourceDpiLabel->setEnabled(true);
-  sourceDpiCombo->setEnabled(true);
-  sourceDpiTimesLabel->setEnabled(true);
-  sourceXDpi->setEnabled(true);
-  sourceYDpi->setEnabled(true);
-  fixDpiBtn->setEnabled(true);
 }
 
 bool OptionsWidget::isSourceDpiFieldFocused() const {

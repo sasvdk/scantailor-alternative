@@ -7,14 +7,17 @@
 #include <DistortionModel.h>
 
 #include <QMutex>
-#include <boost/function.hpp>
-#include <memory>
+#include <QPolygonF>
+#include <QStringList>
 #include <array>
+#include <boost/function.hpp>
 #include <functional>
+#include <memory>
+#include <optional>
 #include <unordered_map>
+#include <utility>
 
 #include "ColorParams.h"
-#include "DespeckleLevel.h"
 #include "DewarpingOptions.h"
 #include "Dpi.h"
 #include "NonCopyable.h"
@@ -35,23 +38,37 @@ class Settings {
   DECLARE_NON_COPYABLE(Settings)
 
  public:
-  struct NamedFill { QString name; ZoneSet zones; QString id; };
-  struct NamedFillChange { bool changed=false,legacyPending=false,skipped=false; };
-  NamedFillChange changeNamedFillForPage(const PageId& page,const NamedFill& preset,bool remove);
+  struct NamedFill {
+    QString name;
+    ZoneSet zones;
+    QString id;
+  };
+  struct NamedFillChange {
+    bool changed = false, legacyPending = false, skipped = false;
+  };
+  NamedFillChange changeNamedFillForPage(const PageId& page, const NamedFill& preset, bool remove);
   NamedFill namedFill(int slot) const;
   void setNamedFill(int slot, const NamedFill& fill);
   // Old projects have no instance identity. Exact-match removal is resolved
   // when the destination's real output mapping becomes available.
   std::vector<NamedFill> legacyNamedFillRemovals(const PageId& page) const;
-  void queueLegacyNamedFillRemoval(const PageId& page,const NamedFill& fill);
-  void resolveLegacyNamedFillRemovals(const PageId& page,const boost::function<QPointF(const QPointF&)>& map,const QSize& size);
+  void queueLegacyNamedFillRemoval(const PageId& page, const NamedFill& fill);
+  void resolveLegacyNamedFillRemovals(const PageId& page,
+                                      const boost::function<QPointF(const QPointF&)>& map,
+                                      const QSize& size);
   Settings();
 
   virtual ~Settings();
 
   void clear();
+
+  // Output files STA left in place because it did not write them (or they changed since). Pages render on
+  // worker threads, so both calls lock. The list lives as long as the project's settings.
+  void noteKeptFile(const QString& filePath);
+  QStringList keptFiles() const;
+
   void setContentLayoutProvider(std::function<QString(const PageId&)> provider);
-  QString edgeCleanupSignature(const PageId& page,const Params& params) const;
+  QString edgeCleanupSignature(const PageId& page, const Params& params) const;
 
   void performRelinking(const AbstractRelinker& relinker);
 
@@ -61,6 +78,9 @@ class Settings {
   PaperTextureOptions projectBackgrounds() const;
   void setProjectBackgrounds(const PaperTextureOptions& options);
   void migrateProjectBackgrounds(const PageSequence& pages);
+  // Every paper background file the project points to, each once, sorted. Once the project has
+  // its own backgrounds they replace the per-page paths; before that the per-page paths are what pages use.
+  QStringList backgroundFiles() const;
 
   void setParams(const PageId& pageId, const Params& params);
 
@@ -98,6 +118,12 @@ class Settings {
   bool hasTexturedFillZones(const PageId& pageId) const;
   bool convertTexturedFillZonesToWhite(const PageId& pageId);
   void markFillThumbnailPreview(const PageId& page);
+  // The fill zone the user has just drawn (outline in original-image coordinates). Runtime only, never saved:
+  // it lets the rebuilt editor of the same page still undo that zone with Backspace or Esc.
+  void setRecentFillZone(const PageId& page, const QPolygonF& outline);
+  void clearRecentFillZone();
+  // False unless the record belongs to this page.
+  bool recentFillZone(const PageId& page, QPolygonF& outline) const;
   bool hasFillThumbnailPreview(const PageId& page) const;
   // Session-only thumbnail freshness; these never make an exported TIFF current.
   void markToneThumbnailPreview(const PageId& page);
@@ -134,17 +160,19 @@ class Settings {
 
   std::function<QString(const PageId&)> m_contentLayoutProvider;
   mutable QMutex m_mutex;
-  std::unordered_map<PageId,int> m_projectOrdinals;
-  std::array<NamedFill,5> m_namedFills;
-  std::unordered_map<PageId,std::vector<NamedFill>> m_legacyNamedFillRemovals;
+  QStringList m_keptFiles;
+  std::unordered_map<PageId, int> m_projectOrdinals;
+  std::array<NamedFill, 5> m_namedFills;
+  std::unordered_map<PageId, std::vector<NamedFill>> m_legacyNamedFillRemovals;
   PaperTextureOptions m_projectBackgrounds;
-  bool m_backgroundsConfigured=false;
+  bool m_backgroundsConfigured = false;
   PerPageParams m_perPageParams;
   PerPageOutputParams m_perPageOutputParams;
   PerPageZones m_perPagePictureZones;
   PerPageZones m_perPageFillZones;
-  std::unordered_map<PageId,bool> m_fillThumbnailPreviews;
-  std::unordered_map<PageId,ColorParams> m_toneThumbnailPreviews;
+  std::unordered_map<PageId, bool> m_fillThumbnailPreviews;
+  std::optional<std::pair<PageId, QPolygonF>> m_recentFillZone;
+  std::unordered_map<PageId, ColorParams> m_toneThumbnailPreviews;
   PropertySet m_defaultPictureZoneProps;
   PropertySet m_defaultFillZoneProps;
   PerPageOutputProcessingParams m_perPageOutputProcessingParams;

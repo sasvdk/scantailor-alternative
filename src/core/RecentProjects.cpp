@@ -6,8 +6,10 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
-#include <QSettings>
+#include <QStringList>
 #include <algorithm>
+
+#include "ApplicationSettings.h"
 
 namespace {
 // One spelling per project file: opening a project by double-click or drag and drop gives
@@ -29,39 +31,30 @@ bool samePath(const QString& a, const QString& b) {
 }  // namespace
 
 void RecentProjects::read() {
-  QSettings settings;
   std::list<QString> newList;
 
-  const int size = settings.beginReadArray("project/recent");
-  for (int i = 0; i < size; ++i) {
-    settings.setArrayIndex(i);
-    const QString path(normalizedPath(settings.value("path").toString()));
+  for (const QString& storedPath : ApplicationSettings::getInstance().getRecentProjectPaths()) {
+    const QString path(normalizedPath(storedPath));
     // Lists written by earlier builds can hold one project under two spellings.
-    if (path.isEmpty() || std::any_of(newList.begin(), newList.end(), [&](const QString& known) { return samePath(known, path); })) {
+    if (path.isEmpty()
+        || std::any_of(newList.begin(), newList.end(), [&](const QString& known) { return samePath(known, path); })) {
       continue;
     }
     newList.push_back(path);
   }
-  settings.endArray();
 
   m_projectFiles.swap(newList);
 }
 
 void RecentProjects::write(const int maxItems) const {
-  QSettings settings;
-  // Drop the old entries first, so a shorter list leaves none behind.
-  settings.remove("project/recent");
-  settings.beginWriteArray("project/recent");
-  int idx = 0;
+  QStringList paths;
   for (const QString& path : m_projectFiles) {
-    if (idx >= maxItems) {
+    if (paths.size() >= maxItems) {
       break;
     }
-    settings.setArrayIndex(idx);
-    settings.setValue("path", path);
-    ++idx;
+    paths.push_back(path);
   }
-  settings.endArray();
+  ApplicationSettings::getInstance().setRecentProjectPaths(paths);
 }
 
 bool RecentProjects::validate() {

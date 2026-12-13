@@ -15,6 +15,7 @@ class LevelPresetsWidget : public CollapsibleGroupBox {
   LevelPresetOptions options() const;
  signals:
   void changed();
+
  private:
   void updateEnabled();
   QCheckBox* m_enabled;

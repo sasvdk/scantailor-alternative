@@ -4,8 +4,10 @@
 #include <Grayscale.h>
 
 #include <QImage>
+#include <algorithm>
 #include <boost/test/unit_test.hpp>
 #include <cstdlib>
+#include <random>
 
 #include "Utils.h"
 
@@ -57,6 +59,80 @@ BOOST_AUTO_TEST_CASE(test_argb32_to_grayscale) {
   }
 
   BOOST_CHECK(toGrayscale(argb32) == gray);
+}
+
+namespace {
+// Random bytes in every pixel of the image, including padding-free rows of any format.
+QImage randomImage(const QSize& size, const QImage::Format format, std::mt19937& rng) {
+  QImage image(size, format);
+  std::uniform_int_distribution<int> byte(0, 255);
+  for (int y = 0; y < image.height(); ++y) {
+    uchar* line = image.scanLine(y);
+    for (int i = 0; i < image.bytesPerLine(); ++i) {
+      line[i] = static_cast<uchar>(byte(rng));
+    }
+  }
+  return image;
+}
+
+// What toGrayscale() did before the row-wise fast path: qGray() of QImage::pixel().
+QImage referenceGrayscale(const QImage& src) {
+  QImage dst(src.size(), QImage::Format_Indexed8);
+  dst.setColorTable(createGrayscalePalette());
+  for (int y = 0; y < src.height(); ++y) {
+    for (int x = 0; x < src.width(); ++x) {
+      dst.scanLine(y)[x] = static_cast<uchar>(qGray(src.pixel(x, y)));
+    }
+  }
+  return dst;
+}
+}  // namespace
+
+BOOST_AUTO_TEST_CASE(test_row_wise_conversion_matches_pixel_reference) {
+  std::mt19937 rng(1212);
+  const QImage::Format formats[]
+      = {QImage::Format_RGB32,   QImage::Format_ARGB32,     QImage::Format_ARGB32_Premultiplied,
+         QImage::Format_RGB888,  QImage::Format_Grayscale8, QImage::Format_RGB16,
+         QImage::Format_RGBA8888};
+  const QSize sizes[] = {QSize(1, 1), QSize(3, 5), QSize(61, 17), QSize(128, 33)};
+  for (const QImage::Format format : formats) {
+    for (const QSize& size : sizes) {
+      const QImage image = randomImage(size, format, rng);
+      const QImage expected = referenceGrayscale(image);
+      BOOST_CHECK_MESSAGE(toGrayscale(image) == expected, "format " << int(format));
+
+      // The histogram takes the same path for color images.
+      GrayscaleHistogram expectedHistogram(expected);
+      const GrayscaleHistogram histogram(image);
+      for (int level = 0; level < 256; ++level) {
+        BOOST_CHECK_EQUAL(histogram[level], expectedHistogram[level]);
+      }
+    }
+  }
+}
+
+// Translucent pixels: the conversion must treat the stored premultiplied values like pixel() does.
+BOOST_AUTO_TEST_CASE(test_premultiplied_conversion_with_valid_alpha) {
+  std::mt19937 rng(99);
+  const QImage argb = randomImage(QSize(70, 40), QImage::Format_ARGB32, rng);
+  const QImage premultiplied = argb.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+  BOOST_CHECK(toGrayscale(premultiplied) == referenceGrayscale(premultiplied));
+}
+
+BOOST_AUTO_TEST_CASE(test_darkest_gray_level_reads_the_gray_copy) {
+  std::mt19937 rng(5);
+  QImage color = randomImage(QSize(40, 30), QImage::Format_RGB32, rng);
+  // One known dark pixel: gray level of (10, 20, 30) is (110 + 320 + 150) / 32 = 18.
+  color.setPixel(7, 3, qRgb(10, 20, 30));
+  const QImage gray = referenceGrayscale(color);
+  uchar darkest = 255;
+  for (int y = 0; y < gray.height(); ++y) {
+    for (int x = 0; x < gray.width(); ++x) {
+      darkest = std::min(darkest, gray.constScanLine(y)[x]);
+    }
+  }
+  BOOST_CHECK_EQUAL(int(darkestGrayLevel(color)), int(darkest));
+  BOOST_CHECK_EQUAL(int(darkestGrayLevel(gray)), int(darkest));
 }
 
 BOOST_AUTO_TEST_SUITE_END()

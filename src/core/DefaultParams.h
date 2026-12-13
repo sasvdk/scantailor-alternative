@@ -7,7 +7,6 @@
 
 #include <filters/output/ColorParams.h>
 #include <filters/output/DepthPerception.h>
-#include <filters/output/DespeckleLevel.h>
 #include <filters/output/DewarpingOptions.h>
 #include <filters/output/PictureShapeOptions.h>
 #include <filters/page_layout/Alignment.h>
@@ -43,10 +42,7 @@ class DefaultParams {
    public:
     DeskewParams();
 
-    explicit DeskewParams(double deskewAngleDeg,
-                          AutoManualMode mode,
-                          bool autoOblique = false,
-                          bool frameView = false);
+    explicit DeskewParams(double deskewAngleDeg, AutoManualMode mode, bool autoOblique = false, bool frameView = false);
 
     explicit DeskewParams(const QDomElement& el);
 

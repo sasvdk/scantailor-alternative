@@ -15,10 +15,12 @@ namespace disabled_reason {
 inline void apply(QWidget* w) {
   const bool shown = w->property("disabledReasonShown").toBool();
   if (w->testAttribute(Qt::WA_ForceDisabled)) {
-    if (!shown) w->setProperty("enabledToolTip", w->toolTip());
+    if (!shown)
+      w->setProperty("enabledToolTip", w->toolTip());
     w->setProperty("disabledReasonShown", true);
     const QString reason = w->property("disabledReason").toString();
-    if (w->toolTip() != reason) w->setToolTip(reason);
+    if (w->toolTip() != reason)
+      w->setToolTip(reason);
   } else if (shown) {
     w->setProperty("disabledReasonShown", false);
     w->setToolTip(w->property("enabledToolTip").toString());
@@ -30,16 +32,19 @@ class Filter : public QObject {
   using QObject::QObject;
   bool eventFilter(QObject* watched, QEvent* event) override {
     if (event->type() == QEvent::EnabledChange)
-      if (auto* w = qobject_cast<QWidget*>(watched)) apply(w);
+      if (auto* w = qobject_cast<QWidget*>(watched))
+        apply(w);
     return QObject::eventFilter(watched, event);
   }
 };
 }  // namespace disabled_reason
 
 inline void setDisabledReason(QWidget* w, const QString& reason) {
-  if (!w) return;
+  if (!w)
+    return;
   const bool first = !w->property("disabledReason").isValid();
   w->setProperty("disabledReason", reason);
-  if (first) w->installEventFilter(new disabled_reason::Filter(w));
+  if (first)
+    w->installEventFilter(new disabled_reason::Filter(w));
   disabled_reason::apply(w);
 }

@@ -8,7 +8,6 @@
 #include <GrayRasterOp.h>
 #include <Grayscale.h>
 #include <HoughLineDetector.h>
-#include <MorphGradientDetect.h>
 #include <Morphology.h>
 #include <Transform.h>
 
@@ -52,34 +51,13 @@ std::vector<QLineF> VertLineFinder::findLines(const QImage& image,
     *outToDownscaled = xform.transformBack() * xform100dpi.transform();
   }
 
-#if 0
-        GrayImage preprocessed(removeDarkVertBorders(gray100));
-        if (dbg) {
-            dbg->add(preprocessed, "preprocessed");
-        }
-#else
-  // It looks like preprocessing causes more problems than it solves.
-  // It can reduce the visibility of a folding line to a level where
-  // it can't be detected, while it can't always fulfill its purpose of
-  // removing vertical edges of a book.  Because of that, other methods
-  // of dealing with them were developed, which makes preprocessing
-  // obsolete.
+  // Kept as a copy for the debug picture; the gradients below are taken from it unchanged.
   GrayImage preprocessed(gray100);
-#endif
 
-#if 0
-        GrayImage hGradient(morphGradientDetectDarkSide(preprocessed, QSize(11, 1)));
-        GrayImage vGradient(morphGradientDetectDarkSide(preprocessed, QSize(1, 11)));
-        if (dbg) {
-            dbg->add(hGradient, "hGradient");
-            dbg->add(vGradient, "vGradient");
-        }
-#else
   // These are not gradients, but their difference is the same as for
   // the two gradients above.  This branch is an optimization.
   GrayImage hGradient(erodeGray(preprocessed, QSize(11, 1), 0x00));
   GrayImage vGradient(erodeGray(preprocessed, QSize(1, 11), 0x00));
-#endif
 
   if (!dbg) {
     // We'll need it later if debugging is on.
@@ -194,39 +172,6 @@ std::vector<QLineF> VertLineFinder::findLines(const QImage& image,
   }
   return lines;
 }  // VertLineFinder::findLines
-
-GrayImage VertLineFinder::removeDarkVertBorders(const GrayImage& src) {
-  GrayImage dst(src);
-
-  selectVertBorders(dst);
-  grayRasterOp<GRopInvert<GRopClippedSubtract<GRopDst, GRopSrc>>>(dst, src);
-  return dst;
-}
-
-void VertLineFinder::selectVertBorders(GrayImage& image) {
-  const int w = image.width();
-  const int h = image.height();
-
-  unsigned char* imageLine = image.data();
-  const int imageStride = image.stride();
-
-  std::vector<unsigned char> tmpLine(w, 0x00);
-
-  for (int y = 0; y < h; ++y, imageLine += imageStride) {
-    // Left to right.
-    unsigned char prevPixel = 0x00;  // Black vertical border.
-    for (int x = 0; x < w; ++x) {
-      prevPixel = std::max(imageLine[x], prevPixel);
-      tmpLine[x] = prevPixel;
-    }
-    // Right to left
-    prevPixel = 0x00;  // Black vertical border.
-    for (int x = w - 1; x >= 0; --x) {
-      prevPixel = std::max(imageLine[x], std::min(prevPixel, tmpLine[x]));
-      imageLine[x] = prevPixel;
-    }
-  }
-}
 
 void VertLineFinder::buildWeightTable(unsigned weight_table[]) {
   int grayLevel = 0;

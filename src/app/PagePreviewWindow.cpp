@@ -40,12 +40,14 @@ QSize PagePreviewWindow::targetSize() const {
 }
 
 void PagePreviewWindow::showIndex(const int index) {
-  if (m_items.empty()) return;
+  if (m_items.empty())
+    return;
   m_index = std::clamp(index, 0, int(m_items.size()) - 1);
   updateShown();
   // Read the neighbours ahead, so turning the page is instant.
   for (const int near : {m_index + 1, m_index - 1, m_index + 2}) {
-    if (near >= 0 && near < int(m_items.size())) request(near);
+    if (near >= 0 && near < int(m_items.size()))
+      request(near);
   }
   const Item& item = currentItem();
   showMessage(tr("%1  ·  %2 of %3").arg(item.label).arg(m_index + 1).arg(m_items.size()), 1500);
@@ -64,7 +66,8 @@ void PagePreviewWindow::updateShown() {
   for (auto it = m_cache.begin(); it != m_cache.end();) {
     bool keep = false;
     for (int i = std::max(0, m_index - 3); i <= std::min(int(m_items.size()) - 1, m_index + 3); ++i) {
-      if (m_items[size_t(i)].path == it.key()) keep = true;
+      if (m_items[size_t(i)].path == it.key())
+        keep = true;
     }
     it = keep ? std::next(it) : m_cache.erase(it);
   }
@@ -73,7 +76,8 @@ void PagePreviewWindow::updateShown() {
 
 void PagePreviewWindow::request(const int index) {
   const QString path = m_items[size_t(index)].path;
-  if (path.isEmpty() || m_cache.contains(path) || m_missing.contains(path) || m_loading.contains(path)) return;
+  if (path.isEmpty() || m_cache.contains(path) || m_missing.contains(path) || m_loading.contains(path))
+    return;
   m_loading.insert(path);
   const QSize size = targetSize();
   const quint64 generation = m_generation;
@@ -81,7 +85,8 @@ void PagePreviewWindow::request(const int index) {
   QThreadPool::globalInstance()->start([self, path, size, generation] {
     QImage image;
     const bool exists = QFileInfo::exists(path);
-    if (exists) image = ImageLoader::load(path);
+    if (exists)
+      image = ImageLoader::load(path);
     if (!image.isNull()) {
       if (image.format() == QImage::Format_Mono || image.format() == QImage::Format_MonoLSB
           || image.format() == QImage::Format_Indexed8) {
@@ -90,11 +95,13 @@ void PagePreviewWindow::request(const int index) {
       image = image.scaled(size, Qt::KeepAspectRatio, Qt::SmoothTransformation);
     }
     const bool missing = image.isNull();
-    if (!self) return;
+    if (!self)
+      return;
     QMetaObject::invokeMethod(
         self.data(),
         [self, path, generation, image, missing] {
-          if (self) self->loaded(path, generation, image, missing);
+          if (self)
+            self->loaded(path, generation, image, missing);
         },
         Qt::QueuedConnection);
   });
@@ -103,7 +110,8 @@ void PagePreviewWindow::request(const int index) {
 void PagePreviewWindow::loaded(const QString& path, const quint64 generation, const QImage& image, const bool missing) {
   m_loading.remove(path);
   if (generation != m_generation) {
-    if (!m_items.empty() && currentItem().path == path) request(m_index);
+    if (!m_items.empty() && currentItem().path == path)
+      request(m_index);
     return;
   }
   if (missing) {
@@ -140,13 +148,19 @@ void PagePreviewWindow::showMessage(const QString& text, const int ms) {
   update();
 }
 
+QRectF PagePreviewWindow::imageRect() const {
+  if (m_shown.isNull())
+    return QRectF();
+  const qreal ratio = devicePixelRatioF();
+  const QSizeF size(m_shown.width() / ratio, m_shown.height() / ratio);
+  return QRectF(QPointF((width() - size.width()) / 2, (height() - size.height()) / 2), size);
+}
+
 void PagePreviewWindow::paintEvent(QPaintEvent*) {
   QPainter painter(this);
   painter.fillRect(rect(), Qt::black);
   if (!m_shown.isNull()) {
-    const qreal ratio = devicePixelRatioF();
-    const QSizeF size(m_shown.width() / ratio, m_shown.height() / ratio);
-    const QRectF target(QPointF((width() - size.width()) / 2, (height() - size.height()) / 2), size);
+    const QRectF target = imageRect();
     painter.setRenderHint(QPainter::SmoothPixmapTransform);
     painter.drawImage(target, m_shown);
   } else if (m_shownMissing && !m_items.empty()) {
@@ -155,10 +169,11 @@ void PagePreviewWindow::paintEvent(QPaintEvent*) {
     font.setPointSizeF(font.pointSizeF() * 1.4);
     painter.setFont(font);
     const Item& item = currentItem();
-    painter.drawText(rect(), Qt::AlignCenter | Qt::TextWordWrap,
-                     item.page.isNull() ? tr("%1\nThe file cannot be read.").arg(item.label)
-                                        : tr("%1 is not rendered yet.\nProcess it in the Output stage to see it here.")
-                                              .arg(item.label));
+    painter.drawText(
+        rect(), Qt::AlignCenter | Qt::TextWordWrap,
+        item.page.isNull()
+            ? tr("%1\nThe file cannot be read.").arg(item.label)
+            : tr("%1 is not rendered yet.\nProcess it in the Output stage to see it here.").arg(item.label));
   }
   if (!m_message.isEmpty()) {
     QFont font = painter.font();
@@ -178,7 +193,13 @@ void PagePreviewWindow::paintEvent(QPaintEvent*) {
 
 void PagePreviewWindow::keyPressEvent(QKeyEvent* event) {
   if (m_items.empty()) {
-    if (event->key() == Qt::Key_Escape) close();
+    if (event->key() == Qt::Key_Escape)
+      close();
+    return;
+  }
+  if (m_exiting) {  // the owner is showing the page behind this window; a second Esc closes at once
+    if (event->key() == Qt::Key_Escape)
+      close();
     return;
   }
   switch (event->key()) {
@@ -216,7 +237,12 @@ void PagePreviewWindow::keyPressEvent(QKeyEvent* event) {
       return;
     }
     case Qt::Key_Escape:
-      close();
+      if (exitRequested && !m_exiting) {
+        m_exiting = true;
+        exitRequested(currentItem());
+      } else {
+        close();
+      }
       return;
     default:
       QWidget::keyPressEvent(event);
@@ -224,6 +250,10 @@ void PagePreviewWindow::keyPressEvent(QKeyEvent* event) {
 }
 
 void PagePreviewWindow::wheelEvent(QWheelEvent* event) {
+  if (m_exiting) {
+    event->accept();
+    return;
+  }
   m_wheel += event->angleDelta().y();
   while (m_wheel <= -120) {
     m_wheel += 120;
@@ -241,7 +271,8 @@ void PagePreviewWindow::resizeEvent(QResizeEvent* event) {
   ++m_generation;
   m_cache.clear();
   m_loading.clear();
-  if (!m_items.empty()) updateShown();
+  if (!m_items.empty())
+    updateShown();
 }
 
 void PagePreviewWindow::goToPageDialog() {
@@ -250,13 +281,15 @@ void PagePreviewWindow::goToPageDialog() {
   const int number = QInputDialog::getInt(this, tr("Go to page"), tr("Enter the page number:"), m_index + 1, 1,
                                           int(m_items.size()), 1, &ok);
   setCursor(Qt::BlankCursor);
-  if (ok) showIndex(number - 1);
+  if (ok)
+    showIndex(number - 1);
 }
 
 void PagePreviewWindow::closeEvent(QCloseEvent* event) {
   if (!m_closing) {
     m_closing = true;
-    if (closed && !m_items.empty()) closed(currentItem());
+    if (closed && !m_items.empty())
+      closed(currentItem());
   }
   QWidget::closeEvent(event);
 }

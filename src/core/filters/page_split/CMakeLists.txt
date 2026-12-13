@@ -5,7 +5,6 @@ set(ui_files
     OptionsWidget.ui)
 
 set(sources
-    SplitLineObject.h
     ImageView.cpp ImageView.h
     Thumbnail.cpp Thumbnail.h
     Params.cpp Params.h

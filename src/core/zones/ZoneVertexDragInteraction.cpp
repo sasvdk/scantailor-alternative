@@ -33,6 +33,8 @@ void ZoneVertexDragInteraction::onPaint(QPainter& painter, const InteractionStat
     const EditableSpline::Ptr& spline = zone.spline();
 
     if (spline != m_spline) {
+      if (m_context.isOutlineHidden(spline))
+        continue;
       // Draw the whole spline in solid color.
       m_visualizer.drawSpline(painter, toScreen, spline);
       continue;
@@ -45,7 +47,7 @@ void ZoneVertexDragInteraction::onPaint(QPainter& painter, const InteractionStat
     }
 
     m_visualizer.prepareForSpline(painter, spline);
-    drawZonePolyline(painter,points,toScreen.map(spline->toPolygon()));
+    drawZonePolyline(painter, points, toScreen.map(spline->toPolygon()));
   }
 
   QLinearGradient gradient;  // From remote to selected point.

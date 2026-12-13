@@ -63,7 +63,8 @@ double midtoneGamma(int amount) {
 
 AutoRange autoContrastRange(const std::array<qint64, 256>& histogram) {
   qint64 total = 0;
-  for (qint64 n : histogram) total += n;
+  for (qint64 n : histogram)
+    total += n;
   AutoRange range;
   if (total <= 0) {
     range.black = fallbackBlack;
@@ -75,13 +76,15 @@ AutoRange autoContrastRange(const std::array<qint64, 256>& histogram) {
   int black = 0;
   for (; black < 256; ++black) {
     cum += histogram[black];
-    if (cum > clip) break;
+    if (cum > clip)
+      break;
   }
   cum = 0;
   int white = 0;
   for (; white < 256; ++white) {
     cum += histogram[white];
-    if (cum >= total - clip) break;
+    if (cum >= total - clip)
+      break;
   }
   black = std::min(black, 255);
   white = std::min(white, 255);
@@ -101,7 +104,8 @@ AutoRange autoContrastRange(const std::array<qint64, 256>& histogram) {
 namespace {
 bool isGrayTable(const QVector<QRgb>& table) {
   for (int i = 0; i < table.size(); ++i) {
-    if (qRed(table[i]) != qGreen(table[i]) || qGreen(table[i]) != qBlue(table[i])) return false;
+    if (qRed(table[i]) != qGreen(table[i]) || qGreen(table[i]) != qBlue(table[i]))
+      return false;
   }
   return true;
 }
@@ -111,7 +115,8 @@ bool isBitonal(const QImage& image) {
 }
 
 QImage asRgb(const QImage& image) {
-  if (image.format() == QImage::Format_RGB32 || image.format() == QImage::Format_ARGB32) return image;
+  if (image.format() == QImage::Format_RGB32 || image.format() == QImage::Format_ARGB32)
+    return image;
   return image.convertToFormat(image.hasAlphaChannel() ? QImage::Format_ARGB32 : QImage::Format_RGB32);
 }
 
@@ -123,13 +128,16 @@ std::array<qint64, 256> histogramOf(const QImage& image) {
     std::array<qint64, 256> idx{};
     for (int y = 0; y < image.height(); ++y) {
       const uchar* line = image.constScanLine(y);
-      for (int x = 0; x < image.width(); ++x) ++idx[line[x]];
+      for (int x = 0; x < image.width(); ++x)
+        ++idx[line[x]];
     }
-    if (image.format() == QImage::Format_Grayscale8) return idx;
+    if (image.format() == QImage::Format_Grayscale8)
+      return idx;
     const auto table = image.colorTable();
     const bool gray = isGrayTable(table);
     for (int i = 0; i < 256 && i < table.size(); ++i) {
-      if (!idx[i]) continue;
+      if (!idx[i])
+        continue;
       if (gray) {
         h[qGray(table[i])] += idx[i];
       } else {
@@ -160,16 +168,20 @@ std::array<unsigned char, 256> pageLut(const QImage& image, const LevelPresetOpt
   if (options.autoContrast) {
     const auto before = histogramOf(image);
     std::array<qint64, 256> after{};
-    for (int i = 0; i < 256; ++i) after[step1[i]] += before[i];
+    for (int i = 0; i < 256; ++i)
+      after[step1[i]] += before[i];
     const AutoRange found = autoContrastRange(after);
-    if (range) *range = found;
+    if (range)
+      *range = found;
     step2 = lut(found.black, found.white, gamma);
   } else {
-    if (range) *range = AutoRange();
+    if (range)
+      *range = AutoRange();
     step2 = lut(0, 255, gamma);
   }
   std::array<unsigned char, 256> out{};
-  for (int i = 0; i < 256; ++i) out[i] = step2[step1[i]];
+  for (int i = 0; i < 256; ++i)
+    out[i] = step2[step1[i]];
   return out;
 }
 
@@ -182,21 +194,24 @@ QImage apply(const QImage& image, const std::array<unsigned char, 256>& map) {
           && image.colorTable().size() == 256 && [&] {
                const auto t = image.colorTable();
                for (int i = 0; i < 256; ++i)
-                 if (qGray(t[i]) != i) return false;
+                 if (qGray(t[i]) != i)
+                   return false;
                return true;
              }())) {
     // STA's linear gray palette stays as it is; the pixel values change.
     QImage out = image.copy();
     for (int y = 0; y < out.height(); ++y) {
       uchar* line = out.scanLine(y);
-      for (int x = 0; x < out.width(); ++x) line[x] = map[line[x]];
+      for (int x = 0; x < out.width(); ++x)
+        line[x] = map[line[x]];
     }
     return out;
   }
   if (image.format() == QImage::Format_Indexed8) {
     QImage out = image.copy();
     auto table = out.colorTable();
-    for (QRgb& c : table) c = qRgba(map[qRed(c)], map[qGreen(c)], map[qBlue(c)], qAlpha(c));
+    for (QRgb& c : table)
+      c = qRgba(map[qRed(c)], map[qGreen(c)], map[qBlue(c)], qAlpha(c));
     out.setColorTable(table);
     return out;
   }
@@ -251,14 +266,16 @@ QImage darkenInk(const QImage& image, int amount) {
       }
       for (int y = 0; y < out.height(); ++y) {
         uchar* line = out.scanLine(y);
-        for (int x = 0; x < out.width(); ++x) line[x] = map[line[x]];
+        for (int x = 0; x < out.width(); ++x)
+          line[x] = map[line[x]];
       }
       return out;
     }
     if (gray) {
       for (int y = 0; y < out.height(); ++y) {
         uchar* line = out.scanLine(y);
-        for (int x = 0; x < out.width(); ++x) line[x] = scaled(line[x], factor[line[x]]);
+        for (int x = 0; x < out.width(); ++x)
+          line[x] = scaled(line[x], factor[line[x]]);
       }
       return out;
     }
@@ -276,7 +293,8 @@ QImage darkenInk(const QImage& image, int amount) {
     for (int x = 0; x < out.width(); ++x) {
       const QRgb c = line[x];
       const double f = factor[qGray(c)];
-      if (f != 1.0) line[x] = qRgba(scaled(qRed(c), f), scaled(qGreen(c), f), scaled(qBlue(c), f), qAlpha(c));
+      if (f != 1.0)
+        line[x] = qRgba(scaled(qRed(c), f), scaled(qGreen(c), f), scaled(qBlue(c), f), qAlpha(c));
     }
   }
   out.setDotsPerMeterX(image.dotsPerMeterX());

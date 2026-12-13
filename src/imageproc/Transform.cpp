@@ -4,8 +4,13 @@
 #include "Transform.h"
 
 #include <QDebug>
+#include <algorithm>
 #include <cassert>
+#include <cstddef>
+#include <exception>
 #include <stdexcept>
+#include <thread>
+#include <vector>
 
 #include "BadAllocIfNull.h"
 #include "ColorMixer.h"
@@ -40,23 +45,26 @@ QSizeF calcSrcUnitSize(const QTransform& xform, const QSizeF& min) {
   return QSizeF(std::max(min32.width(), width), std::max(min32.height(), height));
 }
 
+// Computes the destination rows [firstRow, endRow). Every destination pixel depends only on the
+// source image and its own coordinates, so row bands can be computed in any order or in parallel.
 template <typename StorageUnit, typename Mixer>
-static void transformGeneric(const StorageUnit* const srcData,
-                             const int srcStride,
-                             const QSize srcSize,
-                             StorageUnit* const dstData,
-                             const int dstStride,
-                             const QTransform& xform,
-                             const QRect& dstRect,
-                             const StorageUnit outsideColor,
-                             const int outsideFlags,
-                             const QSizeF& minMappingArea) {
+static void transformRows(const StorageUnit* const srcData,
+                          const int srcStride,
+                          const QSize srcSize,
+                          StorageUnit* const dstData,
+                          const int dstStride,
+                          const QTransform& xform,
+                          const QRect& dstRect,
+                          const StorageUnit outsideColor,
+                          const int outsideFlags,
+                          const QSizeF& minMappingArea,
+                          const int firstRow,
+                          const int endRow) {
   const int sw = srcSize.width();
   const int sh = srcSize.height();
   const int dw = dstRect.width();
-  const int dh = dstRect.height();
 
-  StorageUnit* dstLine = dstData;
+  StorageUnit* dstLine = dstData + static_cast<std::ptrdiff_t>(firstRow) * dstStride;
 
   QTransform invXform;
   invXform.translate(dstRect.x(), dstRect.y());
@@ -70,7 +78,7 @@ static void transformGeneric(const StorageUnit* const srcData,
   const int src32UnitW = std::max<int>(1, qRound(src32UnitSize.width()));
   const int src32UnitH = std::max<int>(1, qRound(src32UnitSize.height()));
 
-  for (int dy = 0; dy < dh; ++dy, dstLine += dstStride) {
+  for (int dy = firstRow; dy < endRow; ++dy, dstLine += dstStride) {
     const double fDyCenter = dy + 0.5;
     const double fSx32Base = fDyCenter * invXform.m21() + invXform.dx();
     const double fSy32Base = fDyCenter * invXform.m22() + invXform.dy();
@@ -277,6 +285,59 @@ static void transformGeneric(const StorageUnit* const srcData,
       }
 
       dstLine[dx] = mixer.mix(srcArea + backgroundArea);
+    }
+  }
+}  // transformRows
+
+// Splits big destination images into row bands that run on short-lived threads. The bands cover the
+// same rows with the same arithmetic as one pass, so the result is identical. imageproc has no
+// OpenCV dependency (whose parallel_for_ the restoration code uses), so this follows the strip
+// threads of TiffWriter. Small images stay on the calling thread.
+template <typename StorageUnit, typename Mixer>
+static void transformGeneric(const StorageUnit* const srcData,
+                             const int srcStride,
+                             const QSize srcSize,
+                             StorageUnit* const dstData,
+                             const int dstStride,
+                             const QTransform& xform,
+                             const QRect& dstRect,
+                             const StorageUnit outsideColor,
+                             const int outsideFlags,
+                             const QSizeF& minMappingArea) {
+  const int dh = dstRect.height();
+  const auto computeBand = [&](const int firstRow, const int endRow) {
+    transformRows<StorageUnit, Mixer>(srcData, srcStride, srcSize, dstData, dstStride, xform, dstRect, outsideColor,
+                                      outsideFlags, minMappingArea, firstRow, endRow);
+  };
+  constexpr qint64 minPixelsToSplit = 1 << 20;
+  constexpr int minRowsPerBand = 64;
+  const int hardwareThreads = static_cast<int>(std::thread::hardware_concurrency());
+  const int bands = std::min({std::max(1, hardwareThreads), 4, dh / minRowsPerBand});
+  if (bands < 2 || static_cast<qint64>(dstRect.width()) * dh < minPixelsToSplit) {
+    computeBand(0, dh);
+    return;
+  }
+
+  std::vector<std::exception_ptr> failures(static_cast<size_t>(bands));
+  const auto runBand = [&](const int band) {
+    try {
+      computeBand(static_cast<int>(static_cast<qint64>(dh) * band / bands),
+                  static_cast<int>(static_cast<qint64>(dh) * (band + 1) / bands));
+    } catch (...) {
+      failures[static_cast<size_t>(band)] = std::current_exception();
+    }
+  };
+  std::vector<std::thread> threads;
+  for (int band = 1; band < bands; ++band) {
+    threads.emplace_back(runBand, band);
+  }
+  runBand(0);
+  for (std::thread& thread : threads) {
+    thread.join();
+  }
+  for (const std::exception_ptr& failure : failures) {
+    if (failure) {
+      std::rethrow_exception(failure);
     }
   }
 }  // transformGeneric

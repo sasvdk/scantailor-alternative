@@ -21,7 +21,10 @@ namespace select_content {
 class ApplyDialog : public QDialog, private Ui::ApplyDialog {
   Q_OBJECT
  public:
-  ApplyDialog(QWidget* parent, const PageId& curPage, const PageSelectionAccessor& pageSelectionAccessor,bool sizeReferenceOnly=false);
+  ApplyDialog(QWidget* parent,
+              const PageId& curPage,
+              const PageSelectionAccessor& pageSelectionAccessor,
+              bool sizeReferenceOnly = false);
 
   ~ApplyDialog() override;
 

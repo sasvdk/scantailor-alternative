@@ -44,6 +44,12 @@ class ProjectOpeningContext : public QObject {
   void fixDpiDialogDestroyed();
 
  private:
+  // Warns that the project comes from a newer build; true opens it anyway.
+  bool confirmNewerProject();
+
+  // Warns that records were left out and that saving drops them; true opens it anyway.
+  bool confirmSkippedRecords();
+
   void showFixDpiDialog();
 
   QString m_projectFile;

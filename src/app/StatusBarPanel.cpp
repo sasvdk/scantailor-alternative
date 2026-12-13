@@ -23,8 +23,11 @@
 
 StatusBarPanel::StatusBarPanel() {
   ui.setupUi(this);
-  qApp->installEventFilter(this);ui.physSizeLabel->installEventFilter(this);ui.physSizeLabel->setCursor(Qt::PointingHandCursor);
-  ui.physSizeLabel->setToolTip(tr("Press and hold to see page dimensions in pixels, millimeters, centimeters and inches."));
+  qApp->installEventFilter(this);
+  ui.physSizeLabel->installEventFilter(this);
+  ui.physSizeLabel->setCursor(Qt::PointingHandCursor);
+  ui.physSizeLabel->setToolTip(
+      tr("Press and hold to see page dimensions in pixels, millimeters, centimeters and inches."));
   ui.physSizeLabel->setAccessibleName(tr("Page dimensions"));
 }
 
@@ -46,8 +49,10 @@ void StatusBarPanel::onDpiChanged(const Dpi& dpi) {
 }
 
 void StatusBarPanel::onImageViewInfoProviderStopped() {
-  hideDimensionsPopup();m_dpi=Dpi();
-  onMousePosChanged(QPointF());onPhysSizeChanged(QSizeF());
+  hideDimensionsPopup();
+  m_dpi = Dpi();
+  onMousePosChanged(QPointF());
+  onPhysSizeChanged(QSizeF());
 }
 
 void StatusBarPanel::updatePage(int pageNumber, size_t pageCount, const PageId& pageId) {
@@ -178,30 +183,73 @@ void StatusBarPanel::onZoneModeProviderStopped() {
   ui.zoneModeLine->setVisible(false);
 }
 
-bool StatusBarPanel::eventFilter(QObject* watched,QEvent* event){
-  if(m_dimensionsHeld&&(event->type()==QEvent::ApplicationDeactivate||(watched==window()&&event->type()==QEvent::WindowDeactivate)))hideDimensionsPopup();
-  if(watched==ui.physSizeLabel){
-    if(event->type()==QEvent::MouseButtonPress&&static_cast<QMouseEvent*>(event)->button()==Qt::LeftButton){
-      if(m_physSize.width()>0&&m_physSize.height()>0&&!m_dpi.isNull()){m_dimensionsHeld=true;showDimensionsPopup();ui.physSizeLabel->grabMouse();}return true;
+bool StatusBarPanel::eventFilter(QObject* watched, QEvent* event) {
+  if (m_dimensionsHeld
+      && (event->type() == QEvent::ApplicationDeactivate
+          || (watched == window() && event->type() == QEvent::WindowDeactivate)))
+    hideDimensionsPopup();
+  if (watched == ui.physSizeLabel) {
+    if (event->type() == QEvent::MouseButtonPress && static_cast<QMouseEvent*>(event)->button() == Qt::LeftButton) {
+      if (m_physSize.width() > 0 && m_physSize.height() > 0 && !m_dpi.isNull()) {
+        m_dimensionsHeld = true;
+        showDimensionsPopup();
+        ui.physSizeLabel->grabMouse();
+      }
+      return true;
     }
-    if(event->type()==QEvent::MouseButtonRelease&&static_cast<QMouseEvent*>(event)->button()==Qt::LeftButton){hideDimensionsPopup();return true;}
-    if(event->type()==QEvent::Hide)hideDimensionsPopup();
+    if (event->type() == QEvent::MouseButtonRelease && static_cast<QMouseEvent*>(event)->button() == Qt::LeftButton) {
+      hideDimensionsPopup();
+      return true;
+    }
+    if (event->type() == QEvent::Hide)
+      hideDimensionsPopup();
   }
-  return QWidget::eventFilter(watched,event);
+  return QWidget::eventFilter(watched, event);
 }
-void StatusBarPanel::hideDimensionsPopup(){
-  if(m_dimensionsHeld){m_dimensionsHeld=false;if(QWidget::mouseGrabber()==ui.physSizeLabel)ui.physSizeLabel->releaseMouse();}
-  if(m_dimensionsPopup)m_dimensionsPopup->hide();
+void StatusBarPanel::hideDimensionsPopup() {
+  if (m_dimensionsHeld) {
+    m_dimensionsHeld = false;
+    if (QWidget::mouseGrabber() == ui.physSizeLabel)
+      ui.physSizeLabel->releaseMouse();
+  }
+  if (m_dimensionsPopup)
+    m_dimensionsPopup->hide();
 }
-void StatusBarPanel::showDimensionsPopup(){
+void StatusBarPanel::showDimensionsPopup() {
   delete m_dimensionsPopup;
-  auto* popup=new QFrame(this,Qt::ToolTip);m_dimensionsPopup=popup;popup->setObjectName("pageDimensionsPopup");popup->setFrameShape(QFrame::StyledPanel);popup->setAttribute(Qt::WA_ShowWithoutActivating);
-  auto* grid=new QGridLayout(popup);grid->setContentsMargins(14,8,14,8);grid->setHorizontalSpacing(4);grid->setVerticalSpacing(2);
-  const Units types[]={PIXELS,MILLIMETRES,CENTIMETRES,INCHES};const QString names[]={tr("Pixels"),tr("Millimeters"),tr("Centimeters"),tr("Inches")};
-  for(int i=0;i<4;++i){double width=m_physSize.width(),height=m_physSize.height();UnitsConverter(m_dpi).convert(width,height,PIXELS,types[i]);const int precision=i==0?0:(i==1?2:3);
-    auto* label=new QLabel(names[i]+QStringLiteral(":"),popup);label->setAlignment(Qt::AlignRight|Qt::AlignVCenter);grid->addWidget(label,i,0);auto* value=new QLabel(QLocale().toString(width,'f',precision)+QStringLiteral(" × ")+QLocale().toString(height,'f',precision),popup);value->setObjectName(QString("dimensionValue%1").arg(i));value->setAlignment(Qt::AlignLeft|Qt::AlignVCenter);grid->addWidget(value,i,1);
+  auto* popup = new QFrame(this, Qt::ToolTip);
+  m_dimensionsPopup = popup;
+  popup->setObjectName("pageDimensionsPopup");
+  popup->setFrameShape(QFrame::StyledPanel);
+  popup->setAttribute(Qt::WA_ShowWithoutActivating);
+  auto* grid = new QGridLayout(popup);
+  grid->setContentsMargins(14, 8, 14, 8);
+  grid->setHorizontalSpacing(4);
+  grid->setVerticalSpacing(2);
+  const Units types[] = {PIXELS, MILLIMETRES, CENTIMETRES, INCHES};
+  const QString names[] = {tr("Pixels"), tr("Millimeters"), tr("Centimeters"), tr("Inches")};
+  for (int i = 0; i < 4; ++i) {
+    double width = m_physSize.width(), height = m_physSize.height();
+    UnitsConverter(m_dpi).convert(width, height, PIXELS, types[i]);
+    const int precision = i == 0 ? 0 : (i == 1 ? 2 : 3);
+    auto* label = new QLabel(names[i] + QStringLiteral(":"), popup);
+    label->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    grid->addWidget(label, i, 0);
+    auto* value = new QLabel(
+        QLocale().toString(width, 'f', precision) + QStringLiteral(" × ") + QLocale().toString(height, 'f', precision),
+        popup);
+    value->setObjectName(QString("dimensionValue%1").arg(i));
+    value->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+    grid->addWidget(value, i, 1);
   }
-  popup->adjustSize();const auto anchor=ui.physSizeLabel->mapToGlobal(QPoint(0,0));QPoint position(anchor.x(),anchor.y()-popup->height()-4);
-  if(auto* screen=QGuiApplication::screenAt(anchor)){const auto area=screen->availableGeometry();position.setX(qBound(area.left(),position.x(),qMax(area.left(),area.right()-popup->width()+1)));position.setY(qBound(area.top(),position.y(),qMax(area.top(),area.bottom()-popup->height()+1)));}
-  popup->move(position);popup->show();
+  popup->adjustSize();
+  const auto anchor = ui.physSizeLabel->mapToGlobal(QPoint(0, 0));
+  QPoint position(anchor.x(), anchor.y() - popup->height() - 4);
+  if (auto* screen = QGuiApplication::screenAt(anchor)) {
+    const auto area = screen->availableGeometry();
+    position.setX(qBound(area.left(), position.x(), qMax(area.left(), area.right() - popup->width() + 1)));
+    position.setY(qBound(area.top(), position.y(), qMax(area.top(), area.bottom() - popup->height() + 1)));
+  }
+  popup->move(position);
+  popup->show();
 }

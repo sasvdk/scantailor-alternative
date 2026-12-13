@@ -7,11 +7,21 @@
 #include <set>
 #include "PageSequence.h"
 namespace source_images {
-bool openImage(const QUrl& file,const QString& editor,const std::function<bool(const QString&,const QStringList&)>& launch={},const std::function<bool(const QUrl&)>& associated={});
-struct Selection { QStringList files; QStringList missing; };
+bool openImage(const QUrl& file,
+               const QString& editor,
+               const std::function<bool(const QString&, const QStringList&)>& launch = {},
+               const std::function<bool(const QUrl&)>& associated = {});
+struct Selection {
+  QStringList files;
+  QStringList missing;
+};
 Selection collect(const PageSequence& order, const std::set<PageId>& selected);
-struct Result { bool cancelled = false; QStringList failed; };
-Result dispatch(const QStringList& files, const std::function<bool(int)>& confirm,
+struct Result {
+  bool cancelled = false;
+  QStringList failed;
+};
+Result dispatch(const QStringList& files,
+                const std::function<bool(int)>& confirm,
                 const std::function<bool(const QUrl&)>& open);
-}
+}  // namespace source_images
 #endif

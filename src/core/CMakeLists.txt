@@ -3,7 +3,11 @@ set(common_ui_files
 
 set(common_sources
     PerformanceDiagnostics.cpp PerformanceDiagnostics.h
+    AppLog.cpp AppLog.h
+    BatchMemoryGate.cpp BatchMemoryGate.h
+    BatchMemoryPlan.cpp BatchMemoryPlan.h
     Application.cpp Application.h
+    KeyNameTranslator.cpp KeyNameTranslator.h
     BackgroundExecutor.cpp BackgroundExecutor.h
     PixmapRenderer.cpp PixmapRenderer.h
     BubbleAnimation.cpp BubbleAnimation.h
@@ -40,11 +44,20 @@ set(common_sources
     PageInfo.cpp PageInfo.h
     BackgroundTask.cpp BackgroundTask.h
     ProcessingTaskQueue.cpp ProcessingTaskQueue.h
+    PageJobScheduler.cpp PageJobScheduler.h
+    ProjectSession.cpp ProjectSession.h
+    PageProblems.cpp PageProblems.h
+    PageFailure.h
+    OutputWriteError.h
+    ProjectFilePaths.cpp ProjectFilePaths.h
+    ProjectInfoLogic.cpp ProjectInfoLogic.h
+    EnglishPlurals.cpp EnglishPlurals.h
     PageSequence.cpp PageSequence.h
     StageSequence.cpp StageSequence.h
     ProjectPages.cpp ProjectPages.h
     FilterData.cpp FilterData.h
     ImageMetadataLoader.cpp ImageMetadataLoader.h
+    ImageFileTypes.cpp ImageFileTypes.h
     PsdReader.cpp PsdReader.h
     PsdMetadataLoader.cpp PsdMetadataLoader.h
     TiffReader.cpp TiffReader.h
@@ -60,6 +73,8 @@ set(common_sources
     FilterOptionsWidget.cpp FilterOptionsWidget.h
     FilterUiInterface.h
     ProjectReader.cpp ProjectReader.h
+    PartialProjectGuard.cpp PartialProjectGuard.h
+    SkippedRecords.cpp SkippedRecords.h
     ProjectWriter.cpp ProjectWriter.h
     ComicArchive.cpp ComicArchive.h
     ComicBook.cpp ComicBook.h
@@ -74,6 +89,7 @@ set(common_sources
     ColorScheme.h
     DarkColorScheme.cpp DarkColorScheme.h
     LightColorScheme.cpp LightColorScheme.h
+    StyleSheetTemplate.cpp StyleSheetTemplate.h
     NativeColorScheme.cpp NativeColorScheme.h
     ColorSchemeManager.cpp ColorSchemeManager.h
     Accent.h
@@ -127,23 +143,27 @@ set(common_sources
 
 add_library(core STATIC ${common_sources} ${common_ui_files})
 
-if(Qt6_FOUND)
-  target_link_libraries(
-    core
-    PRIVATE TIFF::TIFF PNG::PNG ZLIB::ZLIB JPEG::JPEG
-    PUBLIC Qt::Core Qt::Gui Qt::Widgets Qt::Xml Qt::Network Qt::Svg Qt::Pdf
-    imageproc zones
-    fix_orientation page_split deskew select_content page_layout output)
-else()
-  target_link_libraries(
-    core
-    PRIVATE TIFF::TIFF PNG::PNG ZLIB::ZLIB JPEG::JPEG
-    PUBLIC Qt5::Core Qt5::Gui Qt5::Widgets Qt5::Xml Qt5::Network Qt5::Svg
-    imageproc zones
-    fix_orientation page_split deskew select_content page_layout output)
-endif()
+target_link_libraries(
+  core
+  PRIVATE TIFF::TIFF PNG::PNG ZLIB::ZLIB JPEG::JPEG
+  PUBLIC Qt::Core Qt::Gui Qt::Widgets Qt::Xml Qt::Svg Qt::Pdf
+  imageproc zones
+  fix_orientation page_split deskew select_content page_layout output)
 target_include_directories(core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+# ProjectSession builds the output stage's tasks, whose headers name dewarping types.
+target_include_directories(core PRIVATE "${CMAKE_SOURCE_DIR}/src/dewarping")
 set_target_properties(core PROPERTIES AUTOUIC ON)
+
+# The plural forms of the English texts, compiled into the program (EnglishPlurals.cpp). It is no language file:
+# the packaged translations folder keeps exactly the scantailor-advanced_xx.qm files.
+qt_add_lrelease(TS_FILES "${SCANTAILOR_TRANSLATIONS_DIR}/english-plurals_en.ts"
+                QM_FILES_OUTPUT_VARIABLE english_plurals_qm
+                LRELEASE_TARGET english_plurals_lrelease
+                NO_GLOBAL_TARGET)
+qt_add_resources(core english_plurals
+                 PREFIX "/i18n"
+                 BASE "${CMAKE_CURRENT_BINARY_DIR}"
+                 FILES ${english_plurals_qm})
 
 translation_sources(scantailor ${common_sources} ${common_ui_files})
 

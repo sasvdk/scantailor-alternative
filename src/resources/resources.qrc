@@ -15,9 +15,6 @@
     <file>icons/user-trash.svg</file>
     <file>icons/insert-after.svg</file>
     <file>icons/insert-before.svg</file>
-    <file>icons/play-hovered.svg</file>
-    <file>icons/play.svg</file>
-    <file>icons/play-pressed.svg</file>
     <file>icons/stop.svg</file>
     <file>icons/stop-hovered.svg</file>
     <file>icons/stop-pressed.svg</file>
@@ -44,7 +41,6 @@
     <file>icons/object-rotate-right.svg</file>
     <file>icons/two_pages.svg</file>
     <file>icons/single_page_uncut.svg</file>
-    <file>icons/left_page_plus_offcut.svg</file>
     <file>icons/right_page_plus_offcut.svg</file>
     <file>icons/check-mark.svg</file>
     <file>icons/check-mark-disabled.svg</file>
@@ -72,5 +68,6 @@
     <file>icons.xml</file>
     <file>font-icons.xml</file>
     <file>GPLv3.html</file>
+    <file>stylesheet/stylesheet.qss.in</file>
   </qresource>
 </RCC>

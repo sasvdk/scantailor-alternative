@@ -18,18 +18,8 @@ QString Utils::automaskDir(const QString& outDir) {
   return QDir(outDir).absoluteFilePath("cache/automask");
 }
 
-QString Utils::predespeckleDir(const QString& outDir) {
-  return QDir(outDir).absoluteFilePath("cache/predespeckle");
-}
-
 QString Utils::specklesDir(const QString& outDir) {
   return QDir(outDir).absoluteFilePath("cache/speckles");
-}
-
-QTransform Utils::scaleFromToDpi(const Dpi& from, const Dpi& to) {
-  QTransform xform;
-  xform.scale((double) to.horizontal() / from.horizontal(), (double) to.vertical() / from.vertical());
-  return xform;
 }
 
 QString Utils::foregroundDir(const QString& outDir) {

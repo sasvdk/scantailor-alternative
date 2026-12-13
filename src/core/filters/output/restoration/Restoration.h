@@ -1,17 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
-#include <opencv2/core.hpp>
+#include <Constants.h>
 #include <functional>
+#include <opencv2/core.hpp>
 #include <string>
 #include <vector>
 
 namespace restoration {
 // RGB byte order throughout. References never enter the restoration algorithm.
 struct Options {
-  std::vector<cv::Point2f> sourceBoundary; // Original scan footprint in final output coordinates.
-  cv::Rect contextContent; // Guide envelope validated by layout, margins and peers.
-  float pixelsPerMm = 300.f/25.4f;
-  bool diagnostics = true; // False skips retained masks and overlay rendering; pixels are unchanged.
+  std::vector<cv::Point2f> sourceBoundary;  // Original scan footprint in final output coordinates.
+  cv::Rect contextContent;                  // Guide envelope validated by layout, margins and peers.
+  float pixelsPerMm = 300.f / static_cast<float>(constants::INCH2MM);
+  bool diagnostics = true;  // False skips retained masks and overlay rendering; pixels are unchanged.
   float hueLightness = 1.f, autoClipPercent = .1f;
   float shadows = .35f, shadowWidth = .5f, shadowRadius = 30.f;
   float midtoneContrast = .72f, colorCorrection = .16f, tonalClipPercent = .01f;
@@ -32,6 +33,11 @@ struct Result {
 // Called between stages and long row operations. May throw the caller's
 // cancellation exception. Input remains unmodified, including on cancellation.
 using CheckCancel = std::function<void()>;
-Result process(const cv::Mat& rgb, const Options& options = {}, CheckCancel cancel = {},
-               std::function<void(const char*,double)> observeStage = {});
-}
+// x = x * (1 - fade) + GaussianBlur(x, radius) * fade for a float image, in place. Same pixels as
+// the two whole-image OpenCV calls, computed in parallel row bands.
+void blendWithGaussianBlur(cv::Mat& x, float radius, float fade, const CheckCancel& cancel = {});
+Result process(const cv::Mat& rgb,
+               const Options& options = {},
+               CheckCancel cancel = {},
+               std::function<void(const char*, double)> observeStage = {});
+}  // namespace restoration

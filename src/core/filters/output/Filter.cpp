@@ -31,7 +31,9 @@ Filter::Filter(const PageSelectionAccessor& pageSelectionAccessor)
   m_pageOrderOptions.emplace_back(tr("Order by completeness"), orderByCompleteness);
 }
 
-void Filter::setContentLayoutProvider(std::function<QString(const PageId&)> provider) {m_settings->setContentLayoutProvider(std::move(provider));}
+void Filter::setContentLayoutProvider(std::function<QString(const PageId&)> provider) {
+  m_settings->setContentLayoutProvider(std::move(provider));
+}
 
 Filter::~Filter() = default;
 
@@ -54,9 +56,20 @@ void Filter::preUpdateUI(FilterUiInterface* ui, const PageInfo& pageInfo) {
 
 QDomElement Filter::saveSettings(const ProjectWriter& writer, QDomDocument& doc) const {
   QDomElement filterEl(doc.createElement("output"));
-  auto backgrounds=m_settings->projectBackgrounds().toXml(doc);backgrounds.setTagName("project-backgrounds");filterEl.appendChild(backgrounds);
+  auto backgrounds = m_settings->projectBackgrounds().toXml(doc);
+  backgrounds.setTagName("project-backgrounds");
+  filterEl.appendChild(backgrounds);
 
-  for(int i=0;i<5;++i){const auto fill=m_settings->namedFill(i);if(fill.zones.empty())continue;auto el=fill.zones.toXml(doc,"named-fill");el.setAttribute("slot",i);el.setAttribute("name",fill.name);el.setAttribute("id",fill.id);filterEl.appendChild(el);}
+  for (int i = 0; i < 5; ++i) {
+    const auto fill = m_settings->namedFill(i);
+    if (fill.zones.empty())
+      continue;
+    auto el = fill.zones.toXml(doc, "named-fill");
+    el.setAttribute("slot", i);
+    el.setAttribute("name", fill.name);
+    el.setAttribute("id", fill.id);
+    filterEl.appendChild(el);
+  }
   writer.enumPages(
       [&](const PageId& pageId, int numericId) { this->writePageSettings(doc, filterEl, pageId, numericId); });
   return filterEl;
@@ -70,7 +83,12 @@ void Filter::writePageSettings(QDomDocument& doc, QDomElement& filterEl, const P
 
   pageEl.appendChild(m_settings->pictureZonesForPage(pageId).toXml(doc, "zones"));
   pageEl.appendChild(m_settings->fillZonesForPage(pageId).toXml(doc, "fill-zones"));
-  for(const auto& removal:m_settings->legacyNamedFillRemovals(pageId)){auto el=removal.zones.toXml(doc,"remove-legacy-named-fill");el.setAttribute("id",removal.id);el.setAttribute("name",removal.name);pageEl.appendChild(el);}
+  for (const auto& removal : m_settings->legacyNamedFillRemovals(pageId)) {
+    auto el = removal.zones.toXml(doc, "remove-legacy-named-fill");
+    el.setAttribute("id", removal.id);
+    el.setAttribute("name", removal.name);
+    pageEl.appendChild(el);
+  }
   pageEl.appendChild(params.toXml(doc, "params"));
   pageEl.appendChild(m_settings->getOutputProcessingParams(pageId).toXml(doc, "processing-params"));
 
@@ -87,9 +105,15 @@ void Filter::loadSettings(const ProjectReader& reader, const QDomElement& filter
 
   const QDomElement filterEl(filtersEl.namedItem("output").toElement());
 
-  for(auto el=filterEl.firstChildElement("named-fill");!el.isNull();el=el.nextSiblingElement("named-fill")){bool ok=false;int slot=el.attribute("slot").toInt(&ok);if(ok&&slot>=0&&slot<5)m_settings->setNamedFill(slot,{el.attribute("name"),ZoneSet(el,m_fillZonePropFactory),el.attribute("id")});}
-  const auto backgrounds=filterEl.firstChildElement("project-backgrounds");
-  if(!backgrounds.isNull())m_settings->setProjectBackgrounds(PaperTextureOptions(backgrounds));
+  for (auto el = filterEl.firstChildElement("named-fill"); !el.isNull(); el = el.nextSiblingElement("named-fill")) {
+    bool ok = false;
+    int slot = el.attribute("slot").toInt(&ok);
+    if (ok && slot >= 0 && slot < 5)
+      m_settings->setNamedFill(slot, {el.attribute("name"), ZoneSet(el, m_fillZonePropFactory), el.attribute("id")});
+  }
+  const auto backgrounds = filterEl.firstChildElement("project-backgrounds");
+  if (!backgrounds.isNull())
+    m_settings->setProjectBackgrounds(PaperTextureOptions(backgrounds));
   const QString pageTagName("page");
   QDomNode node(filterEl.firstChild());
   for (; !node.isNull(); node = node.nextSibling()) {
@@ -122,7 +146,10 @@ void Filter::loadSettings(const ProjectReader& reader, const QDomElement& filter
       m_settings->setFillZones(pageId, fillZones);
     }
 
-    for(auto removal=el.firstChildElement("remove-legacy-named-fill");!removal.isNull();removal=removal.nextSiblingElement("remove-legacy-named-fill"))m_settings->queueLegacyNamedFillRemoval(pageId,{removal.attribute("name"),ZoneSet(removal,m_fillZonePropFactory),removal.attribute("id")});
+    for (auto removal = el.firstChildElement("remove-legacy-named-fill"); !removal.isNull();
+         removal = removal.nextSiblingElement("remove-legacy-named-fill"))
+      m_settings->queueLegacyNamedFillRemoval(
+          pageId, {removal.attribute("name"), ZoneSet(removal, m_fillZonePropFactory), removal.attribute("id")});
     const QDomElement paramsEl(el.namedItem("params").toElement());
     if (!paramsEl.isNull()) {
       const Params params(paramsEl);
@@ -141,10 +168,10 @@ void Filter::loadSettings(const ProjectReader& reader, const QDomElement& filter
       m_settings->setOutputParams(pageId, outputParams);
     }
   }
-  if(backgrounds.isNull()&&reader.pages())m_settings->migrateProjectBackgrounds(reader.pages()->toPageSequence(PAGE_VIEW));
+  if (backgrounds.isNull() && reader.pages())
+    m_settings->migrateProjectBackgrounds(reader.pages()->toPageSequence(PAGE_VIEW));
 }  // Filter::loadSettings
 
-bool Filter::hasFillZones(const PageId& page) const { return !m_settings->fillZonesForPage(page).empty(); }
 std::shared_ptr<Task> Filter::createTask(const PageId& pageId,
                                          std::shared_ptr<ThumbnailPixmapCache> thumbnailCache,
                                          const OutputFileNameGenerator& outFileNameGen,
@@ -171,9 +198,22 @@ void Filter::loadDefaultSettings(const PageInfo& pageInfo) {
   m_settings->setParams(pageInfo.id(), Utils::buildDefaultParams());
 }
 
-bool Filter::fillZoneTabActive(){return m_optionsWidget->lastTab()==TAB_FILL_ZONES;}
-void Filter::markOutputRefreshed(const PageId& page){m_optionsWidget->markOutputRefreshed(page);}
-void Filter::connectFillZonesEdited(QObject* receiver,const char* slot){QObject::connect(m_optionsWidget.get(),SIGNAL(fillZonesEdited(const PageId&)),receiver,slot,Qt::UniqueConnection);}
+bool Filter::fillZoneTabActive() {
+  return m_optionsWidget->lastTab() == TAB_FILL_ZONES;
+}
+ImageViewTab Filter::lastTab() const {
+  return m_optionsWidget.get() ? m_optionsWidget->lastTab() : TAB_OUTPUT;
+}
+void Filter::setLastTab(const ImageViewTab tab) {
+  if (m_optionsWidget.get())
+    m_optionsWidget->setLastTab(tab);
+}
+void Filter::markOutputRefreshed(const PageId& page) {
+  m_optionsWidget->markOutputRefreshed(page);
+}
+void Filter::connectFillZonesEdited(QObject* receiver, const char* slot) {
+  QObject::connect(m_optionsWidget.get(), SIGNAL(fillZonesEdited(const PageId&)), receiver, slot, Qt::UniqueConnection);
+}
 
 OptionsWidget* Filter::optionsWidget() {
   return m_optionsWidget.get();

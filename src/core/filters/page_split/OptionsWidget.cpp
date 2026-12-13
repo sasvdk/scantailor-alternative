@@ -8,13 +8,13 @@
 #include <cassert>
 #include <utility>
 
+#include "../../OutputSectionHeader.h"
 #include "Filter.h"
 #include "PageLayoutAdapter.h"
 #include "ProjectPages.h"
 #include "ScopedIncDec.h"
 #include "Settings.h"
 #include "SplitModeDialog.h"
-#include "../output/OutputSectionHeader.h"
 #include "TabOrder.h"
 
 namespace page_split {

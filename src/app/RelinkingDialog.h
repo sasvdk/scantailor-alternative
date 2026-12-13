@@ -19,8 +19,11 @@ class QString;
 
 class RelinkingDialog : public QDialog {
   Q_OBJECT
-  friend class HomeScreenChecks;
+
  public:
+  // Check programs reach private state only through this class (RelinkingDialogTestAccess.h).
+  class TestAccess;
+
   explicit RelinkingDialog(const QString& projectFilePath, QWidget* parent = nullptr);
 
   ProxyFunction<RelinkingModel&, void, const RelinkablePath&> pathCollector() {

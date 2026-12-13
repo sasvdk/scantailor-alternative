@@ -39,9 +39,13 @@ OutputImageParams::OutputImageParams(const QSize& outImageSize,
       m_despeckleLevel(despeckleLevel),
       m_outputProcessingParams(outputProcessingParams),
       m_blackOnWhite(isBlackOnWhite) {
-  if(colorParams.colorMode()==PAPER_GRAYSCALE && colorParams.colorCommonOptions().paperRestoration().enabled)m_paperCleanupRevision=8;
-  if(colorParams.colorMode()==PAPER_GRAYSCALE&&colorParams.colorCommonOptions().paperRestoration().enabled&&colorParams.colorCommonOptions().paperRestoration().tone!=0)m_grayscaleToneRevision=2;
-  if(colorParams.colorCommonOptions().fillOffcut() && colorParams.colorCommonOptions().fillOffcutFromPaper())m_offcutTextureRevision=7;
+  if (colorParams.colorMode() == PAPER_GRAYSCALE && colorParams.colorCommonOptions().paperRestoration().enabled)
+    m_paperCleanupRevision = 8;
+  if (colorParams.colorMode() == PAPER_GRAYSCALE && colorParams.colorCommonOptions().paperRestoration().enabled
+      && colorParams.colorCommonOptions().paperRestoration().tone != 0)
+    m_grayscaleToneRevision = 2;
+  if (colorParams.colorCommonOptions().fillOffcut() && colorParams.colorCommonOptions().fillOffcutFromPaper())
+    m_offcutTextureRevision = 7;
   // For historical reasons, we disregard post-cropping and post-scaling here.
   xform.setPostCropArea(QPolygonF());  // Resets post-scale as well.
   m_partialXform = xform.transform();
@@ -85,21 +89,39 @@ QDomElement OutputImageParams::toXml(QDomDocument& doc, const QString& name) con
   el.setAttribute("despeckleLevel", Utils::doubleToString(m_despeckleLevel));
   el.appendChild(m_outputProcessingParams.toXml(doc, "processing-params"));
   el.setAttribute("blackOnWhite", m_blackOnWhite ? "1" : "0");
-  el.setAttribute("textureSignature",m_textureSignature);
-  if(m_offcutTextureRevision)el.setAttribute("offcutTextureRevision",m_offcutTextureRevision);
-  if(m_grayscaleToneRevision)el.setAttribute("grayscaleToneRevision",m_grayscaleToneRevision);
-  if(m_paperCleanupRevision)el.setAttribute("paperCleanupRevision",m_paperCleanupRevision);
+  el.setAttribute("textureSignature", m_textureSignature);
+  if (m_offcutTextureRevision)
+    el.setAttribute("offcutTextureRevision", m_offcutTextureRevision);
+  if (m_grayscaleToneRevision)
+    el.setAttribute("grayscaleToneRevision", m_grayscaleToneRevision);
+  if (m_paperCleanupRevision)
+    el.setAttribute("paperCleanupRevision", m_paperCleanupRevision);
   return el;
 }
 
 bool OutputImageParams::matchesExceptGrayscaleTone(const OutputImageParams& other) const {
-  if(m_colorParams.colorMode()!=PAPER_GRAYSCALE||other.m_colorParams.colorMode()!=PAPER_GRAYSCALE)return false;
-  auto neutral=[](OutputImageParams p){auto color=p.m_colorParams;auto common=color.colorCommonOptions();auto paper=common.paperRestoration();paper.tone=0;paper.whitePoint=255;common.setPaperRestoration(paper);color.setColorCommonOptions(common);p.m_colorParams=color;p.m_grayscaleToneRevision=0;return p;};
+  if (m_colorParams.colorMode() != PAPER_GRAYSCALE || other.m_colorParams.colorMode() != PAPER_GRAYSCALE)
+    return false;
+  auto neutral = [](OutputImageParams p) {
+    auto color = p.m_colorParams;
+    auto common = color.colorCommonOptions();
+    auto paper = common.paperRestoration();
+    paper.tone = 0;
+    paper.whitePoint = 255;
+    common.setPaperRestoration(paper);
+    color.setColorCommonOptions(common);
+    p.m_colorParams = color;
+    p.m_grayscaleToneRevision = 0;
+    return p;
+  };
   return neutral(*this).matches(neutral(other));
 }
 
 bool OutputImageParams::matches(const OutputImageParams& other) const {
-  if(m_grayscaleToneRevision!=other.m_grayscaleToneRevision || m_textureSignature!=other.m_textureSignature || m_paperCleanupRevision!=other.m_paperCleanupRevision || m_offcutTextureRevision!=other.m_offcutTextureRevision)return false;
+  if (m_grayscaleToneRevision != other.m_grayscaleToneRevision || m_textureSignature != other.m_textureSignature
+      || m_paperCleanupRevision != other.m_paperCleanupRevision
+      || m_offcutTextureRevision != other.m_offcutTextureRevision)
+    return false;
   if (m_size != other.m_size) {
     return false;
   }

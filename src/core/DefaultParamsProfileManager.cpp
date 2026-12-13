@@ -10,6 +10,7 @@
 
 #include "Application.h"
 #include "DefaultParams.h"
+#include "Utils.h"
 #include "version.h"
 
 using namespace page_split;
@@ -26,7 +27,8 @@ DefaultParamsProfileManager::DefaultParamsProfileManager() {
 }
 
 DefaultParamsProfileManager::DefaultParamsProfileManager(const QString& path) : DefaultParamsProfileManager() {
-  if(!path.isEmpty())m_path=path;
+  if (!path.isEmpty())
+    m_path = path;
 }
 
 std::list<QString> DefaultParamsProfileManager::getProfileList() const {
@@ -103,13 +105,14 @@ bool DefaultParamsProfileManager::writeProfile(const DefaultParams& params, cons
     dir.mkpath(".");
   }
 
-  QFile file(dir.absoluteFilePath(name + ".stp"));
-  if (file.open(QIODevice::WriteOnly)) {
-    QTextStream textStream(&file);
+  // A profile is the user's saved work: a failed save must leave the previous profile whole,
+  // and success means the bytes reached the disk.
+  return core::Utils::writeFileAtomically(dir.absoluteFilePath(name + ".stp"), [&doc](QIODevice& device) {
+    QTextStream textStream(&device);
     doc.save(textStream, 2);
-    return true;
-  }
-  return false;
+    textStream.flush();
+    return textStream.status() == QTextStream::Ok;
+  });
 }
 
 std::unique_ptr<DefaultParams> DefaultParamsProfileManager::createDefaultProfile() const {

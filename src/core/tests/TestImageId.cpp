@@ -52,9 +52,13 @@ BOOST_AUTO_TEST_CASE(test_ordering) {
 }
 
 BOOST_AUTO_TEST_CASE(test_from_qfileinfo) {
+  // The id holds the absolute path. On Windows a path without a drive gets the current
+  // drive, so the expected text is not the same on every platform.
   const QFileInfo info("/absolute/path/image.jpg");
   const ImageId id(info, 0);
-  BOOST_CHECK(id.filePath() == "/absolute/path/image.jpg");
+  BOOST_CHECK(id.filePath() == info.absoluteFilePath());
+  BOOST_CHECK(QFileInfo(id.filePath()).isAbsolute());
+  BOOST_CHECK(id.filePath().endsWith("/absolute/path/image.jpg"));
 }
 
 BOOST_AUTO_TEST_CASE(test_setters) {

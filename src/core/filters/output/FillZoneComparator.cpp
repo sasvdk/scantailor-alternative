@@ -33,10 +33,16 @@ bool FillZoneComparator::equal(const Zone& lhs, const Zone& rhs) {
 
 bool FillZoneComparator::equal(const PropertySet& lhs, const PropertySet& rhs) {
   using FCP = FillColorProperty;
-  const auto a=lhs.locateOrDefault<FCP>(),b=rhs.locateOrDefault<FCP>();
-  if(a->outputRelative()!=b->outputRelative()||a->automaticTextureSource()!=b->automaticTextureSource()||a->color()!=b->color()||a->textureEnabled()!=b->textureEnabled())return false;
-  const auto ap=a->textureSources(),bp=b->textureSources();bool sameSources=ap.size()==bp.size();
-  for(size_t i=0;sameSources&&i<ap.size();++i)sameSources=PolygonUtils::fuzzyCompare(ap[i],bp[i]);
-  return !a->textureEnabled() || (a->textureGrainOnly()==b->textureGrainOnly() && a->textureSeed()==b->textureSeed() && qFuzzyCompare(1+a->textureFeatherMM(),1+b->textureFeatherMM()) && sameSources);
+  const auto a = lhs.locateOrDefault<FCP>(), b = rhs.locateOrDefault<FCP>();
+  if (a->outputRelative() != b->outputRelative() || a->automaticTextureSource() != b->automaticTextureSource()
+      || a->color() != b->color() || a->textureEnabled() != b->textureEnabled())
+    return false;
+  const auto ap = a->textureSources(), bp = b->textureSources();
+  bool sameSources = ap.size() == bp.size();
+  for (size_t i = 0; sameSources && i < ap.size(); ++i)
+    sameSources = PolygonUtils::fuzzyCompare(ap[i], bp[i]);
+  return !a->textureEnabled()
+         || (a->textureGrainOnly() == b->textureGrainOnly() && a->textureSeed() == b->textureSeed()
+             && qFuzzyCompare(1 + a->textureFeatherMM(), 1 + b->textureFeatherMM()) && sameSources);
 }
 }  // namespace output

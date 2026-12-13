@@ -20,12 +20,12 @@
 #include <core/DefaultParams.h>
 #include <core/DefaultParamsProvider.h>
 
+#include <QGridLayout>
+#include <algorithm>
+#include "../../OutputSectionHeader.h"
 #include "ApplyDialog.h"
 #include "Params.h"
 #include "Settings.h"
-#include "../output/OutputSectionHeader.h"
-#include <QGridLayout>
-#include <algorithm>
 #include "TabOrder.h"
 
 namespace deskew {
@@ -51,7 +51,8 @@ class TripleClickReset : public QObject {
       const auto* mouse = static_cast<QMouseEvent*>(event);
       if (mouse->button() == Qt::LeftButton && m_doubleClick.isValid()
           && m_doubleClick.elapsed() <= QApplication::doubleClickInterval()
-          && (mouse->position().toPoint() - m_doubleClickPos).manhattanLength() <= 2 * QApplication::startDragDistance()) {
+          && (mouse->position().toPoint() - m_doubleClickPos).manhattanLength()
+                 <= 2 * QApplication::startDragDistance()) {
         m_doubleClick.invalidate();
         m_reset();
         return true;
@@ -68,9 +69,11 @@ class TripleClickReset : public QObject {
 
 void installTripleClickReset(QAbstractSpinBox* box, std::function<void()> reset) {
   // Mouse events go to the spin box's line edit, not to the spin box itself.
-  if (auto* edit = box->findChild<QLineEdit*>()) new TripleClickReset(edit, std::move(reset));
-  box->setToolTip(box->toolTip().isEmpty() ? QObject::tr("Triple-click to reset to the default value.")
-                                           : box->toolTip() + "\n" + QObject::tr("Triple-click to reset to the default value."));
+  if (auto* edit = box->findChild<QLineEdit*>())
+    new TripleClickReset(edit, std::move(reset));
+  box->setToolTip(box->toolTip().isEmpty()
+                      ? QObject::tr("Triple-click to reset to the default value.")
+                      : box->toolTip() + "\n" + QObject::tr("Triple-click to reset to the default value."));
 }
 
 Params mergeAngles(const std::unique_ptr<Params>& existing,
@@ -97,7 +100,11 @@ Params mergeAngles(const std::unique_ptr<Params>& existing,
   const Dependencies deps(cur.dependencies());
   if (!existing) {
     return Params(applyDeskew ? cur.effectiveDeskewAngle() : 0.0, applyOblique ? cur.effectiveObliqueAngle() : 0.0,
-                  deps, applyDeskew ? cur.mode() : MODE_AUTO, applyOblique ? cur.obliqueMode() : (DefaultParamsProvider::getInstance().getParams().getDeskewParams().isAutoOblique() ? MODE_AUTO : MODE_MANUAL));
+                  deps, applyDeskew ? cur.mode() : MODE_AUTO,
+                  applyOblique ? cur.obliqueMode()
+                               : (DefaultParamsProvider::getInstance().getParams().getDeskewParams().isAutoOblique()
+                                      ? MODE_AUTO
+                                      : MODE_MANUAL));
   }
   return Params(applyDeskew ? cur.effectiveDeskewAngle() : existing->deskewAngle(),
                 applyOblique ? cur.effectiveObliqueAngle() : existing->obliqueAngle(), deps,
@@ -119,7 +126,8 @@ OptionsWidget::OptionsWidget(std::shared_ptr<Settings> settings, const PageSelec
   {
     // One centred block (1.0.62): View joins the Rotation/Oblique grid, labels are right-aligned,
     // every button and angle field has the same width, and the note and checkbox are centred.
-    for (QWidget* w : {static_cast<QWidget*>(viewLabel), static_cast<QWidget*>(gridViewBtn), static_cast<QWidget*>(frameViewBtn)})
+    for (QWidget* w :
+         {static_cast<QWidget*>(viewLabel), static_cast<QWidget*>(gridViewBtn), static_cast<QWidget*>(frameViewBtn)})
       horizontalLayout_view->removeWidget(w);
     verticalLayout->removeItem(horizontalLayout_view);
     delete horizontalLayout_view;
@@ -133,7 +141,8 @@ OptionsWidget::OptionsWidget(std::shared_ptr<Settings> settings, const PageSelec
                                   {obliqueLabel, obliqueSpinBox, nullptr}};
     for (const auto& row : cells)
       for (QWidget* w : row)
-        if (w) anglesGrid->removeWidget(w);
+        if (w)
+          anglesGrid->removeWidget(w);
     delete anglesGrid;
     anglesGrid = new QGridLayout();
     anglesGrid->setHorizontalSpacing(8);
@@ -141,7 +150,8 @@ OptionsWidget::OptionsWidget(std::shared_ptr<Settings> settings, const PageSelec
     for (int r = 0; r < 5; ++r) {
       for (int c = 0; c < 3; ++c) {
         QWidget* w = cells[r][c];
-        if (!w) continue;
+        if (!w)
+          continue;
         if (auto* label = qobject_cast<QLabel*>(w)) {
           label->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
           label->setIndent(0);  // the .ui indent pushed both Angle labels in from the right (1.0.63)
@@ -163,12 +173,16 @@ OptionsWidget::OptionsWidget(std::shared_ptr<Settings> settings, const PageSelec
     checkRow->addStretch(1);
     verticalLayout->insertLayout(checkAt, checkRow);
     // Compact (1.0.63): one width, 10 px less on each side of the widest button (Manual).
-    compactEqualWidths(deskewGroupBox, {gridViewBtn, frameViewBtn, autoBtn, manualBtn, obliqueAutoBtn,
-                                        obliqueManualBtn, angleSpinBox, obliqueSpinBox});
+    compactEqualWidths(deskewGroupBox, {gridViewBtn, frameViewBtn, autoBtn, manualBtn, obliqueAutoBtn, obliqueManualBtn,
+                                        angleSpinBox, obliqueSpinBox});
   }
   // The two independent mode pairs must not exclude each other's selection.
-  auto* rotationModes=new QButtonGroup(this);rotationModes->addButton(autoBtn);rotationModes->addButton(manualBtn);
-  auto* obliqueModes=new QButtonGroup(this);obliqueModes->addButton(obliqueAutoBtn);obliqueModes->addButton(obliqueManualBtn);
+  auto* rotationModes = new QButtonGroup(this);
+  rotationModes->addButton(autoBtn);
+  rotationModes->addButton(manualBtn);
+  auto* obliqueModes = new QButtonGroup(this);
+  obliqueModes->addButton(obliqueAutoBtn);
+  obliqueModes->addButton(obliqueManualBtn);
   angleSpinBox->setSuffix(QChar(0x00B0));  // the degree symbol
   obliqueSpinBox->setSuffix(QChar(0x00B0));
   // Both angle boxes look the same: centred like the button texts, under their Auto button (1.0.63).
@@ -181,12 +195,15 @@ OptionsWidget::OptionsWidget(std::shared_ptr<Settings> settings, const PageSelec
   // Triple-click resets: rotation to the Default Parameters angle, oblique to 0. Like typing the
   // value, this sets it by hand for the page.
   installTripleClickReset(angleSpinBox, [this] {
-    if (!angleSpinBox->isEnabled()) return;
-    angleSpinBox->setValue(degreesToSpinBox(DefaultParamsProvider::getInstance().getParams().getDeskewParams().getDeskewAngleDeg()));
+    if (!angleSpinBox->isEnabled())
+      return;
+    angleSpinBox->setValue(
+        degreesToSpinBox(DefaultParamsProvider::getInstance().getParams().getDeskewParams().getDeskewAngleDeg()));
     angleSpinBox->selectAll();
   });
   installTripleClickReset(obliqueSpinBox, [this] {
-    if (!obliqueSpinBox->isEnabled()) return;
+    if (!obliqueSpinBox->isEnabled())
+      return;
     obliqueSpinBox->setValue(0.0);
     obliqueSpinBox->selectAll();
   });
@@ -250,12 +267,14 @@ void OptionsWidget::appliedTo(const std::set<PageId>& pages, const bool applyDes
 
   // Auto copied to other pages: each page measures its own angle once (1.0.87). This used to happen
   // only because Auto pages were measured again on every visit.
-  const bool remeasure = (applyDeskew && m_uiData.mode() == MODE_AUTO) || (applyOblique && m_uiData.obliqueMode() == MODE_AUTO);
+  const bool remeasure
+      = (applyDeskew && m_uiData.mode() == MODE_AUTO) || (applyOblique && m_uiData.obliqueMode() == MODE_AUTO);
   for (const PageId& pageId : pages) {
     std::unique_ptr<Params> existing(m_settings->getPageParams(pageId));
     const Params merged(mergeParamsForApply(existing, m_uiData, applyDeskew, applyOblique));
     m_settings->setPageParams(pageId, merged);
-    if (remeasure && pageId != m_pageId) m_settings->markForRemeasure(pageId);
+    if (remeasure && pageId != m_pageId)
+      m_settings->markForRemeasure(pageId);
   }
 
   if (pages.size() > 1) {
@@ -274,12 +293,14 @@ void OptionsWidget::appliedToAllPages(const std::set<PageId>& pages, const bool 
 
   // Auto copied to other pages: each page measures its own angle once (1.0.87). This used to happen
   // only because Auto pages were measured again on every visit.
-  const bool remeasure = (applyDeskew && m_uiData.mode() == MODE_AUTO) || (applyOblique && m_uiData.obliqueMode() == MODE_AUTO);
+  const bool remeasure
+      = (applyDeskew && m_uiData.mode() == MODE_AUTO) || (applyOblique && m_uiData.obliqueMode() == MODE_AUTO);
   for (const PageId& pageId : pages) {
     std::unique_ptr<Params> existing(m_settings->getPageParams(pageId));
     const Params merged(mergeParamsForApply(existing, m_uiData, applyDeskew, applyOblique));
     m_settings->setPageParams(pageId, merged);
-    if (remeasure && pageId != m_pageId) m_settings->markForRemeasure(pageId);
+    if (remeasure && pageId != m_pageId)
+      m_settings->markForRemeasure(pageId);
   }
   emit invalidateAllThumbnails();
 }

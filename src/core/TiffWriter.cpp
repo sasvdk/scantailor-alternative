@@ -22,6 +22,7 @@
 
 #include "ApplicationSettings.h"
 #include "Dpm.h"
+#include "Utils.h"
 
 /**
  * m_reverseBitsLUT[byte] gives the same byte, but with bit order reversed.
@@ -45,7 +46,7 @@ const uint8_t TiffWriter::m_reverseBitsLUT[256]
 
 class TiffWriter::TiffHandle {
  public:
-  explicit TiffHandle(TIFF* handle,bool uncompressed=false) : m_handle(handle),m_uncompressed(uncompressed) {}
+  explicit TiffHandle(TIFF* handle, bool uncompressed = false) : m_handle(handle), m_uncompressed(uncompressed) {}
 
   ~TiffHandle() {
     if (m_handle) {
@@ -69,9 +70,9 @@ static tsize_t deviceRead(thandle_t context, tdata_t data, tsize_t size) {
 
 static tsize_t deviceWrite(thandle_t context, tdata_t data, tsize_t size) {
   auto* dev = (QIODevice*) context;
-  const auto actual=dev->write(static_cast<char*>(data), size);
-  PerformanceDiagnostics::addBytes(true,actual);
-  return (tsize_t)actual;
+  const auto actual = dev->write(static_cast<char*>(data), size);
+  PerformanceDiagnostics::addBytes(true, actual);
+  return (tsize_t) actual;
 }
 
 static toff_t deviceSeek(thandle_t context, toff_t offset, int whence) {
@@ -119,24 +120,36 @@ struct MemoryTiff {
   std::vector<uint8_t> data;
   uint64_t pos = 0;
 };
-tsize_t memoryRead(thandle_t, tdata_t, tsize_t) { return 0; }
+tsize_t memoryRead(thandle_t, tdata_t, tsize_t) {
+  return 0;
+}
 tsize_t memoryWrite(thandle_t h, tdata_t d, tsize_t n) {
   auto* m = static_cast<MemoryTiff*>(h);
-  if (m->pos + n > m->data.size()) m->data.resize(size_t(m->pos + n));
+  if (m->pos + n > m->data.size())
+    m->data.resize(size_t(m->pos + n));
   std::memcpy(m->data.data() + m->pos, d, size_t(n));
   m->pos += n;
   return n;
 }
 toff_t memorySeek(thandle_t h, toff_t off, int whence) {
   auto* m = static_cast<MemoryTiff*>(h);
-  if (whence == SEEK_SET) m->pos = off;
-  else if (whence == SEEK_CUR) m->pos += off;
-  else if (whence == SEEK_END) m->pos = m->data.size() + off;
+  if (whence == SEEK_SET)
+    m->pos = off;
+  else if (whence == SEEK_CUR)
+    m->pos += off;
+  else if (whence == SEEK_END)
+    m->pos = m->data.size() + off;
   return m->pos;
 }
-int memoryClose(thandle_t) { return 0; }
-toff_t memorySize(thandle_t h) { return static_cast<MemoryTiff*>(h)->data.size(); }
-int memoryMap(thandle_t, tdata_t*, toff_t*) { return 0; }
+int memoryClose(thandle_t) {
+  return 0;
+}
+toff_t memorySize(thandle_t h) {
+  return static_cast<MemoryTiff*>(h)->data.size();
+}
+int memoryMap(thandle_t, tdata_t*, toff_t*) {
+  return 0;
+}
 void memoryUnmap(thandle_t, tdata_t, toff_t) {}
 
 using RowFill = std::function<void(int, uint8_t*)>;
@@ -155,7 +168,8 @@ bool encodeStrip(TIFF* like, int y0, int rows, size_t rowBytes, const RowFill& f
   MemoryTiff memory;
   TIFF* t = TIFFClientOpen("strip", "wBm", &memory, &memoryRead, &memoryWrite, &memorySeek, &memoryClose, &memorySize,
                            &memoryMap, &memoryUnmap);
-  if (!t) return false;
+  if (!t)
+    return false;
   TIFFSetField(t, TIFFTAG_IMAGEWIDTH, width);
   TIFFSetField(t, TIFFTAG_IMAGELENGTH, uint32_t(rows));
   TIFFSetField(t, TIFFTAG_BITSPERSAMPLE, bps);
@@ -175,7 +189,8 @@ bool encodeStrip(TIFF* like, int y0, int rows, size_t rowBytes, const RowFill& f
   uint64_t* counts = nullptr;
   ok = ok && TIFFGetField(t, TIFFTAG_STRIPOFFSETS, &offsets) && TIFFGetField(t, TIFFTAG_STRIPBYTECOUNTS, &counts)
        && offsets && counts && offsets[0] + counts[0] <= memory.data.size();
-  if (ok) out.assign(memory.data.begin() + size_t(offsets[0]), memory.data.begin() + size_t(offsets[0] + counts[0]));
+  if (ok)
+    out.assign(memory.data.begin() + size_t(offsets[0]), memory.data.begin() + size_t(offsets[0] + counts[0]));
   TIFFClose(t);
   return ok;
 }
@@ -186,16 +201,18 @@ bool encodeStrip(TIFF* like, int y0, int rows, size_t rowBytes, const RowFill& f
 bool writeRows(TIFF* tif, int height, size_t rowBytes, const RowFill& fill) {
   uint16_t compression = COMPRESSION_NONE, predictor = PREDICTOR_NONE;
   TIFFGetField(tif, TIFFTAG_COMPRESSION, &compression);
-  const bool deflateOrLzw
-      = compression == COMPRESSION_LZW || compression == COMPRESSION_ADOBE_DEFLATE || compression == COMPRESSION_DEFLATE;
-  if (deflateOrLzw) TIFFGetFieldDefaulted(tif, TIFFTAG_PREDICTOR, &predictor);
+  const bool deflateOrLzw = compression == COMPRESSION_LZW || compression == COMPRESSION_ADOBE_DEFLATE
+                            || compression == COMPRESSION_DEFLATE;
+  if (deflateOrLzw)
+    TIFFGetFieldDefaulted(tif, TIFFTAG_PREDICTOR, &predictor);
   const int rowsPerStrip = int(std::max<size_t>(1, (256 * 1024) / std::max<size_t>(rowBytes, 1)));
   const int strips = (height + rowsPerStrip - 1) / rowsPerStrip;
   if (!deflateOrLzw || predictor != PREDICTOR_NONE || size_t(height) * rowBytes < 2 * 1024 * 1024 || strips < 2) {
     std::vector<uint8_t> line(rowBytes);
     for (int y = 0; y < height; ++y) {
       fill(y, line.data());  // TIFFWriteScanline() may modify the buffer
-      if (TIFFWriteScanline(tif, line.data(), uint32_t(y)) == -1) return false;
+      if (TIFFWriteScanline(tif, line.data(), uint32_t(y)) == -1)
+        return false;
     }
     return true;
   }
@@ -205,48 +222,49 @@ bool writeRows(TIFF* tif, int height, size_t rowBytes, const RowFill& fill) {
   auto work = [&] {
     for (int i; !failed && (i = next++) < strips;) {
       const int y0 = i * rowsPerStrip;
-      if (!encodeStrip(tif, y0, std::min(rowsPerStrip, height - y0), rowBytes, fill, encoded[size_t(i)])) failed = true;
+      if (!encodeStrip(tif, y0, std::min(rowsPerStrip, height - y0), rowBytes, fill, encoded[size_t(i)]))
+        failed = true;
     }
   };
   const int threads = std::max(1, std::min({int(std::thread::hardware_concurrency()), strips, 8}));
   std::vector<std::thread> pool;
-  for (int i = 1; i < threads; ++i) pool.emplace_back(work);
+  for (int i = 1; i < threads; ++i)
+    pool.emplace_back(work);
   work();
-  for (auto& thread : pool) thread.join();
-  if (failed) return false;
+  for (auto& thread : pool)
+    thread.join();
+  if (failed)
+    return false;
   TIFFSetField(tif, TIFFTAG_ROWSPERSTRIP, uint32_t(rowsPerStrip));
   for (int i = 0; i < strips; ++i) {
     auto& bytes = encoded[size_t(i)];
-    if (TIFFWriteRawStrip(tif, uint32_t(i), bytes.data(), tmsize_t(bytes.size())) == -1) return false;
+    if (TIFFWriteRawStrip(tif, uint32_t(i), bytes.data(), tmsize_t(bytes.size())) == -1)
+      return false;
   }
   return true;
 }
 }  // namespace
 
 bool TiffWriter::writeImage(const QString& filePath, const QImage& image) {
-  PerformanceDiagnostics::Scope writeTiming("tiff.write",filePath);
+  PerformanceDiagnostics::Scope writeTiming("tiff.write", filePath);
   if (image.isNull()) {
     return false;
   }
 
-  QFile file(filePath);
-  if (!file.open(QFile::WriteOnly)) {
+  // The file is replaced only after a complete write, so a crash or a full disk
+  // leaves the previous file whole instead of a truncated one with a fresh date.
+  ImageLoader::invalidate(filePath);
+  const bool written
+      = core::Utils::writeFileAtomically(filePath, [&image](QIODevice& file) { return writeImage(file, image); });
+  ImageLoader::invalidate(filePath);
+  if (!written) {
     return false;
   }
-
-  ImageLoader::invalidate(filePath);
-  if (!writeImage(file, image)) {
-    file.remove();
-    ImageLoader::invalidate(filePath);
-    return false;
-  }
-  file.close();
-  ImageLoader::invalidate(filePath);
   writeTiming.finish("complete");
   return true;
 }
 
-bool TiffWriter::writeImage(QIODevice& device, const QImage& image,bool uncompressed) {
+bool TiffWriter::writeImage(QIODevice& device, const QImage& image, bool uncompressed) {
   if (image.isNull()) {
     return false;
   }
@@ -259,10 +277,11 @@ bool TiffWriter::writeImage(QIODevice& device, const QImage& image,bool uncompre
   }
 
   TiffHandle tif(TIFFClientOpen(
-      // Libtiff seems to be buggy with L or H flags,
-      // so we use B.
-      "file", "wBm", &device, &deviceRead, &deviceWrite, &deviceSeek, &deviceClose, &deviceSize, &deviceMap,
-      &deviceUnmap),uncompressed);
+                     // Libtiff seems to be buggy with L or H flags,
+                     // so we use B.
+                     "file", "wBm", &device, &deviceRead, &deviceWrite, &deviceSeek, &deviceClose, &deviceSize,
+                     &deviceMap, &deviceUnmap),
+                 uncompressed);
   if (!tif.handle()) {
     return false;
   }
@@ -350,11 +369,13 @@ bool TiffWriter::writeBitonalOrIndexed8Image(const TiffHandle& tif, const QImage
   }
 
   if (image.format() == QImage::Format_Indexed8) {
-    TIFFSetField(tif.handle(), TIFFTAG_COMPRESSION,
-                 uint16_t(tif.uncompressed()?COMPRESSION_NONE:ApplicationSettings::getInstance().getTiffColorCompression()));
+    TIFFSetField(
+        tif.handle(), TIFFTAG_COMPRESSION,
+        uint16_t(tif.uncompressed() ? COMPRESSION_NONE : ApplicationSettings::getInstance().getTiffColorCompression()));
   } else {
-    TIFFSetField(tif.handle(), TIFFTAG_COMPRESSION,
-                 uint16_t(tif.uncompressed()?COMPRESSION_NONE:ApplicationSettings::getInstance().getTiffBwCompression()));
+    TIFFSetField(
+        tif.handle(), TIFFTAG_COMPRESSION,
+        uint16_t(tif.uncompressed() ? COMPRESSION_NONE : ApplicationSettings::getInstance().getTiffBwCompression()));
   }
 
   TIFFSetField(tif.handle(), TIFFTAG_BITSPERSAMPLE, bitsPerSample);
@@ -393,8 +414,9 @@ bool TiffWriter::writeRGB32Image(const TiffHandle& tif, const QImage& image) {
   assert(image.format() == QImage::Format_RGB32);
 
   TIFFSetField(tif.handle(), TIFFTAG_SAMPLESPERPIXEL, uint16_t(3));
-  TIFFSetField(tif.handle(), TIFFTAG_COMPRESSION,
-               uint16_t(tif.uncompressed()?COMPRESSION_NONE:ApplicationSettings::getInstance().getTiffColorCompression()));
+  TIFFSetField(
+      tif.handle(), TIFFTAG_COMPRESSION,
+      uint16_t(tif.uncompressed() ? COMPRESSION_NONE : ApplicationSettings::getInstance().getTiffColorCompression()));
   TIFFSetField(tif.handle(), TIFFTAG_BITSPERSAMPLE, uint16_t(8));
   TIFFSetField(tif.handle(), TIFFTAG_PHOTOMETRIC, PHOTOMETRIC_RGB);
 
@@ -419,8 +441,9 @@ bool TiffWriter::writeARGB32Image(const TiffHandle& tif, const QImage& image) {
   assert(image.format() == QImage::Format_ARGB32);
 
   TIFFSetField(tif.handle(), TIFFTAG_SAMPLESPERPIXEL, uint16_t(4));
-  TIFFSetField(tif.handle(), TIFFTAG_COMPRESSION,
-               uint16_t(tif.uncompressed()?COMPRESSION_NONE:ApplicationSettings::getInstance().getTiffColorCompression()));
+  TIFFSetField(
+      tif.handle(), TIFFTAG_COMPRESSION,
+      uint16_t(tif.uncompressed() ? COMPRESSION_NONE : ApplicationSettings::getInstance().getTiffColorCompression()));
   TIFFSetField(tif.handle(), TIFFTAG_BITSPERSAMPLE, uint16_t(8));
   TIFFSetField(tif.handle(), TIFFTAG_PHOTOMETRIC, PHOTOMETRIC_RGB);
 

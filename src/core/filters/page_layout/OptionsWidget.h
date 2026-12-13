@@ -155,8 +155,6 @@ class OptionsWidget : public FilterOptionsWidget, public UnitsListener, private 
   /** The X and Y fields show only for a Custom DPI; a preset already says both values. */
   void updateSourceDpiFieldsVisibility();
 
-  void keepSourceDpiFieldsEnabled();
-
   bool isSourceDpiFieldFocused() const;
 
   std::shared_ptr<Settings> m_settings;

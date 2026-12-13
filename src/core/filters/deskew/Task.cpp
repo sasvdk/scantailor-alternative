@@ -104,9 +104,9 @@ FilterResultPtr Task::process(const TaskStatus& status, FilterData data) {
     if (!boundedImageArea.isValid()) {
       return BinaryImage();
     }
-    BinaryImage rotatedImage(orthogonalRotation(
-        BinaryImage(data.grayImageBlackOnWhite(), boundedImageArea, data.bwThresholdBlackOnWhite()),
-        data.xform().preRotation().toDegrees()));
+    BinaryImage rotatedImage(
+        orthogonalRotation(BinaryImage(data.grayImageBlackOnWhite(), boundedImageArea, data.bwThresholdBlackOnWhite()),
+                           data.xform().preRotation().toDegrees()));
     const QSize unrotatedDpm(Dpm(data.origImage()).toSize());
     const Dpm rotatedDpm(data.xform().preRotation().rotate(unrotatedDpm));
     cleanup(status, rotatedImage, Dpi(rotatedDpm));
@@ -354,7 +354,8 @@ Task::UiUpdater::UiUpdater(std::shared_ptr<Filter> filter,
     : m_filter(std::move(filter)),
       m_dbg(std::move(dbgImg)),
       m_image(image),
-      m_downscaledImage(batchProcessing ? QImage() : ImageView::createDownscaledImage(image)),  // not shown in batch (1.0.87)
+      m_downscaledImage(batchProcessing ? QImage()
+                                        : ImageView::createDownscaledImage(image)),  // not shown in batch (1.0.87)
       m_pageId(pageId),
       m_xform(xform),
       m_uiData(uiData),

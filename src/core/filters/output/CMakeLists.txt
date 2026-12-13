@@ -2,30 +2,31 @@ set(CMAKE_AUTOUIC ON)
 
 set(ui_files
     ApplyColorsDialog.ui
-    ChangeDewarpingDialog.ui
-    ChangeDpiDialog.ui
     OptionsWidget.ui
     OptionsWidgetBinarizationOtsu.ui
     OptionsWidgetBinarizationSauvola.ui
     OptionsWidgetBinarizationWolf.ui
-    PictureZonePropDialog.ui)
+    editing/PictureZonePropDialog.ui)
 
 set(sources
-    FillEditingCache.cpp FillEditingCache.h
-    PaperTexture.cpp PaperTexture.h PaperTextureOptions.h PaperTextureWidget.cpp PaperTextureWidget.h
+    render/FillEditingCache.cpp render/FillEditingCache.h
+    restoration/PaperTexture.cpp restoration/PaperTexture.h PaperTextureOptions.h PaperTextureWidget.cpp PaperTextureWidget.h
     LevelPresetOptions.cpp LevelPresetOptions.h LevelPresetsWidget.cpp LevelPresetsWidget.h
     ApplyColorsDialog.cpp ApplyColorsDialog.h
-    ChangeDpiDialog.cpp ChangeDpiDialog.h
-    GrayscaleTonePreview.cpp GrayscaleTonePreview.h
-    ImageView.cpp ImageView.h
+    render/GrayscaleTonePreview.cpp render/GrayscaleTonePreview.h
+    editing/ImageView.cpp editing/ImageView.h
     ImageViewTab.h
-    TabbedImageView.cpp TabbedImageView.h
+    editing/TabbedImageView.cpp editing/TabbedImageView.h
     Filter.cpp Filter.h
     OptionsWidget.cpp OptionsWidget.h
     Task.cpp Task.h
+    ProcessPlan.cpp ProcessPlan.h
+    OutputFileWrites.cpp OutputFileWrites.h
     CacheDrivenTask.cpp CacheDrivenTask.h
-    OutputGenerator.cpp OutputGenerator.h
-    OutputMargins.h
+    BatchMemoryEstimate.cpp BatchMemoryEstimate.h
+    OutputFreshness.cpp OutputFreshness.h
+    render/OutputGenerator.cpp render/OutputGenerator.h
+    editing/OutputMargins.h
     Settings.cpp Settings.h
     Thumbnail.cpp Thumbnail.h
     Utils.cpp Utils.h
@@ -37,27 +38,28 @@ set(sources
     OutputImageParams.cpp OutputImageParams.h
     OutputFileParams.cpp OutputFileParams.h
     OutputParams.cpp OutputParams.h
+    OutputCleanup.cpp OutputCleanup.h
     PictureLayerProperty.cpp PictureLayerProperty.h
     ZoneCategoryProperty.cpp ZoneCategoryProperty.h
     PictureZonePropFactory.cpp PictureZonePropFactory.h
-    PictureZonePropDialog.cpp PictureZonePropDialog.h
+    editing/PictureZonePropDialog.cpp editing/PictureZonePropDialog.h
     PictureZoneComparator.cpp PictureZoneComparator.h
-    PictureZoneEditor.cpp PictureZoneEditor.h
+    editing/PictureZoneEditor.cpp editing/PictureZoneEditor.h
     FillColorProperty.cpp FillColorProperty.h
     FillZonePropFactory.cpp FillZonePropFactory.h
     FillZoneComparator.cpp FillZoneComparator.h
-    IsolatedSpot.cpp IsolatedSpot.h
-    FillZoneEditor.cpp FillZoneEditor.h
-    OutputTabBar.cpp OutputTabBar.h
-    TextureFill.cpp TextureFill.h TextureSampling.cpp TextureSourceInteraction.cpp TextureSourceInteraction.h
-    ColorPickupInteraction.cpp ColorPickupInteraction.h
-    DespeckleState.cpp DespeckleState.h
-    DespeckleView.cpp DespeckleView.h
-    DespeckleVisualization.cpp DespeckleVisualization.h
-    DespeckleLevel.cpp DespeckleLevel.h
-    DewarpingView.cpp DewarpingView.h
+    editing/IsolatedSpot.cpp editing/IsolatedSpot.h
+    editing/FillZoneEditor.cpp editing/FillZoneEditor.h
+    restoration/FillZoneMerge.cpp restoration/FillZoneMerge.h
+    editing/OutputTabBar.cpp editing/OutputTabBar.h
+    restoration/TextureFill.cpp restoration/TextureFill.h restoration/TextureSampling.cpp editing/TextureSourceInteraction.cpp editing/TextureSourceInteraction.h
+    restoration/TextureFillError.h TextureFailurePlan.cpp TextureFailurePlan.h
+    editing/ColorPickupInteraction.cpp editing/ColorPickupInteraction.h
+    render/DespeckleState.cpp render/DespeckleState.h
+    editing/DespeckleView.cpp editing/DespeckleView.h
+    render/DespeckleVisualization.cpp render/DespeckleVisualization.h
+    editing/DewarpingView.cpp editing/DewarpingView.h
     DewarpingOptions.cpp DewarpingOptions.h
-    ChangeDewarpingDialog.cpp ChangeDewarpingDialog.h
     DepthPerception.cpp DepthPerception.h
     SplittingOptions.cpp SplittingOptions.h
     OptionsWidgetBinarizationOtsu.cpp OptionsWidgetBinarizationOtsu.h
@@ -66,17 +68,18 @@ set(sources
     OptionsWidgetBinarization.h 
     PictureShapeOptions.cpp PictureShapeOptions.h 
     OutputProcessingParams.cpp OutputProcessingParams.h
-    OutputImage.h
-    OutputImageWithForeground.h
-    OutputImageWithOriginalBackground.h
-    OutputImagePlain.cpp OutputImagePlain.h
-    OutputImageWithForegroundMask.cpp OutputImageWithForegroundMask.h
-    OutputImageWithOriginalBackgroundMask.cpp OutputImageWithOriginalBackgroundMask.h
-    OutputImageBuilder.cpp OutputImageBuilder.h ForegroundType.h)
+    render/OutputImage.h
+    render/OutputImageWithForeground.h
+    render/OutputImageWithOriginalBackground.h
+    render/OutputImagePlain.cpp render/OutputImagePlain.h
+    render/OutputImageWithForegroundMask.cpp render/OutputImageWithForegroundMask.h
+    render/OutputImageWithOriginalBackgroundMask.cpp render/OutputImageWithOriginalBackgroundMask.h
+    render/OutputImageBuilder.cpp render/OutputImageBuilder.h render/ForegroundType.h)
 
 add_library(output STATIC ${sources} ${ui_files})
 find_package(OpenCV CONFIG REQUIRED COMPONENTS core imgproc)
-target_sources(output PRIVATE restoration/Restoration.cpp restoration/Restoration.h PaperRestorationOptions.h)
+target_sources(output PRIVATE restoration/Restoration.cpp restoration/Restoration.h PaperRestorationOptions.h
+    restoration/MatBufferCache.cpp restoration/MatBufferCache.h)
 target_include_directories(output PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(output PRIVATE opencv_core opencv_imgproc)
 target_link_libraries(output PUBLIC core PRIVATE dewarping)
@@ -85,7 +88,7 @@ target_include_directories(output PRIVATE "$<TARGET_PROPERTY:TIFF::TIFF,INTERFAC
 translation_sources(scantailor ${sources} ${ui_files})
 
 if(BUILD_TESTS)
-  add_executable(restoration_integration_checks RestorationIntegrationChecks.cpp)
+  add_executable(restoration_integration_checks restoration/RestorationIntegrationChecks.cpp)
   target_include_directories(restoration_integration_checks PRIVATE ${OpenCV_INCLUDE_DIRS} "${CMAKE_CURRENT_BINARY_DIR}/output_autogen/include")
   target_link_libraries(restoration_integration_checks PRIVATE output dewarping TIFF::TIFF)
   add_test(NAME restoration_integration_checks COMMAND restoration_integration_checks)
@@ -102,7 +105,7 @@ endif()
 
 
 if(BUILD_TESTS)
-  add_executable(texture_fill_checks TextureFillChecks.cpp ${SCANTAILOR_RESOURCES_DIR}/resources.qrc ${SCANTAILOR_RESOURCES_DIR}/dark_scheme/dark_scheme.qrc)
+  add_executable(texture_fill_checks restoration/TextureFillChecks.cpp ${SCANTAILOR_RESOURCES_DIR}/resources.qrc ${SCANTAILOR_RESOURCES_DIR}/dark_scheme/dark_scheme.qrc)
   set_target_properties(texture_fill_checks PROPERTIES AUTORCC ON)
   target_link_libraries(texture_fill_checks PRIVATE output dewarping TIFF::TIFF)
   target_include_directories(texture_fill_checks PRIVATE ${OpenCV_INCLUDE_DIRS} "$<TARGET_PROPERTY:TIFF::TIFF,INTERFACE_INCLUDE_DIRECTORIES>")
@@ -116,11 +119,35 @@ if(TARGET texture_fill_checks)
 endif()
 
 if(BUILD_TESTS)
-  add_executable(edge_cleanup_checks EdgeCleanupChecks.cpp EdgeCleanupReference.cpp)
+  add_executable(edge_cleanup_checks restoration/EdgeCleanupChecks.cpp restoration/EdgeCleanupReference.cpp)
   target_include_directories(edge_cleanup_checks PRIVATE ${OpenCV_INCLUDE_DIRS})
   target_link_libraries(edge_cleanup_checks PRIVATE output dewarping TIFF::TIFF opencv_core opencv_imgproc)
   add_test(NAME edge_cleanup_checks COMMAND edge_cleanup_checks)
   set_tests_properties(edge_cleanup_checks PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+endif()
+
+if(BUILD_TESTS)
+  add_executable(output_freshness_checks OutputFreshnessChecks.cpp)
+  target_include_directories(output_freshness_checks PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/output_autogen/include")
+  target_link_libraries(output_freshness_checks PRIVATE output dewarping TIFF::TIFF)
+  add_test(NAME output_freshness_checks COMMAND output_freshness_checks)
+  set_tests_properties(output_freshness_checks PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()
+
+if(BUILD_TESTS)
+  add_executable(output_task_checks OutputTaskChecks.cpp)
+  target_include_directories(output_task_checks PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/output_autogen/include")
+  target_link_libraries(output_task_checks PRIVATE output dewarping TIFF::TIFF)
+  add_test(NAME output_task_checks COMMAND output_task_checks)
+  set_tests_properties(output_task_checks PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()
+
+if(BUILD_TESTS)
+  add_executable(fill_zone_merge_checks FillZoneMergeChecks.cpp)
+  target_include_directories(fill_zone_merge_checks PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/output_autogen/include")
+  target_link_libraries(fill_zone_merge_checks PRIVATE output dewarping TIFF::TIFF)
+  add_test(NAME fill_zone_merge_checks COMMAND fill_zone_merge_checks)
+  set_tests_properties(fill_zone_merge_checks PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()
 
 if(BUILD_TESTS)
@@ -130,4 +157,21 @@ if(BUILD_TESTS)
  target_link_libraries(output_ui_checks PRIVATE output dewarping TIFF::TIFF)
  add_test(NAME output_ui_checks COMMAND output_ui_checks)
  set_tests_properties(output_ui_checks PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()
+
+if(BUILD_TESTS)
+  add_executable(banded_blur_checks restoration/BandedBlurChecks.cpp)
+  target_include_directories(banded_blur_checks PRIVATE ${OpenCV_INCLUDE_DIRS})
+  target_link_libraries(banded_blur_checks PRIVATE output dewarping TIFF::TIFF opencv_core opencv_imgproc)
+  add_test(NAME banded_blur_checks COMMAND banded_blur_checks)
+  set_tests_properties(banded_blur_checks PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+endif()
+
+if(BUILD_TESTS)
+  add_executable(mat_buffer_cache_checks restoration/MatBufferCacheChecks.cpp)
+  target_include_directories(mat_buffer_cache_checks PRIVATE ${OpenCV_INCLUDE_DIRS})
+  target_link_libraries(mat_buffer_cache_checks PRIVATE output dewarping TIFF::TIFF opencv_core)
+  add_test(NAME mat_buffer_cache_checks COMMAND mat_buffer_cache_checks)
+  set_tests_properties(mat_buffer_cache_checks PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120
+                                                     SKIP_RETURN_CODE 77)
 endif()

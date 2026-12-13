@@ -11,15 +11,15 @@ ColorParams::ColorParams(const QDomElement& el)
       m_colorCommonOptions(el.namedItem("color-or-grayscale").toElement()),
       m_bwOptions(el.namedItem("bw").toElement()) {
   // Migrate earlier enhanced projects without changing their selected treatment.
-  if(el.attribute("colorMode")=="colorOrGray" && !el.hasAttribute("modeVersion") &&
-      (m_colorCommonOptions.paperRestoration().enabled || m_colorCommonOptions.paperTexture().enabled))
-    m_colorMode=PAPER_GRAYSCALE;
+  if (el.attribute("colorMode") == "colorOrGray" && !el.hasAttribute("modeVersion")
+      && (m_colorCommonOptions.paperRestoration().enabled || m_colorCommonOptions.paperTexture().enabled))
+    m_colorMode = PAPER_GRAYSCALE;
 }
 
 QDomElement ColorParams::toXml(QDomDocument& doc, const QString& name) const {
   QDomElement el(doc.createElement(name));
   el.setAttribute("colorMode", formatColorMode(m_colorMode));
-  el.setAttribute("modeVersion",2);
+  el.setAttribute("modeVersion", 2);
   el.appendChild(m_colorCommonOptions.toXml(doc, "color-or-grayscale"));
   el.appendChild(m_bwOptions.toXml(doc, "bw"));
   return el;
@@ -30,7 +30,7 @@ ColorMode ColorParams::parseColorMode(const QString& str) {
     return BLACK_AND_WHITE;
   } else if (str == "colorOrGray" || str == "color") {
     return COLOR_GRAYSCALE;
-  } else if(str == "paperGrayscale") {
+  } else if (str == "paperGrayscale") {
     return PAPER_GRAYSCALE;
   } else if (str == "mixed") {
     return MIXED;

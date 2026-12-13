@@ -1,7 +1,8 @@
 #include "ComicArchive.h"
 
-#include <QFileInfo>
 #include <zlib.h>
+#include <QFile>
+#include <QFileInfo>
 
 namespace {
 void put16(QByteArray& b, quint32 v) {
@@ -28,7 +29,8 @@ void dosDateTime(const QDateTime& when, quint16* time, quint16* date) {
 
 bool isAscii(const QString& s) {
   for (const QChar c : s) {
-    if (c.unicode() >= 0x80) return false;
+    if (c.unicode() >= 0x80)
+      return false;
   }
   return true;
 }
@@ -40,7 +42,8 @@ bool isAscii(const QString& s) {
 // 0 = one byte (a character below 256), 2 = two bytes, low then high.
 QByteArray rarUnicodeName(const QString& name) {
   QByteArray out;
-  for (const QChar c : name) out.append(c.unicode() < 0x80 ? char(c.unicode()) : '_');
+  for (const QChar c : name)
+    out.append(c.unicode() < 0x80 ? char(c.unicode()) : '_');
   out.append('\0');
   out.append('\0');  // high byte, not used (no flag 1 entries)
   const qsizetype n = name.size();
@@ -89,21 +92,34 @@ quint32 comic_archive::crc32Of(const QByteArray& data) {
 ComicArchiveWriter::ComicArchiveWriter(Format format, const QString& path) : m_format(format), m_path(path) {}
 
 ComicArchiveWriter::~ComicArchiveWriter() {
-  if (m_open) abort();
+  if (m_open)
+    abort();
 }
 
 bool ComicArchiveWriter::writeRaw(const QByteArray& bytes, QString* error) {
   if (m_file.write(bytes) != bytes.size()) {
-    if (error) *error = QStringLiteral("Could not write %1: %2").arg(m_file.fileName(), m_file.errorString());
+    if (error)
+      *error = QStringLiteral("Could not write %1: %2").arg(m_file.fileName(), m_file.errorString());
     return false;
   }
   return true;
 }
 
+void ComicArchiveWriter::discardTemporaryFile() {
+  // cancelWriting() only marks the file as failed; the commit() that follows removes the
+  // temporary file and leaves any archive at the target path alone.
+  m_file.cancelWriting();
+  m_file.commit();
+}
+
 bool ComicArchiveWriter::open(QString* error) {
-  m_file.setFileName(m_path + QStringLiteral(".part"));
-  if (!m_file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
-    if (error) *error = QStringLiteral("Could not create %1: %2").arg(m_file.fileName(), m_file.errorString());
+  m_file.setFileName(m_path);
+  // Never write in place: a folder without room for the temporary file must fail the export
+  // and leave the previous archive whole.
+  m_file.setDirectWriteFallback(false);
+  if (!m_file.open(QIODevice::WriteOnly)) {
+    if (error)
+      *error = QStringLiteral("Could not create %1: %2").arg(m_file.fileName(), m_file.errorString());
     return false;
   }
   m_open = true;
@@ -126,24 +142,31 @@ bool ComicArchiveWriter::open(QString* error) {
 bool ComicArchiveWriter::addFile(const QString& nameInArchive, const QString& sourcePath, QString* error) {
   QFile source(sourcePath);
   if (!source.open(QIODevice::ReadOnly)) {
-    if (error) *error = QStringLiteral("Could not read %1: %2").arg(sourcePath, source.errorString());
+    if (error)
+      *error = QStringLiteral("Could not read %1: %2").arg(sourcePath, source.errorString());
     return false;
   }
   const QByteArray data = source.readAll();
   if (data.size() != source.size()) {
-    if (error) *error = QStringLiteral("Could not read all of %1").arg(sourcePath);
+    if (error)
+      *error = QStringLiteral("Could not read all of %1").arg(sourcePath);
     return false;
   }
   return addData(nameInArchive, data, QFileInfo(sourcePath).lastModified(), error);
 }
 
-bool ComicArchiveWriter::addData(const QString& nameInArchive, const QByteArray& data, const QDateTime& modified, QString* error) {
+bool ComicArchiveWriter::addData(const QString& nameInArchive,
+                                 const QByteArray& data,
+                                 const QDateTime& modified,
+                                 QString* error) {
   if (!m_open) {
-    if (error) *error = QStringLiteral("The archive is not open");
+    if (error)
+      *error = QStringLiteral("The archive is not open");
     return false;
   }
   if (quint64(data.size()) >= 0xffffffffULL || quint64(m_file.pos()) + quint64(data.size()) >= 0xffffffffULL) {
-    if (error) *error = QStringLiteral("The comic book file would be larger than 4 GB, which this writer does not support");
+    if (error)
+      *error = QStringLiteral("The comic book file would be larger than 4 GB, which this writer does not support");
     return false;
   }
   const quint32 crc = comic_archive::crc32Of(data);
@@ -157,14 +180,15 @@ bool ComicArchiveWriter::addData(const QString& nameInArchive, const QByteArray&
     const bool unicode = !isAscii(name);
     const QByteArray nameBytes = unicode ? rarUnicodeName(name) : name.toLatin1();
     quint16 flags = 0x8000;  // LONG_BLOCK: the packed size follows the header (always set for files)
-    if (unicode) flags |= 0x0200;  // LHD_UNICODE: an ASCII name, a zero byte, the encoded Unicode name
+    if (unicode)
+      flags |= 0x0200;  // LHD_UNICODE: an ASCII name, a zero byte, the encoded Unicode name
     QByteArray header;
     header.append(char(0x74));
     put16(header, flags);
     put16(header, quint32(32 + nameBytes.size()));  // header size
-    put32(header, quint32(data.size()));             // packed size
-    put32(header, quint32(data.size()));             // unpacked size
-    header.append(char(2));                          // host OS: Win32
+    put32(header, quint32(data.size()));            // packed size
+    put32(header, quint32(data.size()));            // unpacked size
+    header.append(char(2));                         // host OS: Win32
     put32(header, crc);
     put32(header, (quint32(dosDate) << 16) | dosTime);
     header.append(char(29));    // version needed to extract (2.9)
@@ -195,14 +219,16 @@ bool ComicArchiveWriter::addData(const QString& nameInArchive, const QByteArray&
   put16(local, quint32(entry.name.size()));
   put16(local, 0);  // extra field length
   local.append(entry.name);
-  if (!writeRaw(local, error) || !writeRaw(data, error)) return false;
+  if (!writeRaw(local, error) || !writeRaw(data, error))
+    return false;
   m_zipEntries.push_back(entry);
   return true;
 }
 
 bool ComicArchiveWriter::finish(QString* error) {
   if (!m_open) {
-    if (error) *error = QStringLiteral("The archive is not open");
+    if (error)
+      *error = QStringLiteral("The archive is not open");
     return false;
   }
   bool ok = true;
@@ -215,7 +241,8 @@ bool ComicArchiveWriter::finish(QString* error) {
     ok = writeRaw(rarBlock(end), error);
   } else {
     if (m_zipEntries.size() > 0xffff) {
-      if (error) *error = QStringLiteral("Too many files for a ZIP archive without ZIP64");
+      if (error)
+        *error = QStringLiteral("Too many files for a ZIP archive without ZIP64");
       ok = false;
     }
     const quint32 directoryStart = quint32(m_file.pos());
@@ -251,20 +278,16 @@ bool ComicArchiveWriter::finish(QString* error) {
     put16(end, 0);
     ok = ok && writeRaw(directory + end, error);
   }
-  if (ok && !m_file.flush()) {
-    if (error) *error = QStringLiteral("Could not write %1: %2").arg(m_file.fileName(), m_file.errorString());
-    ok = false;
-  }
-  m_file.close();
   m_open = false;
   if (!ok) {
-    QFile::remove(m_file.fileName());
+    discardTemporaryFile();
     return false;
   }
-  QFile::remove(m_path);
-  if (!QFile::rename(m_file.fileName(), m_path)) {
-    if (error) *error = QStringLiteral("Could not rename %1 to %2").arg(m_file.fileName(), m_path);
-    QFile::remove(m_file.fileName());
+  // commit() flushes to disk and then replaces the old archive in one step; on failure it
+  // removes its temporary file and leaves the old archive alone.
+  if (!m_file.commit()) {
+    if (error)
+      *error = QStringLiteral("Could not write %1: %2").arg(m_path, m_file.errorString());
     return false;
   }
   return true;
@@ -272,8 +295,7 @@ bool ComicArchiveWriter::finish(QString* error) {
 
 void ComicArchiveWriter::abort() {
   if (m_open) {
-    m_file.close();
+    discardTemporaryFile();
     m_open = false;
   }
-  QFile::remove(m_path + QStringLiteral(".part"));
 }

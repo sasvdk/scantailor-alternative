@@ -97,8 +97,7 @@ class InteractionState {
   Qt::KeyboardModifiers keyboardModifiers() const { return m_keyboardModifiers; }
 
   void setKeyboardModifiers(Qt::KeyboardModifiers modifiers) {
-    m_keyboardModifiers
-        = modifiers & (Qt::ShiftModifier | Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier);
+    m_keyboardModifiers = modifiers & (Qt::ShiftModifier | Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier);
   }
 
   QCursor cursor() const;

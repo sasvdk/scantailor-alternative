@@ -97,12 +97,12 @@
 <context>
     <name>AltReset</name>
     <message>
-        <location filename="../core/filters/output/OutputSectionHeader.h" line="+196"/>
+        <location filename="../core/OutputSectionHeader.h" line="+319"/>
         <source>Alt+click: reset this section to the default settings.</source>
         <translation>Alt+clique: reinicia esta secção com as definições padrão.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+39"/>
         <source>Reset</source>
         <translation>Reiniciar</translation>
     </message>
@@ -132,7 +132,7 @@
 <context>
     <name>ColorPickupInteraction</name>
     <message>
-        <location filename="../core/filters/output/ColorPickupInteraction.cpp" line="+18"/>
+        <location filename="../core/filters/output/editing/ColorPickupInteraction.cpp" line="+18"/>
         <source>Click on an area to pick up its color, or ESC to cancel.</source>
         <translation>Clique numa área para copiar a sua cor ou carregue na tecla ESC para cancelar.</translation>
     </message>
@@ -140,12 +140,12 @@
 <context>
     <name>ComicBookDialog</name>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="+332"/>
+        <location filename="../app/ComicBookDialog.cpp" line="+373"/>
         <source>Create comic book file</source>
         <translation>Criar ficheiro de banda desenhada</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+89"/>
         <source>Covers and reading order</source>
         <translation>Capas e ordem de leitura</translation>
     </message>
@@ -160,18 +160,71 @@
         <translation>Escolha um a quatro ficheiros de capa; o STA ordena-os pelos nomes</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+18"/>
         <source>Add covers</source>
         <translation>Adicionar capas</translation>
     </message>
+    <message numerus="yes">
+        <location line="+1153"/>
+        <source>%n page(s) had no free cover slot and stay in the project.</source>
+        <translation>
+            <numerusform>%n página não tinha posição de capa livre e fica no projeto.</numerusform>
+            <numerusform>%n páginas não tinham posição de capa livre e ficam no projeto.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+44"/>
+        <location line="+140"/>
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>%n página</numerusform>
+            <numerusform>%n páginas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="-137"/>
+        <source>&lt;b&gt;%n of %1 pages have no finished file yet.&lt;/b&gt; Process them first.</source>
+        <translation>
+            <numerusform>&lt;b&gt;%n de %1 páginas ainda não tem ficheiro final.&lt;/b&gt; Processe-a primeiro.</numerusform>
+            <numerusform>&lt;b&gt;%n de %1 páginas ainda não têm ficheiro final.&lt;/b&gt; Processe-as primeiro.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source>&lt;b&gt;%n of %1 pages are not up to date&lt;/b&gt; and would go in as their older version.</source>
+        <translation>
+            <numerusform>&lt;b&gt;%n de %1 páginas não está atualizada&lt;/b&gt; e seria incluída na versão anterior.</numerusform>
+            <numerusform>&lt;b&gt;%n de %1 páginas não estão atualizadas&lt;/b&gt; e seriam incluídas na versão anterior.</numerusform>
+        </translation>
+    </message>
     <message>
+        <location line="+133"/>
+        <source>%1: %2 and %3</source>
+        <translation>%1: %2 e %3</translation>
+    </message>
+    <message numerus="yes">
         <location line="+1"/>
-        <location line="+65"/>
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n ficheiro</numerusform>
+            <numerusform>%n ficheiros</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+0"/>
+        <source>%n cover(s)</source>
+        <translation>
+            <numerusform>%n capa</numerusform>
+            <numerusform>%n capas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+16"/>
         <source>Covers (*.jpg *.jpeg *.psd *.tif *.tiff)</source>
         <translation>Capas (*.jpg *.jpeg *.psd *.tif *.tiff)</translation>
     </message>
     <message>
-        <location line="-58"/>
+        <location line="-1344"/>
         <source>Defaults</source>
         <translation>Padrões</translation>
     </message>
@@ -181,79 +234,79 @@
         <translation>Nomes, rótulos, formato e definições JPG com que os novos projetos começam</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Save as default for new projects</source>
         <translation>Guardar como padrão para novos projetos</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+11"/>
         <source>Saved as the default for new projects: both name patterns, labels and digits, %1, the JPG settings, Keep the JPG files and ComicInfo.xml%2.</source>
         <translation>Guardado como padrão para novos projetos: ambos os modelos de nomes, rótulos e algarismos, %1, as definições JPG, Manter os ficheiros JPG e ComicInfo.xml%2.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>, publisher %1</source>
         <translation>, editora %1</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-14"/>
         <source>Reset to my defaults</source>
         <translation>Repor os meus padrões</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+21"/>
         <source>Back to your defaults. Covers, folder and issue details stay this project&apos;s.</source>
         <translation>Voltar aos seus padrões. As capas, a pasta e os dados da edição continuam a ser deste projeto.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-19"/>
         <source>STA&apos;s original settings</source>
         <translation>Definições originais do STA</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+26"/>
         <source>Back to STA&apos;s original: {project} for the comic book file, {project} {n}{cover} inside.</source>
         <translation>Voltar ao original do STA: {project} para o ficheiro de banda desenhada, {project} {n}{cover} dentro dele.</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+48"/>
         <source>Choose the %1 cover</source>
         <translation>Escolha a capa %1</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+14"/>
         <source>&lt;b&gt;Pages&lt;/b&gt;</source>
         <translation>&lt;b&gt;Páginas&lt;/b&gt;</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+7"/>
         <source>TIFF · converted</source>
         <translation>TIFF · convertido</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+40"/>
         <source>Drop files on a slot: several fill that slot and the empty slots after it, in name order. Dropped between the slots, STA sorts them by their names. Drag a cover onto an empty slot to move it, or onto another cover to swap the two. Empty slots are left out.</source>
         <translation>Largue ficheiros numa posição: vários preenchem essa posição e as posições vazias seguintes, por ordem de nome. Largados entre posições, o STA ordena-os pelos nomes. Arraste uma capa para uma posição vazia para a mover, ou para outra capa para trocar as duas. As posições vazias são ignoradas.</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+23"/>
         <source>Undo</source>
         <translation>Desfazer</translation>
     </message>
     <message>
-        <location line="+15"/>
-        <location line="+800"/>
+        <location line="+18"/>
+        <location line="+908"/>
         <source>Process pages</source>
         <translation>Processar páginas</translation>
     </message>
     <message>
-        <location line="-798"/>
-        <location line="+799"/>
+        <location line="-905"/>
+        <location line="+907"/>
         <source>Process the pages that are not up to date in the background. This window stays open.</source>
         <translation>Processa em segundo plano as páginas que não estão atualizadas. Esta janela continua aberta.</translation>
     </message>
     <message>
-        <location line="-791"/>
+        <location line="-892"/>
         <source>Stop</source>
         <translation>Parar</translation>
     </message>
@@ -268,17 +321,17 @@
         <translation>&lt;b&gt;A processar as páginas&lt;/b&gt; em segundo plano…</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+7"/>
         <source>Issue details</source>
         <translation>Dados da edição</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>Series</source>
         <translation>Série</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
@@ -288,7 +341,7 @@
         <translation>Número</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Year</source>
         <translation>Ano</translation>
     </message>
@@ -298,44 +351,54 @@
         <translation>Mês</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Publisher</source>
         <translation>Editora</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-1"/>
         <source>Day</source>
         <translation>Dia</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="-610"/>
+        <source>Show in Finder</source>
+        <translation>Mostrar no Finder</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Show in File Manager</source>
+        <translation>Mostrar no gestor de ficheiros</translation>
+    </message>
+    <message>
+        <location line="+638"/>
         <source>File names inside the comic</source>
         <translation>Nomes dos ficheiros dentro da banda desenhada</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+25"/>
         <source>Pattern</source>
         <translation>Modelo</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Codes ▾ lists the codes with their values. {n} is the number in reading order, {cover} a space and the cover label.</source>
         <translation>Códigos ▾ lista os códigos com os respetivos valores. {n} é o número por ordem de leitura, {cover} um espaço e o rótulo da capa.</translation>
     </message>
     <message>
-        <location line="+11"/>
-        <location line="+226"/>
+        <location line="+12"/>
+        <location line="+288"/>
         <source>Reset</source>
         <translation>Reiniciar</translation>
     </message>
     <message>
-        <location line="-225"/>
-        <location line="+226"/>
+        <location line="-287"/>
+        <location line="+288"/>
         <source>Your default pattern (STA&apos;s original if you saved none)</source>
         <translation>O seu padrão (o original do STA se não guardou nenhum)</translation>
     </message>
     <message>
-        <location line="-216"/>
+        <location line="-275"/>
         <source>Spaces</source>
         <translation>Espaços</translation>
     </message>
@@ -360,7 +423,7 @@
         <translation>Usar -</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Spaces in the names of the files inside the comic. The comic book file&apos;s own name keeps its spaces.</source>
         <translation>Espaços nos nomes dos ficheiros dentro da banda desenhada. O nome do próprio ficheiro mantém os seus espaços.</translation>
     </message>
@@ -375,12 +438,12 @@
         <translation>Número de algarismos</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+16"/>
         <source>JPG conversion</source>
         <translation>Conversão JPG</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+23"/>
         <source>Profile</source>
         <translation>Perfil</translation>
     </message>
@@ -390,7 +453,7 @@
         <translation>Guardar…</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+12"/>
         <source>Save as a new profile…</source>
         <translation>Guardar como novo perfil…</translation>
     </message>
@@ -415,7 +478,7 @@
         <translation>Apagar &quot;%1&quot;</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+11"/>
         <source>Save JPG profile</source>
         <translation>Guardar perfil JPG</translation>
     </message>
@@ -425,12 +488,12 @@
         <translation>Nome para estas definições JPG:</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="-55"/>
         <source>Changed from the profile; Save… keeps these settings.</source>
         <translation>Alterado em relação ao perfil; Guardar… mantém estas definições.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+91"/>
         <source>Quality</source>
         <translation>Qualidade</translation>
     </message>
@@ -440,13 +503,13 @@
         <translation>Qualidade JPG</translation>
     </message>
     <message>
-        <location line="+14"/>
-        <location line="+40"/>
+        <location line="-91"/>
+        <location line="+148"/>
         <source>More options…</source>
         <translation>Mais opções…</translation>
     </message>
     <message>
-        <location line="-30"/>
+        <location line="-33"/>
         <source>Limit the height to</source>
         <translation>Limitar a altura a</translation>
     </message>
@@ -482,12 +545,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+727"/>
+        <location line="+804"/>
         <source>Convert to the project&apos;s DPI</source>
         <translation>Converter para o DPI do projeto</translation>
     </message>
     <message>
-        <location line="-725"/>
+        <location line="-801"/>
         <source>A cover or page with a higher DPI than the project&apos;s output is scaled down to it,
 for example a 600 dpi front cover to 300 dpi. JPG covers with a higher DPI are then converted too.</source>
         <translation>Uma capa ou página com um DPI superior ao da saída do projeto é reduzida para esse valor,
@@ -499,29 +562,29 @@ por exemplo uma capa frontal de 600 dpi para 300 dpi. As capas JPG com DPI super
         <translation>Escrever o DPI nos ficheiros JPG</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Stores each picture&apos;s resolution (300 dpi, 600 dpi …) in the JPG file. The pixels are not changed either way:
 a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the height.</source>
         <translation>Guarda a resolução de cada imagem (300 dpi, 600 dpi …) no ficheiro JPG. Os pixels não são alterados em nenhum dos casos:
 uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequenas, use Limitar a altura.</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Fewer options</source>
         <translation>Menos opções</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="-141"/>
         <source>Pages and PSD/TIFF covers. JPG covers are copied unchanged.</source>
         <translation>Páginas e capas PSD/TIFF. As capas JPG são copiadas sem alterações.</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+164"/>
         <source>Comic book file</source>
         <translation>Ficheiro de banda desenhada</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+33"/>
         <source>RAR 4, stored: opens in every comic reader. Built into STA, no WinRAR needed.</source>
         <translation>RAR 4, sem compressão: abre-se em todos os leitores de banda desenhada. Incorporado no STA, não é preciso WinRAR.</translation>
     </message>
@@ -531,12 +594,12 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>ZIP, sem compressão. Incorporado no STA.</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+13"/>
         <source>Name</source>
         <translation>Nome</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>The comic book file&apos;s name, without .cbr or .cbz. Codes ▾ lists the codes with their values.</source>
         <translation>O nome do ficheiro de banda desenhada, sem .cbr ou .cbz. Códigos ▾ lista os códigos com os respetivos valores.</translation>
     </message>
@@ -556,12 +619,12 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>Escolha a pasta do ficheiro de banda desenhada</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+32"/>
         <source>Folder for the comic book file</source>
         <translation>Pasta do ficheiro de banda desenhada</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="-102"/>
         <source>Keep the JPG files</source>
         <translation>Manter os ficheiros JPG</translation>
     </message>
@@ -571,7 +634,7 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>Manter os ficheiros JPG convertidos numa pasta junto ao ficheiro de banda desenhada</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Add ComicInfo.xml</source>
         <translation>Adicionar ComicInfo.xml</translation>
     </message>
@@ -581,7 +644,7 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>Um pequeno ficheiro com os dados da edição que os programas de biblioteca de banda desenhada leem</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+116"/>
         <source>Convert to JPG only</source>
         <translation>Converter apenas para JPG</translation>
     </message>
@@ -592,12 +655,12 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
     </message>
     <message>
         <location line="+5"/>
-        <location line="+85"/>
+        <location line="+86"/>
         <source>Close</source>
         <translation>Fechar</translation>
     </message>
     <message>
-        <location line="-70"/>
+        <location line="-72"/>
         <source>Creating the comic book file…</source>
         <translation>A criar o ficheiro de banda desenhada…</translation>
     </message>
@@ -612,7 +675,7 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>Copiar as capas JPG</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Convert the pages to JPG</source>
         <translation>Converter as páginas para JPG</translation>
     </message>
@@ -632,17 +695,17 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>Copiar caminho</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-1114"/>
         <source>Show in Explorer</source>
         <translation>Mostrar no Explorador</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+1122"/>
         <source>Back</source>
         <translation>Voltar</translation>
     </message>
     <message>
-        <location line="+112"/>
+        <location line="+127"/>
         <source>Label in file names</source>
         <translation>Rótulo nos nomes dos ficheiros</translation>
     </message>
@@ -652,27 +715,27 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>Rótulo da capa %1 nos nomes dos ficheiros internos (original do STA: %2):</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+22"/>
         <source>Could not open %1 in the image editor.</source>
         <translation>Não foi possível abrir %1 no editor de imagens.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+46"/>
         <source>Codes</source>
         <translation>Códigos</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>The codes you can use, with their value for this project; a click adds one where the cursor is</source>
         <translation>Os códigos que pode usar, com o respetivo valor neste projeto; um clique adiciona um onde estiver o cursor</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+54"/>
         <source>Stop creating the comic book file?</source>
         <translation>Parar a criação do ficheiro de banda desenhada?</translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+71"/>
         <source>left out</source>
         <translation>deixado de fora</translation>
     </message>
@@ -682,7 +745,7 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>ficheiro em falta</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>JPG · copied as is</source>
         <translation>JPG · copiado tal como está</translation>
     </message>
@@ -697,57 +760,48 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>&lt;b&gt;A processar as páginas&lt;/b&gt; em segundo plano: %1 de %2 concluídas.</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+11"/>
         <source> Processing was stopped.</source>
         <translation> O processamento foi parado.</translation>
     </message>
-    <message>
-        <location line="+37"/>
-        <source>1 page had no free cover slot and stays in the project.</source>
-        <translation>1 página não tinha posição de capa livre e fica no projeto.</translation>
+    <message numerus="yes">
+        <location line="+360"/>
+        <source>%n page(s) are not up to date and would go in as their older version. Continue anyway?</source>
+        <translation>
+            <numerusform>%n página não está atualizada e seria incluída na versão anterior. Continuar mesmo assim?</numerusform>
+            <numerusform>%n páginas não estão atualizadas e seriam incluídas na versão anterior. Continuar mesmo assim?</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>%1 pages had no free cover slot and stay in the project.</source>
-        <translation>%1 páginas não tinham posição de capa livre e ficam no projeto.</translation>
+        <location line="+54"/>
+        <source>Contents: %1%2</source>
+        <translation>Conteúdo: %1%2</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+16"/>
+        <source>%n cover slot(s) were empty and are not in the file.</source>
+        <translation>
+            <numerusform>%n espaço de capa estava vazio e não está no ficheiro.</numerusform>
+            <numerusform>%n espaços de capa estavam vazios e não estão no ficheiro.</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+41"/>
-        <source>1 page</source>
-        <translation>1 página</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>%1 pages</source>
-        <translation>%1 páginas</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>&lt;b&gt;%1 of %2 pages have no finished file yet.&lt;/b&gt; Process them first.</source>
-        <translation>&lt;b&gt;%1 de %2 páginas ainda não têm ficheiro final.&lt;/b&gt; Processe-as primeiro.</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>&lt;b&gt;%1 of %2 pages are not up to date&lt;/b&gt; and would go in as their older version.</source>
-        <translation>&lt;b&gt;%1 de %2 páginas não estão atualizadas&lt;/b&gt; e seriam incluídas na versão anterior.</translation>
-    </message>
-    <message>
-        <location line="+60"/>
+        <location line="-260"/>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+18"/>
         <source>Convert to the project&apos;s DPI (%1 dpi)</source>
         <translation>Converter para o DPI do projeto (%1 dpi)</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+22"/>
         <source>CBZ: ZIP, stored. Built into STA.</source>
         <translation>CBZ: ZIP, sem compressão. Incorporado no STA.</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>CBR: RAR 4, stored. Built into STA, no WinRAR needed.</source>
         <translation>CBR: RAR 4, sem compressão. Incorporado no STA, não é preciso WinRAR.</translation>
     </message>
@@ -762,42 +816,32 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>Criar CBR</translation>
     </message>
     <message>
-        <location line="+22"/>
-        <source>%1 files: %2 covers and %3 pages</source>
-        <translation>%1 ficheiros: %2 capas e %3 páginas</translation>
-    </message>
-    <message>
-        <location line="+12"/>
+        <location line="+47"/>
         <source>no free slot for %1</source>
         <translation>sem posição livre para %1</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+58"/>
         <source>%1 does not exist.</source>
         <translation>%1 não existe.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Two files would get the same name, &quot;%1&quot;. Put {n} in the name pattern.</source>
         <translation>Dois ficheiros ficariam com o mesmo nome, &quot;%1&quot;. Coloque {n} no modelo de nome.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>The project has no pages.</source>
         <translation>O projeto não tem páginas.</translation>
     </message>
     <message>
-        <location line="+26"/>
-        <source>%1 pages are not up to date and would go in as their older version. Continue anyway?</source>
-        <translation>%1 páginas não estão atualizadas e seriam incluídas na versão anterior. Continuar mesmo assim?</translation>
-    </message>
-    <message>
-        <location line="+4"/>
+        <location line="+37"/>
         <source>%1 exists. Replace it?</source>
         <translation>%1 já existe. Substituir?</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Pack them into a CBZ file</source>
         <translation>Empacotar num ficheiro CBZ</translation>
     </message>
@@ -807,17 +851,17 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>Empacotar num ficheiro RAR 4</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>No comic book file (JPG only)</source>
         <translation>Sem ficheiro de banda desenhada (apenas JPG)</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+19"/>
         <source>none</source>
         <translation>nenhum</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Comic book file created</source>
         <translation>Ficheiro de banda desenhada criado</translation>
     </message>
@@ -827,12 +871,7 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>Ficheiros JPG criados</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Contents: %1 files: %2 covers and %3 pages%4</source>
-        <translation>Conteúdo: %1 ficheiros: %2 capas e %3 páginas%4</translation>
-    </message>
-    <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>, plus ComicInfo.xml</source>
         <translation>, mais ComicInfo.xml</translation>
     </message>
@@ -842,12 +881,12 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>Tamanho: %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Format: %1, stored (no compression)</source>
         <translation>Formato: %1, sem compressão</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>JPG files kept in %1</source>
         <translation>Ficheiros JPG mantidos em %1</translation>
     </message>
@@ -856,15 +895,43 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <source>Took %1 seconds</source>
         <translation>Demorou %1 segundos</translation>
     </message>
+</context>
+<context>
+    <name>ComicBookExporter</name>
     <message>
-        <location line="+5"/>
-        <source>1 cover slot was empty and is not in the file.</source>
-        <translation>1 espaço de capa estava vazio e não está no ficheiro.</translation>
+        <location filename="../app/ComicBookExporter.cpp" line="+55"/>
+        <source>Untitled</source>
+        <translation>Sem título</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>%1 cover slots were empty and are not in the file.</source>
-        <translation>%1 espaços de capa estavam vazios e não estão no ficheiro.</translation>
+        <location line="+166"/>
+        <source>Pages can&apos;t be moved while batch processing runs.</source>
+        <translation>Não é possível mover páginas enquanto o processamento em lote estiver em curso.</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>This page is no longer in the project.</source>
+        <translation>Esta página já não está no projeto.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>This page is half of a split scan. Only a whole scan can become a cover.</source>
+        <translation>Esta página é metade de uma digitalização dividida. Só uma digitalização inteira pode tornar-se capa.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>This page is part of a multi-page file and can&apos;t become a cover.</source>
+        <translation>Esta página faz parte de um ficheiro de várias páginas e não pode tornar-se capa.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>A cover must be a JPG, PSD or TIFF file; this scan is %1.</source>
+        <translation>Uma capa tem de ser um ficheiro JPG, PSD ou TIFF; esta digitalização é %1.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The scan file of this page was not found.</source>
+        <translation>O ficheiro de digitalização desta página não foi encontrado.</translation>
     </message>
 </context>
 <context>
@@ -886,7 +953,7 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
     </message>
     <message>
         <location line="+20"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="+237"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="+268"/>
         <source>Units:</source>
         <translation>Unidades:</translation>
     </message>
@@ -902,7 +969,7 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
     </message>
     <message>
         <location line="+140"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-168"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-189"/>
         <source>Reset</source>
         <translation>Reiniciar</translation>
     </message>
@@ -927,16 +994,16 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <location line="+11"/>
         <location line="+315"/>
         <location line="+54"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="+22"/>
-        <location line="+35"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="+32"/>
+        <location line="+40"/>
         <source>Auto</source>
         <translation>Automático</translation>
     </message>
     <message>
         <location line="-353"/>
         <location line="+312"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-34"/>
-        <location line="+35"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-39"/>
+        <location line="+40"/>
         <source>Manual</source>
         <translation>Manual</translation>
     </message>
@@ -1553,7 +1620,7 @@ o papel envolvente</translation>
         <translation>Desligado</translation>
     </message>
     <message>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-71"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-96"/>
         <source>Lighter</source>
         <translation>Mais claro</translation>
     </message>
@@ -1563,47 +1630,47 @@ o papel envolvente</translation>
         <translation>Mais escuro</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Make the paper lighter ([).</source>
         <translation>Tornar o papel mais claro ([).</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Make the paper darker (]).</source>
         <translation>Tornar o papel mais escuro (]).</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Levels adjustment. Positive values darken; negative values lighten. Set 0 to reset.</source>
         <translation>Ajuste de níveis. Valores positivos escurecem; valores negativos clareiam. Defina 0 para repor.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>White point</source>
         <translation>Ponto branco</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Input white point for Levels. Lower values lighten gray pixels. 225 gives a gentle adjustment; 255 leaves them unchanged. Black stays black. Applied after the Lighter/Darker adjustment and before background replacement.</source>
         <translation>Ponto branco de entrada para os Níveis. Valores mais baixos clareiam os pixels cinzentos. 225 dá um ajuste suave; 255 deixa-os inalterados. O preto mantém-se preto. Aplicado após o ajuste Mais claro/Mais escuro e antes da substituição do fundo.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Reset white point to 255.</source>
         <translation>Repor o ponto branco em 255.</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+15"/>
         <source>Built-in profiles are editable templates. OK saves an edited copy as a user profile.</source>
         <translation>Os perfis incorporados são modelos editáveis. OK guarda uma cópia editada como perfil do utilizador.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>All settings are editable. OK saves your changes; built-in profiles are kept as templates.</source>
         <translation>Todas as definições são editáveis. OK guarda as suas alterações; os perfis incorporados são mantidos como modelos.</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+16"/>
         <source>Black and white</source>
         <translation>Preto e branco</translation>
     </message>
@@ -1618,7 +1685,7 @@ o papel envolvente</translation>
         <translation>Cor para cinzento</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+16"/>
         <source>Bradley</source>
         <translation>Bradley</translation>
     </message>
@@ -1655,12 +1722,12 @@ o papel envolvente</translation>
     <message>
         <location line="+8"/>
         <location line="+20"/>
-        <location line="+1038"/>
+        <location line="+1056"/>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
     <message>
-        <location line="-1053"/>
+        <location line="-1071"/>
         <source>Marginal</source>
         <translation>Marginal</translation>
     </message>
@@ -1725,17 +1792,17 @@ o papel envolvente</translation>
         <translation>Não é usado no modo preto e branco.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Available in the color and mixed modes; in mixed mode, turn on Equalize illumination first. Not used while paper cleanup converts to grayscale.</source>
         <translation>Disponível nos modos Cor e misto; no modo misto, ative primeiro a Equalização da iluminação. Não é usado enquanto a limpeza do papel converte para cinzento.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Turn on Color segmentation first.</source>
         <translation>Ative primeiro a Segmentação de cores.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Turn on Color segmentation first. Not used while paper cleanup converts to grayscale.</source>
         <translation>Ative primeiro a Segmentação de cores. Não é usado enquanto a limpeza do papel converte para cinzento.</translation>
     </message>
@@ -1750,7 +1817,7 @@ o papel envolvente</translation>
         <translation>Disponível no modo Cor para cinzento, com a Limpeza do papel ativada.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>Available in color to grayscale mode.</source>
         <translation>Disponível no modo Cor para cinzento.</translation>
     </message>
@@ -1776,7 +1843,7 @@ o papel envolvente</translation>
         <translation>Usado com a Divisão ativada e um primeiro plano a preto e branco.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Built-in profiles are templates: OK saves your changes as a user profile.</source>
         <translation>Os perfis incorporados são modelos: OK guarda as suas alterações como perfil do utilizador.</translation>
     </message>
@@ -1791,12 +1858,12 @@ o papel envolvente</translation>
         <translation>Perfil:</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Units of the page size and margins in this profile. Changing them converts the values; pixels use the profile&apos;s output resolution.</source>
         <translation>Unidades do tamanho da página e das margens neste perfil. Ao alterá-las, os valores são convertidos; os pixels usam a resolução de saída do perfil.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Pixels</source>
         <translation>Pixels</translation>
     </message>
@@ -1816,17 +1883,17 @@ o papel envolvente</translation>
         <translation>Polegadas</translation>
     </message>
     <message>
-        <location line="+902"/>
+        <location line="+912"/>
         <location line="+6"/>
         <location line="+20"/>
         <location line="+17"/>
         <location line="+15"/>
-        <location line="+24"/>
+        <location line="+30"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
     <message>
-        <location line="-76"/>
+        <location line="-82"/>
         <source>Error loading the profile.</source>
         <translation>Erro ao carregar o perfil.</translation>
     </message>
@@ -1851,13 +1918,13 @@ o papel envolvente</translation>
         <translation> (editado)</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+1"/>
+        <location line="+9"/>
+        <location line="+4"/>
         <source>My defaults</source>
         <translation>Os meus padrões</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Could not save the defaults profile. Your changes are still available in this dialog.</source>
         <translation>Não foi possível guardar o perfil de padrões. As suas alterações continuam disponíveis nesta janela.</translation>
     </message>
@@ -1897,7 +1964,7 @@ o papel envolvente</translation>
         <translation>Desfoque Seletivo (Despeckle)</translation>
     </message>
     <message>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-82"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-89"/>
         <source>The profile file is not compatible with the current application version. Remove?</source>
         <translation>O arquivo de perfil não é compatível com a versão atual do aplicativo. Apagar?</translation>
     </message>
@@ -1962,23 +2029,23 @@ o papel envolvente</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+423"/>
+        <location line="+432"/>
         <source>All pages</source>
         <translation>Todas as Páginas</translation>
     </message>
     <message>
-        <location line="-420"/>
+        <location line="-429"/>
         <source>All pages have a usable DPI.</source>
         <translation>Todas as páginas têm um DPI utilizável.</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+42"/>
         <location line="+2"/>
         <source>Select a file or page in the list first.</source>
         <translation>Selecione primeiro um ficheiro ou uma página na lista.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Use this DPI for the selected files and pages.</source>
         <translation>Usar este DPI para os ficheiros e páginas selecionados.</translation>
     </message>
@@ -1993,12 +2060,12 @@ o papel envolvente</translation>
         <translation>Este DPI não é utilizável para a seleção; veja as dicas dos campos.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Some pages still need a usable DPI. Fix them on the Needs fixing tab.</source>
         <translation>Algumas páginas ainda precisam de um DPI utilizável. Corrija-as no separador Precisa de correção.</translation>
     </message>
     <message>
-        <location line="+165"/>
+        <location line="+171"/>
         <source>DPI is too large and most likely wrong.</source>
         <translation>DPI muito grande e provavelmente está errado.</translation>
     </message>
@@ -2021,7 +2088,7 @@ o papel envolvente</translation>
 <context>
     <name>ImageViewBase</name>
     <message>
-        <location filename="../core/ImageViewBase.cpp" line="+192"/>
+        <location filename="../core/ImageViewBase.cpp" line="+193"/>
         <source>Mouse wheel: next or previous page. Ctrl+Wheel or +/-: zoom. When zoomed, drag to move the page.</source>
         <translation>Roda do rato: página seguinte ou anterior. Ctrl+Roda ou +/-: zoom. Com zoom, arraste para mover a página.</translation>
     </message>
@@ -2047,7 +2114,7 @@ o papel envolvente</translation>
 <context>
     <name>LoadFileTask</name>
     <message>
-        <location filename="../core/LoadFileTask.cpp" line="+124"/>
+        <location filename="../core/LoadFileTask.cpp" line="+134"/>
         <source>The following file could not be loaded:
 %1</source>
         <translation>O seguinte ficheiro não pôde ser carregado:
@@ -2184,7 +2251,7 @@ o papel envolvente</translation>
     <message>
         <location line="+3"/>
         <location line="+981"/>
-        <location filename="../app/MainWindow.cpp" line="+3647"/>
+        <location filename="../app/MainWindow.cpp" line="+3881"/>
         <source>Go to page</source>
         <translation>Ir para a página</translation>
     </message>
@@ -2235,7 +2302,7 @@ o papel envolvente</translation>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2614"/>
+        <location filename="../app/MainWindow.cpp" line="-2736"/>
         <source>Save project</source>
         <translation>Guardar projeto</translation>
     </message>
@@ -2429,27 +2496,27 @@ o papel envolvente</translation>
         <translation>Recarregar a página actual</translation>
     </message>
     <message>
-        <location filename="../app/MainWindow.cpp" line="-209"/>
+        <location filename="../app/MainWindow.cpp" line="-241"/>
         <source>Stop batch processing</source>
         <translation>Parar o processamento em lote</translation>
     </message>
     <message>
-        <location line="+209"/>
+        <location line="+241"/>
         <source>Save the project?</source>
         <translation>Salvar o projeto?</translation>
     </message>
     <message>
-        <location line="-770"/>
+        <location line="-843"/>
         <source>Fit page to window</source>
         <translation>Ajustar página à janela</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+46"/>
         <source>Select all shown pages</source>
         <translation>Seleccionar todas as páginas mostradas</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+17"/>
         <source>Make content box higher</source>
         <translation>Tornar a caixa de conteúdo mais alta</translation>
     </message>
@@ -2459,46 +2526,46 @@ o papel envolvente</translation>
         <translation>Tornar a caixa de conteúdo mais baixa</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+17"/>
         <source>Darken grayscale page / wider content box</source>
         <translation>Escurecer página em escala de cinzentos / caixa de conteúdo mais larga</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Lighten grayscale page / narrower content box</source>
         <translation>Clarear página em escala de cinzentos / caixa de conteúdo mais estreita</translation>
     </message>
     <message>
-        <location line="+25"/>
-        <location line="+2"/>
+        <location line="+39"/>
+        <location line="+13"/>
         <source>Sort order:</source>
         <translation>Ordem de classificação:</translation>
     </message>
     <message>
-        <location line="-1"/>
-        <location line="+1058"/>
+        <location line="-5"/>
+        <location line="+1115"/>
         <source>All pages</source>
         <translation>Todas as Páginas</translation>
     </message>
     <message>
-        <location line="-1058"/>
-        <location line="+1059"/>
+        <location line="-1115"/>
+        <location line="+1116"/>
         <source>Included in size calculation</source>
         <translation>Incluída no cálculo do tamanho</translation>
     </message>
     <message>
-        <location line="-1059"/>
-        <location line="+1060"/>
+        <location line="-1116"/>
+        <location line="+1117"/>
         <source>Excluded from size calculation</source>
         <translation>Excluída do cálculo do tamanho</translation>
     </message>
     <message>
-        <location line="-1059"/>
+        <location line="-1113"/>
         <source>Filter:</source>
         <translation>Filtro:</translation>
     </message>
     <message>
-        <location line="+202"/>
+        <location line="+211"/>
         <source>Import PDF…</source>
         <translation>Importar PDF…</translation>
     </message>
@@ -2518,7 +2585,7 @@ o papel envolvente</translation>
         <translation>Ficheiros, resultado final, progresso e configurações deste projeto</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+9"/>
         <source>Create comic book file…</source>
         <translation>Criar ficheiro de banda desenhada…</translation>
     </message>
@@ -2528,42 +2595,37 @@ o papel envolvente</translation>
         <translation>Empacotar as páginas concluídas e as capas num ficheiro CBR ou CBZ</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+14"/>
         <source>Preview</source>
         <translation>Pré-visualização</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>Show the rendered pages full screen, starting at the current page</source>
-        <translation>Mostrar as páginas processadas em ecrã inteiro, a partir da página actual</translation>
-    </message>
-    <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>Preview from the start</source>
         <translation>Pré-visualizar desde o início</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Show the rendered pages full screen from the first page, with the comic book covers</source>
         <translation>Mostrar as páginas processadas em ecrã inteiro desde a primeira página, com as capas da banda desenhada</translation>
     </message>
     <message>
-        <location line="+291"/>
+        <location line="+275"/>
         <source>Open a project first.</source>
         <translation>Abra primeiro um projeto.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Pages can&apos;t be moved or inserted while batch processing runs.</source>
         <translation>Não é possível mover nem inserir páginas enquanto o processamento em lote estiver em curso.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Pages can only be moved or inserted with Sort order set to Natural order.</source>
         <translation>As páginas só podem ser movidas ou inseridas com a Ordem de classificação definida como Ordem natural.</translation>
     </message>
     <message>
-        <location line="+528"/>
+        <location line="+578"/>
         <source>%1 (%2 %3)</source>
         <translation>%1 (%2 %3)</translation>
     </message>
@@ -2578,12 +2640,12 @@ o papel envolvente</translation>
         <translation>páginas</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>White on black pages</source>
         <translation>Páginas branco sobre preto</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+263"/>
         <source>Insert before…</source>
         <translation>Inserir antes…</translation>
     </message>
@@ -2608,18 +2670,18 @@ o papel envolvente</translation>
         <translation>Remover do projeto…</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+37"/>
         <source>Insert here…</source>
         <translation>Inserir aqui…</translation>
     </message>
     <message>
-        <location line="+457"/>
-        <location line="+133"/>
+        <location line="+455"/>
+        <location line="+146"/>
         <source>ScanTailor projects</source>
         <translation>Projetos ScanTailor</translation>
     </message>
     <message>
-        <location line="-94"/>
+        <location line="-93"/>
         <location line="+19"/>
         <location line="+12"/>
         <location line="+14"/>
@@ -2647,20 +2709,20 @@ o papel envolvente</translation>
         <translation>A escrever a página %1 de %2…</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+56"/>
         <source>Open project</source>
         <translation>Abrir projeto</translation>
     </message>
     <message>
         <location line="+13"/>
         <location line="+6"/>
-        <location line="+358"/>
-        <location line="+27"/>
+        <location line="+347"/>
+        <location line="+46"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
     <message>
-        <location line="-391"/>
+        <location line="-399"/>
         <source>Unable to open the project file.</source>
         <translation>Não é possível abrir o ficheiro de projeto.</translation>
     </message>
@@ -2675,14 +2737,14 @@ o papel envolvente</translation>
         <translation>versão </translation>
     </message>
     <message>
-        <location line="+178"/>
+        <location line="+181"/>
         <source>Output is not yet possible, as the final size of pages is not yet known.
 To determine it, run batch processing at &quot;Select Content&quot; or &quot;Margins&quot;.</source>
         <translation>Ainda não é possível obter o resultado final. O tamanho final das páginas ainda não é conhecido.
 Para determinar o tamanho da páginas, execute o processamento em lote em &quot;Selecionar Conteúdo&quot; ou em &quot;Margens&quot;.</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+42"/>
         <source>Unnamed</source>
         <translation>Sem nome</translation>
     </message>
@@ -2691,71 +2753,42 @@ Para determinar o tamanho da páginas, execute o processamento em lote em &quot;
         <source>%2 - ScanTailor Alternative %3 [%1bit]</source>
         <translation>%2 - ScanTailor Alternative %3 [%1bit]</translation>
     </message>
-    <message>
-        <location line="+684"/>
-        <source>Rendering the changed fill zones…</source>
-        <translation>A processar as zonas de preenchimento alteradas…</translation>
+    <message numerus="yes">
+        <location line="+244"/>
+        <source>Remove %n page(s) from the project?</source>
+        <translation>
+            <numerusform>Remover %n página do projeto?</numerusform>
+            <numerusform>Remover %n páginas do projeto?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+901"/>
+        <source>Open %n source image(s)? This may open many windows.</source>
+        <translation>
+            <numerusform>Abrir %n imagem de origem? Isto poderá abrir muitas janelas.</numerusform>
+            <numerusform>Abrir %n imagens de origem? Isto poderá abrir muitas janelas.</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Rendering %1 pages with changed fill zones…</source>
-        <translation>A processar %1 páginas com zonas de preenchimento alteradas…</translation>
-    </message>
-    <message>
-        <location line="+85"/>
-        <source>Pages can&apos;t be moved while batch processing runs.</source>
-        <translation>Não é possível mover páginas enquanto o processamento em lote estiver em curso.</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>This page is no longer in the project.</source>
-        <translation>Esta página já não está no projeto.</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>This page is half of a split scan. Only a whole scan can become a cover.</source>
-        <translation>Esta página é metade de uma digitalização dividida. Só uma digitalização inteira pode tornar-se capa.</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>This page is part of a multi-page file and can&apos;t become a cover.</source>
-        <translation>Esta página faz parte de um ficheiro de várias páginas e não pode tornar-se capa.</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>A cover must be a JPG, PSD or TIFF file; this scan is %1.</source>
-        <translation>Uma capa tem de ser um ficheiro JPG, PSD ou TIFF; esta digitalização é %1.</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>The scan file of this page was not found.</source>
-        <translation>O ficheiro de digitalização desta página não foi encontrado.</translation>
-    </message>
-    <message>
-        <location line="+294"/>
-        <location line="+6"/>
+        <location line="-1"/>
+        <location line="+11"/>
         <source>Open source images</source>
         <translation>Abrir imagens de origem</translation>
     </message>
     <message>
-        <location line="-5"/>
-        <source>Open %1 source images? This may open many windows.</source>
-        <translation>Abrir %1 imagens de origem? Isto poderá abrir muitas janelas.</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="+1"/>
         <source>Some source images could not be opened. Check that the files exist. Check the image editor under Settings &gt; Miscellaneous, or the system default application for their format.</source>
         <translation>Não foi possível abrir algumas imagens de origem. Verifique se os ficheiros existem. Verifique o editor de imagens em Configurações &gt; Diversos, ou a aplicação predefinida do sistema para o respetivo formato.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Missing files:
 </source>
         <translation>Ficheiros em falta:
 </translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>
 Open requests that failed:
 </source>
@@ -2764,18 +2797,23 @@ Pedidos de abertura que falharam:
 </translation>
     </message>
     <message>
-        <location line="-1029"/>
-        <location line="+27"/>
+        <location line="-1117"/>
+        <location line="+46"/>
         <source>Error saving the project file!</source>
         <translation>Erro ao guardar o ficheiro do projeto!</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-2190"/>
+        <source>Edit fill zones full screen, without the rest of the window (Esc or Ctrl+P leaves)</source>
+        <translation>Editar zonas de preenchimento em ecrã inteiro, sem o resto da janela (Esc ou Ctrl+P para sair)</translation>
+    </message>
+    <message>
+        <location line="+2193"/>
         <source>Project saved: %1</source>
         <translation>Projeto guardado: %1</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+56"/>
         <source>Files to insert</source>
         <translation>Arquivos a inserir</translation>
     </message>
@@ -2790,22 +2828,12 @@ Pedidos de abertura que falharam:
         <translation>Ignorar arquivos com falha</translation>
     </message>
     <message>
-        <location line="+43"/>
-        <source>Remove 1 page from the project?</source>
-        <translation>Remover 1 página do projeto?</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Remove %1 pages from the project?</source>
-        <translation>Remover %1 páginas do projeto?</translation>
-    </message>
-    <message>
-        <location line="+3"/>
+        <location line="+46"/>
         <source>Remove</source>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location line="+378"/>
+        <location line="+477"/>
         <source>Front cover</source>
         <translation>Capa frontal</translation>
     </message>
@@ -2815,12 +2843,12 @@ Pedidos de abertura que falharam:
         <translation>Verso da capa frontal</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+5"/>
         <source>Page %1</source>
         <translation>Página %1</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Inner back cover</source>
         <translation>Verso da contracapa</translation>
     </message>
@@ -2829,8 +2857,16 @@ Pedidos de abertura que falharam:
         <source>Back cover</source>
         <translation>Contracapa</translation>
     </message>
+    <message numerus="yes">
+        <location line="+56"/>
+        <source>Rendering %n page(s) with changed fill zones…</source>
+        <translation>
+            <numerusform>A processar %n página com zonas de preenchimento alteradas…</numerusform>
+            <numerusform>A processar %n páginas com zonas de preenchimento alteradas…</numerusform>
+        </translation>
+    </message>
     <message>
-        <location line="+64"/>
+        <location line="+15"/>
         <source>[ and ] work on grayscale pages with &quot;Convert paper to grayscale&quot; on (Output, Paper cleanup).</source>
         <translation>[ e ] funcionam em páginas em escala de cinzentos com &quot;Converter papel para escala de cinzentos&quot; activado (Resultado Final, Limpeza do papel).</translation>
     </message>
@@ -2855,32 +2891,27 @@ Pedidos de abertura que falharam:
         <translation>Mais claro, tom %1: a processar…</translation>
     </message>
     <message>
-        <location line="+27"/>
-        <source>Untitled</source>
-        <translation>Sem título</translation>
-    </message>
-    <message>
-        <location line="+168"/>
+        <location line="+140"/>
         <source>Black and white</source>
         <translation>Preto e branco</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Color</source>
         <translation>Cor</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Mixed</source>
         <translation>Misturado</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Color to grayscale</source>
         <translation>Cor para escala de cinzentos</translation>
     </message>
     <message>
-        <location line="+123"/>
+        <location line="+134"/>
         <source>Enter the page number:</source>
         <translation>Introduza o número da página:</translation>
     </message>
@@ -2888,7 +2919,7 @@ Pedidos de abertura que falharam:
 <context>
     <name>NewOpenProjectPanel</name>
     <message>
-        <location filename="../app/NewOpenProjectPanel.cpp" line="+63"/>
+        <location filename="../app/NewOpenProjectPanel.cpp" line="+90"/>
         <source>Yesterday</source>
         <translation>Ontem</translation>
     </message>
@@ -2898,7 +2929,7 @@ Pedidos de abertura que falharam:
         <translation>Abrir projeto recente %1</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location line="+78"/>
         <source>A boy reading on a newsstand bench next to a scanner and stacks of old magazines</source>
         <translation>Um rapaz a ler num banco de quiosque, ao lado de um digitalizador e de pilhas de revistas antigas</translation>
     </message>
@@ -2913,7 +2944,7 @@ Pedidos de abertura que falharam:
         <translation>Limpar lista</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+15"/>
         <source>Drop a .ScanTailor file anywhere on this window to open it.</source>
         <translation>Largue um ficheiro .ScanTailor em qualquer ponto desta janela para o abrir.</translation>
     </message>
@@ -2953,7 +2984,7 @@ Pedidos de abertura que falharam:
         <translation>Converta as páginas de um PDF em ficheiros TIFF e inicie um novo projeto com elas.</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+30"/>
         <source>Version %1</source>
         <translation>Versão %1</translation>
     </message>
@@ -2963,7 +2994,7 @@ Pedidos de abertura que falharam:
         <translation>Ainda não há projetos recentes.</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+28"/>
         <source>Clear recent projects</source>
         <translation>Limpar projetos recentes</translation>
     </message>
@@ -3072,7 +3103,7 @@ Pedidos de abertura que falharam:
         <translation>Projetos do ScanTailor</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+28"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
@@ -3090,12 +3121,12 @@ Pedidos de abertura que falharam:
         <translation>Pré-visualização</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+34"/>
         <source>%1  ·  %2 of %3</source>
         <translation>%1  ·  %2 de %3</translation>
     </message>
     <message>
-        <location line="+79"/>
+        <location line="+85"/>
         <source>%1 rendered again</source>
         <translation>%1 voltou a ser renderizada</translation>
     </message>
@@ -3105,7 +3136,7 @@ Pedidos de abertura que falharam:
         <translation>Não foi possível voltar a renderizar esta página.</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+37"/>
         <source>%1
 The file cannot be read.</source>
         <translation>%1
@@ -3119,12 +3150,12 @@ Process it in the Output stage to see it here.</source>
 Processe-a na fase de Resultado Final para a ver aqui.</translation>
     </message>
     <message>
-        <location line="+52"/>
+        <location line="+57"/>
         <source>Covers are shown as they are; [ and ] work on the pages.</source>
         <translation>As capas são mostradas tal como estão; [ e ] atuam sobre as páginas.</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+48"/>
         <source>Go to page</source>
         <translation>Ir para a página</translation>
     </message>
@@ -3135,21 +3166,50 @@ Processe-a na fase de Resultado Final para a ver aqui.</translation>
     </message>
 </context>
 <context>
+    <name>PartialProjectPrompt</name>
+    <message>
+        <location filename="../app/PartialProjectPrompt.cpp" line="+8"/>
+        <source>Overwrite the project file?</source>
+        <translation>Substituir o ficheiro do projeto?</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n record(s) of this project could not be read when it was opened.</source>
+        <translation>
+            <numerusform>%n registo deste projeto não pôde ser lido ao abrir.</numerusform>
+            <numerusform>%n registos deste projeto não puderam ser lidos ao abrir.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Saving it to the same file deletes them for good. Use Save as… to keep the original file.</source>
+        <translation>Guardar no mesmo ficheiro elimina-os para sempre. Use «Guardar como…» para manter o ficheiro original.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Save as…</source>
+        <translation>Guardar como…</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Overwrite</source>
+        <translation>Substituir</translation>
+    </message>
+</context>
+<context>
     <name>PdfImportDialog</name>
     <message>
         <location filename="../app/PdfImportDialog.cpp" line="+23"/>
         <source>Import PDF</source>
         <translation>Importar PDF</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <location line="+4"/>
-        <source>1 page</source>
-        <translation>1 página</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>%1 pages</source>
-        <translation>%1 páginas</translation>
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>%n página</numerusform>
+            <numerusform>%n páginas</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+1"/>
@@ -3192,7 +3252,7 @@ Processe-a na fase de Resultado Final para a ver aqui.</translation>
         <translation>Escala de cinzentos</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Automatic keeps color pages in color, saves gray pages as grayscale and pure black and white pages as 1-bit.</source>
         <translation>Automático mantém as páginas a cores em cor, guarda as páginas cinzentas em escala de cinzentos e as páginas apenas a preto e branco com 1 bit.</translation>
     </message>
@@ -3227,7 +3287,7 @@ Processe-a na fase de Resultado Final para a ver aqui.</translation>
         <translation>Pasta para as páginas</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+34"/>
         <source>Choose a folder for the pages.</source>
         <translation>Escolha uma pasta para as páginas.</translation>
     </message>
@@ -3246,7 +3306,7 @@ Processe-a na fase de Resultado Final para a ver aqui.</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../app/ProjectFilesDialog.cpp" line="+247"/>
+        <location filename="../app/ProjectFilesDialog.cpp" line="+245"/>
         <source>Input directory</source>
         <translation>Pasta de entrada</translation>
     </message>
@@ -3358,22 +3418,22 @@ Deve removê-los do projeto.</translation>
 <context>
     <name>ProjectInfoDialog</name>
     <message>
-        <location filename="../app/ProjectInfoDialog.cpp" line="+65"/>
+        <location filename="../app/ProjectInfoDialog.cpp" line="+58"/>
         <source>today %1</source>
         <translation>hoje %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>yesterday %1</source>
         <translation>ontem %1</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+116"/>
         <source>Project info</source>
         <translation>Informações do projeto</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+84"/>
         <source>Copied</source>
         <translation>Copiado</translation>
     </message>
@@ -3388,42 +3448,47 @@ Deve removê-los do projeto.</translation>
         <translation>Copiar o caminho de %1</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-111"/>
         <source>Show in Explorer</source>
         <translation>Mostrar no Explorador</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+117"/>
         <source>Open the folder</source>
         <translation>Abrir a pasta</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-105"/>
         <source>Show %1 in Explorer</source>
         <translation>Mostrar %1 no Explorador</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+106"/>
         <source>Open %1</source>
         <translation>Abrir %1</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+103"/>
         <source>Updating live</source>
         <translation>Atualizar em tempo real</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Progress, output and settings update while you work. Folder sizes are measured when the window opens and on Refresh.</source>
         <translation>O progresso, o resultado final e as definições são atualizados enquanto trabalha. Os tamanhos das pastas são medidos ao abrir a janela e ao atualizar.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+236"/>
+        <source>%1: %2 (%3, %4)</source>
+        <translation>%1: %2 (%3, %4)</translation>
+    </message>
+    <message>
+        <location line="+57"/>
         <source>Relink…</source>
         <translation>Voltar a ligar…</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="-350"/>
         <source>Project</source>
         <translation>Projeto</translation>
     </message>
@@ -3490,11 +3555,6 @@ Deve removê-los do projeto.</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Exported</source>
-        <translation>Exportado</translation>
-    </message>
-    <message>
-        <location line="+1"/>
         <source>Page size</source>
         <translation>Tamanho da página</translation>
     </message>
@@ -3504,18 +3564,18 @@ Deve removê-los do projeto.</translation>
         <translation>Limpar cache…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete the editing cache (fill zones, paper and tone bases). STA rebuilds these files when it needs them. Your project, scans and finished pages are not touched.</source>
         <translation>Apague a cache de edição (zonas de preenchimento, bases de papel e de tom). O STA recria estes ficheiros quando precisa deles. O seu projeto, as digitalizações e as páginas concluídas não são alterados.</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <location line="+6"/>
+        <location line="+4"/>
+        <location line="+8"/>
         <source>Clear cache</source>
         <translation>Limpar cache</translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-7"/>
         <source>Delete the editing cache (%1)?
 
 STA rebuilds these files when it needs them, so the first visit to a page in Fill Zones takes longer again. Your project, scans and finished pages are not touched.</source>
@@ -3524,7 +3584,7 @@ STA rebuilds these files when it needs them, so the first visit to a page in Fil
 O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a uma página em zonas de preenchimento volta a demorar mais. O seu projeto, as digitalizações e as páginas concluídas não são alterados.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>The cache can&apos;t be cleared while batch processing runs.</source>
         <translation>A cache não pode ser limpa enquanto o processamento em lote estiver a decorrer.</translation>
     </message>
@@ -3534,47 +3594,125 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>No disco</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+49"/>
+        <source>Needs attention</source>
+        <translation>Requer atenção</translation>
+    </message>
+    <message>
+        <location line="+17"/>
         <source>Progress</source>
         <translation>Progresso</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>pages processed per stage</source>
         <translation>páginas processadas por fase</translation>
     </message>
     <message>
         <location line="+2"/>
+        <location line="+96"/>
         <source>1 Fix Orientation</source>
         <translation>1 Corrigir Orientação</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>2 Split Pages</source>
         <translation>2 Dividir Páginas</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>3 Deskew</source>
         <translation>3 Desenviesar</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-95"/>
+        <location line="+96"/>
         <source>4 Select Content</source>
         <translation>4 Seleccionar Conteúdo</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>5 Margins</source>
         <translation>5 Margens</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>6 Output</source>
         <translation>6 Resultado Final</translation>
     </message>
+    <message numerus="yes">
+        <location line="+280"/>
+        <source>Scans come from %n folder(s):
+%1</source>
+        <translation>
+            <numerusform>As digitalizações vêm de %n pasta:
+%1</numerusform>
+            <numerusform>As digitalizações vêm de %n pastas:
+%1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+6"/>
+        <source>%n file(s) (%1) · %2%3</source>
+        <translation>
+            <numerusform>%n ficheiro (%1) · %2%3</numerusform>
+            <numerusform>%n ficheiros (%1) · %2%3</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source> · from %n folder(s)</source>
+        <translation>
+            <numerusform> · de %n pasta</numerusform>
+            <numerusform> · de %n pastas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+10"/>
+        <source>%n file(s) at %1 DPI</source>
+        <translation>
+            <numerusform>%n ficheiro a %1 DPI</numerusform>
+            <numerusform>%n ficheiros a %1 DPI</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+49"/>
+        <source>On for %n page(s): %1</source>
+        <translation>
+            <numerusform>Ativado para %n página: %1</numerusform>
+            <numerusform>Ativado para %n páginas: %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+6"/>
+        <source>%n page(s)%1</source>
+        <translation>
+            <numerusform>%n página%1</numerusform>
+            <numerusform>%n páginas%1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+5"/>
+        <source>All %n page(s)</source>
+        <translation>
+            <numerusform>Toda a página (%n)</numerusform>
+            <numerusform>Todas as páginas (%n)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n page(s) · %1 excluded</source>
+        <translation>
+            <numerusform>%n página · %1 excluída</numerusform>
+            <numerusform>%n páginas · %1 excluídas</numerusform>
+        </translation>
+    </message>
     <message>
-        <location line="+24"/>
+        <location line="-524"/>
         <source>Settings overview</source>
         <translation>Resumo das definições</translation>
     </message>
@@ -3599,7 +3737,7 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>Tamanho da página a partir de</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+99"/>
         <source>Refresh</source>
         <translation>Atualizar</translation>
     </message>
@@ -3624,43 +3762,21 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>Fechar</translation>
     </message>
     <message>
-        <location line="+33"/>
-        <location line="+180"/>
+        <location line="+67"/>
+        <location line="+428"/>
         <source>Unsaved project</source>
         <translation>Projeto não guardado</translation>
     </message>
-    <message>
-        <location line="-177"/>
-        <source>Begun %1%2</source>
-        <translation>Iniciado %1%2</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source> (estimated)</source>
-        <translation> (estimado)</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>not saved yet</source>
-        <translation>ainda não guardado</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>last saved %1</source>
-        <translation>guardado pela última vez %1</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>unsaved changes</source>
-        <translation>alterações não guardadas</translation>
-    </message>
     <message numerus="yes">
-        <location line="+9"/>
+        <location line="-383"/>
         <source>&lt;b&gt;%n scan(s) missing:&lt;/b&gt; %1%2</source>
-        <translation><numerusform>&lt;b&gt;%n digitalização em falta:&lt;/b&gt; %1%2</numerusform><numerusform>&lt;b&gt;%n digitalizações em falta:&lt;/b&gt; %1%2</numerusform></translation>
+        <translation>
+            <numerusform>&lt;b&gt;%n digitalização em falta:&lt;/b&gt; %1%2</numerusform>
+            <numerusform>&lt;b&gt;%n digitalizações em falta:&lt;/b&gt; %1%2</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>%1 at %2 DPI</source>
         <translation>%1 a %2 DPI</translation>
     </message>
@@ -3670,56 +3786,74 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>&lt;b&gt;Resolução de digitalização mista:&lt;/b&gt; %1.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>&lt;b&gt;Background image missing:&lt;/b&gt; %1</source>
         <translation>&lt;b&gt;Imagem de fundo em falta:&lt;/b&gt; %1</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>&lt;b&gt;Little free space&lt;/b&gt; on %1: %2.</source>
         <translation>&lt;b&gt;Pouco espaço livre&lt;/b&gt; em %1: %2.</translation>
     </message>
     <message>
+        <location line="-58"/>
         <location line="+6"/>
-        <location line="+4"/>
         <source>Not saved yet</source>
         <translation>Ainda não guardado</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="-394"/>
+        <source>Show in Finder</source>
+        <translation>Mostrar no Finder</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Show in File Manager</source>
+        <translation>Mostrar no gestor de ficheiros</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Show %1 in Finder</source>
+        <translation>Mostrar %1 no Finder</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Show %1 in File Manager</source>
+        <translation>Mostrar %1 no gestor de ficheiros</translation>
+    </message>
+    <message>
+        <location line="+378"/>
         <source> (estimated from the project&apos;s oldest file)</source>
         <translation> (estimado a partir do ficheiro mais antigo do projeto)</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+17"/>
+        <location line="+272"/>
         <source>Not known</source>
         <translation>Desconhecido</translation>
     </message>
     <message>
-        <location line="-15"/>
+        <location line="-269"/>
         <source> · unsaved changes since</source>
         <translation> · alterações não guardadas desde</translation>
     </message>
     <message>
-        <location line="+5"/>
-        <source>Scans come from %1 folders:
-%2</source>
-        <translation>As digitalizações vêm de %1 pastas:
-%2</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>%1 files (%2) · %3%4</source>
-        <translation>%1 ficheiros (%2) · %3%4</translation>
+        <location line="+129"/>
+        <source>Choose background…</source>
+        <translation>Escolher fundo…</translation>
     </message>
     <message>
         <location line="+3"/>
-        <source> · from %1 folders</source>
-        <translation> · de %1 pastas</translation>
+        <source>Open Fill zones</source>
+        <translation>Abrir Zonas de preenchimento</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
+        <source>Open folder</source>
+        <translation>Abrir pasta</translation>
+    </message>
+    <message>
+        <location line="+132"/>
         <source>%1 in the project</source>
         <translation>%1 no projeto</translation>
     </message>
@@ -3729,33 +3863,13 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>%1 DPI</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>%1 files at %2 DPI</source>
-        <translation>%1 ficheiros a %2 DPI</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>%1 of %2 up to date · &lt;span style=&apos;color:#e0a83a&apos;&gt;%3 not up to date&lt;/span&gt;</source>
-        <translation>%1 de %2 atualizados · &lt;span style=&apos;color:#e0a83a&apos;&gt;%3 não atualizados&lt;/span&gt;</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>All %1 pages up to date</source>
-        <translation>Todas as %1 páginas atualizadas</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>%1 of %2 pages exported</source>
-        <translation>%1 de %2 páginas exportadas</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <location line="+17"/>
+        <location line="+13"/>
+        <location line="+33"/>
         <source>Not set yet</source>
         <translation>Ainda não definido</translation>
     </message>
     <message>
-        <location line="-16"/>
+        <location line="-32"/>
         <source>%1 × %2 mm</source>
         <translation>%1 × %2 mm</translation>
     </message>
@@ -3765,48 +3879,28 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation> · %1 DPI</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>%1 × %2 DPI</source>
         <translation>%1 × %2 DPI</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+28"/>
         <source>Off</source>
         <translation>Desligado</translation>
     </message>
     <message>
-        <location line="+4"/>
-        <source>On for %1 pages: %2</source>
-        <translation>Ativado para %1 páginas: %2</translation>
-    </message>
-    <message>
-        <location line="+3"/>
+        <location line="+10"/>
         <source>None</source>
         <translation>Nenhum</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>%1 pages%2</source>
-        <translation>%1 páginas%2</translation>
-    </message>
-    <message>
-        <location line="+0"/>
+        <location line="+4"/>
         <source> · presets: %1</source>
         <translation> · predefinições: %1</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>All %1 pages</source>
-        <translation>Todas as %1 páginas</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>%1 pages · %2 excluded</source>
-        <translation>%1 páginas · %2 excluídas</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <location line="+37"/>
+        <location line="+9"/>
+        <location line="+44"/>
         <source>Measuring…</source>
         <translation>A medir…</translation>
     </message>
@@ -3826,7 +3920,7 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>miniaturas %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>%1 free on %2</source>
         <translation>%1 livres em %2</translation>
     </message>
@@ -3841,12 +3935,20 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>Tamanhos das pastas medidos agora mesmo</translation>
     </message>
     <message numerus="yes">
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Folder sizes measured %n minute(s) ago</source>
-        <translation><numerusform>Tamanhos das pastas medidos há %n minuto</numerusform><numerusform>Tamanhos das pastas medidos há %n minutos</numerusform></translation>
+        <translation>
+            <numerusform>Tamanhos das pastas medidos há %n minuto</numerusform>
+            <numerusform>Tamanhos das pastas medidos há %n minutos</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+9"/>
+        <source>Needs attention:</source>
+        <translation>Requer atenção:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Project file: %1</source>
         <translation>Ficheiro do projeto: %1</translation>
     </message>
@@ -3887,11 +3989,6 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
     </message>
     <message>
         <location line="+1"/>
-        <source>Exported: %1</source>
-        <translation>Exportado: %1</translation>
-    </message>
-    <message>
-        <location line="+1"/>
         <source>Page size: %1</source>
         <translation>Tamanho da página: %1</translation>
     </message>
@@ -3901,7 +3998,7 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>No disco: %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Stage %1: %2</source>
         <translation>Fase %1: %2</translation>
     </message>
@@ -3925,10 +4022,110 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <source>Page size from: %1</source>
         <translation>Tamanho da página a partir de: %1</translation>
     </message>
+</context>
+<context>
+    <name>ProjectInfoLogic</name>
     <message>
-        <location line="+1"/>
-        <source>Warnings: %1</source>
-        <translation>Avisos: %1</translation>
+        <location filename="../core/ProjectInfoLogic.cpp" line="+33"/>
+        <source>Unsaved changes</source>
+        <translation>Alterações não guardadas</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source>%n page(s) failed</source>
+        <translation>
+            <numerusform>%n página com erro</numerusform>
+            <numerusform>%n páginas com erro</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <location line="+20"/>
+        <source>%n not up to date</source>
+        <translation>
+            <numerusform>%n não atualizada</numerusform>
+            <numerusform>%n não atualizadas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="-14"/>
+        <source>All %n page(s) up to date</source>
+        <translation>
+            <numerusform>A página está atualizada</numerusform>
+            <numerusform>Todas as %n páginas atualizadas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+0"/>
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>%n página</numerusform>
+            <numerusform>%n páginas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>not saved yet</source>
+        <translation>ainda não guardado</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+14"/>
+        <source>%n failed</source>
+        <translation>
+            <numerusform>%n com erro</numerusform>
+            <numerusform>%n com erro</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+90"/>
+        <source>The scan is missing or cannot be read</source>
+        <translation>O scan está em falta ou não pode ser lido</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The paper background image is missing</source>
+        <translation>Falta a imagem de fundo de papel</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>A texture fill failed</source>
+        <translation>Falhou um preenchimento de textura</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The output could not be written</source>
+        <translation>Não foi possível gravar o resultado final</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Processing stopped because of an error</source>
+        <translation>O processamento parou devido a um erro</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source> (L)</source>
+        <translation> (L)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source> (R)</source>
+        <translation> (R)</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+54"/>
+        <source>%n page(s): %1</source>
+        <translation>
+            <numerusform>%n página: %1</numerusform>
+            <numerusform>%n páginas: %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+4"/>
+        <source>%n file(s) in the output folder were kept because STA did not write them.</source>
+        <translation>
+            <numerusform>%n ficheiro na pasta de saída foi mantido porque o STA não o escreveu.</numerusform>
+            <numerusform>%n ficheiros na pasta de saída foram mantidos porque o STA não os escreveu.</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -3948,6 +4145,50 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <location line="+4"/>
         <source>Unable to interpret the project file.</source>
         <translation>Não é possível interpretar o ficheiro do projeto.</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>This project was saved by a newer version of ScanTailor Alternative than this one (%1).</source>
+        <translation>Este projeto foi guardado com uma versão do ScanTailor Alternative mais recente do que esta (%1).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This project was saved by ScanTailor Alternative %1, which is newer than this version (%2).</source>
+        <translation>Este projeto foi guardado pelo ScanTailor Alternative %1, que é mais recente do que esta versão (%2).</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Project from a newer version</source>
+        <translation>Projeto de uma versão mais recente</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Settings that this version does not know will be lost if you save the project here.</source>
+        <translation>As configurações que esta versão não conhece perdem-se se guardar o projeto aqui.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+13"/>
+        <source>Open it anyway?</source>
+        <translation>Abrir mesmo assim?</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>Project partly unreadable</source>
+        <translation>Projeto parcialmente ilegível</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n record(s) of this project could not be read and are left out.</source>
+        <translation>
+            <numerusform>%n registo deste projeto não pôde ser lido e foi ignorado.</numerusform>
+            <numerusform>%n registos deste projeto não puderam ser lidos e foram ignorados.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Saving the project to the same file would delete them for good. Use Save project as… to keep the original file.</source>
+        <translation>Guardar o projeto no mesmo ficheiro elimina-os para sempre. Use «Guardar projeto como…» para manter o ficheiro original.</translation>
     </message>
 </context>
 <context>
@@ -3973,19 +4214,22 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>in</translation>
     </message>
     <message>
-        <location filename="../app/ThumbnailSequence.cpp" line="+316"/>
+        <location filename="../app/ThumbnailSequence.cpp" line="+322"/>
         <source>Excluded from common page-size calculation</source>
         <translation>Excluída do cálculo comum do tamanho de página</translation>
     </message>
     <message>
-        <location line="+469"/>
+        <location line="+472"/>
         <source>Canceling multi page selection</source>
         <translation>A cancelar a seleção de várias páginas</translation>
     </message>
-    <message>
-        <location line="+1"/>
-        <source>%1 pages selection are going to be canceled. Continue?</source>
-        <translation>A seleção de %1 páginas vai ser cancelada. Continuar?</translation>
+    <message numerus="yes">
+        <location line="+2"/>
+        <source>%n page(s) selection are going to be canceled. Continue?</source>
+        <translation>
+            <numerusform>A seleção de %n página vai ser cancelada. Continuar?</numerusform>
+            <numerusform>A seleção de %n páginas vai ser cancelada. Continuar?</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+4"/>
@@ -3993,7 +4237,7 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>Não mostrar esta mensagem novamente.</translation>
     </message>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="-1560"/>
+        <location filename="../app/ComicBookDialog.cpp" line="-1841"/>
         <source>Drop a file here</source>
         <translation>Largue um ficheiro aqui</translation>
     </message>
@@ -4003,7 +4247,7 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>Vazio</translation>
     </message>
     <message>
-        <location line="+73"/>
+        <location line="+86"/>
         <source>Open</source>
         <translation>Abrir</translation>
     </message>
@@ -4033,7 +4277,7 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+67"/>
         <source>Drop a JPG, PSD or TIFF file here, or double-click to choose one.</source>
         <translation>Largue aqui um ficheiro JPG, PSD ou TIFF, ou faça duplo clique para escolher um.</translation>
     </message>
@@ -4043,7 +4287,7 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>Mantenha o botão do rato premido para ver a capa em tamanho grande. Duplo clique abre-a no respetivo programa. Arraste-a para outro espaço para a mover ou trocar. Clique com o botão direito para mais opções.</translation>
     </message>
     <message>
-        <location filename="../app/ComicBookExport.cpp" line="+78"/>
+        <location filename="../app/ComicBookExport.cpp" line="+80"/>
         <source>There is nothing to put in the comic book file.</source>
         <translation>Não há nada para colocar no ficheiro de banda desenhada.</translation>
     </message>
@@ -4058,58 +4302,58 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>Não foi possível criar a pasta %1.</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+29"/>
         <source>Could not read %1.</source>
         <translation>Não foi possível ler %1.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+27"/>
         <source>Could not copy %1.</source>
         <translation>Não foi possível copiar %1.</translation>
     </message>
     <message>
-        <location filename="../core/ComicBook.cpp" line="+25"/>
+        <location filename="../core/ComicBook.cpp" line="+28"/>
         <source>Front</source>
         <translation>Frente</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Inner front</source>
         <translation>Interior da frente</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Inner back</source>
         <translation>Interior de trás</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Back</source>
         <translation>Trás</translation>
     </message>
     <message>
-        <location line="+140"/>
+        <location line="+189"/>
         <source>%1 → %2 (name)</source>
         <translation>%1 → %2 (nome)</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+58"/>
         <source>%1 → %2 (order)</source>
         <translation>%1 → %2 (ordem)</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+58"/>
         <source>{%1} is not a code STA knows</source>
         <translation>{%1} não é um código que o STA conheça</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+12"/>
         <source>{%1} has no value: left out</source>
         <translation>{%1} não tem valor: omitido</translation>
     </message>
     <message>
-        <location line="+56"/>
-        <location line="+2"/>
+        <location line="+58"/>
+        <location line="+3"/>
         <source>(empty)</source>
         <translation>(vazio)</translation>
     </message>
@@ -4129,7 +4373,7 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>fc, ifc … (nada para uma página)</translation>
     </message>
     <message>
-        <location line="+132"/>
+        <location line="+98"/>
         <source>Month &quot;%1&quot; is not a month from 1 to 12: ComicInfo.xml leaves it out</source>
         <translation>Mês &quot;%1&quot; não é um mês de 1 a 12: o ComicInfo.xml o omite</translation>
     </message>
@@ -4139,7 +4383,7 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>Dia &quot;%1&quot; não é um dia de 1 a 31: o ComicInfo.xml o omite</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+48"/>
         <source>Reading copy</source>
         <translation>Cópia para leitura</translation>
     </message>
@@ -4149,54 +4393,65 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>Arquivo</translation>
     </message>
     <message>
-        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+72"/>
+        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+75"/>
         <location line="+1"/>
         <source>Triple-click to reset to the default value.</source>
         <translation>Faça um triplo clique para repor o valor predefinido.</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/OutputSectionHeader.h" line="-156"/>
-        <location line="+5"/>
+        <location filename="../core/OutputSectionHeader.h" line="-273"/>
+        <location line="+25"/>
         <source>Apply to…</source>
         <translation>Aplicar a…</translation>
     </message>
     <message>
-        <location line="-3"/>
+        <location line="-17"/>
         <source>Expand or collapse section</source>
         <translation>Expandir ou recolher secção</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Expand or collapse %1</source>
         <translation>Expandir ou recolher %1</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/Task.cpp" line="+97"/>
+        <location filename="../core/filters/output/Task.cpp" line="+121"/>
         <source>Open Fill Zones to fix sources manually</source>
         <translation>Abrir as Zonas de Preenchimento para corrigir as origens manualmente</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Find replacement sources and keep texture fills</source>
         <translation>Procurar origens de substituição e manter os preenchimentos de textura</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Switch texture zones on this page back to solid fill</source>
         <translation>Repor as zonas de textura desta página para preenchimento sólido</translation>
     </message>
     <message>
-        <location line="+469"/>
+        <location line="+351"/>
         <source>Texture sources unchanged</source>
         <translation>Origens de textura inalteradas</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/TextureSourceInteraction.cpp" line="+14"/>
+        <location line="+359"/>
+        <source>The output could not be written to:
+%1
+
+Check that the disk has free space, that the output folder can be written to, and that no other program keeps the files open.</source>
+        <translation>Não foi possível gravar o resultado em:
+%1
+
+Verifique se o disco tem espaço livre, se é possível escrever na pasta de resultado final e se nenhum outro programa mantém os ficheiros abertos.</translation>
+    </message>
+    <message>
+        <location filename="../core/filters/output/editing/TextureSourceInteraction.cpp" line="+14"/>
         <source>Drag a rectangle over clean paper to use as texture. Avoid printed marks and damaged paper. Escape cancels.</source>
         <translation>Arraste um retângulo sobre papel limpo para usar como textura. Evite marcas impressas e papel danificado. Carregue na tecla Esc para cancelar.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+69"/>
         <source>Texture source</source>
         <translation>Origem da textura</translation>
     </message>
@@ -4226,8 +4481,13 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>Não foi possível ler o PDF.</translation>
     </message>
     <message>
-        <location line="+157"/>
-        <location line="+52"/>
+        <location line="+5"/>
+        <source>Page %1 is too large to draw at this resolution. Choose a lower resolution.</source>
+        <translation>A página %1 é demasiado grande para esta resolução. Escolha uma resolução mais baixa.</translation>
+    </message>
+    <message>
+        <location line="+175"/>
+        <location line="+54"/>
         <source>The PDF has no pages.</source>
         <translation>O PDF não tem páginas.</translation>
     </message>
@@ -4247,12 +4507,12 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>%1 já existe nesta pasta. Escolha uma pasta vazia.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+26"/>
         <source>Page %1 could not be written to %2.</source>
         <translation>Não foi possível escrever a página %1 em %2.</translation>
     </message>
     <message>
-        <location filename="../core/StageSequence.cpp" line="+29"/>
+        <location filename="../core/StageSequence.cpp" line="+31"/>
         <source>Rotation and oblique are not measured yet.</source>
         <translation>A rotação e a oblíqua ainda não foram medidas.</translation>
     </message>
@@ -4272,7 +4532,7 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>Rotação %1° (%2) · Oblíqua %3° (%4)</translation>
     </message>
     <message>
-        <location filename="../core/WorkerThreadPool.cpp" line="+20"/>
+        <location filename="../core/WorkerThreadPool.cpp" line="+31"/>
         <source>Page processing stopped because of an error.
 You can save the project and retry after correcting the problem.
 
@@ -4281,6 +4541,11 @@ You can save the project and retry after correcting the problem.
 Pode guardar o projeto e tentar novamente depois de corrigir o problema.
 
 %1</translation>
+    </message>
+    <message>
+        <location line="+74"/>
+        <source>An unexpected error occurred.</source>
+        <translation>Ocorreu um erro inesperado.</translation>
     </message>
 </context>
 <context>
@@ -4296,7 +4561,7 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
         <translation>Voltar a ligar ficheiro…</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Choose the folder that now holds the selected file. Every file from the same folder moves along.</source>
         <translation>Escolha a pasta que contém agora o ficheiro selecionado. Todos os ficheiros dessa pasta são movidos em conjunto.</translation>
     </message>
@@ -4321,22 +4586,20 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
         <translation>Esta alteração poderá fundir vários ficheiros em apenas um.</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+16"/>
         <source>All files were found.</source>
         <translation>Foram encontrados todos os ficheiros.</translation>
     </message>
-    <message>
-        <location line="+1"/>
-        <source>1 file or folder is missing.</source>
-        <translation>Falta 1 ficheiro ou pasta.</translation>
-    </message>
-    <message>
+    <message numerus="yes">
         <location line="+0"/>
-        <source>%1 files or folders are missing.</source>
-        <translation>Faltam %1 ficheiros ou pastas.</translation>
+        <source>%n file(s) or folder(s) are missing.</source>
+        <translation>
+            <numerusform>Falta %n ficheiro ou pasta.</numerusform>
+            <numerusform>Faltam %n ficheiros ou pastas.</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Select a missing one, then click the folder in its path above the list, or use Relink folder… or Relink file…. A relinked folder takes every file from that folder along. Check the result, then OK.</source>
         <translation>Selecione um em falta e, depois, clique na pasta do respetivo caminho acima da lista, ou use Voltar a ligar pasta… ou Voltar a ligar ficheiro…. Uma pasta ligada de novo inclui todos os ficheiros dessa pasta. Verifique o resultado e, depois, clique em OK.</translation>
     </message>
@@ -4355,7 +4618,7 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
 <context>
     <name>RelinkingModel</name>
     <message>
-        <location filename="../app/RelinkingModel.cpp" line="+164"/>
+        <location filename="../app/RelinkingModel.cpp" line="+167"/>
         <source>Missing</source>
         <translation>Em falta</translation>
     </message>
@@ -4365,7 +4628,7 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
         <translation>Encontrado</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Checking…</source>
         <translation>A verificar…</translation>
     </message>
@@ -4511,7 +4774,7 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
         <translation>A Guardar</translation>
     </message>
     <message>
-        <location filename="../app/SettingsDialog.cpp" line="+54"/>
+        <location filename="../app/SettingsDialog.cpp" line="+100"/>
         <source>Dark</source>
         <translation>Escuro</translation>
     </message>
@@ -4521,7 +4784,7 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
         <translation>Claro</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>Restart ScanTailor to apply the new color scheme.</source>
         <translation>Reinicie o ScanTailor para aplicar o novo esquema de cores.</translation>
     </message>
@@ -4554,68 +4817,68 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
         <translation>JPEG</translation>
     </message>
     <message>
-        <location line="-13"/>
-        <location line="+29"/>
+        <location line="-12"/>
+        <location line="+31"/>
         <source>Information</source>
         <translation>Informação</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-92"/>
         <source>Image editor:</source>
         <translation>Editor de imagens:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Use the system default application</source>
         <translation>Usar a aplicação predefinida do sistema</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Browse…</source>
         <translation>Procurar…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+3"/>
         <source>Clear</source>
         <translation>Limpar</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Used when opening source images from the thumbnails. Select the editor&apos;s program file, or leave this empty to use the system default application.</source>
         <translation>Usado ao abrir as imagens de origem a partir das miniaturas. Selecione o ficheiro do programa do editor ou deixe este campo vazio para usar a aplicação predefinida do sistema.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>Experimental features</source>
         <translation>Funcionalidades experimentais</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Level presets</source>
         <translation>Predefinições de níveis</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Adds a Level Presets panel to the Output stage that lightens Color/Grayscale and Mixed pages: Levels white point, Auto Contrast and a midtone shift, as in Photoshop. Pages that already use level presets keep them when this is turned off.</source>
         <translation>Adiciona um painel de Predefinições de Níveis à fase de Resultado Final que clareia as páginas a Cor/Escala de cinzentos e Misturado: ponto branco dos Níveis, Contraste Automático e um deslocamento dos meios-tons, como no Photoshop. As páginas que já usam predefinições de níveis mantêm-nas quando esta opção é desativada.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+12"/>
         <source>Select image editor</source>
         <translation>Selecionar editor de imagens</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Programs (*.exe);;All files (*)</source>
         <translation>Programas (*.exe);;Todos os ficheiros (*)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Miscellaneous</source>
         <translation>Diversos</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+47"/>
         <source>Restart ScanTailor to show the new language everywhere.</source>
         <translation>Reinicie o ScanTailor para mostrar o novo idioma em todo o lado.</translation>
     </message>
@@ -4650,7 +4913,7 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
         <translation>Use a detecção automática no estágio de finalização</translation>
     </message>
     <message>
-        <location filename="../app/SettingsDialog.cpp" line="-35"/>
+        <location filename="../app/SettingsDialog.cpp" line="-37"/>
         <source>Native</source>
         <translation>Nativo</translation>
     </message>
@@ -4685,7 +4948,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 As páginas mantêm as configurações que definiu; as páginas sem configurações usam os Parâmetros padrão.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Process all pages up to this stage</source>
         <translation>Processar todas as páginas até esta fase</translation>
     </message>
@@ -4748,7 +5011,7 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
         <translation>Nome e tipo da página.</translation>
     </message>
     <message>
-        <location filename="../app/StatusBarPanel.cpp" line="+27"/>
+        <location filename="../app/StatusBarPanel.cpp" line="+30"/>
         <source>Press and hold to see page dimensions in pixels, millimeters, centimeters and inches.</source>
         <translation>Carregue sem soltar para ver as dimensões da página em pixels, milímetros, centímetros e polegadas.</translation>
     </message>
@@ -4758,7 +5021,7 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
         <translation>Dimensões da página</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+28"/>
         <source>Page %1 of %2</source>
         <translation>Página %1 de %2</translation>
     </message>
@@ -4778,7 +5041,7 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
         <translation>Ficheiro de origem: %1</translation>
     </message>
     <message>
-        <location line="+132"/>
+        <location line="+157"/>
         <source>Pixels</source>
         <translation>Pixels</translation>
     </message>
@@ -4826,12 +5089,12 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
 <context>
     <name>TabbedImageView</name>
     <message>
-        <location filename="../core/filters/output/TabbedImageView.cpp" line="+18"/>
+        <location filename="../core/filters/output/editing/TabbedImageView.cpp" line="+18"/>
         <source>Use Alt+1 to Alt+5 to switch the tabs.</source>
         <translation>Use Alt+1 a Alt+5 para mudar de separador.</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+19"/>
         <location line="+14"/>
         <source> (Alt+%1)</source>
         <translation> (Alt+%1)</translation>
@@ -4848,7 +5111,7 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
 <context>
     <name>ZoneContextMenuInteraction</name>
     <message>
-        <location filename="../core/zones/ZoneContextMenuInteraction.cpp" line="+121"/>
+        <location filename="../core/zones/ZoneContextMenuInteraction.cpp" line="+140"/>
         <source>Delete all fill zones on this page</source>
         <translation>Apagar todas as zonas de preenchimento desta página</translation>
     </message>
@@ -4858,7 +5121,7 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
         <translation>Unir as alterações à imagem de origem (Ctrl+M)</translation>
     </message>
     <message>
-        <location line="+77"/>
+        <location line="+78"/>
         <source>Delete</source>
         <translation>Apagar</translation>
     </message>
@@ -4871,7 +5134,7 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
 <context>
     <name>ZoneCreationInteraction</name>
     <message>
-        <location filename="../core/zones/ZoneCreationInteraction.cpp" line="+321"/>
+        <location filename="../core/zones/ZoneCreationInteraction.cpp" line="+324"/>
         <source>Click to finish this rectangular zone.  ESC to cancel.</source>
         <translation>Clique para terminar esta zona retangular. Pressione a tecla ESC para cancelar.</translation>
     </message>
@@ -4924,22 +5187,22 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
         <translation>Clique para começar a criar uma nova zona. Ctrl+Alt+clique para copiar a última zona criada. Use as teclas Z, X e C para mudar o modo de criação de zonas.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Shift-drag for a rectangle. Ctrl+Shift-drag outside a zone fills everything outside the rectangle. Click to draw a polygon. Shift+Ctrl-drag on a zone copies it. Esc, Del or Backspace right after creating a zone removes it.</source>
         <translation>Shift+arrastar para um retângulo. Ctrl+Shift+arrastar fora de uma zona preenche tudo o que está fora do retângulo. Clique para desenhar um polígono. Shift+Ctrl+arrastar sobre uma zona copia-a. Esc, Del ou Backspace logo após criar uma zona remove-a.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+6"/>
         <source>Drag to resize the fill rectangle. Release to finish. Escape cancels.</source>
         <translation>Arraste para redimensionar o retângulo de preenchimento. Solte para terminar. Esc cancela.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Right click to edit this zone. Shift-drag creates a rectangle; Shift+Ctrl-drag copies this zone. Del deletes it.</source>
         <translation>Clique com o botão direito para editar esta zona. Shift+arrastar cria um retângulo; Shift+Ctrl+arrastar copia esta zona. Del apaga-a.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Shift-drag to create a rectangular fill zone.</source>
         <translation>Shift+arrastar para criar uma zona de preenchimento retangular.</translation>
     </message>
@@ -4955,7 +5218,7 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
 <context>
     <name>ZoneVertexDragInteraction</name>
     <message>
-        <location filename="../core/zones/ZoneVertexDragInteraction.cpp" line="+157"/>
+        <location filename="../core/zones/ZoneVertexDragInteraction.cpp" line="+159"/>
         <source>Merge these two vertices.</source>
         <translation>Unir esses dois vértices.</translation>
     </message>
@@ -5077,7 +5340,7 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
         <translation>Arraste este canto para definir a oblíqua: alinhe o lado pela margem de uma coluna.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Use Alt+Wheel to rotate or Alt+Shift+Wheel for finer rotation. Ctrl+Wheel zooms.</source>
         <translation>Use Alt+roda do rato para rodar ou Alt+Shift+roda do rato para uma rotação mais fina. Ctrl+roda do rato amplia.</translation>
     </message>
@@ -5095,7 +5358,7 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
 <context>
     <name>deskew::OptionsWidget</name>
     <message>
-        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+155"/>
+        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+169"/>
         <source>Apply Deskew</source>
         <translation>Aplicar Desenviesar</translation>
     </message>
@@ -5375,7 +5638,7 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
         <translation>Reiniciar</translation>
     </message>
     <message>
-        <location filename="../core/filters/fix_orientation/OptionsWidget.cpp" line="+39"/>
+        <location filename="../core/filters/fix_orientation/OptionsWidget.cpp" line="+40"/>
         <source>Turn on Enable manual trim first.</source>
         <translation>Active primeiro a opção Ativar aparagem manual.</translation>
     </message>
@@ -5418,7 +5681,7 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
         <translation>Use as Teclas Ctrl+Click / Shift+Click para Seleccionar Múltiplas Páginas.</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/ApplyColorsDialog.cpp" line="+19"/>
+        <location filename="../core/filters/output/ApplyColorsDialog.cpp" line="+22"/>
         <source>This page only</source>
         <translation>Esta página apenas</translation>
     </message>
@@ -5429,184 +5692,31 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
     </message>
 </context>
 <context>
-    <name>output::ChangeDewarpingDialog</name>
-    <message>
-        <location filename="../core/filters/output/ChangeDewarpingDialog.ui" line="+17"/>
-        <source>Apply dewarping mode</source>
-        <translation>Aplicar modo de anti-deformação</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Mode</source>
-        <translation>Modo</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Off</source>
-        <translation>Desligado</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Auto (experimental)</source>
-        <translation>Automático (experimental)</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Marginal (experimental)</source>
-        <translation>Marginal (experimental)</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Manual</source>
-        <translation>Manual</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Options</source>
-        <translation>Opções</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Post deskew</source>
-        <translation>Desenviesar posteriormente</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Apply to</source>
-        <translation>Aplicar a</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>This page only</source>
-        <translation>Esta página apenas</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>All pages</source>
-        <translation>Todas as Páginas</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>This page and the following ones</source>
-        <translation>Esta Página e as Seguintes</translation>
-    </message>
-    <message>
-        <location line="+25"/>
-        <source>Selected pages</source>
-        <translation>Páginas seleccionadas</translation>
-    </message>
-    <message>
-        <location line="+33"/>
-        <source>Use Ctrl+Click / Shift+Click to select multiple pages.</source>
-        <translation>Use as Teclas Ctrl+Click / Shift+Click para Seleccionar Múltiplas Páginas.</translation>
-    </message>
-    <message>
-        <location filename="../core/filters/output/ChangeDewarpingDialog.cpp" line="+32"/>
-        <source>Select 2 or more pages in Thumbnails to use this option.</source>
-        <translation>Selecione 2 ou mais páginas nas Miniaturas para usar esta opção.</translation>
-    </message>
-</context>
-<context>
-    <name>output::ChangeDpiDialog</name>
-    <message>
-        <location filename="../core/filters/output/ChangeDpiDialog.cpp" line="+29"/>
-        <source>Select 2 or more pages in Thumbnails to use this option.</source>
-        <translation>Selecione 2 ou mais páginas nas Miniaturas para usar esta opção.</translation>
-    </message>
-    <message>
-        <location line="+20"/>
-        <source>Custom</source>
-        <translation>Personalizado</translation>
-    </message>
-    <message>
-        <location line="+40"/>
-        <location line="+6"/>
-        <location line="+5"/>
-        <source>Error</source>
-        <translation>Erro</translation>
-    </message>
-    <message>
-        <location line="-11"/>
-        <source>DPI is not set.</source>
-        <translation>O valor DPI não está definido.</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>DPI is too low!</source>
-        <translation>O valor DPI é demasiado pequeno!</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>DPI is too high!</source>
-        <translation>O valor DPI é demasiado grande!</translation>
-    </message>
-    <message>
-        <location filename="../core/filters/output/ChangeDpiDialog.ui" line="+17"/>
-        <source>Apply output resolution</source>
-        <translation>Aplicar resolução de saída</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>DPI</source>
-        <translation>DPI</translation>
-    </message>
-    <message>
-        <location line="+45"/>
-        <source>Apply to</source>
-        <translation>Aplicar a</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>This page only</source>
-        <translation>Esta página apenas</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>All pages</source>
-        <translation>Todas as Páginas</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>This page and the following ones</source>
-        <translation>Esta Página e as Seguintes</translation>
-    </message>
-    <message>
-        <location line="+25"/>
-        <source>Selected pages</source>
-        <translation>Páginas seleccionadas</translation>
-    </message>
-    <message>
-        <location line="+33"/>
-        <source>Use Ctrl+Click / Shift+Click to select multiple pages.</source>
-        <translation>Use as Teclas Ctrl+Click / Shift+Click para Seleccionar Múltiplas Páginas.</translation>
-    </message>
-</context>
-<context>
     <name>output::FillZoneEditor</name>
     <message>
-        <location filename="../core/filters/output/FillZoneEditor.cpp" line="+114"/>
+        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+157"/>
         <source>Apply fill preset %1: %2</source>
         <translation>Aplicar predefinição de preenchimento %1: %2</translation>
     </message>
     <message>
-        <location line="+152"/>
-        <location line="+1"/>
+        <location line="+368"/>
         <location line="+4"/>
+        <location line="+16"/>
         <source>Merge changes into source image</source>
         <translation>Fundir as alterações na imagem de origem</translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-20"/>
         <source>There are no fill zones on this page.</source>
         <translation>Não há zonas de preenchimento nesta página.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Merging into a multipage source file is not supported. The source was not changed.</source>
         <translation>A fusão num ficheiro de origem com várias páginas não é suportada. A origem não foi alterada.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Merge this page&apos;s fill-zone repairs into the source image?
 
 A byte-for-byte backup will be saved beside the source. Page dimensions and visual orientation are retained. Deskew, cropping, offcut filling, grayscale conversion and background replacement are not merged. The merged zones will be cleared and STA will save the project. Image metadata may not all be retained.</source>
@@ -5615,7 +5725,7 @@ A byte-for-byte backup will be saved beside the source. Page dimensions and visu
 Será guardada uma cópia de segurança byte a byte junto da origem. As dimensões da página e a orientação visual são mantidas. Não são fundidos: desenviesar, recorte, preenchimento do recorte, conversão para cinzento e substituição do fundo. As zonas fundidas serão limpas e o STA guardará o projeto. Nem todos os metadados da imagem poderão ser mantidos.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+7"/>
         <source>
 
 JPEG must be recompressed, which can change pixels outside the repairs. The original JPEG will remain in the backup.</source>
@@ -5624,12 +5734,12 @@ JPEG must be recompressed, which can change pixels outside the repairs. The orig
 O JPEG tem de ser recomprimido, o que pode alterar pixels fora das reparações. O JPEG original permanecerá na cópia de segurança.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+25"/>
         <source>Fill repairs merged</source>
         <translation>Reparações de preenchimento fundidas</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>The source image has been updated and the merged fill zones cleared.
 
 Backup:
@@ -5640,43 +5750,44 @@ Cópia de segurança:
 %1</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-12"/>
+        <location line="+16"/>
         <source>Merge failed</source>
         <translation>Falha na fusão</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <location line="+5"/>
+        <location line="+11"/>
+        <location line="+14"/>
         <source>Delete all fill zones</source>
         <translation>Apagar todas as zonas de preenchimento</translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-14"/>
         <source>Delete all fill zones on this page?</source>
         <translation>Apagar todas as zonas de preenchimento desta página?</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+15"/>
         <source>Delete all fill zones from all pages? Saved fill presets will remain available.</source>
         <translation>Apagar todas as zonas de preenchimento de todas as páginas? As predefinições de preenchimento guardadas continuarão disponíveis.</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+58"/>
         <source>Fill zone conflicts with a texture source</source>
         <translation>A zona de preenchimento está em conflito com uma origem de textura</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>This edit was not saved because it makes a texture source invalid. Your previous zones and texture settings have been kept. Select another source first.</source>
         <translation>Esta edição não foi guardada porque torna inválida uma origem de textura. As zonas anteriores e as definições de textura foram mantidas. Selecione primeiro outra origem.</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+33"/>
         <source>Convert textured fills to white fills</source>
         <translation>Converter preenchimentos com textura em preenchimentos brancos</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+61"/>
         <source>Solid fill: pick color</source>
         <translation>Preenchimento sólido: escolher cor</translation>
     </message>
@@ -5686,55 +5797,55 @@ Cópia de segurança:
         <translation>Preenchimento com textura: selecionar área de origem…</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Texture fill: feather…</source>
         <translation>Preenchimento com textura: suavizar contornos…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Regenerate texture</source>
         <translation>Regenerar textura</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location line="+160"/>
+        <location line="+3"/>
+        <location line="+399"/>
         <source>Join connected fill zones</source>
         <translation>Juntar zonas de preenchimento ligadas</translation>
     </message>
     <message>
-        <location line="-159"/>
+        <location line="-397"/>
         <source>Save as fill preset…</source>
         <translation>Guardar como predefinição de preenchimento…</translation>
     </message>
     <message>
-        <location line="+120"/>
+        <location line="+304"/>
         <source>Texture fill feather</source>
         <translation>Suavizar borda da textura</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Blend width OUTSIDE the fill zone (mm):
 Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>Largura de mistura FORA da zona de preenchimento (mm):
 Mantenha esta faixa livre de texto e ilustrações. Zero desativa a suavização.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+17"/>
         <source>Texture fill</source>
         <translation>Preenchimento com textura</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Texture fill is available in Color mode. Color to grayscale replaces the paper that texture fill needs to sample.</source>
         <translation>O preenchimento com textura está disponível no modo Cor. A conversão de cor para cinzento substitui o papel que o preenchimento com textura precisa de amostrar.</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+75"/>
         <source>No overlapping fill zones connect to this zone.</source>
         <translation>Nenhuma zona de preenchimento sobreposta se liga a esta zona.</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+25"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
@@ -5744,32 +5855,32 @@ Mantenha esta faixa livre de texto e ilustrações. Zero desativa a suavização
         <translation>Vazia</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location line="+2"/>
-        <location line="+26"/>
-        <location line="+168"/>
+        <location line="+3"/>
+        <location line="+5"/>
+        <location line="+71"/>
+        <location line="+313"/>
         <source>Fill preset</source>
         <translation>Predefinição de preenchimento</translation>
     </message>
     <message>
-        <location line="-196"/>
+        <location line="-389"/>
         <source>Choose hotkey (an existing slot will be replaced):</source>
         <translation>Escolha a tecla de atalho (um espaço existente será substituído):</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location line="+194"/>
-        <location line="+22"/>
+        <location line="+5"/>
+        <location line="+384"/>
+        <location line="+66"/>
         <source>Name:</source>
         <translation>Nome:</translation>
     </message>
     <message>
-        <location line="-212"/>
+        <location line="-435"/>
         <source>Saved %1 on key %2. Save the project to keep it.</source>
         <translation>%1 guardado na tecla %2. Guarde o projeto para o manter.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+54"/>
         <source>%1 is already applied.</source>
         <translation>%1 já está aplicado.</translation>
     </message>
@@ -5779,27 +5890,30 @@ Mantenha esta faixa livre de texto e ilustrações. Zero desativa a suavização
         <translation>%1 aplicado.</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+34"/>
         <source>Remove %1 from pages</source>
         <translation>Remover %1 das páginas</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Apply %1</source>
         <translation>Aplicar %1</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+59"/>
         <source>%1 removed from %2 page(s). %3 older page(s) will be checked when opened or output. The preset is still available.</source>
         <translation>%1 removido de %2 página(s). %3 página(s) mais antigas serão verificadas ao abrir ou ao gerar o resultado final. A predefinição continua disponível.</translation>
     </message>
-    <message>
-        <location line="+0"/>
-        <source>%1 applied. %2 incompatible page(s) skipped.</source>
-        <translation>%1 aplicado. %2 página(s) incompatível(is) ignorada(s).</translation>
+    <message numerus="yes">
+        <location line="+5"/>
+        <source>%1 applied. %n incompatible page(s) skipped.</source>
+        <translation>
+            <numerusform>%1 aplicado. %n página incompatível ignorada.</numerusform>
+            <numerusform>%1 aplicado. %n páginas incompatíveis ignoradas.</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+83"/>
         <source>The new fill zone was removed.</source>
         <translation>A nova zona de preenchimento foi removida.</translation>
     </message>
@@ -5809,17 +5923,17 @@ Mantenha esta faixa livre de texto e ilustrações. Zero desativa a suavização
         <translation>Arraste o retângulo dentro da página; tudo o que estiver fora dele torna-se a zona de preenchimento.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+35"/>
         <source>No clean paper was found for a texture, so this zone has a solid fill.</source>
         <translation>Não foi encontrado papel limpo para uma textura, por isso esta zona tem um preenchimento sólido.</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+68"/>
         <source>Click: polygon  •  Shift-drag: rectangle  •  Ctrl+Shift-drag: fill outside rectangle  •  Ctrl-click: isolated spot</source>
         <translation>Clique: polígono  •  Shift+arrastar: retângulo  •  Ctrl+Shift+arrastar: preencher fora do retângulo  •  Ctrl+clique: ponto isolado</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>Polygon: click to place vertices, then click the first vertex to close. Escape cancels.
 Ctrl+Shift-drag, started outside any zone: everything on the page outside the rectangle becomes one fill zone, so all four margins are filled at once.
 Right after creating a zone, Esc, Del or Backspace removes it.
@@ -5830,7 +5944,7 @@ Logo após criar uma zona, Esc, Del ou Backspace remove-a.
 Clique dentro de uma zona existente para a selecionar para Adicionar ou Substituir.</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+18"/>
         <source>Replace fill preset</source>
         <translation>Substituir predefinição de preenchimento</translation>
     </message>
@@ -5840,97 +5954,97 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
         <translation>Substituir %1 pela zona selecionada?</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+18"/>
         <source>Select a fill zone</source>
         <translation>Selecione uma zona de preenchimento</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Click inside an existing fill zone to select it, then use Add or Replace.</source>
         <translation>Clique dentro de uma zona de preenchimento existente para a selecionar e depois use Adicionar ou Substituir.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+12"/>
         <source>Presets</source>
         <translation>Predefinições</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+16"/>
         <source>Apply %1 (key %2)</source>
         <translation>Aplicar %1 (tecla %2)</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+9"/>
         <source>Apply to…</source>
         <translation>Aplicar a…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Remove from pages…</source>
         <translation>Remover das páginas…</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Rename…</source>
         <translation>Mudar o nome…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+3"/>
         <source>Rename fill preset</source>
         <translation>Renomear predefinição</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+8"/>
         <source>Replace with selected zone…</source>
         <translation>Substituir pela zona selecionada…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete preset…</source>
         <translation>Apagar predefinição…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Delete preset</source>
         <translation>Apagar predefinição</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Delete this saved preset? Zones already applied to pages will remain.</source>
         <translation>Apagar esta predefinição guardada? As zonas já aplicadas às páginas continuarão.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+15"/>
         <source>Fill zone operations</source>
         <translation>Operações das zonas de preenchimento</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+8"/>
         <source>Add</source>
         <translation>Adicionar</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+8"/>
         <source>Delete all fill zones from this page</source>
         <translation>Apagar todas as zonas de preenchimento desta página</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Delete all fill zones from all pages</source>
         <translation>Apagar todas as zonas de preenchimento de todas as páginas</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Convert textured fills to white fills…</source>
         <translation>Converter preenchimentos com textura em preenchimentos brancos…</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+20"/>
         <source>New zones</source>
         <translation>Novas zonas</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Solid</source>
         <translation>Sólido</translation>
     </message>
@@ -5945,12 +6059,12 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
         <translation>As novas zonas terão um preenchimento sólido (a cor de preenchimento predefinida, normalmente branco).</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>New zones get a texture of paper found automatically on the page (Color mode).</source>
         <translation>As novas zonas terão uma textura de papel encontrada automaticamente na página (modo Cor).</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+11"/>
         <source>Available in color mode. In this mode new zones get a solid fill.</source>
         <translation>Disponível no modo Cor. Neste modo, as novas zonas terão um preenchimento sólido.</translation>
     </message>
@@ -5958,12 +6072,12 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
 <context>
     <name>output::Filter</name>
     <message>
-        <location filename="../core/filters/output/Filter.cpp" line="+39"/>
+        <location filename="../core/filters/output/Filter.cpp" line="+41"/>
         <source>Output</source>
         <translation>Resultado Final</translation>
     </message>
     <message>
-        <location line="-9"/>
+        <location line="-11"/>
         <source>Natural order</source>
         <translation>Ordem natural</translation>
     </message>
@@ -5976,7 +6090,7 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
 <context>
     <name>output::ImageView</name>
     <message>
-        <location filename="../core/filters/output/ImageView.cpp" line="+47"/>
+        <location filename="../core/filters/output/editing/ImageView.cpp" line="+47"/>
         <source>Show guides</source>
         <translation>Mostrar guias</translation>
     </message>
@@ -5995,18 +6109,18 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
     </message>
     <message>
         <location line="+11"/>
-        <location line="+12"/>
-        <location line="+7"/>
+        <location line="+17"/>
+        <location line="+10"/>
         <source>Off</source>
         <translation>Desligado</translation>
     </message>
     <message>
-        <location line="-17"/>
+        <location line="-23"/>
         <source>Step 1: the Levels white slider moved in by this much (Photoshop Levels, input white 255 minus the value). Higher values lighten more.</source>
         <translation>Passo 1: o cursor branco dos Níveis é movido para dentro deste valor (Níveis do Photoshop, branco de entrada 255 menos o valor). Valores mais altos clareiam mais.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Lighten paper</source>
         <translation>Clarear o papel</translation>
     </message>
@@ -6016,27 +6130,27 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
         <translation>Contraste automático</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Step 2: stretches the darkest ink to black, measured on each page as Photoshop&apos;s Auto Contrast does. Blank pages, which have nothing to measure, get the black point of a typical text page.</source>
         <translation>Passo 2: estica a tinta mais escura até ao preto, medida em cada página como faz o Contraste Automático do Photoshop. As páginas em branco, que não têm nada para medir, recebem o ponto preto de uma página de texto típica.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+10"/>
         <source>Step 2, after Auto contrast: the Levels middle slider moved left by this much. Higher values lighten the gray tones more.</source>
         <translation>Passo 2, após Contraste automático: o cursor central dos Níveis é movido para a esquerda por este valor. Valores mais altos clareiam mais os tons cinzentos.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Midtones</source>
         <translation>Meios-tons</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Last step: pulls dark ink towards black. Paper and light tones keep their color. Higher values darken more.</source>
         <translation>Último passo: puxa a tinta escura para o preto. O papel e os tons claros mantêm a sua cor. Valores mais altos escurecem mais.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Darken ink</source>
         <translation>Escurecer a tinta</translation>
     </message>
@@ -6046,7 +6160,7 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
         <translation>Experimental. Funciona em resultados a cores e misturados.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Recreates a Photoshop lightening routine: Levels white point, then Auto Contrast and a midtone shift.</source>
         <translation>Recria uma rotina de clareamento do Photoshop: ponto branco dos Níveis, depois Contraste Automático e um deslocamento dos meios-tons.</translation>
     </message>
@@ -6054,12 +6168,12 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
 <context>
     <name>output::OptionsWidget</name>
     <message>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="+58"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="+59"/>
         <source>Apply grayscale conversion, paper cleanup and tolerance to other pages. Background settings and exclusions are kept separately.</source>
         <translation>Aplicar a conversão para cinzento, a limpeza do papel e a tolerância a outras páginas. As definições de fundo e as exclusões são mantidas separadamente.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Lighter</source>
         <translation>Mais Claro</translation>
     </message>
@@ -6069,32 +6183,32 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
         <translation>Mais Escuro</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Make the paper lighter ([).</source>
         <translation>Tornar o papel mais claro ([).</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Make the paper darker (]).</source>
         <translation>Tornar o papel mais escuro (]).</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Levels adjustment. Positive values darken; negative values lighten. Set 0 to reset.</source>
         <translation>Ajuste de níveis. Valores positivos escurecem; valores negativos clareiam. Defina 0 para repor.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>White point</source>
         <translation>Ponto branco</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Input white point for Levels. Lower values lighten gray pixels. 225 gives a gentle adjustment; 255 leaves them unchanged. Black stays black. Applied after the Lighter/Darker adjustment and before background replacement.</source>
         <translation>Ponto branco de entrada para os Níveis. Valores mais baixos clareiam os pixels cinzentos. 225 dá um ajuste suave; 255 deixa-os inalterados. O preto mantém-se preto. Aplicado após o ajuste Mais Claro/Mais Escuro e antes da substituição do fundo.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Reset</source>
         <translation>Reiniciar</translation>
     </message>
@@ -6104,7 +6218,7 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
         <translation>Reiniciar o ponto branco para 255.</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+13"/>
         <source>Replace background</source>
         <translation>Substituir fundo</translation>
     </message>
@@ -6184,12 +6298,12 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
         <translation>Aplicar apenas as áreas de preenchimento e a cor de preenchimento a outras páginas.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Solid color for enabled offcut, margin and outside-page filling: detected paper background, white or black. This does not select a background image or texture source.</source>
         <translation>Cor sólida para o preenchimento ativado do recorte, das margens e fora da página: fundo de papel detetado, branco ou preto. Isto não seleciona uma imagem de fundo nem uma fonte de textura.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>White</source>
         <translation>Branco</translation>
     </message>
@@ -6209,12 +6323,12 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
         <translation>Rectangular</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+109"/>
         <source>Apply Color to grayscale settings</source>
         <translation>Aplicar as definições de Cor para cinzento</translation>
     </message>
     <message>
-        <location line="+212"/>
+        <location line="+200"/>
         <source>Apply splitting settings</source>
         <translation>Aplicar as definições de divisão</translation>
     </message>
@@ -6229,72 +6343,77 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
         <translation>Aplicar a perceção de profundidade</translation>
     </message>
     <message>
-        <location line="+136"/>
+        <location line="+143"/>
         <source>Not used in color to grayscale mode: Paper cleanup replaces it.</source>
         <translation>Não utilizado no modo Cor para cinzento: a limpeza do papel substitui-o.</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+23"/>
         <source>Available in color mode.</source>
         <translation>Disponível no modo a cores.</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Turn on Fill offcut first.</source>
         <translation>Ative primeiro Preencher o recorte.</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Not available while Fill outside page box is on.</source>
         <translation>Não disponível enquanto Preencher fora da caixa da página estiver ativado.</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+73"/>
         <source>Available in color and mixed modes.</source>
         <translation>Disponível nos modos a cores e misturado.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Available in Color to grayscale mode with Convert paper to grayscale turned on.</source>
         <translation>Disponível no modo Cor para cinzento com Converter o papel para cinzento ativado.</translation>
     </message>
     <message>
-        <location line="+383"/>
+        <location line="+3"/>
+        <source>Turn on Convert paper to grayscale to use this.</source>
+        <translation>Ative primeiro Converter o papel para cinzento para usar isto.</translation>
+    </message>
+    <message>
+        <location line="+397"/>
         <source>Apply processing settings</source>
         <translation>Aplicar as definições de processamento</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+59"/>
         <source>Apply %1 settings</source>
         <translation>Aplicar as definições de %1</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+32"/>
         <source>Convert textured fills</source>
         <translation>Converter preenchimentos com textura</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>These pages contain textured fills. Convert them to white fills and continue? Zone shapes and positions will be kept. Saved fill presets will remain unchanged.</source>
         <translation>Estas páginas contêm preenchimentos com textura. Convertê-los em preenchimentos brancos e continuar? As formas e posições das zonas serão mantidas. As predefinições de preenchimento guardadas permanecerão inalteradas.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Convert and continue</source>
         <translation>Converter e continuar</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+11"/>
         <source>Image preparation</source>
         <translation>Preparação da imagem</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+32"/>
         <source>Apply output resolution</source>
         <translation>Aplicar a resolução de saída</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+9"/>
         <source>Auto (experimental)</source>
         <translation>Automático (experimental)</translation>
     </message>
@@ -6314,36 +6433,36 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
         <translation>Reiniciar a antideformação</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Turn dewarping off for this page and forget its grid and depth perception. Choose Auto again for a freshly detected grid.</source>
         <translation>Desative a antideformação nesta página e esqueça a sua grelha e a perceção de profundidade. Escolha Automático novamente para uma grelha detetada de novo.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+17"/>
         <source>Apply dewarping settings</source>
         <translation>Aplicar as definições de antideformação</translation>
     </message>
     <message>
         <location filename="../core/filters/output/OptionsWidget.ui" line="+182"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1202"/>
-        <location line="+788"/>
-        <location line="+396"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1325"/>
+        <location line="+831"/>
+        <location line="+465"/>
         <source>Off</source>
         <translation>Desligado</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-393"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-462"/>
         <source>Auto</source>
         <translation>Automático</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+393"/>
+        <location line="+462"/>
         <source>Manual</source>
         <translation>Manual</translation>
     </message>
     <message>
-        <location line="-390"/>
+        <location line="-459"/>
         <source>Marginal</source>
         <translation>Marginal</translation>
     </message>
@@ -6399,7 +6518,7 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
     </message>
     <message>
         <location line="+25"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="+412"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="+523"/>
         <source>Filling</source>
         <translation>Preenchimento</translation>
     </message>
@@ -6501,7 +6620,7 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
     </message>
     <message>
         <location line="-1523"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-2"/>
         <source>Paper cleanup</source>
         <translation>Limpeza do papel</translation>
     </message>
@@ -6589,7 +6708,7 @@ o papel envolvente</translation>
     </message>
     <message>
         <location line="+66"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1270"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1425"/>
         <source>Color</source>
         <translation>Cor</translation>
     </message>
@@ -6649,7 +6768,7 @@ o papel envolvente</translation>
         <location line="+143"/>
         <location line="+93"/>
         <location line="+77"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-50"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-65"/>
         <source>Apply to…</source>
         <translation>Aplicar a…</translation>
     </message>
@@ -6709,7 +6828,7 @@ o papel envolvente</translation>
         <translation>Anti-deformação</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="+907"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="+967"/>
         <source>deskew</source>
         <translation>desenviesar</translation>
     </message>
@@ -6842,27 +6961,27 @@ o papel envolvente</translation>
 <context>
     <name>output::PaperTextureWidget</name>
     <message>
-        <location filename="../core/filters/output/PaperTextureWidget.cpp" line="+16"/>
+        <location filename="../core/filters/output/PaperTextureWidget.cpp" line="+17"/>
         <source>Replace background</source>
         <translation>Substituir fundo</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Enable background replacement</source>
         <translation>Ativar a substituição do fundo</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Background images are shared by all pages in this project.</source>
         <translation>As imagens de fundo são partilhadas por todas as páginas deste projeto.</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+4"/>
         <source>Enable or disable replacement for this page. Use Apply to… to copy this choice and ink opacity to other pages.</source>
         <translation>Ativar ou desativar a substituição nesta página. Use Aplicar a… para copiar esta escolha e a opacidade da tinta para outras páginas.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+11"/>
         <source>One background image</source>
         <translation>Uma imagem de fundo</translation>
     </message>
@@ -6877,62 +6996,63 @@ o papel envolvente</translation>
         <translation>Usar a imagem 1 em todas as páginas com a substituição do fundo ativada.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Alternate images by project page order: image 1 for odd pages, image 2 for even pages. The first project page is odd.</source>
         <translation>Alternar imagens pela ordem das páginas do projeto: imagem 1 para as páginas ímpares, imagem 2 para as pares. A primeira página do projeto é ímpar.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+15"/>
         <source>Choose background…</source>
         <translation>Escolher fundo…</translation>
     </message>
     <message>
+        <location line="+8"/>
         <location line="+1"/>
         <source>Choose background image %1</source>
         <translation>Escolher a imagem de fundo %1</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Background image %1</source>
         <translation>Imagem de fundo %1</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Choose background image</source>
         <translation>Escolher a imagem de fundo</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Background images (*.tif *.tiff *.png *.jpg *.jpeg *.bmp *.psd)</source>
         <translation>Imagens de fundo (*.tif *.tiff *.png *.jpg *.jpeg *.bmp *.psd)</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+20"/>
         <source>Ink opacity</source>
         <translation>Opacidade da tinta</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>89% follows the Photoshop action. Higher values keep ink darker.</source>
         <translation>89% segue a ação do Photoshop. Valores mais altos mantêm a tinta mais escura.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Background images are shared by the whole project. Enable replacement and ink opacity are per-page settings. Fits the whole page without stretching. First project page is odd. Output with a background image is 24-bit RGB.</source>
         <translation>As imagens de fundo são partilhadas por todo o projeto. A ativação da substituição e a opacidade da tinta são definições por página. Ajusta-se a toda a página sem esticar. A primeira página do projeto é ímpar. O resultado com uma imagem de fundo é RGB de 24 bits.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Apply to…</source>
         <translation>Aplicar a…</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+22"/>
         <source>Available in color to grayscale mode, with Paper cleanup turned on.</source>
         <translation>Disponível no modo Cor para cinzento, com a Limpeza do papel ativada.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Turn on “Enable background replacement” first.</source>
         <translation>Ative primeiro “Ativar a substituição do fundo”.</translation>
     </message>
@@ -6940,7 +7060,7 @@ o papel envolvente</translation>
 <context>
     <name>output::PictureZonePropDialog</name>
     <message>
-        <location filename="../core/filters/output/PictureZonePropDialog.ui" line="+14"/>
+        <location filename="../core/filters/output/editing/PictureZonePropDialog.ui" line="+14"/>
         <source>Zone properties</source>
         <translation>Propriedades da zona</translation>
     </message>
@@ -6973,33 +7093,33 @@ o papel envolvente</translation>
 <context>
     <name>output::Task::UiUpdater</name>
     <message>
-        <location filename="../core/filters/output/Task.cpp" line="+346"/>
-        <location line="+143"/>
+        <location filename="../core/filters/output/Task.cpp" line="+520"/>
+        <location line="+233"/>
         <source>Picture zones are only available in Mixed mode.</source>
         <translation>As zonas de imagem só estão disponíveis no modo misto.</translation>
     </message>
     <message>
-        <location line="-8"/>
+        <location line="-7"/>
         <source>Output</source>
         <translation>Resultado Final</translation>
     </message>
     <message>
-        <location line="-178"/>
+        <location line="-256"/>
         <source>Click a blue curve to add a point  •  Drag a point (Ctrl or Shift: along an axis)  •  D deletes the point under the cursor  •  Editing switches to Manual</source>
         <translation>Clique numa curva azul para adicionar um ponto  •  Arraste um ponto (Ctrl ou Shift: ao longo de um eixo)  •  D apaga o ponto sob o cursor  •  A edição muda para Manual</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Showing the dewarped page. Switch to Grid to edit the curves.</source>
         <translation>A mostrar a página antideformada. Mude para Grelha para editar as curvas.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-97"/>
         <source>Mode</source>
         <translation>Modo</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Off</source>
         <translation>Desligado</translation>
     </message>
@@ -7029,7 +7149,7 @@ o papel envolvente</translation>
         <translation>Detetar a curvatura da página a partir das linhas de texto (experimental).</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Detect the curve from the page edges (experimental).</source>
         <translation>Detetar a curvatura a partir das bordas da página (experimental).</translation>
     </message>
@@ -7044,18 +7164,18 @@ o papel envolvente</translation>
         <translation>Profundidade</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+8"/>
         <source>How deep the page curves away near the spine. Higher stretches the text near the spine more.</source>
         <translation>Até que ponto a página se curva junto à lombada. Valores mais altos esticam mais o texto junto à lombada.</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <location line="+3"/>
+        <location line="+6"/>
+        <location line="+16"/>
         <source>Used when dewarping is Auto or Manual.</source>
         <translation>Usado quando a anti-deformação está em Automático ou Manual.</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-4"/>
         <source>Post deskew</source>
         <translation>Desenviesar posteriormente</translation>
     </message>
@@ -7065,22 +7185,22 @@ o papel envolvente</translation>
         <translation>Desenviesar novamente a página após a anti-deformação.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+9"/>
         <source>Reset</source>
         <translation>Reiniciar</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Turn dewarping off for this page and forget its grid and depth. Choose Auto again for a freshly detected grid.</source>
         <translation>Desativar a anti-deformação nesta página e esquecer a sua grelha e profundidade. Escolha Automático novamente para uma grelha detetada de novo.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+14"/>
         <source>View</source>
         <translation>Vista</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Grid</source>
         <translation>Grelha</translation>
     </message>
@@ -7090,7 +7210,7 @@ o papel envolvente</translation>
         <translation>Resultado</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>The scan with the dewarping grid; drag the curves here.</source>
         <translation>A digitalização com a grelha de anti-deformação; arraste as curvas aqui.</translation>
     </message>
@@ -7100,23 +7220,23 @@ o papel envolvente</translation>
         <translation>A página anti-deformada tal como será guardada.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+7"/>
         <source>Apply to…</source>
         <translation>Aplicar a…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Copy this page&apos;s dewarping mode and Post deskew to other pages.</source>
         <translation>Copiar o modo de anti-deformação e o Desenviesar posteriormente desta página para as outras páginas.</translation>
     </message>
     <message>
-        <location line="+75"/>
-        <location line="+86"/>
+        <location line="+150"/>
+        <location line="+142"/>
         <source>Despeckling is available in black and white or mixed mode.</source>
         <translation>O Desfoque Seletivo (Despeckle) está disponível apenas em preto e branco ou no modo misto.</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-79"/>
         <source>Fill preset key %1 is empty.</source>
         <translation>A chave predefinida de preenchimento %1 está vazia.</translation>
     </message>
@@ -7131,17 +7251,17 @@ o papel envolvente</translation>
         <translation>%1 já está aplicado.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>%1 applied. Esc, Del or Backspace removes it.</source>
         <translation>%1 aplicado. Esc, Del ou Backspace elimina-o.</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+14"/>
         <source>%1 was removed.</source>
         <translation>%1 foi eliminado.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+40"/>
         <source>Picture zones</source>
         <translation>Zonas de imagem</translation>
     </message>
@@ -7352,7 +7472,7 @@ o papel envolvente</translation>
         <translation>Solte o botão esquerdo do rato para terminar de arrastar.</translation>
     </message>
     <message>
-        <location line="+562"/>
+        <location line="+564"/>
         <source>Add a horizontal guide</source>
         <translation>Inserir uma guia horizontal</translation>
     </message>
@@ -7377,7 +7497,7 @@ o papel envolvente</translation>
         <translation>Mostrar rectângulo nas margens fortes</translation>
     </message>
     <message>
-        <location line="+208"/>
+        <location line="+216"/>
         <source>Drag the guide.</source>
         <translation>Arrastar a guia.</translation>
     </message>
@@ -7385,12 +7505,12 @@ o papel envolvente</translation>
 <context>
     <name>page_layout::OptionsWidget</name>
     <message>
-        <location filename="../core/filters/page_layout/OptionsWidget.cpp" line="+66"/>
+        <location filename="../core/filters/page_layout/OptionsWidget.cpp" line="+71"/>
         <source>Triple-click to set to 0.</source>
         <translation>Clique três vezes para definir como 0.</translation>
     </message>
     <message>
-        <location line="+364"/>
+        <location line="+372"/>
         <source>Apply Margins</source>
         <translation>Aplicar Margens</translation>
     </message>
@@ -7400,7 +7520,7 @@ o papel envolvente</translation>
         <translation>Aplicar alinhamento</translation>
     </message>
     <message>
-        <location line="+225"/>
+        <location line="+227"/>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
@@ -7425,7 +7545,7 @@ o papel envolvente</translation>
         <translation>Resolução com que a página foi digitalizada, em DPI (igual na horizontal e na vertical). Escolha Personalizado para a escrever.</translation>
     </message>
     <message>
-        <location line="+78"/>
+        <location line="+79"/>
         <source>DPI is too large and most likely wrong.</source>
         <translation>DPI muito grande e provavelmente está errado.</translation>
     </message>
@@ -7824,7 +7944,7 @@ o papel envolvente</translation>
     </message>
     <message>
         <location line="+16"/>
-        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="+48"/>
+        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="+55"/>
         <source>Apply content box</source>
         <translation>Aplicar caixa de conteúdo</translation>
     </message>
@@ -7892,12 +8012,12 @@ o papel envolvente</translation>
         <translation>A página actual será incluída.</translation>
     </message>
     <message>
-        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="-29"/>
+        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="-30"/>
         <source>Apply page size calculation</source>
         <translation>Aplicar cálculo do tamanho da página</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <location line="+4"/>
         <source>Select 2 or more pages in Thumbnails to use this option.</source>
         <translation>Selecione 2 ou mais páginas nas Miniaturas para usar esta opção.</translation>
@@ -7926,7 +8046,7 @@ o papel envolvente</translation>
         <translation>Ordenar por diminuição do desvio</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+18"/>
         <source>Select Content</source>
         <translation>Seleccionar Conteúdo</translation>
     </message>
@@ -8027,9 +8147,9 @@ o papel envolvente</translation>
     </message>
     <message>
         <location line="+69"/>
-        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="+84"/>
-        <location line="+66"/>
-        <location line="+88"/>
+        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="+105"/>
+        <location line="+92"/>
+        <location line="+89"/>
         <source>Apply to…</source>
         <translation>Aplicar a…</translation>
     </message>
@@ -8044,24 +8164,24 @@ o papel envolvente</translation>
         <translation>Altura</translation>
     </message>
     <message>
-        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="-157"/>
+        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="-194"/>
         <source>Page size calculation</source>
         <translation>Cálculo do tamanho da página</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Use this page to determine
 the common page size</source>
         <translation>Use esta página para determinar
 o tamanho comum da página</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Excluded pages still use the common output size, but do not determine its dimensions.</source>
         <translation>As páginas excluídas continuam a usar o tamanho comum de saída, mas não determinam as suas dimensões.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+37"/>
         <source>Deskew</source>
         <translation>Desenviesar</translation>
     </message>
@@ -8076,7 +8196,7 @@ o tamanho comum da página</translation>
         <translation>Vá à fase Desenviesar para definir os ângulos manualmente.</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+12"/>
         <source>Auto deskew</source>
         <translation>Auto rotação</translation>
     </message>
@@ -8091,7 +8211,7 @@ o tamanho comum da página</translation>
         <translation>Reiniciar</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Detect rotation and oblique for this page, as Auto in the Deskew stage.</source>
         <translation>Detetar a rotação e a obliquidade desta página, como Automático na fase Desenviesar.</translation>
     </message>
@@ -8116,7 +8236,7 @@ o tamanho comum da página</translation>
         <translation>Depois de alterar a rotação ou a obliquidade, defina a caixa de conteúdo como Automático e detete-a novamente.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>Apply Deskew</source>
         <translation>Aplicar Desenviesar</translation>
     </message>
@@ -8131,7 +8251,7 @@ o tamanho comum da página</translation>
         <translation>Apare a caixa de conteúdo em cada lado, em milímetros. Valores negativos aumentam-na.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+38"/>
         <source>Link top and bottom: changing one changes both</source>
         <translation>Ligar topo e base: alterar um altera ambos</translation>
     </message>
@@ -8162,17 +8282,20 @@ o tamanho comum da página</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Apply trim</source>
         <translation>Aplicar aparagem</translation>
     </message>
     <message numerus="yes">
         <location line="+1"/>
         <source>%n page(s) were skipped: their content box is not detected yet or is disabled.</source>
-        <translation><numerusform>%n página foi ignorada: a sua caixa de conteúdo ainda não foi detetada ou está desativada.</numerusform><numerusform>%n páginas foram ignoradas: a sua caixa de conteúdo ainda não foi detetada ou está desativada.</numerusform></translation>
+        <translation>
+            <numerusform>%n página foi ignorada: a sua caixa de conteúdo ainda não foi detetada ou está desativada.</numerusform>
+            <numerusform>%n páginas foram ignoradas: a sua caixa de conteúdo ainda não foi detetada ou está desativada.</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+136"/>
+        <location line="+138"/>
         <source> or </source>
         <translation> ou </translation>
     </message>

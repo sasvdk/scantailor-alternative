@@ -47,34 +47,46 @@ DefaultParamsDialog::DefaultParamsDialog(QWidget* parent, const QString& profile
       m_currentUnits(MILLIMETRES),
       m_connectionManager(std::bind(&DefaultParamsDialog::setupUiConnections, this)) {
   setupUi(this);
-  m_textureWidget=new PaperTextureWidget(paperRestorationGroup->parentWidget(),true);
-  auto* sectionLayout=outputDefaultsColumn0;
-  sectionLayout->insertWidget(sectionLayout->indexOf(paperRestorationGroup)+1,m_textureWidget);
-  auto* toneRow=new QHBoxLayout;
-  auto* lighter=new QPushButton(tr("Lighter"),paperRestorationGroup);
-  auto* darker=new QPushButton(tr("Darker"),paperRestorationGroup);
-  lighter->setObjectName("grayscaleLighter");darker->setObjectName("grayscaleDarker");lighter->setToolTip(tr("Make the paper lighter ([)."));darker->setToolTip(tr("Make the paper darker (])."));
-  m_toneSpin=new QSpinBox(paperRestorationGroup);m_toneSpin->setObjectName("grayscaleTone");m_toneSpin->setRange(-10,10);
+  m_textureWidget = new PaperTextureWidget(paperRestorationGroup->parentWidget(), true);
+  auto* sectionLayout = outputDefaultsColumn0;
+  sectionLayout->insertWidget(sectionLayout->indexOf(paperRestorationGroup) + 1, m_textureWidget);
+  auto* toneRow = new QHBoxLayout;
+  auto* lighter = new QPushButton(tr("Lighter"), paperRestorationGroup);
+  auto* darker = new QPushButton(tr("Darker"), paperRestorationGroup);
+  lighter->setObjectName("grayscaleLighter");
+  darker->setObjectName("grayscaleDarker");
+  lighter->setToolTip(tr("Make the paper lighter ([)."));
+  darker->setToolTip(tr("Make the paper darker (])."));
+  m_toneSpin = new QSpinBox(paperRestorationGroup);
+  m_toneSpin->setObjectName("grayscaleTone");
+  m_toneSpin->setRange(-10, 10);
   m_toneSpin->setToolTip(tr("Levels adjustment. Positive values darken; negative values lighten. Set 0 to reset."));
-  toneRow->addWidget(lighter);toneRow->addWidget(m_toneSpin);toneRow->addWidget(darker);
-  paperRestorationLayout->insertLayout(1,toneRow);
-  auto* whiteRow=new QHBoxLayout;
-  auto* whiteLabel=new QLabel(tr("White point"),paperRestorationGroup);
-  m_whitePointSpin=new QSpinBox(paperRestorationGroup);
+  toneRow->addWidget(lighter);
+  toneRow->addWidget(m_toneSpin);
+  toneRow->addWidget(darker);
+  paperRestorationLayout->insertLayout(1, toneRow);
+  auto* whiteRow = new QHBoxLayout;
+  auto* whiteLabel = new QLabel(tr("White point"), paperRestorationGroup);
+  m_whitePointSpin = new QSpinBox(paperRestorationGroup);
   m_whitePointSpin->setObjectName("grayscaleWhitePoint");
-  m_whitePointSpin->setRange(1,255);m_whitePointSpin->setValue(255);
+  m_whitePointSpin->setRange(1, 255);
+  m_whitePointSpin->setValue(255);
   m_whitePointSpin->setKeyboardTracking(false);
-  m_whitePointSpin->setToolTip(tr("Input white point for Levels. Lower values lighten gray pixels. 225 gives a gentle adjustment; 255 leaves them unchanged. Black stays black. Applied after the Lighter/Darker adjustment and before background replacement."));
+  m_whitePointSpin->setToolTip(tr(
+      "Input white point for Levels. Lower values lighten gray pixels. 225 gives a gentle adjustment; 255 leaves them "
+      "unchanged. Black stays black. Applied after the Lighter/Darker adjustment and before background replacement."));
   whiteLabel->setBuddy(m_whitePointSpin);
-  auto* resetWhite=new QPushButton(tr("Reset"),paperRestorationGroup);
+  auto* resetWhite = new QPushButton(tr("Reset"), paperRestorationGroup);
   resetWhite->setObjectName("resetGrayscaleWhitePoint");
   resetWhite->setToolTip(tr("Reset white point to 255."));
-  whiteRow->addWidget(whiteLabel);whiteRow->addWidget(m_whitePointSpin);whiteRow->addWidget(resetWhite);
-  paperRestorationLayout->insertLayout(2,whiteRow);
-  connect(resetWhite,&QPushButton::clicked,this,[this]{m_whitePointSpin->setValue(255);});
+  whiteRow->addWidget(whiteLabel);
+  whiteRow->addWidget(m_whitePointSpin);
+  whiteRow->addWidget(resetWhite);
+  paperRestorationLayout->insertLayout(2, whiteRow);
+  connect(resetWhite, &QPushButton::clicked, this, [this] { m_whitePointSpin->setValue(255); });
 
-  connect(lighter,&QPushButton::clicked,this,[this]{m_toneSpin->setValue(m_toneSpin->value()-1);});
-  connect(darker,&QPushButton::clicked,this,[this]{m_toneSpin->setValue(m_toneSpin->value()+1);});
+  connect(lighter, &QPushButton::clicked, this, [this] { m_toneSpin->setValue(m_toneSpin->value() - 1); });
+  connect(darker, &QPushButton::clicked, this, [this] { m_toneSpin->setValue(m_toneSpin->value() + 1); });
   // Three independent columns follow the output sidebar sequence. Panels never
   // stretch vertically to match a taller neighboring panel.
   if (QScreen* screen = parent ? parent->screen() : QGuiApplication::primaryScreen()) {
@@ -82,10 +94,18 @@ DefaultParamsDialog::DefaultParamsDialog(QWidget* parent, const QString& profile
     resize(QSize(770, 790).boundedTo(available));
   }
   profileCB->setToolTip(tr("Built-in profiles are editable templates. OK saves an edited copy as a user profile."));
-  auto* profileHint=new QLabel(tr("All settings are editable. OK saves your changes; built-in profiles are kept as templates."),this);
-  profileHint->setWordWrap(true);verticalLayout->insertWidget(1,profileHint);
-  auto updateOffcutAvailability=[this]{fillOffcutFromPaperCB->setEnabled(colorModeSelector->currentData().toInt()==COLOR_GRAYSCALE && fillOffcutCB->isChecked());};
-  connect(fillOffcutCB,&QCheckBox::toggled,this,updateOffcutAvailability);connect(paperRestorationCB,&QCheckBox::toggled,this,updateOffcutAvailability);connect(colorModeSelector,qOverload<int>(&QComboBox::currentIndexChanged),this,updateOffcutAvailability);connect(m_textureWidget,&PaperTextureWidget::changed,this,updateOffcutAvailability);
+  auto* profileHint = new QLabel(
+      tr("All settings are editable. OK saves your changes; built-in profiles are kept as templates."), this);
+  profileHint->setWordWrap(true);
+  verticalLayout->insertWidget(1, profileHint);
+  auto updateOffcutAvailability = [this] {
+    fillOffcutFromPaperCB->setEnabled(colorModeSelector->currentData().toInt() == COLOR_GRAYSCALE
+                                      && fillOffcutCB->isChecked());
+  };
+  connect(fillOffcutCB, &QCheckBox::toggled, this, updateOffcutAvailability);
+  connect(paperRestorationCB, &QCheckBox::toggled, this, updateOffcutAvailability);
+  connect(colorModeSelector, qOverload<int>(&QComboBox::currentIndexChanged), this, updateOffcutAvailability);
+  connect(m_textureWidget, &PaperTextureWidget::changed, this, updateOffcutAvailability);
   setupIcons();
 
   layoutModeCB->addItem(tr("Auto"), MODE_AUTO);
@@ -94,7 +114,12 @@ DefaultParamsDialog::DefaultParamsDialog(QWidget* parent, const QString& profile
   colorModeSelector->addItem(tr("Black and white"), BLACK_AND_WHITE);
   colorModeSelector->addItem(tr("Color"), COLOR_GRAYSCALE);
   colorModeSelector->addItem(tr("Color to grayscale"), PAPER_GRAYSCALE);
-  connect(colorModeSelector,&QComboBox::activated,this,[this](int){if(colorModeSelector->currentData().toInt()==PAPER_GRAYSCALE){paperRestorationCB->setChecked(true);colorModeChanged(colorModeSelector->currentIndex());}});
+  connect(colorModeSelector, &QComboBox::activated, this, [this](int) {
+    if (colorModeSelector->currentData().toInt() == PAPER_GRAYSCALE) {
+      paperRestorationCB->setChecked(true);
+      colorModeChanged(colorModeSelector->currentIndex());
+    }
+  });
   colorModeSelector->addItem(tr("Mixed"), MIXED);
 
   fillingColorBox->addItem(tr("Background"), FILL_BACKGROUND);
@@ -184,7 +209,7 @@ DefaultParamsDialog::DefaultParamsDialog(QWidget* parent, const QString& profile
   }
   profileChanged(profileCB->currentIndex());
 
-  disconnect(buttonBox,SIGNAL(accepted()),this,SLOT(accept()));
+  disconnect(buttonBox, SIGNAL(accepted()), this, SLOT(accept()));
   connect(buttonBox, SIGNAL(accepted()), this, SLOT(commitChanges()));
 
   // Disabled controls say why (UI-023, 1.0.65): the reason shows as the tooltip while disabled.
@@ -204,25 +229,31 @@ DefaultParamsDialog::DefaultParamsDialog(QWidget* parent, const QString& profile
     setDisabledReason(splittingOptions, mixed);
     setDisabledReason(fillingOptions, tr("Not used in black and white mode."));
     setDisabledReason(equalizeIlluminationCB, bwModes);
-    setDisabledReason(equalizeIlluminationColorCB, tr("Available in the color and mixed modes; in mixed mode, turn on Equalize illumination first. Not used while paper cleanup converts to grayscale."));
+    setDisabledReason(equalizeIlluminationColorCB,
+                      tr("Available in the color and mixed modes; in mixed mode, turn on Equalize illumination first. "
+                         "Not used while paper cleanup converts to grayscale."));
     setDisabledReason(savitzkyGolaySmoothingCB, bwModes);
     setDisabledReason(morphologicalSmoothingCB, bwModes);
     setDisabledReason(colorSegmentationCB, bwModes);
     setDisabledReason(segmenterOptionsWidget, tr("Turn on Color segmentation first."));
-    setDisabledReason(posterizeCB, tr("Turn on Color segmentation first. Not used while paper cleanup converts to grayscale."));
+    setDisabledReason(posterizeCB,
+                      tr("Turn on Color segmentation first. Not used while paper cleanup converts to grayscale."));
     setDisabledReason(posterizeOptionsWidget, tr("Turn on “Posterize” first."));
     const QString converting = tr("Available in color to grayscale mode, with Paper cleanup turned on.");
-    for (QWidget* w : {static_cast<QWidget*>(m_toneSpin), static_cast<QWidget*>(m_whitePointSpin), static_cast<QWidget*>(paperInteriorCB),
-                       static_cast<QWidget*>(paperMarginCombo), static_cast<QWidget*>(paperToleranceSpin)})
+    for (QWidget* w : {static_cast<QWidget*>(m_toneSpin), static_cast<QWidget*>(m_whitePointSpin),
+                       static_cast<QWidget*>(paperInteriorCB), static_cast<QWidget*>(paperMarginCombo),
+                       static_cast<QWidget*>(paperToleranceSpin)})
       setDisabledReason(w, converting);
-    for (const char* name : {"grayscaleLighter", "grayscaleDarker"}) setDisabledReason(findChild<QWidget*>(name), converting);
+    for (const char* name : {"grayscaleLighter", "grayscaleDarker"})
+      setDisabledReason(findChild<QWidget*>(name), converting);
     setDisabledReason(paperRestorationGroup, tr("Available in color to grayscale mode."));
     setDisabledReason(pictureShapeSensitivityOptions, tr("Used with the rectangular picture shape."));
     setDisabledReason(higherSearchSensitivityCB, tr("Not used when Picture shape is Off."));
     setDisabledReason(bwForegroundRB, tr("Turn on “Splitting” first."));
     setDisabledReason(colorForegroundRB, tr("Turn on “Splitting” first."));
     setDisabledReason(originalBackgroundCB, tr("Used with Splitting turned on and a black and white foreground."));
-    setDisabledReason(profileSaveButton, tr("Built-in profiles are templates: OK saves your changes as a user profile."));
+    setDisabledReason(profileSaveButton,
+                      tr("Built-in profiles are templates: OK saves your changes as a user profile."));
     setDisabledReason(profileDeleteButton, tr("Only saved user profiles can be deleted."));
   }
 
@@ -237,24 +268,29 @@ DefaultParamsDialog::DefaultParamsDialog(QWidget* parent, const QString& profile
     auto* unitsCaption = new QLabel(tr("Units:"), this);
     m_unitsCombo = new QComboBox(this);
     m_unitsCombo->setObjectName("defaultUnitsCombo");
-    m_unitsCombo->setToolTip(tr("Units of the page size and margins in this profile. Changing them converts the values; pixels use the profile's output resolution."));
+    m_unitsCombo->setToolTip(
+        tr("Units of the page size and margins in this profile. Changing them converts the values; pixels use the "
+           "profile's output resolution."));
     const Units units[] = {PIXELS, MILLIMETRES, CENTIMETRES, INCHES};
     const QString unitNames[] = {tr("Pixels"), tr("Millimeters"), tr("Centimeters"), tr("Inches")};
-    for (int i = 0; i < 4; ++i) m_unitsCombo->addItem(unitNames[i], int(units[i]));
+    for (int i = 0; i < 4; ++i)
+      m_unitsCombo->addItem(unitNames[i], int(units[i]));
     unitsCaption->setBuddy(m_unitsCombo);
     const int after = horizontalLayout->indexOf(profileDeleteButton) + 1;
     horizontalLayout->insertSpacing(after, 16);
     horizontalLayout->insertWidget(after + 1, unitsCaption);
     horizontalLayout->insertWidget(after + 2, m_unitsCombo);
-    connect(m_unitsCombo, &QComboBox::activated, this, [this](int index) {
-      unitsChosen(static_cast<Units>(m_unitsCombo->itemData(index).toInt()));
-    });
+    connect(m_unitsCombo, &QComboBox::activated, this,
+            [this](int index) { unitsChosen(static_cast<Units>(m_unitsCombo->itemData(index).toInt())); });
     updateUnits(m_currentUnits);
     alignTabContents();
-    // (1.0.93) Tab order as drawn: Units right after Profile (it was created last, so Tab reached it after OK/Cancel), and every tab page in
-    // reading order (Margins, Select Content and Output had creation order); a page is sorted when it is shown.
+    // (1.0.93) Tab order as drawn: Units right after Profile (it was created last, so Tab reached it after OK/Cancel),
+    // and every tab page in reading order (Margins, Select Content and Output had creation order); a page is sorted
+    // when it is shown.
     QWidget::setTabOrder(profileDeleteButton, m_unitsCombo);
-    for (QWidget* page : {scrollAreaWidgetContents_2, scrollAreaWidgetContents, scrollAreaWidgetContents_3, scrollAreaWidgetContents_5, scrollAreaWidgetContents_6, scrollAreaWidgetContents_7}) installTabOrderByPosition(page);
+    for (QWidget* page : {scrollAreaWidgetContents_2, scrollAreaWidgetContents, scrollAreaWidgetContents_3,
+                          scrollAreaWidgetContents_5, scrollAreaWidgetContents_6, scrollAreaWidgetContents_7})
+      installTabOrderByPosition(page);
   }
 
   setupUiConnections();
@@ -265,30 +301,35 @@ void DefaultParamsDialog::alignTabContents() {
   for (QScrollArea* area : tabWidget->findChildren<QScrollArea*>()) {
     QWidget* content = area->widget();
     auto* grid = content ? qobject_cast<QGridLayout*>(content->layout()) : nullptr;
-    if (!grid) continue;
+    if (!grid)
+      continue;
     for (int i = 0; i < grid->count(); ++i) {
       QSpacerItem* spacer = grid->itemAt(i)->spacerItem();
-      if (!spacer) continue;
+      if (!spacer)
+        continue;
       int row, column, rowSpan, columnSpan;
       grid->getItemPosition(i, &row, &column, &rowSpan, &columnSpan);
-      if (column == 0 || row == 0) spacer->changeSize(0, 0, QSizePolicy::Fixed, QSizePolicy::Fixed);
+      if (column == 0 || row == 0)
+        spacer->changeSize(0, 0, QSizePolicy::Fixed, QSizePolicy::Fixed);
     }
     grid->invalidate();
   }
 }
 
 void DefaultParamsDialog::unitsChosen(const Units units) {
-  if (units == m_currentUnits) return;
+  if (units == m_currentUnits)
+    return;
   const Units from = m_currentUnits;  // updateUnits() below replaces it
   // Pixels need a resolution: the profile's output resolution (300 dpi when none is set).
-  int dpi = dpiSelector->currentIndex() == m_customDpiItemIdx ? m_customDpiValue.toInt() : dpiSelector->currentData().toString().toInt();
-  if (dpi <= 0) dpi = 300;
+  int dpi = dpiSelector->currentIndex() == m_customDpiItemIdx ? m_customDpiValue.toInt()
+                                                              : dpiSelector->currentData().toString().toInt();
+  if (dpi <= 0)
+    dpi = 300;
   const UnitsConverter converter(Dpi(dpi, dpi));
   // All values are read before any is set, and set without signals: the linked margins would
   // otherwise copy an already converted value into a field that is converted next.
-  QDoubleSpinBox* const pairs[3][2] = {{widthSpinBox, heightSpinBox},
-                                       {leftMarginSpinBox, topMarginSpinBox},
-                                       {rightMarginSpinBox, bottomMarginSpinBox}};
+  QDoubleSpinBox* const pairs[3][2] = {
+      {widthSpinBox, heightSpinBox}, {leftMarginSpinBox, topMarginSpinBox}, {rightMarginSpinBox, bottomMarginSpinBox}};
   double values[3][2];
   for (int i = 0; i < 3; ++i) {
     values[i][0] = pairs[i][0]->value();
@@ -444,7 +485,7 @@ void DefaultParamsDialog::updateOutputDisplay(const DefaultParams::OutputParams&
   const ColorCommonOptions& colorCommonOptions = colorParams.colorCommonOptions();
   const BlackWhiteOptions& blackWhiteOptions = colorParams.blackWhiteOptions();
   m_textureWidget->setOptions(colorCommonOptions.paperTexture());
-  const auto& paper=colorCommonOptions.paperRestoration();
+  const auto& paper = colorCommonOptions.paperRestoration();
   paperRestorationCB->setChecked(paper.enabled);
   m_toneSpin->setValue(paper.tone);
   m_whitePointSpin->setValue(paper.whitePoint);
@@ -695,7 +736,7 @@ void DefaultParamsDialog::colorModeChanged(const int idx) {
 
   fillingOptions->setEnabled(colorMode != BLACK_AND_WHITE);
 
-  equalizeIlluminationCB->setEnabled((colorMode==BLACK_AND_WHITE || colorMode==MIXED));
+  equalizeIlluminationCB->setEnabled((colorMode == BLACK_AND_WHITE || colorMode == MIXED));
   equalizeIlluminationColorCB->setEnabled(colorMode == COLOR_GRAYSCALE || colorMode == MIXED);
   if ((colorMode == MIXED)) {
     if (equalizeIlluminationColorCB->isChecked()) {
@@ -703,8 +744,8 @@ void DefaultParamsDialog::colorModeChanged(const int idx) {
     }
     equalizeIlluminationColorCB->setEnabled(equalizeIlluminationCB->isChecked());
   }
-  savitzkyGolaySmoothingCB->setEnabled((colorMode==BLACK_AND_WHITE || colorMode==MIXED));
-  morphologicalSmoothingCB->setEnabled((colorMode==BLACK_AND_WHITE || colorMode==MIXED));
+  savitzkyGolaySmoothingCB->setEnabled((colorMode == BLACK_AND_WHITE || colorMode == MIXED));
+  morphologicalSmoothingCB->setEnabled((colorMode == BLACK_AND_WHITE || colorMode == MIXED));
 
   colorSegmentationCB->setEnabled(thresholdOptionsVisible);
   segmenterOptionsWidget->setEnabled(thresholdOptionsVisible && colorSegmentationCB->isChecked());
@@ -715,20 +756,22 @@ void DefaultParamsDialog::colorModeChanged(const int idx) {
     posterizeCB->setEnabled(true);
     posterizeOptionsWidget->setEnabled(posterizeCB->isChecked());
   }
-  fillOffcutFromPaperCB->setEnabled(colorMode==COLOR_GRAYSCALE && fillOffcutCB->isChecked());
-  const bool conversionMode=colorMode==PAPER_GRAYSCALE;
+  fillOffcutFromPaperCB->setEnabled(colorMode == COLOR_GRAYSCALE && fillOffcutCB->isChecked());
+  const bool conversionMode = colorMode == PAPER_GRAYSCALE;
   colorOperationsOptions->setVisible(!conversionMode);
-  const bool converting=conversionMode&&paperRestorationCB->isChecked();
-  m_textureWidget->setVisible(true);m_textureWidget->setAvailable(converting);
+  const bool converting = conversionMode && paperRestorationCB->isChecked();
+  m_textureWidget->setVisible(true);
+  m_textureWidget->setAvailable(converting);
   m_toneSpin->setEnabled(converting);
   m_whitePointSpin->setEnabled(converting);
-  for(const char* name:{"grayscaleLighter","grayscaleDarker"})findChild<QPushButton*>(name)->setEnabled(converting);
+  for (const char* name : {"grayscaleLighter", "grayscaleDarker"})
+    findChild<QPushButton*>(name)->setEnabled(converting);
   paperRestorationGroup->setEnabled(conversionMode);
   paperRestorationGroup->setVisible(conversionMode);
   paperInteriorCB->setEnabled(converting);
   paperMarginCombo->setEnabled(converting);
   paperToleranceSpin->setEnabled(converting);
-  if(converting) {
+  if (converting) {
     equalizeIlluminationColorCB->setEnabled(false);
     posterizeCB->setEnabled(false);
     posterizeOptionsWidget->setEnabled(false);
@@ -743,8 +786,8 @@ void DefaultParamsDialog::thresholdMethodChanged(const int idx) {
   binarizationOptions->setCurrentIndex(idx);
   // Inactive methods must not reserve height for controls that are not shown.
   for (int i = 0; i < binarizationOptions->count(); ++i) {
-    binarizationOptions->widget(i)->setSizePolicy(QSizePolicy::Preferred,
-        i == binarizationOptions->currentIndex() ? QSizePolicy::Maximum : QSizePolicy::Ignored);
+    binarizationOptions->widget(i)->setSizePolicy(
+        QSizePolicy::Preferred, i == binarizationOptions->currentIndex() ? QSizePolicy::Maximum : QSizePolicy::Ignored);
   }
   binarizationOptions->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
   binarizationOptions->updateGeometry();
@@ -866,12 +909,12 @@ std::unique_ptr<DefaultParams> DefaultParamsDialog::buildParams() const {
   ColorCommonOptions colorCommonOptions;
   colorCommonOptions.setPaperTexture(m_textureWidget->options());
   PaperRestorationOptions paper;
-  paper.enabled=paperRestorationCB->isChecked();
-  paper.tone=m_toneSpin->value();
-  paper.whitePoint=m_whitePointSpin->value();
-  paper.interior=paperInteriorCB->isChecked();
-  paper.margins=paperMarginCombo->currentIndex();
-  paper.tolerance=paperToleranceSpin->value();
+  paper.enabled = paperRestorationCB->isChecked();
+  paper.tone = m_toneSpin->value();
+  paper.whitePoint = m_whitePointSpin->value();
+  paper.interior = paperInteriorCB->isChecked();
+  paper.margins = paperMarginCombo->currentIndex();
+  paper.tolerance = paperToleranceSpin->value();
   colorCommonOptions.setPaperRestoration(paper);
   colorCommonOptions.setFillingColor(static_cast<FillingColor>(fillingColorBox->currentData().toInt()));
   colorCommonOptions.setFillMargins(fillMarginsCB->isChecked());
@@ -901,8 +944,8 @@ std::unique_ptr<DefaultParams> DefaultParamsDialog::buildParams() const {
     blackWhiteOptions.setWindowSize(wolfWindowSize->value());
   }
   blackWhiteOptions.setWolfCoef(wolfCoef->value());
-  blackWhiteOptions.setWolfLowerBound(upperBound->value());
   blackWhiteOptions.setWolfLowerBound(lowerBound->value());
+  blackWhiteOptions.setWolfUpperBound(upperBound->value());
   BlackWhiteOptions::ColorSegmenterOptions segmenterOptions = blackWhiteOptions.getColorSegmenterOptions();
   segmenterOptions.setEnabled(colorSegmentationCB->isChecked());
   segmenterOptions.setNoiseReduction(reduceNoiseSB->value());
@@ -1209,21 +1252,29 @@ bool DefaultParamsDialog::isProfileNameReserved(const QString& name) {
 
 void DefaultParamsDialog::commitChanges() {
   QString profile = profileCB->currentData().toString();
-  auto params=buildParams();
-  if(profile=="Default"||profile=="Source") {
+  auto params = buildParams();
+  if (profile == "Default" || profile == "Source") {
     // Factory presets remain available; edits get a uniquely named persistent copy.
-    const QString base=profile+tr(" (edited)");profile=base;int suffix=2;
-    const auto names=m_profileManager.getProfileList();
-    while(std::find(names.begin(),names.end(),profile)!=names.end())profile=base+" "+QString::number(suffix++);
-  } else if(profile=="Custom") {
-    profile=profileCB->currentText().trimmed();
-    if(profile.isEmpty()||isProfileNameReserved(profile)) {
-      profile=tr("My defaults");const auto names=m_profileManager.getProfileList();int suffix=2;
-      while(std::find(names.begin(),names.end(),profile)!=names.end())profile=tr("My defaults")+" "+QString::number(suffix++);
+    const QString base = profile + tr(" (edited)");
+    profile = base;
+    int suffix = 2;
+    const auto names = m_profileManager.getProfileList();
+    while (std::find(names.begin(), names.end(), profile) != names.end())
+      profile = base + " " + QString::number(suffix++);
+  } else if (profile == "Custom") {
+    profile = profileCB->currentText().trimmed();
+    if (profile.isEmpty() || isProfileNameReserved(profile)) {
+      profile = tr("My defaults");
+      const auto names = m_profileManager.getProfileList();
+      int suffix = 2;
+      while (std::find(names.begin(), names.end(), profile) != names.end())
+        profile = tr("My defaults") + " " + QString::number(suffix++);
     }
   }
-  if(!m_profileManager.writeProfile(*params,profile)) {
-    QMessageBox::critical(this,tr("Error"),tr("Could not save the defaults profile. Your changes are still available in this dialog."));return;
+  if (!m_profileManager.writeProfile(*params, profile)) {
+    QMessageBox::critical(this, tr("Error"),
+                          tr("Could not save the defaults profile. Your changes are still available in this dialog."));
+    return;
   }
   DefaultParamsProvider::getInstance().setParams(std::move(params), profile);
   ApplicationSettings::getInstance().setCurrentProfile(profile);

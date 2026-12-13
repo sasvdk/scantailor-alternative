@@ -33,6 +33,17 @@ double nativeDpiFromBytes(const QByteArray& pdf, const QSizeF& pageSizePt);
 // Snaps a resolution within 3% of a usual scan resolution to it; others are rounded.
 int snapDpi(double dpi);
 
+// Largest page raster STA draws. A broken or hostile PDF can declare a media box of any size;
+// without a limit one page would ask for gigabytes. A0 at 600 DPI is 19,866 x 28,087 pixels
+// (558 MP) and an A3 page at 1200 DPI is 280 MP, so real scans fit; 600 MP is the most one
+// page may take. Past it, the size is a damaged or hostile file rather than a scan.
+constexpr int kMaxPageSidePx = 30000;
+constexpr qint64 kMaxPagePixels = 600LL * 1000 * 1000;
+
+// The page's size in pixels at dpi, or an empty size when it is not a usable size: a size or
+// resolution that is not positive and finite, or a raster beyond the two limits above.
+QSize rasterSize(const QSizeF& pageSizePt, int dpi);
+
 enum class ColorMode { Automatic, Color, Grayscale };
 
 struct Options {
@@ -60,8 +71,7 @@ struct Result {
 // Writes every page to options.outDir. Refuses to overwrite: when any target file exists,
 // nothing is written. progress(done, total) returning false cancels; the files written so
 // far are then removed again.
-Result extract(const QString& pdfPath, const Options& options,
-               const std::function<bool(int, int)>& progress = nullptr);
+Result extract(const QString& pdfPath, const Options& options, const std::function<bool(int, int)>& progress = nullptr);
 
 }  // namespace pdf_import
 

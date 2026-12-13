@@ -27,8 +27,8 @@ class SettingsDialog : public QDialog {
 
  private:
   Ui::SettingsDialog ui;
-  QLineEdit* m_imageEditor=nullptr;
-  class QCheckBox* m_levelPresets=nullptr;
+  QLineEdit* m_imageEditor = nullptr;
+  class QCheckBox* m_levelPresets = nullptr;
 };
 
 

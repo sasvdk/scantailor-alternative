@@ -7,10 +7,19 @@
 
 #include <foundation/NonCopyable.h>
 
+#include <QByteArray>
 #include <QSettings>
 #include <QSize>
 #include <QSizeF>
 #include <QString>
+#include <QStringList>
+#include <QVariant>
+#include <vector>
+
+namespace comic {
+struct Settings;
+struct Profile;
+}  // namespace comic
 
 class ApplicationSettings {
   DECLARE_NON_COPYABLE(ApplicationSettings)
@@ -19,7 +28,6 @@ class ApplicationSettings {
 
  public:
   static ApplicationSettings& getInstance();
-
 
 
   QString getColorScheme() const;
@@ -119,6 +127,71 @@ class ApplicationSettings {
 
   void setOutputShowGuidesEnabled(bool enabled);
 
+  // The keys below are not under "settings/": they are the names earlier builds wrote, kept so that
+  // existing settings files keep working.
+
+  // The settings file; the log file lives next to it.
+  QString settingsFilePath() const;
+
+  // Main window. A first run has no stored value, which counts as "not normal" (the window starts maximized).
+  bool wasMainWindowNormal() const;
+  void setMainWindowMaximized(bool maximized);
+  QByteArray getMainWindowNonMaximizedGeometry() const;
+  void setMainWindowNonMaximizedGeometry(const QByteArray& geometry);
+  int getFiltersPanelWidth() const;
+  void setFiltersPanelWidth(int width);
+  int getThumbnailsPanelWidth() const;
+  void setThumbnailsPanelWidth(int width);
+  // The widest stage panel seen; panelId names the language and the build ("<locale>/<version>").
+  int getStagePanelWidth(const QString& panelId) const;
+  void setStagePanelWidth(const QString& panelId, int width);
+
+  // Command that runs when a batch finishes; an empty string means a beep.
+  QString getExternalAlarmCommand(const QString& defaultCommand) const;
+
+  // Folders the file dialogs start in.
+  QString getLastProjectDir() const;
+  void setLastProjectDir(const QString& dir);
+  QString getPdfImportDir() const;
+  void setPdfImportDir(const QString& dir);
+  QString getLastInputDir() const;
+  void setLastInputDir(const QString& dir);
+
+  // The thread count of batch processing; no stored value means all processors.
+  int getBatchProcessingThreads(int defaultThreads) const;
+  void setBatchProcessingThreads(int threads);
+  void resetBatchProcessingThreads();
+
+  // Section state of the side panels; the value is null when nothing was stored.
+  QVariant getSectionChecked(const QString& sectionName) const;
+  void setSectionChecked(const QString& sectionName, bool checked);
+  QVariant getSectionCollapsed(const QString& sectionName) const;
+  void setSectionCollapsed(const QString& sectionName, bool collapsed);
+  void removeSectionState(const QString& sectionName);
+  // The Output panel starts two sections collapsed, once.
+  bool isOutputSectionsCollapsedByDefaultApplied() const;
+  void setOutputSectionsCollapsedByDefaultApplied(bool applied);
+
+  // Margins: whether the left/right and top/bottom fields move together.
+  bool isMarginsLeftRightLinked() const;
+  void setMarginsLeftRightLinked(bool linked);
+  bool isMarginsTopBottomLinked() const;
+  void setMarginsTopBottomLinked(bool linked);
+
+  // Fill zones: whether new zones get a texture.
+  bool isTexturedNewZonesEnabled() const;
+  void setTexturedNewZonesEnabled(bool enabled);
+
+  // Comic book export: the defaults for new projects and the named JPG profiles (stored as an array).
+  comic::Settings getComicDefaults() const;
+  void setComicDefaults(const comic::Settings& defaults);
+  std::vector<comic::Profile> getComicProfiles();
+  void setComicProfiles(const std::vector<comic::Profile>& profiles);
+
+  // The recent project list (stored as an array of "path" entries).
+  QStringList getRecentProjectPaths();
+  void setRecentProjectPaths(const QStringList& paths);
+
  private:
   static inline QString getKey(const QString& keyName);
 
@@ -175,4 +248,3 @@ class ApplicationSettings {
 
 
 #endif  // SCANTAILOR_CORE_APPLICATIONSETTINGS_H_
-

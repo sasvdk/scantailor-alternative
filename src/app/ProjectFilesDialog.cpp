@@ -3,15 +3,16 @@
 
 #include "ProjectFilesDialog.h"
 
+#include <core/ApplicationSettings.h>
 #include <core/IconProvider.h>
 
 #include <QFileDialog>
 #include <QMessageBox>
-#include <QSettings>
 #include <QSortFilterProxyModel>
 #include <QVector>
 #include <deque>
 
+#include "ImageFileTypes.h"
 #include "ImageMetadataLoader.h"
 #include "NonCopyable.h"
 #include "SmartFilenameOrdering.h"
@@ -166,12 +167,9 @@ ProjectFilesDialog::ProjectFilesDialog(QWidget* parent)
       m_loadTimerId(0),
       m_metadataLoadFailed(false),
       m_autoOutDir(true) {
-  m_supportedExtensions.insert("png");
-  m_supportedExtensions.insert("jpg");
-  m_supportedExtensions.insert("jpeg");
-  m_supportedExtensions.insert("tif");
-  m_supportedExtensions.insert("tiff");
-  m_supportedExtensions.insert("psd");
+  for (const QString& extension : imagefiles::scanExtensions()) {
+    m_supportedExtensions.insert(extension);
+  }
 
   setupUi(this);
   // The progress bar shows only while the files load (1.0.83, UI-027): an empty bar looked stuck.
@@ -232,11 +230,11 @@ QString ProjectFilesDialog::sanitizePath(const QString& path) {
 }
 
 void ProjectFilesDialog::inpDirBrowse() {
-  QSettings settings;
+  ApplicationSettings& settings = ApplicationSettings::getInstance();
 
   QString initialDir(inpDirLine->text());
   if (initialDir.isEmpty() || !QDir(initialDir).exists()) {
-    initialDir = settings.value("lastInputDir").toString();
+    initialDir = settings.getLastInputDir();
   }
   if (initialDir.isEmpty() || !QDir(initialDir).exists()) {
     initialDir = QDir::home().absolutePath();
@@ -248,7 +246,7 @@ void ProjectFilesDialog::inpDirBrowse() {
 
   if (!dir.isEmpty()) {
     setInputDir(dir);
-    settings.setValue("lastInputDir", dir);
+    settings.setLastInputDir(dir);
   }
 }
 

@@ -3,26 +3,21 @@
 
 #include "SystemLoadWidget.h"
 
+#include <core/ApplicationSettings.h>
 #include <core/IconProvider.h>
+#include <core/WorkerThreadPool.h>
 
-#include <QSettings>
-#include <QThread>
 #include <QToolTip>
 
-static const char* const key = "settings/batch_processing_threads";
-
-SystemLoadWidget::SystemLoadWidget(QWidget* parent) : QWidget(parent), m_maxThreads(QThread::idealThreadCount()) {
+SystemLoadWidget::SystemLoadWidget(QWidget* parent)
+    : QWidget(parent),
+      m_maxThreads(WorkerThreadPool::maxThreadsOfThisPc()),
+      m_defaultThreads(WorkerThreadPool::defaultThreadsOfThisPc()) {
   ui.setupUi(this);
   setupIcons();
 
-  if (sizeof(void*) <= 4) {
-    // Restricting num of processors for 32-bit due to
-    // address space constraints.
-    if (m_maxThreads > 2) {
-      m_maxThreads = 2;
-    }
-  }
-  int numThreads = std::min<int>(m_maxThreads, QSettings().value(key, m_maxThreads).toInt());
+  int numThreads
+      = std::min<int>(m_maxThreads, ApplicationSettings::getInstance().getBatchProcessingThreads(m_defaultThreads));
 
   ui.slider->setRange(1, m_maxThreads);
   ui.slider->setValue(numThreads);
@@ -43,11 +38,11 @@ void SystemLoadWidget::sliderMoved(int threads) {
 }
 
 void SystemLoadWidget::valueChanged(int threads) {
-  QSettings settings;
-  if (threads == m_maxThreads) {
-    settings.remove(key);
+  ApplicationSettings& settings = ApplicationSettings::getInstance();
+  if (threads == m_defaultThreads) {
+    settings.resetBatchProcessingThreads();
   } else {
-    settings.setValue(key, threads);
+    settings.setBatchProcessingThreads(threads);
   }
 }
 

@@ -32,6 +32,8 @@ class SystemLoadWidget : public QWidget {
 
   Ui::SystemLoadWidget ui;
   int m_maxThreads;
+  // What the batch uses when the user has not chosen; the slider's reset value.
+  int m_defaultThreads;
 };
 
 

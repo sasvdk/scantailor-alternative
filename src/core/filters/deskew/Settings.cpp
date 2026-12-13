@@ -96,7 +96,8 @@ const DeviationProvider<PageId>& Settings::deviationProvider() const {
 void Settings::markAutoPagesForRemeasure() {
   QMutexLocker locker(&m_mutex);
   for (const auto& kv : m_perPageParams) {
-    if (kv.second.mode() == MODE_AUTO) m_remeasure.insert(kv.first);
+    if (kv.second.mode() == MODE_AUTO)
+      m_remeasure.insert(kv.first);
   }
 }
 

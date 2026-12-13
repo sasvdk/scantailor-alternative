@@ -192,9 +192,23 @@ Margins Utils::calcSoftMarginsMM(const QSizeF& hardSizeMm,
         break;
     }
   }
-  if(!alignment.useForSize()){
-    if(deltaWidth<0){if(alignment.horizontal()==Alignment::LEFT)right=deltaWidth;else if(alignment.horizontal()==Alignment::RIGHT)left=deltaWidth;else left=right=deltaWidth/2;}
-    if(deltaHeight<0){if(alignment.vertical()==Alignment::TOP)bottom=deltaHeight;else if(alignment.vertical()==Alignment::BOTTOM)top=deltaHeight;else top=bottom=deltaHeight/2;}
+  if (!alignment.useForSize()) {
+    if (deltaWidth < 0) {
+      if (alignment.horizontal() == Alignment::LEFT)
+        right = deltaWidth;
+      else if (alignment.horizontal() == Alignment::RIGHT)
+        left = deltaWidth;
+      else
+        left = right = deltaWidth / 2;
+    }
+    if (deltaHeight < 0) {
+      if (alignment.vertical() == Alignment::TOP)
+        bottom = deltaHeight;
+      else if (alignment.vertical() == Alignment::BOTTOM)
+        top = deltaHeight;
+      else
+        top = bottom = deltaHeight / 2;
+    }
   }
   return Margins(left, top, right, bottom);
 }  // Utils::calcSoftMarginsMM

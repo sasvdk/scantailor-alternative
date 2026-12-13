@@ -32,7 +32,8 @@ inline QString wrapped(const QString& plain) {
 
 inline bool tooLong(const QString& text) {
   for (const QString& line : text.split(QLatin1Char('\n')))
-    if (line.size() > kLongTip) return true;
+    if (line.size() > kLongTip)
+      return true;
   return false;
 }
 
@@ -40,19 +41,23 @@ class Filter : public QObject {
  public:
   using QObject::QObject;
   bool eventFilter(QObject* watched, QEvent* event) override {
-    if (event->type() != QEvent::ToolTip) return QObject::eventFilter(watched, event);
+    if (event->type() != QEvent::ToolTip)
+      return QObject::eventFilter(watched, event);
     auto* widget = qobject_cast<QWidget*>(watched);
-    if (!widget) return false;
+    if (!widget)
+      return false;
     auto* help = static_cast<QHelpEvent*>(event);
     QString text = widget->toolTip();
     QRect area;
     if (auto* tabs = qobject_cast<QTabBar*>(widget)) {
       const int tab = tabs->tabAt(help->pos());
-      if (tab < 0) return false;
+      if (tab < 0)
+        return false;
       text = tabs->tabToolTip(tab);
       area = tabs->tabRect(tab);
     }
-    if (!tooLong(text) || Qt::mightBeRichText(text)) return false;  // Qt's own handling
+    if (!tooLong(text) || Qt::mightBeRichText(text))
+      return false;  // Qt's own handling
     QToolTip::showText(help->globalPos(), wrapped(text), widget, area, widget->toolTipDuration());
     return true;
   }
@@ -61,7 +66,8 @@ class Filter : public QObject {
 // Installs the filter once for the whole application.
 inline void install() {
   static bool done = false;
-  if (done || !qApp) return;
+  if (done || !qApp)
+    return;
   done = true;
   qApp->installEventFilter(new Filter(qApp));
 }

@@ -13,9 +13,10 @@ class QIODevice;
 
 class ImageLoader {
  public:
-  static void traceTiming(const QString& stage,double milliseconds);
   static void clearCache();
   static quint64 physicalReadCount();
+  static quint64 prefetchFinishedCount();
+  static quint64 prefetchSkippedCount();
   static quint64 sharedReadWaitCount();
   static int cacheBudgetMiB();
   static QImage loadForProcessing(const ImageId& imageId, const Dpi& dpi);
@@ -23,7 +24,7 @@ class ImageLoader {
   static void cancelPrefetch();
   static void invalidate(const QString& filePath);
   // Seed the existing bounded cache after writing these pixels losslessly.
-  static void cacheWrittenImage(const QString& filePath,const QImage& image);
+  static void cacheWrittenImage(const QString& filePath, const QImage& image);
   static QImage load(const QString& filePath, int pageNum = 0);
 
   static QImage load(const ImageId& imageId);

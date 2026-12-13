@@ -75,8 +75,7 @@ QRectF Params::trimmedRect(const QRectF& base, const Margins& trimMm, const QSiz
   if (base.isEmpty() || pxPerMm.isEmpty()) {
     return base;
   }
-  QRectF r(base.left() + trimMm.left() * pxPerMm.width(), base.top() + trimMm.top() * pxPerMm.height(),
-           0, 0);
+  QRectF r(base.left() + trimMm.left() * pxPerMm.width(), base.top() + trimMm.top() * pxPerMm.height(), 0, 0);
   r.setRight(base.right() - trimMm.right() * pxPerMm.width());
   r.setBottom(base.bottom() - trimMm.bottom() * pxPerMm.height());
   if (limits.isValid()) {

@@ -88,7 +88,7 @@ void ProcessingTaskQueue::cancelAndRemove(const std::set<PageId>& pages) {
       ++it;
     } else {
       if (it->takenForProcessing) {
-        PerformanceDiagnostics::event("page.queue",0,"cancel_requested",it->pageInfo.id().imageId().filePath());
+        PerformanceDiagnostics::event("page.queue", 0, "cancel_requested", it->pageInfo.id().imageId().filePath());
         it->task->cancel();
       }
 
@@ -106,7 +106,7 @@ void ProcessingTaskQueue::cancelAndClear() {
   while (!m_queue.empty()) {
     Entry& ent = m_queue.front();
     if (ent.takenForProcessing) {
-      PerformanceDiagnostics::event("page.queue",0,"cancel_requested",ent.pageInfo.id().imageId().filePath());
+      PerformanceDiagnostics::event("page.queue", 0, "cancel_requested", ent.pageInfo.id().imageId().filePath());
       ent.task->cancel();
     }
     m_queue.pop_front();

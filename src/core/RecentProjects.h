@@ -17,7 +17,7 @@ class RecentProjects {
   enum { DEFAULT_MAX_ITEMS = 10 };
 
   /**
-   * \brief Reads the list of recent projects from QSettings
+   * \brief Reads the list of recent projects from ApplicationSettings
    *        without validating them.
    *
    * The current list will be overwritten.

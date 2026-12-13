@@ -12,13 +12,13 @@
 #include <cassert>
 #include <utility>
 
+#include <core/ApplicationSettings.h>
+#include "../../OutputSectionHeader.h"
 #include "ApplyDialog.h"
+#include "DisabledReason.h"
 #include "Filter.h"
 #include "ProjectPages.h"
 #include "Settings.h"
-#include "DisabledReason.h"
-#include "../output/OutputSectionHeader.h"
-#include <QSettings>
 
 namespace fix_orientation {
 
@@ -31,11 +31,12 @@ OptionsWidget::OptionsWidget(std::shared_ptr<Settings> settings, const PageSelec
   setupIcons();
   // Sections in the same style as Output (1.0.60). Trim scan starts closed in every project.
   convertToSection(rotateGroupBox, applyToBtn);
-  QSettings().remove(QStringLiteral("CollapsibleGroupBox/trimGroupBox"));
+  ApplicationSettings::getInstance().removeSectionState(QStringLiteral("trimGroupBox"));
   trimGroupBox->setCollapsed(true);
   convertToSection(trimGroupBox, nullptr);
-  for (QWidget* w : {static_cast<QWidget*>(trimTopSpin), static_cast<QWidget*>(trimBottomSpin), static_cast<QWidget*>(trimLeftSpin),
-                     static_cast<QWidget*>(trimRightSpin), static_cast<QWidget*>(resetTrimBtn)})
+  for (QWidget* w :
+       {static_cast<QWidget*>(trimTopSpin), static_cast<QWidget*>(trimBottomSpin), static_cast<QWidget*>(trimLeftSpin),
+        static_cast<QWidget*>(trimRightSpin), static_cast<QWidget*>(resetTrimBtn)})
     setDisabledReason(w, tr("Turn on Enable manual trim first."));  // UI-023 (1.0.65)
 
   setupUiConnections();

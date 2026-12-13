@@ -97,12 +97,12 @@
 <context>
     <name>AltReset</name>
     <message>
-        <location filename="../core/filters/output/OutputSectionHeader.h" line="+196"/>
+        <location filename="../core/OutputSectionHeader.h" line="+319"/>
         <source>Alt+click: reset this section to the default settings.</source>
         <translation>Alt+щелчок: сбросить этот раздел к параметрам по умолчанию.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+39"/>
         <source>Reset</source>
         <translation>Сбросить</translation>
     </message>
@@ -132,7 +132,7 @@
 <context>
     <name>ColorPickupInteraction</name>
     <message>
-        <location filename="../core/filters/output/ColorPickupInteraction.cpp" line="+18"/>
+        <location filename="../core/filters/output/editing/ColorPickupInteraction.cpp" line="+18"/>
         <source>Click on an area to pick up its color, or ESC to cancel.</source>
         <translation>Кликните на область, чтобы захватить ее цвет, или ESC для отмены.</translation>
     </message>
@@ -140,12 +140,12 @@
 <context>
     <name>ComicBookDialog</name>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="+332"/>
+        <location filename="../app/ComicBookDialog.cpp" line="+373"/>
         <source>Create comic book file</source>
         <translation>Создать файл комикса</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+89"/>
         <source>Covers and reading order</source>
         <translation>Обложки и порядок чтения</translation>
     </message>
@@ -160,18 +160,77 @@
         <translation>Выберите от одного до четырех файлов обложек; STA сортирует их по именам</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+18"/>
         <source>Add covers</source>
         <translation>Добавить обложки</translation>
     </message>
+    <message numerus="yes">
+        <location line="+1153"/>
+        <source>%n page(s) had no free cover slot and stay in the project.</source>
+        <translation>
+            <numerusform>Для %n страницы не нашлось свободного места обложки, она остаётся в проекте.</numerusform>
+            <numerusform>Для %n страницы не нашлось свободного места обложки, они остаются в проекте.</numerusform>
+            <numerusform>Для %n страниц не нашлось свободного места обложки, они остаются в проекте.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+44"/>
+        <location line="+140"/>
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>%n стр.</numerusform>
+            <numerusform>%n стр.</numerusform>
+            <numerusform>%n стр.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="-137"/>
+        <source>&lt;b&gt;%n of %1 pages have no finished file yet.&lt;/b&gt; Process them first.</source>
+        <translation>
+            <numerusform>&lt;b&gt;%n из %1 страниц ещё не имеет готового файла.&lt;/b&gt; Сначала обработайте её.</numerusform>
+            <numerusform>&lt;b&gt;%n из %1 страниц ещё не имеют готового файла.&lt;/b&gt; Сначала обработайте их.</numerusform>
+            <numerusform>&lt;b&gt;%n из %1 страниц ещё не имеют готового файла.&lt;/b&gt; Сначала обработайте их.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source>&lt;b&gt;%n of %1 pages are not up to date&lt;/b&gt; and would go in as their older version.</source>
+        <translation>
+            <numerusform>&lt;b&gt;%n из %1 страниц не актуальна&lt;/b&gt; и войдёт в файл старой версией.</numerusform>
+            <numerusform>&lt;b&gt;%n из %1 страниц не актуальны&lt;/b&gt; и войдут в файл старыми версиями.</numerusform>
+            <numerusform>&lt;b&gt;%n из %1 страниц не актуальны&lt;/b&gt; и войдут в файл старыми версиями.</numerusform>
+        </translation>
+    </message>
     <message>
+        <location line="+133"/>
+        <source>%1: %2 and %3</source>
+        <translation>%1: %2 и %3</translation>
+    </message>
+    <message numerus="yes">
         <location line="+1"/>
-        <location line="+65"/>
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n файл</numerusform>
+            <numerusform>%n файла</numerusform>
+            <numerusform>%n файлов</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+0"/>
+        <source>%n cover(s)</source>
+        <translation>
+            <numerusform>%n обложка</numerusform>
+            <numerusform>%n обложки</numerusform>
+            <numerusform>%n обложек</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+16"/>
         <source>Covers (*.jpg *.jpeg *.psd *.tif *.tiff)</source>
         <translation>Обложки (*.jpg *.jpeg *.psd *.tif *.tiff)</translation>
     </message>
     <message>
-        <location line="-58"/>
+        <location line="-1344"/>
         <source>Defaults</source>
         <translation>По умолчанию</translation>
     </message>
@@ -181,79 +240,79 @@
         <translation>Имена, метки, формат и настройки JPG, с которыми начинаются новые проекты</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Save as default for new projects</source>
         <translation>Сохранить как значение по умолчанию для новых проектов</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+11"/>
         <source>Saved as the default for new projects: both name patterns, labels and digits, %1, the JPG settings, Keep the JPG files and ComicInfo.xml%2.</source>
         <translation>Сохранено как значение по умолчанию для новых проектов: оба шаблона имен, метки и цифры, %1, настройки JPG, «Сохранять файлы JPG» и ComicInfo.xml%2.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>, publisher %1</source>
         <translation>, издатель %1</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-14"/>
         <source>Reset to my defaults</source>
         <translation>Сбросить к моим значениям</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+21"/>
         <source>Back to your defaults. Covers, folder and issue details stay this project&apos;s.</source>
         <translation>Вернуть ваши значения по умолчанию. Обложки, папка и сведения о выпуске остаются для этого проекта.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-19"/>
         <source>STA&apos;s original settings</source>
         <translation>Исходные настройки STA</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+26"/>
         <source>Back to STA&apos;s original: {project} for the comic book file, {project} {n}{cover} inside.</source>
         <translation>Вернуть исходное значение STA: {project} для файла комикса, {project} {n}{cover} внутри.</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+48"/>
         <source>Choose the %1 cover</source>
         <translation>Выберите обложку %1</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+14"/>
         <source>&lt;b&gt;Pages&lt;/b&gt;</source>
         <translation>&lt;b&gt;Страницы&lt;/b&gt;</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+7"/>
         <source>TIFF · converted</source>
         <translation>TIFF · преобразовано</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+40"/>
         <source>Drop files on a slot: several fill that slot and the empty slots after it, in name order. Dropped between the slots, STA sorts them by their names. Drag a cover onto an empty slot to move it, or onto another cover to swap the two. Empty slots are left out.</source>
         <translation>Перетащите файлы на слот: несколько файлов заполняют этот слот и следующие пустые слоты по порядку имен. Если отпустить их между слотами, STA отсортирует их по именам. Перетащите обложку на пустой слот, чтобы переместить ее, или на другую обложку, чтобы поменять их местами. Пустые слоты не учитываются.</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+23"/>
         <source>Undo</source>
         <translation>Отменить</translation>
     </message>
     <message>
-        <location line="+15"/>
-        <location line="+800"/>
+        <location line="+18"/>
+        <location line="+908"/>
         <source>Process pages</source>
         <translation>Обработать страницы</translation>
     </message>
     <message>
-        <location line="-798"/>
-        <location line="+799"/>
+        <location line="-905"/>
+        <location line="+907"/>
         <source>Process the pages that are not up to date in the background. This window stays open.</source>
         <translation>Обработать в фоновом режиме страницы, которые не актуальны. Это окно остается открытым.</translation>
     </message>
     <message>
-        <location line="-791"/>
+        <location line="-892"/>
         <source>Stop</source>
         <translation>Остановить</translation>
     </message>
@@ -268,17 +327,17 @@
         <translation>&lt;b&gt;Обработка страниц&lt;/b&gt; в фоновом режиме…</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+7"/>
         <source>Issue details</source>
         <translation>Сведения о выпуске</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>Series</source>
         <translation>Серия</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Volume</source>
         <translation>Том</translation>
     </message>
@@ -288,7 +347,7 @@
         <translation>Номер</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Year</source>
         <translation>Год</translation>
     </message>
@@ -298,44 +357,54 @@
         <translation>Месяц</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Publisher</source>
         <translation>Издатель</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-1"/>
         <source>Day</source>
         <translation>День</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="-610"/>
+        <source>Show in Finder</source>
+        <translation>Показать в Finder</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Show in File Manager</source>
+        <translation>Показать в файловом менеджере</translation>
+    </message>
+    <message>
+        <location line="+638"/>
         <source>File names inside the comic</source>
         <translation>Имена файлов внутри комикса</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+25"/>
         <source>Pattern</source>
         <translation>Шаблон</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Codes ▾ lists the codes with their values. {n} is the number in reading order, {cover} a space and the cover label.</source>
         <translation>Коды ▾ показывают коды с их значениями. {n} — номер в порядке чтения, {cover} — пробел и метка обложки.</translation>
     </message>
     <message>
-        <location line="+11"/>
-        <location line="+226"/>
+        <location line="+12"/>
+        <location line="+288"/>
         <source>Reset</source>
         <translation>Сбросить</translation>
     </message>
     <message>
-        <location line="-225"/>
-        <location line="+226"/>
+        <location line="-287"/>
+        <location line="+288"/>
         <source>Your default pattern (STA&apos;s original if you saved none)</source>
         <translation>Ваш шаблон по умолчанию (исходный шаблон STA, если вы ничего не сохранили)</translation>
     </message>
     <message>
-        <location line="-216"/>
+        <location line="-275"/>
         <source>Spaces</source>
         <translation>Пробелы</translation>
     </message>
@@ -360,7 +429,7 @@
         <translation>Использовать -</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Spaces in the names of the files inside the comic. The comic book file&apos;s own name keeps its spaces.</source>
         <translation>Пробелы в именах файлов внутри комикса. Имя самого файла комикса сохраняет пробелы.</translation>
     </message>
@@ -375,12 +444,12 @@
         <translation>Количество цифр</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+16"/>
         <source>JPG conversion</source>
         <translation>Преобразование JPG</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+23"/>
         <source>Profile</source>
         <translation>Профиль</translation>
     </message>
@@ -390,7 +459,7 @@
         <translation>Сохранить…</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+12"/>
         <source>Save as a new profile…</source>
         <translation>Сохранить как новый профиль…</translation>
     </message>
@@ -415,7 +484,7 @@
         <translation>Удалить «%1»</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+11"/>
         <source>Save JPG profile</source>
         <translation>Сохранить профиль JPG</translation>
     </message>
@@ -425,12 +494,12 @@
         <translation>Название для этих настроек JPG:</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="-55"/>
         <source>Changed from the profile; Save… keeps these settings.</source>
         <translation>Изменено по сравнению с профилем; «Сохранить…» сохранит эти настройки.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+91"/>
         <source>Quality</source>
         <translation>Качество</translation>
     </message>
@@ -440,13 +509,13 @@
         <translation>Качество JPG</translation>
     </message>
     <message>
-        <location line="+14"/>
-        <location line="+40"/>
+        <location line="-91"/>
+        <location line="+148"/>
         <source>More options…</source>
         <translation>Дополнительно…</translation>
     </message>
     <message>
-        <location line="-30"/>
+        <location line="-33"/>
         <source>Limit the height to</source>
         <translation>Ограничить высоту до</translation>
     </message>
@@ -482,12 +551,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+727"/>
+        <location line="+804"/>
         <source>Convert to the project&apos;s DPI</source>
         <translation>Преобразовать к DPI проекта</translation>
     </message>
     <message>
-        <location line="-725"/>
+        <location line="-801"/>
         <source>A cover or page with a higher DPI than the project&apos;s output is scaled down to it,
 for example a 600 dpi front cover to 300 dpi. JPG covers with a higher DPI are then converted too.</source>
         <translation>Обложка или страница с DPI выше, чем у вывода проекта, уменьшается до него,
@@ -499,29 +568,29 @@ for example a 600 dpi front cover to 300 dpi. JPG covers with a higher DPI are t
         <translation>Записать DPI в файлы JPG</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Stores each picture&apos;s resolution (300 dpi, 600 dpi …) in the JPG file. The pixels are not changed either way:
 a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the height.</source>
         <translation>Сохраняет разрешение каждого изображения (300 dpi, 600 dpi …) в файле JPG. Пиксели в любом случае не меняются:
 обложка PSD 600 dpi остается 600 dpi. Чтобы уменьшить изображения, используйте «Ограничить высоту».</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Fewer options</source>
         <translation>Меньше настроек</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="-141"/>
         <source>Pages and PSD/TIFF covers. JPG covers are copied unchanged.</source>
         <translation>Страницы и обложки PSD/TIFF. Обложки JPG копируются без изменений.</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+164"/>
         <source>Comic book file</source>
         <translation>Файл комикса</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+33"/>
         <source>RAR 4, stored: opens in every comic reader. Built into STA, no WinRAR needed.</source>
         <translation>RAR 4, без сжатия: открывается в любой программе для чтения комиксов. Встроено в STA, WinRAR не нужен.</translation>
     </message>
@@ -531,12 +600,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>ZIP, без сжатия. Встроено в STA.</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+13"/>
         <source>Name</source>
         <translation>Имя</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>The comic book file&apos;s name, without .cbr or .cbz. Codes ▾ lists the codes with their values.</source>
         <translation>Имя файла комикса без .cbr или .cbz. Коды ▾ показывают коды с их значениями.</translation>
     </message>
@@ -556,12 +625,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>Выберите папку для файла комикса</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+32"/>
         <source>Folder for the comic book file</source>
         <translation>Папка для файла комикса</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="-102"/>
         <source>Keep the JPG files</source>
         <translation>Сохранять файлы JPG</translation>
     </message>
@@ -571,7 +640,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>Сохранять преобразованные файлы JPG в папке рядом с файлом комикса</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Add ComicInfo.xml</source>
         <translation>Добавить ComicInfo.xml</translation>
     </message>
@@ -581,7 +650,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>Небольшой файл со сведениями о выпуске, который читают программы для библиотек комиксов</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+116"/>
         <source>Convert to JPG only</source>
         <translation>Только преобразовать в JPG</translation>
     </message>
@@ -592,12 +661,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
     </message>
     <message>
         <location line="+5"/>
-        <location line="+85"/>
+        <location line="+86"/>
         <source>Close</source>
         <translation>Закрыть</translation>
     </message>
     <message>
-        <location line="-70"/>
+        <location line="-72"/>
         <source>Creating the comic book file…</source>
         <translation>Создание файла комикса…</translation>
     </message>
@@ -612,7 +681,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>Копировать обложки JPG</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Convert the pages to JPG</source>
         <translation>Преобразовать страницы в JPG</translation>
     </message>
@@ -632,17 +701,17 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>Копировать путь</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-1114"/>
         <source>Show in Explorer</source>
         <translation>Показать в Проводнике</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+1122"/>
         <source>Back</source>
         <translation>Назад</translation>
     </message>
     <message>
-        <location line="+112"/>
+        <location line="+127"/>
         <source>Label in file names</source>
         <translation>Метка в именах файлов</translation>
     </message>
@@ -652,27 +721,27 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>Метка обложки %1 в именах файлов внутри (исходное значение STA: %2):</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+22"/>
         <source>Could not open %1 in the image editor.</source>
         <translation>Не удалось открыть %1 в редакторе изображений.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+46"/>
         <source>Codes</source>
         <translation>Коды</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>The codes you can use, with their value for this project; a click adds one where the cursor is</source>
         <translation>Доступные коды и их значения для этого проекта; щелчок добавляет код в место курсора</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+54"/>
         <source>Stop creating the comic book file?</source>
         <translation>Остановить создание файла комикса?</translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+71"/>
         <source>left out</source>
         <translation>пропущено</translation>
     </message>
@@ -682,7 +751,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>файл отсутствует</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>JPG · copied as is</source>
         <translation>JPG · скопирован без изменений</translation>
     </message>
@@ -697,57 +766,50 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>&lt;b&gt;Обработка страниц&lt;/b&gt; в фоновом режиме: готово %1 из %2.</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+11"/>
         <source> Processing was stopped.</source>
         <translation> Обработка остановлена.</translation>
     </message>
-    <message>
-        <location line="+37"/>
-        <source>1 page had no free cover slot and stays in the project.</source>
-        <translation>Для 1 страницы не нашлось свободного места обложки, она остаётся в проекте.</translation>
+    <message numerus="yes">
+        <location line="+360"/>
+        <source>%n page(s) are not up to date and would go in as their older version. Continue anyway?</source>
+        <translation>
+            <numerusform>%n страница не актуальна. В файл войдёт её старая версия. Продолжить?</numerusform>
+            <numerusform>%n страницы не актуальны. В файл войдут их старые версии. Продолжить?</numerusform>
+            <numerusform>%n страниц не актуальны. В файл войдут их старые версии. Продолжить?</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>%1 pages had no free cover slot and stay in the project.</source>
-        <translation>Для %1 страниц не нашлось свободного места обложки, они остаются в проекте.</translation>
+        <location line="+54"/>
+        <source>Contents: %1%2</source>
+        <translation>Содержимое: %1%2</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+16"/>
+        <source>%n cover slot(s) were empty and are not in the file.</source>
+        <translation>
+            <numerusform>%n слот обложки был пустым и не попал в файл.</numerusform>
+            <numerusform>%n слота обложки были пустыми и не попали в файл.</numerusform>
+            <numerusform>%n слотов обложек были пустыми и не попали в файл.</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+41"/>
-        <source>1 page</source>
-        <translation>1 страница</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>%1 pages</source>
-        <translation>Страниц: %1</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>&lt;b&gt;%1 of %2 pages have no finished file yet.&lt;/b&gt; Process them first.</source>
-        <translation>&lt;b&gt;Страниц без готового файла: %1 из %2.&lt;/b&gt; Сначала обработайте их.</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>&lt;b&gt;%1 of %2 pages are not up to date&lt;/b&gt; and would go in as their older version.</source>
-        <translation>&lt;b&gt;Страниц не актуальны: %1 из %2&lt;/b&gt;, и в файл войдут их старые версии.</translation>
-    </message>
-    <message>
-        <location line="+60"/>
+        <location line="-260"/>
         <source>Custom</source>
         <translation>Пользовательская</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+18"/>
         <source>Convert to the project&apos;s DPI (%1 dpi)</source>
         <translation>Преобразовать к DPI проекта (%1 dpi)</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+22"/>
         <source>CBZ: ZIP, stored. Built into STA.</source>
         <translation>CBZ: ZIP, без сжатия. Встроено в STA.</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>CBR: RAR 4, stored. Built into STA, no WinRAR needed.</source>
         <translation>CBR: RAR 4, без сжатия. Встроено в STA, WinRAR не нужен.</translation>
     </message>
@@ -762,42 +824,32 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>Создать CBR</translation>
     </message>
     <message>
-        <location line="+22"/>
-        <source>%1 files: %2 covers and %3 pages</source>
-        <translation>Файлов: %1, обложек: %2, страниц: %3</translation>
-    </message>
-    <message>
-        <location line="+12"/>
+        <location line="+47"/>
         <source>no free slot for %1</source>
         <translation>нет свободного слота для %1</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+58"/>
         <source>%1 does not exist.</source>
         <translation>%1 не существует.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Two files would get the same name, &quot;%1&quot;. Put {n} in the name pattern.</source>
         <translation>Два файла получили бы одно имя: «%1». Добавьте {n} в шаблон имени.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>The project has no pages.</source>
         <translation>В проекте нет страниц.</translation>
     </message>
     <message>
-        <location line="+26"/>
-        <source>%1 pages are not up to date and would go in as their older version. Continue anyway?</source>
-        <translation>Не актуальных страниц: %1. В файл войдут их старые версии. Продолжить?</translation>
-    </message>
-    <message>
-        <location line="+4"/>
+        <location line="+37"/>
         <source>%1 exists. Replace it?</source>
         <translation>%1 уже существует. Заменить?</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Pack them into a CBZ file</source>
         <translation>Упаковать в файл CBZ</translation>
     </message>
@@ -807,17 +859,17 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>Упаковать в файл RAR 4</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>No comic book file (JPG only)</source>
         <translation>Без файла комикса (только JPG)</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+19"/>
         <source>none</source>
         <translation>нет</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Comic book file created</source>
         <translation>Файл комикса создан</translation>
     </message>
@@ -827,12 +879,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>Файлы JPG созданы</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Contents: %1 files: %2 covers and %3 pages%4</source>
-        <translation>Содержимое: файлов: %1, обложек: %2, страниц: %3%4</translation>
-    </message>
-    <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>, plus ComicInfo.xml</source>
         <translation>, плюс ComicInfo.xml</translation>
     </message>
@@ -842,12 +889,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>Размер: %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Format: %1, stored (no compression)</source>
         <translation>Формат: %1, без сжатия</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>JPG files kept in %1</source>
         <translation>Файлы JPG сохранены в %1</translation>
     </message>
@@ -856,15 +903,43 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <source>Took %1 seconds</source>
         <translation>Заняло %1 с</translation>
     </message>
+</context>
+<context>
+    <name>ComicBookExporter</name>
     <message>
-        <location line="+5"/>
-        <source>1 cover slot was empty and is not in the file.</source>
-        <translation>1 слот обложки был пустым и не попал в файл.</translation>
+        <location filename="../app/ComicBookExporter.cpp" line="+55"/>
+        <source>Untitled</source>
+        <translation>Без названия</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>%1 cover slots were empty and are not in the file.</source>
-        <translation>Пустых слотов обложек: %1. Они не попали в файл.</translation>
+        <location line="+166"/>
+        <source>Pages can&apos;t be moved while batch processing runs.</source>
+        <translation>Страницы нельзя перемещать во время пакетной обработки.</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>This page is no longer in the project.</source>
+        <translation>Этой страницы больше нет в проекте.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>This page is half of a split scan. Only a whole scan can become a cover.</source>
+        <translation>Эта страница является половиной разрезанного скана. Обложкой может стать только целый скан.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>This page is part of a multi-page file and can&apos;t become a cover.</source>
+        <translation>Эта страница входит в многостраничный файл и не может стать обложкой.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>A cover must be a JPG, PSD or TIFF file; this scan is %1.</source>
+        <translation>Обложка должна быть файлом JPG, PSD или TIFF; этот скан имеет формат %1.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The scan file of this page was not found.</source>
+        <translation>Файл скана этой страницы не найден.</translation>
     </message>
 </context>
 <context>
@@ -886,7 +961,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
     </message>
     <message>
         <location line="+20"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="+237"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="+268"/>
         <source>Units:</source>
         <translation>Единицы:</translation>
     </message>
@@ -902,7 +977,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
     </message>
     <message>
         <location line="+140"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-168"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-189"/>
         <source>Reset</source>
         <translation>Сбросить</translation>
     </message>
@@ -927,16 +1002,16 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <location line="+11"/>
         <location line="+315"/>
         <location line="+54"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="+22"/>
-        <location line="+35"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="+32"/>
+        <location line="+40"/>
         <source>Auto</source>
         <translation>Автоматически</translation>
     </message>
     <message>
         <location line="-353"/>
         <location line="+312"/>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-34"/>
-        <location line="+35"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-39"/>
+        <location line="+40"/>
         <source>Manual</source>
         <translation>Вручную</translation>
     </message>
@@ -1553,7 +1628,7 @@ surrounding paper</source>
         <translation>Отключено</translation>
     </message>
     <message>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-71"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-96"/>
         <source>Lighter</source>
         <translation>Светлее</translation>
     </message>
@@ -1563,47 +1638,47 @@ surrounding paper</source>
         <translation>Темнее</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Make the paper lighter ([).</source>
         <translation>Осветлить бумагу ([).</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Make the paper darker (]).</source>
         <translation>Затемнить бумагу (]).</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Levels adjustment. Positive values darken; negative values lighten. Set 0 to reset.</source>
         <translation>Коррекция уровней. Положительные значения затемняют, отрицательные осветляют. Установите 0, чтобы сбросить.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>White point</source>
         <translation>Белая точка</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Input white point for Levels. Lower values lighten gray pixels. 225 gives a gentle adjustment; 255 leaves them unchanged. Black stays black. Applied after the Lighter/Darker adjustment and before background replacement.</source>
         <translation>Входная белая точка для уровней. Меньшие значения осветляют серые пиксели. 225 дает мягкую коррекцию; 255 оставляет их без изменений. Черный остается черным. Применяется после настройки «Светлее/Темнее» и перед заменой фона.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Reset white point to 255.</source>
         <translation>Сбросить белую точку до 255.</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+15"/>
         <source>Built-in profiles are editable templates. OK saves an edited copy as a user profile.</source>
         <translation>Встроенные профили — редактируемые шаблоны. «OK» сохраняет измененную копию как профиль пользователя.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>All settings are editable. OK saves your changes; built-in profiles are kept as templates.</source>
         <translation>Все настройки можно редактировать. «OK» сохраняет ваши изменения; встроенные профили сохраняются как шаблоны.</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+16"/>
         <source>Black and white</source>
         <translation>Черно-белый</translation>
     </message>
@@ -1618,7 +1693,7 @@ surrounding paper</source>
         <translation>Цветной в серый</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+16"/>
         <source>Bradley</source>
         <translation>Bradley</translation>
     </message>
@@ -1655,12 +1730,12 @@ surrounding paper</source>
     <message>
         <location line="+8"/>
         <location line="+20"/>
-        <location line="+1038"/>
+        <location line="+1056"/>
         <source>Custom</source>
         <translation>Выборочный</translation>
     </message>
     <message>
-        <location line="-1053"/>
+        <location line="-1071"/>
         <source>Marginal</source>
         <translation>По краям</translation>
     </message>
@@ -1725,17 +1800,17 @@ surrounding paper</source>
         <translation>Не используется в режиме «Черно-белый».</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Available in the color and mixed modes; in mixed mode, turn on Equalize illumination first. Not used while paper cleanup converts to grayscale.</source>
         <translation>Доступно в цветном и смешанном режимах; в смешанном сначала включите «Выравнивание освещенности». Не используется, пока очистка бумаги преобразует в оттенки серого.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Turn on Color segmentation first.</source>
         <translation>Сначала включите «Цветовую сегментацию».</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Turn on Color segmentation first. Not used while paper cleanup converts to grayscale.</source>
         <translation>Сначала включите «Цветовую сегментацию». Не используется, пока очистка бумаги преобразует в оттенки серого.</translation>
     </message>
@@ -1750,7 +1825,7 @@ surrounding paper</source>
         <translation>Доступно в режиме «Цветной в серый» при включенной «Очистке бумаги».</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>Available in color to grayscale mode.</source>
         <translation>Доступно в режиме «Цветной в серый».</translation>
     </message>
@@ -1776,7 +1851,7 @@ surrounding paper</source>
         <translation>Используется при включенной «Разрезке» и черно-белом переднем плане.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Built-in profiles are templates: OK saves your changes as a user profile.</source>
         <translation>Встроенные профили — шаблоны: «OK» сохраняет ваши изменения как профиль пользователя.</translation>
     </message>
@@ -1791,12 +1866,12 @@ surrounding paper</source>
         <translation>Профиль:</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Units of the page size and margins in this profile. Changing them converts the values; pixels use the profile&apos;s output resolution.</source>
         <translation>Единицы размера страницы и полей в этом профиле. При смене единиц значения пересчитываются; в пикселях используется разрешение на выходе профиля.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Pixels</source>
         <translation>Пиксели</translation>
     </message>
@@ -1816,17 +1891,17 @@ surrounding paper</source>
         <translation>Дюймы</translation>
     </message>
     <message>
-        <location line="+902"/>
+        <location line="+912"/>
         <location line="+6"/>
         <location line="+20"/>
         <location line="+17"/>
         <location line="+15"/>
-        <location line="+24"/>
+        <location line="+30"/>
         <source>Error</source>
         <translation>Ошибка</translation>
     </message>
     <message>
-        <location line="-76"/>
+        <location line="-82"/>
         <source>Error loading the profile.</source>
         <translation>Ошибка при загрузке профиля.</translation>
     </message>
@@ -1851,13 +1926,13 @@ surrounding paper</source>
         <translation> (изменено)</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+1"/>
+        <location line="+9"/>
+        <location line="+4"/>
         <source>My defaults</source>
         <translation>Мои значения по умолчанию</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Could not save the defaults profile. Your changes are still available in this dialog.</source>
         <translation>Не удалось сохранить профиль значений по умолчанию. Ваши изменения по-прежнему доступны в этом окне.</translation>
     </message>
@@ -1897,7 +1972,7 @@ surrounding paper</source>
         <translation>Удалить пятна</translation>
     </message>
     <message>
-        <location filename="../app/DefaultParamsDialog.cpp" line="-82"/>
+        <location filename="../app/DefaultParamsDialog.cpp" line="-89"/>
         <source>The profile file is not compatible with the current application version. Remove?</source>
         <translation>Файл профиля несовместим с текущей версией приложения. Удалить?</translation>
     </message>
@@ -1962,23 +2037,23 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+423"/>
+        <location line="+432"/>
         <source>All pages</source>
         <translation>Ко всем страницам</translation>
     </message>
     <message>
-        <location line="-420"/>
+        <location line="-429"/>
         <source>All pages have a usable DPI.</source>
         <translation>У всех страниц подходящий DPI.</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+42"/>
         <location line="+2"/>
         <source>Select a file or page in the list first.</source>
         <translation>Сначала выберите файл или страницу в списке.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Use this DPI for the selected files and pages.</source>
         <translation>Применить этот DPI к выбранным файлам и страницам.</translation>
     </message>
@@ -1993,12 +2068,12 @@ surrounding paper</source>
         <translation>Этот DPI нельзя использовать для выбранного; см. подсказки к полям.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Some pages still need a usable DPI. Fix them on the Needs fixing tab.</source>
         <translation>Некоторым страницам всё ещё нужен подходящий DPI. Исправьте их на вкладке «Требуют исправления».</translation>
     </message>
     <message>
-        <location line="+165"/>
+        <location line="+171"/>
         <source>DPI is too large and most likely wrong.</source>
         <translation>Слишком большой DPI и, скорее всего, неправильный.</translation>
     </message>
@@ -2021,7 +2096,7 @@ surrounding paper</source>
 <context>
     <name>ImageViewBase</name>
     <message>
-        <location filename="../core/ImageViewBase.cpp" line="+192"/>
+        <location filename="../core/ImageViewBase.cpp" line="+193"/>
         <source>Mouse wheel: next or previous page. Ctrl+Wheel or +/-: zoom. When zoomed, drag to move the page.</source>
         <translation>Колесо мыши: следующая или предыдущая страница. Ctrl+колесо или +/-: масштаб. При увеличении перетащите страницу, чтобы сдвинуть её.</translation>
     </message>
@@ -2047,7 +2122,7 @@ surrounding paper</source>
 <context>
     <name>LoadFileTask</name>
     <message>
-        <location filename="../core/LoadFileTask.cpp" line="+124"/>
+        <location filename="../core/LoadFileTask.cpp" line="+134"/>
         <source>The following file could not be loaded:
 %1</source>
         <translation>Файл не загрузился:%1</translation>
@@ -2183,7 +2258,7 @@ surrounding paper</source>
     <message>
         <location line="+3"/>
         <location line="+981"/>
-        <location filename="../app/MainWindow.cpp" line="+3647"/>
+        <location filename="../app/MainWindow.cpp" line="+3881"/>
         <source>Go to page</source>
         <translation>Перейти к странице</translation>
     </message>
@@ -2234,7 +2309,7 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2614"/>
+        <location filename="../app/MainWindow.cpp" line="-2736"/>
         <source>Save project</source>
         <translation>Сохранить проект</translation>
     </message>
@@ -2428,27 +2503,27 @@ surrounding paper</source>
         <translation>Перезагрузить текущую страницу</translation>
     </message>
     <message>
-        <location filename="../app/MainWindow.cpp" line="-209"/>
+        <location filename="../app/MainWindow.cpp" line="-241"/>
         <source>Stop batch processing</source>
         <translation>Остановить пакетную обработку</translation>
     </message>
     <message>
-        <location line="+209"/>
+        <location line="+241"/>
         <source>Save the project?</source>
         <translation>Сохранить этот проект?</translation>
     </message>
     <message>
-        <location line="-770"/>
+        <location line="-843"/>
         <source>Fit page to window</source>
         <translation>Вписать страницу в окно</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+46"/>
         <source>Select all shown pages</source>
         <translation>Выбрать все показанные страницы</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+17"/>
         <source>Make content box higher</source>
         <translation>Поднять полезную область</translation>
     </message>
@@ -2458,46 +2533,46 @@ surrounding paper</source>
         <translation>Опустить полезную область</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+17"/>
         <source>Darken grayscale page / wider content box</source>
         <translation>Затемнить серую страницу / расширить полезную область</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Lighten grayscale page / narrower content box</source>
         <translation>Осветлить серую страницу / сузить полезную область</translation>
     </message>
     <message>
-        <location line="+25"/>
-        <location line="+2"/>
+        <location line="+39"/>
+        <location line="+13"/>
         <source>Sort order:</source>
         <translation>Порядок сортировки:</translation>
     </message>
     <message>
-        <location line="-1"/>
-        <location line="+1058"/>
+        <location line="-5"/>
+        <location line="+1115"/>
         <source>All pages</source>
         <translation>Ко всем страницам</translation>
     </message>
     <message>
-        <location line="-1058"/>
-        <location line="+1059"/>
+        <location line="-1115"/>
+        <location line="+1116"/>
         <source>Included in size calculation</source>
         <translation>Включено в расчет размера</translation>
     </message>
     <message>
-        <location line="-1059"/>
-        <location line="+1060"/>
+        <location line="-1116"/>
+        <location line="+1117"/>
         <source>Excluded from size calculation</source>
         <translation>Исключено из расчета размера</translation>
     </message>
     <message>
-        <location line="-1059"/>
+        <location line="-1113"/>
         <source>Filter:</source>
         <translation>Фильтр:</translation>
     </message>
     <message>
-        <location line="+202"/>
+        <location line="+211"/>
         <source>Import PDF…</source>
         <translation>Импорт PDF…</translation>
     </message>
@@ -2517,7 +2592,7 @@ surrounding paper</source>
         <translation>Файлы, вывод, прогресс и настройки этого проекта</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+9"/>
         <source>Create comic book file…</source>
         <translation>Создать файл комикса…</translation>
     </message>
@@ -2527,42 +2602,37 @@ surrounding paper</source>
         <translation>Упаковать готовые страницы и обложки в файл CBR или CBZ</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+14"/>
         <source>Preview</source>
         <translation>Просмотр</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>Show the rendered pages full screen, starting at the current page</source>
-        <translation>Показать обработанные страницы на весь экран, начиная с текущей</translation>
-    </message>
-    <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>Preview from the start</source>
         <translation>Просмотр с начала</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Show the rendered pages full screen from the first page, with the comic book covers</source>
         <translation>Показать обработанные страницы на весь экран с первой страницы, с обложками комикса</translation>
     </message>
     <message>
-        <location line="+291"/>
+        <location line="+275"/>
         <source>Open a project first.</source>
         <translation>Сначала откройте проект.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Pages can&apos;t be moved or inserted while batch processing runs.</source>
         <translation>Страницы нельзя переместить или вставить во время пакетной обработки.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Pages can only be moved or inserted with Sort order set to Natural order.</source>
         <translation>Страницы можно переместить или вставить, только если в поле «Порядок сортировки» выбран «Естественный порядок».</translation>
     </message>
     <message>
-        <location line="+528"/>
+        <location line="+578"/>
         <source>%1 (%2 %3)</source>
         <translation>%1 (%2 %3)</translation>
     </message>
@@ -2577,12 +2647,12 @@ surrounding paper</source>
         <translation>стр.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>White on black pages</source>
         <translation>Страницы белым по черному</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+263"/>
         <source>Insert before…</source>
         <translation>Вставить перед…</translation>
     </message>
@@ -2607,18 +2677,18 @@ surrounding paper</source>
         <translation>Удалить из проекта…</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+37"/>
         <source>Insert here…</source>
         <translation>Вставить здесь…</translation>
     </message>
     <message>
-        <location line="+457"/>
-        <location line="+133"/>
+        <location line="+455"/>
+        <location line="+146"/>
         <source>ScanTailor projects</source>
         <translation>Проекты ScanTailor</translation>
     </message>
     <message>
-        <location line="-94"/>
+        <location line="-93"/>
         <location line="+19"/>
         <location line="+12"/>
         <location line="+14"/>
@@ -2646,20 +2716,20 @@ surrounding paper</source>
         <translation>Запись страницы %1 из %2…</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+56"/>
         <source>Open project</source>
         <translation>Открыть проект</translation>
     </message>
     <message>
         <location line="+13"/>
         <location line="+6"/>
-        <location line="+358"/>
-        <location line="+27"/>
+        <location line="+347"/>
+        <location line="+46"/>
         <source>Error</source>
         <translation>Ошибка</translation>
     </message>
     <message>
-        <location line="-391"/>
+        <location line="-399"/>
         <source>Unable to open the project file.</source>
         <translation>Не удалось открыть файл проекта.</translation>
     </message>
@@ -2674,14 +2744,14 @@ surrounding paper</source>
         <translation>версия </translation>
     </message>
     <message>
-        <location line="+178"/>
+        <location line="+181"/>
         <source>Output is not yet possible, as the final size of pages is not yet known.
 To determine it, run batch processing at &quot;Select Content&quot; or &quot;Margins&quot;.</source>
         <translation>Вывод невозможен, поскольку еще не известны итоговые размеры страниц.
 Для их определения, прогоните пакетную обработку на этапах &quot;Полезная Область&apos; или &quot;Поля&quot;.</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+42"/>
         <source>Unnamed</source>
         <translation>Без имени</translation>
     </message>
@@ -2690,71 +2760,44 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         <source>%2 - ScanTailor Alternative %3 [%1bit]</source>
         <translation>%2 - ScanTailor Alternative %3 [%1 бит]</translation>
     </message>
-    <message>
-        <location line="+684"/>
-        <source>Rendering the changed fill zones…</source>
-        <translation>Обработка измененных зон заливки…</translation>
+    <message numerus="yes">
+        <location line="+244"/>
+        <source>Remove %n page(s) from the project?</source>
+        <translation>
+            <numerusform>Удалить %n страницу из проекта?</numerusform>
+            <numerusform>Удалить %n страницы из проекта?</numerusform>
+            <numerusform>Удалить %n страниц из проекта?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+901"/>
+        <source>Open %n source image(s)? This may open many windows.</source>
+        <translation>
+            <numerusform>Открыть %n исходное изображение? Может открыться много окон.</numerusform>
+            <numerusform>Открыть %n исходных изображения? Может открыться много окон.</numerusform>
+            <numerusform>Открыть %n исходных изображений? Может открыться много окон.</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Rendering %1 pages with changed fill zones…</source>
-        <translation>Обработка страниц с измененными зонами заливки: %1…</translation>
-    </message>
-    <message>
-        <location line="+85"/>
-        <source>Pages can&apos;t be moved while batch processing runs.</source>
-        <translation>Страницы нельзя перемещать во время пакетной обработки.</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>This page is no longer in the project.</source>
-        <translation>Этой страницы больше нет в проекте.</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>This page is half of a split scan. Only a whole scan can become a cover.</source>
-        <translation>Эта страница является половиной разрезанного скана. Обложкой может стать только целый скан.</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>This page is part of a multi-page file and can&apos;t become a cover.</source>
-        <translation>Эта страница входит в многостраничный файл и не может стать обложкой.</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>A cover must be a JPG, PSD or TIFF file; this scan is %1.</source>
-        <translation>Обложка должна быть файлом JPG, PSD или TIFF; этот скан имеет формат %1.</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>The scan file of this page was not found.</source>
-        <translation>Файл скана этой страницы не найден.</translation>
-    </message>
-    <message>
-        <location line="+294"/>
-        <location line="+6"/>
+        <location line="-1"/>
+        <location line="+11"/>
         <source>Open source images</source>
         <translation>Открыть исходные изображения</translation>
     </message>
     <message>
-        <location line="-5"/>
-        <source>Open %1 source images? This may open many windows.</source>
-        <translation>Открыть исходные изображения (%1)? Может открыться много окон.</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="+1"/>
         <source>Some source images could not be opened. Check that the files exist. Check the image editor under Settings &gt; Miscellaneous, or the system default application for their format.</source>
         <translation>Не удалось открыть некоторые исходные изображения. Проверьте, что файлы существуют. Проверьте редактор изображений в разделе Настройки &gt; Разное или программу по умолчанию в системе для их формата.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Missing files:
 </source>
         <translation>Отсутствующие файлы:
 </translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>
 Open requests that failed:
 </source>
@@ -2763,18 +2806,23 @@ Open requests that failed:
 </translation>
     </message>
     <message>
-        <location line="-1029"/>
-        <location line="+27"/>
+        <location line="-1117"/>
+        <location line="+46"/>
         <source>Error saving the project file!</source>
         <translation>Ошибка при сохранении файла!</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-2190"/>
+        <source>Edit fill zones full screen, without the rest of the window (Esc or Ctrl+P leaves)</source>
+        <translation>Редактировать зоны заливки на весь экран, без остальной части окна (Esc или Ctrl+P — выход)</translation>
+    </message>
+    <message>
+        <location line="+2193"/>
         <source>Project saved: %1</source>
         <translation>Проект сохранён: %1</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+56"/>
         <source>Files to insert</source>
         <translation>Файлы для вставки</translation>
     </message>
@@ -2789,22 +2837,12 @@ Open requests that failed:
         <translation>Пропустить файлы с ошибкой</translation>
     </message>
     <message>
-        <location line="+43"/>
-        <source>Remove 1 page from the project?</source>
-        <translation>Удалить 1 страницу из проекта?</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Remove %1 pages from the project?</source>
-        <translation>Удалить страницы из проекта (%1)?</translation>
-    </message>
-    <message>
-        <location line="+3"/>
+        <location line="+46"/>
         <source>Remove</source>
         <translation>Удалить</translation>
     </message>
     <message>
-        <location line="+378"/>
+        <location line="+477"/>
         <source>Front cover</source>
         <translation>Передняя обложка</translation>
     </message>
@@ -2814,12 +2852,12 @@ Open requests that failed:
         <translation>Внутренняя сторона передней обложки</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+5"/>
         <source>Page %1</source>
         <translation>Страница %1</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Inner back cover</source>
         <translation>Внутренняя сторона задней обложки</translation>
     </message>
@@ -2828,8 +2866,17 @@ Open requests that failed:
         <source>Back cover</source>
         <translation>Задняя обложка</translation>
     </message>
+    <message numerus="yes">
+        <location line="+56"/>
+        <source>Rendering %n page(s) with changed fill zones…</source>
+        <translation>
+            <numerusform>Обработка %n страницы с изменёнными зонами заливки…</numerusform>
+            <numerusform>Обработка %n страниц с изменёнными зонами заливки…</numerusform>
+            <numerusform>Обработка %n страниц с изменёнными зонами заливки…</numerusform>
+        </translation>
+    </message>
     <message>
-        <location line="+64"/>
+        <location line="+15"/>
         <source>[ and ] work on grayscale pages with &quot;Convert paper to grayscale&quot; on (Output, Paper cleanup).</source>
         <translation>[ и ] работают на серых страницах, когда включена опция «Преобразовать бумагу в серый» (Вывод, Очистка бумаги).</translation>
     </message>
@@ -2854,32 +2901,27 @@ Open requests that failed:
         <translation>Светлее, тон %1: обработка…</translation>
     </message>
     <message>
-        <location line="+27"/>
-        <source>Untitled</source>
-        <translation>Без названия</translation>
-    </message>
-    <message>
-        <location line="+168"/>
+        <location line="+140"/>
         <source>Black and white</source>
         <translation>Черно-белый</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Color</source>
         <translation>Цветной</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Mixed</source>
         <translation>Смешанный</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Color to grayscale</source>
         <translation>Цветной в серый</translation>
     </message>
     <message>
-        <location line="+123"/>
+        <location line="+134"/>
         <source>Enter the page number:</source>
         <translation>Введите номер страницы:</translation>
     </message>
@@ -2887,7 +2929,7 @@ Open requests that failed:
 <context>
     <name>NewOpenProjectPanel</name>
     <message>
-        <location filename="../app/NewOpenProjectPanel.cpp" line="+63"/>
+        <location filename="../app/NewOpenProjectPanel.cpp" line="+90"/>
         <source>Yesterday</source>
         <translation>Вчера</translation>
     </message>
@@ -2897,7 +2939,7 @@ Open requests that failed:
         <translation>Открыть недавний проект %1</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location line="+78"/>
         <source>A boy reading on a newsstand bench next to a scanner and stacks of old magazines</source>
         <translation>Мальчик читает на скамейке у киоска рядом со сканером и стопками старых журналов</translation>
     </message>
@@ -2912,7 +2954,7 @@ Open requests that failed:
         <translation>Очистить список</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+15"/>
         <source>Drop a .ScanTailor file anywhere on this window to open it.</source>
         <translation>Перетащите файл .ScanTailor в любое место этого окна, чтобы открыть его.</translation>
     </message>
@@ -2952,7 +2994,7 @@ Open requests that failed:
         <translation>Преобразовать страницы PDF в файлы TIFF и начать с ними новый проект.</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+30"/>
         <source>Version %1</source>
         <translation>Версия %1</translation>
     </message>
@@ -2962,7 +3004,7 @@ Open requests that failed:
         <translation>Недавних проектов пока нет.</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+28"/>
         <source>Clear recent projects</source>
         <translation>Очистить недавние проекты</translation>
     </message>
@@ -3072,7 +3114,7 @@ Open requests that failed:
         <translation>Проекты ScanTailor</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+28"/>
         <source>Error</source>
         <translation>Ошибка</translation>
     </message>
@@ -3090,12 +3132,12 @@ Open requests that failed:
         <translation>Просмотр</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+34"/>
         <source>%1  ·  %2 of %3</source>
         <translation>%1  ·  %2 из %3</translation>
     </message>
     <message>
-        <location line="+79"/>
+        <location line="+85"/>
         <source>%1 rendered again</source>
         <translation>%1 обработано повторно</translation>
     </message>
@@ -3105,7 +3147,7 @@ Open requests that failed:
         <translation>Эту страницу не удалось обработать повторно.</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+37"/>
         <source>%1
 The file cannot be read.</source>
         <translation>%1
@@ -3119,12 +3161,12 @@ Process it in the Output stage to see it here.</source>
 Обработайте его на этапе «Вывод», чтобы увидеть здесь.</translation>
     </message>
     <message>
-        <location line="+52"/>
+        <location line="+57"/>
         <source>Covers are shown as they are; [ and ] work on the pages.</source>
         <translation>Обложки показаны как есть; [ и ] работают на страницах.</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+48"/>
         <source>Go to page</source>
         <translation>Перейти к странице</translation>
     </message>
@@ -3135,21 +3177,52 @@ Process it in the Output stage to see it here.</source>
     </message>
 </context>
 <context>
+    <name>PartialProjectPrompt</name>
+    <message>
+        <location filename="../app/PartialProjectPrompt.cpp" line="+8"/>
+        <source>Overwrite the project file?</source>
+        <translation>Перезаписать файл проекта?</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n record(s) of this project could not be read when it was opened.</source>
+        <translation>
+            <numerusform>%n запись этого проекта не удалось прочитать при открытии.</numerusform>
+            <numerusform>%n записи этого проекта не удалось прочитать при открытии.</numerusform>
+            <numerusform>%n записей этого проекта не удалось прочитать при открытии.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Saving it to the same file deletes them for good. Use Save as… to keep the original file.</source>
+        <translation>Сохранение в тот же файл удалит их безвозвратно. Чтобы сохранить исходный файл, используйте «Сохранить как…».</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Save as…</source>
+        <translation>Сохранить как…</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Overwrite</source>
+        <translation>Перезаписать</translation>
+    </message>
+</context>
+<context>
     <name>PdfImportDialog</name>
     <message>
         <location filename="../app/PdfImportDialog.cpp" line="+23"/>
         <source>Import PDF</source>
         <translation>Импорт PDF</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <location line="+4"/>
-        <source>1 page</source>
-        <translation>1 стр.</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>%1 pages</source>
-        <translation>%1 стр.</translation>
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>%n стр.</numerusform>
+            <numerusform>%n стр.</numerusform>
+            <numerusform>%n стр.</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+1"/>
@@ -3192,7 +3265,7 @@ Process it in the Output stage to see it here.</source>
         <translation>Серый</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Automatic keeps color pages in color, saves gray pages as grayscale and pure black and white pages as 1-bit.</source>
         <translation>Автоматически: цветные страницы остаются цветными, серые сохраняются в оттенках серого, а чисто черно-белые — в 1 бит.</translation>
     </message>
@@ -3227,7 +3300,7 @@ Process it in the Output stage to see it here.</source>
         <translation>Папка для страниц</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+34"/>
         <source>Choose a folder for the pages.</source>
         <translation>Выберите папку для страниц.</translation>
     </message>
@@ -3246,7 +3319,7 @@ Process it in the Output stage to see it here.</source>
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../app/ProjectFilesDialog.cpp" line="+247"/>
+        <location filename="../app/ProjectFilesDialog.cpp" line="+245"/>
         <source>Input directory</source>
         <translation>Входная папка</translation>
     </message>
@@ -3358,22 +3431,22 @@ You should remove them from the project.</source>
 <context>
     <name>ProjectInfoDialog</name>
     <message>
-        <location filename="../app/ProjectInfoDialog.cpp" line="+65"/>
+        <location filename="../app/ProjectInfoDialog.cpp" line="+58"/>
         <source>today %1</source>
         <translation>сегодня %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>yesterday %1</source>
         <translation>вчера %1</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+116"/>
         <source>Project info</source>
         <translation>Информация о проекте</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+84"/>
         <source>Copied</source>
         <translation>Скопировано</translation>
     </message>
@@ -3388,42 +3461,47 @@ You should remove them from the project.</source>
         <translation>Копировать путь к %1</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-111"/>
         <source>Show in Explorer</source>
         <translation>Показать в Проводнике</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+117"/>
         <source>Open the folder</source>
         <translation>Открыть папку</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-105"/>
         <source>Show %1 in Explorer</source>
         <translation>Показать %1 в Проводнике</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+106"/>
         <source>Open %1</source>
         <translation>Открыть %1</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+103"/>
         <source>Updating live</source>
         <translation>Обновляется в реальном времени</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Progress, output and settings update while you work. Folder sizes are measured when the window opens and on Refresh.</source>
         <translation>Прогресс, вывод и настройки обновляются во время работы. Размеры папок измеряются при открытии окна и по кнопке «Обновить».</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+236"/>
+        <source>%1: %2 (%3, %4)</source>
+        <translation>%1: %2 (%3, %4)</translation>
+    </message>
+    <message>
+        <location line="+57"/>
         <source>Relink…</source>
         <translation>Исправить пути…</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="-350"/>
         <source>Project</source>
         <translation>Проект</translation>
     </message>
@@ -3490,11 +3568,6 @@ You should remove them from the project.</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Exported</source>
-        <translation>Экспортировано</translation>
-    </message>
-    <message>
-        <location line="+1"/>
         <source>Page size</source>
         <translation>Размер страницы</translation>
     </message>
@@ -3504,18 +3577,18 @@ You should remove them from the project.</source>
         <translation>Очистить кэш…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete the editing cache (fill zones, paper and tone bases). STA rebuilds these files when it needs them. Your project, scans and finished pages are not touched.</source>
         <translation>Удалить кэш редактирования (зоны заливки, основы бумаги и тона). STA восстановит эти файлы, когда они понадобятся. Ваш проект, сканы и готовые страницы не затрагиваются.</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <location line="+6"/>
+        <location line="+4"/>
+        <location line="+8"/>
         <source>Clear cache</source>
         <translation>Очистить кэш</translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-7"/>
         <source>Delete the editing cache (%1)?
 
 STA rebuilds these files when it needs them, so the first visit to a page in Fill Zones takes longer again. Your project, scans and finished pages are not touched.</source>
@@ -3524,7 +3597,7 @@ STA rebuilds these files when it needs them, so the first visit to a page in Fil
 STA восстановит эти файлы, когда они понадобятся, поэтому первое открытие страницы на этапе «Зоны заливки» снова займёт больше времени. Ваш проект, сканы и готовые страницы не затрагиваются.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>The cache can&apos;t be cleared while batch processing runs.</source>
         <translation>Кэш нельзя очистить, пока выполняется пакетная обработка.</translation>
     </message>
@@ -3534,47 +3607,134 @@ STA восстановит эти файлы, когда они понадобя
         <translation>На диске</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+49"/>
+        <source>Needs attention</source>
+        <translation>Требует внимания</translation>
+    </message>
+    <message>
+        <location line="+17"/>
         <source>Progress</source>
         <translation>Прогресс</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>pages processed per stage</source>
         <translation>обработано страниц по этапам</translation>
     </message>
     <message>
         <location line="+2"/>
+        <location line="+96"/>
         <source>1 Fix Orientation</source>
         <translation>1 Исправление ориентации</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>2 Split Pages</source>
         <translation>2 Разрезка страниц</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>3 Deskew</source>
         <translation>3 Компенсация наклона</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-95"/>
+        <location line="+96"/>
         <source>4 Select Content</source>
         <translation>4 Полезная область</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>5 Margins</source>
         <translation>5 Поля</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-96"/>
+        <location line="+96"/>
         <source>6 Output</source>
         <translation>6 Вывод</translation>
     </message>
+    <message numerus="yes">
+        <location line="+280"/>
+        <source>Scans come from %n folder(s):
+%1</source>
+        <translation>
+            <numerusform>Сканы из %n папки:
+%1</numerusform>
+            <numerusform>Сканы из %n папок:
+%1</numerusform>
+            <numerusform>Сканы из %n папок:
+%1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+6"/>
+        <source>%n file(s) (%1) · %2%3</source>
+        <translation>
+            <numerusform>%n файл (%1) · %2%3</numerusform>
+            <numerusform>%n файла (%1) · %2%3</numerusform>
+            <numerusform>%n файлов (%1) · %2%3</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source> · from %n folder(s)</source>
+        <translation>
+            <numerusform> · из %n папки</numerusform>
+            <numerusform> · из %n папок</numerusform>
+            <numerusform> · из %n папок</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+10"/>
+        <source>%n file(s) at %1 DPI</source>
+        <translation>
+            <numerusform>%n файл при %1 DPI</numerusform>
+            <numerusform>%n файла при %1 DPI</numerusform>
+            <numerusform>%n файлов при %1 DPI</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+49"/>
+        <source>On for %n page(s): %1</source>
+        <translation>
+            <numerusform>Включено для страницы (%n): %1</numerusform>
+            <numerusform>Включено для страниц (%n): %1</numerusform>
+            <numerusform>Включено для страниц (%n): %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+6"/>
+        <source>%n page(s)%1</source>
+        <translation>
+            <numerusform>Страница: %n%1</numerusform>
+            <numerusform>Страницы: %n%1</numerusform>
+            <numerusform>Страниц: %n%1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+5"/>
+        <source>All %n page(s)</source>
+        <translation>
+            <numerusform>Все страницы (%n)</numerusform>
+            <numerusform>Все страницы (%n)</numerusform>
+            <numerusform>Все страницы (%n)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n page(s) · %1 excluded</source>
+        <translation>
+            <numerusform>Страница: %n · исключено: %1</numerusform>
+            <numerusform>Страницы: %n · исключено: %1</numerusform>
+            <numerusform>Страниц: %n · исключено: %1</numerusform>
+        </translation>
+    </message>
     <message>
-        <location line="+24"/>
+        <location line="-524"/>
         <source>Settings overview</source>
         <translation>Обзор настроек</translation>
     </message>
@@ -3599,7 +3759,7 @@ STA восстановит эти файлы, когда они понадобя
         <translation>Размер страницы из</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+99"/>
         <source>Refresh</source>
         <translation>Обновить</translation>
     </message>
@@ -3624,38 +3784,13 @@ STA восстановит эти файлы, когда они понадобя
         <translation>Закрыть</translation>
     </message>
     <message>
-        <location line="+33"/>
-        <location line="+180"/>
+        <location line="+67"/>
+        <location line="+428"/>
         <source>Unsaved project</source>
         <translation>Несохранённый проект</translation>
     </message>
-    <message>
-        <location line="-177"/>
-        <source>Begun %1%2</source>
-        <translation>Начат %1%2</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source> (estimated)</source>
-        <translation> (примерно)</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>not saved yet</source>
-        <translation>ещё не сохранён</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>last saved %1</source>
-        <translation>последнее сохранение: %1</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>unsaved changes</source>
-        <translation>несохранённые изменения</translation>
-    </message>
     <message numerus="yes">
-        <location line="+9"/>
+        <location line="-383"/>
         <source>&lt;b&gt;%n scan(s) missing:&lt;/b&gt; %1%2</source>
         <translation>
             <numerusform>&lt;b&gt;Отсутствует %n скан:&lt;/b&gt; %1%2</numerusform>
@@ -3664,7 +3799,7 @@ STA восстановит эти файлы, когда они понадобя
         </translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>%1 at %2 DPI</source>
         <translation>%1 при %2 DPI</translation>
     </message>
@@ -3674,56 +3809,74 @@ STA восстановит эти файлы, когда они понадобя
         <translation>&lt;b&gt;Разное разрешение сканов:&lt;/b&gt; %1.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>&lt;b&gt;Background image missing:&lt;/b&gt; %1</source>
         <translation>&lt;b&gt;Отсутствует фоновое изображение:&lt;/b&gt; %1</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>&lt;b&gt;Little free space&lt;/b&gt; on %1: %2.</source>
         <translation>&lt;b&gt;Мало свободного места&lt;/b&gt; на %1: %2.</translation>
     </message>
     <message>
+        <location line="-58"/>
         <location line="+6"/>
-        <location line="+4"/>
         <source>Not saved yet</source>
         <translation>Еще не сохранен</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="-394"/>
+        <source>Show in Finder</source>
+        <translation>Показать в Finder</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Show in File Manager</source>
+        <translation>Показать в файловом менеджере</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Show %1 in Finder</source>
+        <translation>Показать %1 в Finder</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Show %1 in File Manager</source>
+        <translation>Показать %1 в файловом менеджере</translation>
+    </message>
+    <message>
+        <location line="+378"/>
         <source> (estimated from the project&apos;s oldest file)</source>
         <translation> (оценка по самому старому файлу проекта)</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+17"/>
+        <location line="+272"/>
         <source>Not known</source>
         <translation>Неизвестно</translation>
     </message>
     <message>
-        <location line="-15"/>
+        <location line="-269"/>
         <source> · unsaved changes since</source>
         <translation> · несохраненные изменения с</translation>
     </message>
     <message>
-        <location line="+5"/>
-        <source>Scans come from %1 folders:
-%2</source>
-        <translation>Сканы из папок (%1):
-%2</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>%1 files (%2) · %3%4</source>
-        <translation>%1 файлов (%2) · %3%4</translation>
+        <location line="+129"/>
+        <source>Choose background…</source>
+        <translation>Выбрать фон…</translation>
     </message>
     <message>
         <location line="+3"/>
-        <source> · from %1 folders</source>
-        <translation> · из %1 папок</translation>
+        <source>Open Fill zones</source>
+        <translation>Открыть зоны заливки</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
+        <source>Open folder</source>
+        <translation>Открыть папку</translation>
+    </message>
+    <message>
+        <location line="+132"/>
         <source>%1 in the project</source>
         <translation>%1 в проекте</translation>
     </message>
@@ -3733,33 +3886,13 @@ STA восстановит эти файлы, когда они понадобя
         <translation>%1 DPI</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>%1 files at %2 DPI</source>
-        <translation>%1 файлов при %2 DPI</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>%1 of %2 up to date · &lt;span style=&apos;color:#e0a83a&apos;&gt;%3 not up to date&lt;/span&gt;</source>
-        <translation>%1 из %2 актуальны · &lt;span style=&apos;color:#e0a83a&apos;&gt;%3 не актуальны&lt;/span&gt;</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>All %1 pages up to date</source>
-        <translation>Все страницы (%1) актуальны</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>%1 of %2 pages exported</source>
-        <translation>Экспортировано страниц: %1 из %2</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <location line="+17"/>
+        <location line="+13"/>
+        <location line="+33"/>
         <source>Not set yet</source>
         <translation>Еще не задан</translation>
     </message>
     <message>
-        <location line="-16"/>
+        <location line="-32"/>
         <source>%1 × %2 mm</source>
         <translation>%1 × %2 mm</translation>
     </message>
@@ -3769,48 +3902,28 @@ STA восстановит эти файлы, когда они понадобя
         <translation> · %1 DPI</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>%1 × %2 DPI</source>
         <translation>%1 × %2 DPI</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+28"/>
         <source>Off</source>
         <translation>Отключено</translation>
     </message>
     <message>
-        <location line="+4"/>
-        <source>On for %1 pages: %2</source>
-        <translation>Включено для страниц (%1): %2</translation>
-    </message>
-    <message>
-        <location line="+3"/>
+        <location line="+10"/>
         <source>None</source>
         <translation>Без сжатия</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>%1 pages%2</source>
-        <translation>Страниц: %1%2</translation>
-    </message>
-    <message>
-        <location line="+0"/>
+        <location line="+4"/>
         <source> · presets: %1</source>
         <translation> · пресеты: %1</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>All %1 pages</source>
-        <translation>Все страницы (%1)</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>%1 pages · %2 excluded</source>
-        <translation>Страниц: %1 · исключено: %2</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <location line="+37"/>
+        <location line="+9"/>
+        <location line="+44"/>
         <source>Measuring…</source>
         <translation>Измерение…</translation>
     </message>
@@ -3830,7 +3943,7 @@ STA восстановит эти файлы, когда они понадобя
         <translation>миниатюры %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>%1 free on %2</source>
         <translation>Свободно %1 на %2</translation>
     </message>
@@ -3845,7 +3958,7 @@ STA восстановит эти файлы, когда они понадобя
         <translation>Размеры папок измерены только что</translation>
     </message>
     <message numerus="yes">
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Folder sizes measured %n minute(s) ago</source>
         <translation>
             <numerusform>Размеры папок измерены %n минуту назад</numerusform>
@@ -3854,7 +3967,12 @@ STA восстановит эти файлы, когда они понадобя
         </translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+9"/>
+        <source>Needs attention:</source>
+        <translation>Требует внимания:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Project file: %1</source>
         <translation>Файл проекта: %1</translation>
     </message>
@@ -3895,11 +4013,6 @@ STA восстановит эти файлы, когда они понадобя
     </message>
     <message>
         <location line="+1"/>
-        <source>Exported: %1</source>
-        <translation>Экспортировано: %1</translation>
-    </message>
-    <message>
-        <location line="+1"/>
         <source>Page size: %1</source>
         <translation>Размер страницы: %1</translation>
     </message>
@@ -3909,7 +4022,7 @@ STA восстановит эти файлы, когда они понадобя
         <translation>На диске: %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Stage %1: %2</source>
         <translation>Этап %1: %2</translation>
     </message>
@@ -3933,10 +4046,117 @@ STA восстановит эти файлы, когда они понадобя
         <source>Page size from: %1</source>
         <translation>Размер страницы из: %1</translation>
     </message>
+</context>
+<context>
+    <name>ProjectInfoLogic</name>
     <message>
-        <location line="+1"/>
-        <source>Warnings: %1</source>
-        <translation>Предупреждения: %1</translation>
+        <location filename="../core/ProjectInfoLogic.cpp" line="+33"/>
+        <source>Unsaved changes</source>
+        <translation>Несохранённые изменения</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source>%n page(s) failed</source>
+        <translation>
+            <numerusform>%n страница с ошибкой</numerusform>
+            <numerusform>%n страницы с ошибкой</numerusform>
+            <numerusform>%n страниц с ошибкой</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <location line="+20"/>
+        <source>%n not up to date</source>
+        <translation>
+            <numerusform>%n не актуальна</numerusform>
+            <numerusform>%n не актуальны</numerusform>
+            <numerusform>%n не актуальных</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="-14"/>
+        <source>All %n page(s) up to date</source>
+        <translation>
+            <numerusform>%n страница актуальна</numerusform>
+            <numerusform>Все %n страницы актуальны</numerusform>
+            <numerusform>Все %n страниц актуальны</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+0"/>
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>%n страница</numerusform>
+            <numerusform>%n страницы</numerusform>
+            <numerusform>%n страниц</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>not saved yet</source>
+        <translation>ещё не сохранён</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+14"/>
+        <source>%n failed</source>
+        <translation>
+            <numerusform>%n с ошибкой</numerusform>
+            <numerusform>%n с ошибкой</numerusform>
+            <numerusform>%n с ошибкой</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+90"/>
+        <source>The scan is missing or cannot be read</source>
+        <translation>Скан отсутствует или не читается</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The paper background image is missing</source>
+        <translation>Отсутствует изображение фона бумаги</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>A texture fill failed</source>
+        <translation>Не удалось выполнить заливку текстурой</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The output could not be written</source>
+        <translation>Не удалось записать результат</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Processing stopped because of an error</source>
+        <translation>Обработка остановлена из-за ошибки</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source> (L)</source>
+        <translation> (L)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source> (R)</source>
+        <translation> (R)</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+54"/>
+        <source>%n page(s): %1</source>
+        <translation>
+            <numerusform>%n страница: %1</numerusform>
+            <numerusform>%n страницы: %1</numerusform>
+            <numerusform>%n страниц: %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+4"/>
+        <source>%n file(s) in the output folder were kept because STA did not write them.</source>
+        <translation>
+            <numerusform>%n файл в выходной папке сохранён, так как STA его не записал.</numerusform>
+            <numerusform>%n файла в выходной папке сохранены, так как STA их не записал.</numerusform>
+            <numerusform>%n файлов в выходной папке сохранены, так как STA их не записал.</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -3956,6 +4176,51 @@ STA восстановит эти файлы, когда они понадобя
         <location line="+4"/>
         <source>Unable to interpret the project file.</source>
         <translation>Не удалось интерпретировать файл проекта.</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>This project was saved by a newer version of ScanTailor Alternative than this one (%1).</source>
+        <translation>Этот проект сохранён более новой версией ScanTailor Alternative, чем эта (%1).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This project was saved by ScanTailor Alternative %1, which is newer than this version (%2).</source>
+        <translation>Этот проект сохранён в ScanTailor Alternative %1, который новее этой версии (%2).</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Project from a newer version</source>
+        <translation>Проект более новой версии</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Settings that this version does not know will be lost if you save the project here.</source>
+        <translation>Настройки, которых эта версия не знает, будут потеряны, если сохранить проект здесь.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+13"/>
+        <source>Open it anyway?</source>
+        <translation>Всё равно открыть?</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>Project partly unreadable</source>
+        <translation>Проект частично не читается</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n record(s) of this project could not be read and are left out.</source>
+        <translation>
+            <numerusform>%n запись этого проекта не удалось прочитать, она пропущена.</numerusform>
+            <numerusform>%n записи этого проекта не удалось прочитать, они пропущены.</numerusform>
+            <numerusform>%n записей этого проекта не удалось прочитать, они пропущены.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Saving the project to the same file would delete them for good. Use Save project as… to keep the original file.</source>
+        <translation>Сохранение проекта в тот же файл удалит их безвозвратно. Чтобы сохранить исходный файл, используйте «Сохранить проект как…».</translation>
     </message>
 </context>
 <context>
@@ -3981,19 +4246,23 @@ STA восстановит эти файлы, когда они понадобя
         <translation>in</translation>
     </message>
     <message>
-        <location filename="../app/ThumbnailSequence.cpp" line="+316"/>
+        <location filename="../app/ThumbnailSequence.cpp" line="+322"/>
         <source>Excluded from common page-size calculation</source>
         <translation>Исключено из общего расчета размера страницы</translation>
     </message>
     <message>
-        <location line="+469"/>
+        <location line="+472"/>
         <source>Canceling multi page selection</source>
         <translation>Отмена выбора нескольких страниц</translation>
     </message>
-    <message>
-        <location line="+1"/>
-        <source>%1 pages selection are going to be canceled. Continue?</source>
-        <translation>Выбор страниц (%1) будет отменен. Продолжить?</translation>
+    <message numerus="yes">
+        <location line="+2"/>
+        <source>%n page(s) selection are going to be canceled. Continue?</source>
+        <translation>
+            <numerusform>Выбор %n страницы будет отменён. Продолжить?</numerusform>
+            <numerusform>Выбор %n страниц будет отменён. Продолжить?</numerusform>
+            <numerusform>Выбор %n страниц будет отменён. Продолжить?</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+4"/>
@@ -4001,7 +4270,7 @@ STA восстановит эти файлы, когда они понадобя
         <translation>Больше не показывать это сообщение.</translation>
     </message>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="-1560"/>
+        <location filename="../app/ComicBookDialog.cpp" line="-1841"/>
         <source>Drop a file here</source>
         <translation>Перетащите файл сюда</translation>
     </message>
@@ -4011,7 +4280,7 @@ STA восстановит эти файлы, когда они понадобя
         <translation>Пусто</translation>
     </message>
     <message>
-        <location line="+73"/>
+        <location line="+86"/>
         <source>Open</source>
         <translation>Открыть</translation>
     </message>
@@ -4041,7 +4310,7 @@ STA восстановит эти файлы, когда они понадобя
         <translation>Удалить</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+67"/>
         <source>Drop a JPG, PSD or TIFF file here, or double-click to choose one.</source>
         <translation>Перетащите сюда файл JPG, PSD или TIFF либо дважды щелкните, чтобы выбрать его.</translation>
     </message>
@@ -4051,7 +4320,7 @@ STA восстановит эти файлы, когда они понадобя
         <translation>Удерживайте кнопку мыши, чтобы увидеть обложку крупно. Двойной щелчок открывает ее в программе. Перетащите на другое место, чтобы переместить или поменять местами. Правый щелчок — дополнительные действия.</translation>
     </message>
     <message>
-        <location filename="../app/ComicBookExport.cpp" line="+78"/>
+        <location filename="../app/ComicBookExport.cpp" line="+80"/>
         <source>There is nothing to put in the comic book file.</source>
         <translation>В файл комикса нечего поместить.</translation>
     </message>
@@ -4066,58 +4335,58 @@ STA восстановит эти файлы, когда они понадобя
         <translation>Не удалось создать папку %1.</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+29"/>
         <source>Could not read %1.</source>
         <translation>Не удалось прочитать %1.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+27"/>
         <source>Could not copy %1.</source>
         <translation>Не удалось скопировать %1.</translation>
     </message>
     <message>
-        <location filename="../core/ComicBook.cpp" line="+25"/>
+        <location filename="../core/ComicBook.cpp" line="+28"/>
         <source>Front</source>
         <translation>Передняя</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Inner front</source>
         <translation>Внутренняя передняя</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Inner back</source>
         <translation>Внутренняя задняя</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Back</source>
         <translation>Задняя</translation>
     </message>
     <message>
-        <location line="+140"/>
+        <location line="+189"/>
         <source>%1 → %2 (name)</source>
         <translation>%1 → %2 (имя)</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+58"/>
         <source>%1 → %2 (order)</source>
         <translation>%1 → %2 (порядок)</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+58"/>
         <source>{%1} is not a code STA knows</source>
         <translation>{%1} — неизвестный для STA код</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+12"/>
         <source>{%1} has no value: left out</source>
         <translation>{%1} не имеет значения: пропущено</translation>
     </message>
     <message>
-        <location line="+56"/>
-        <location line="+2"/>
+        <location line="+58"/>
+        <location line="+3"/>
         <source>(empty)</source>
         <translation>(пусто)</translation>
     </message>
@@ -4137,7 +4406,7 @@ STA восстановит эти файлы, когда они понадобя
         <translation>fc, ifc … (для страницы ничего)</translation>
     </message>
     <message>
-        <location line="+132"/>
+        <location line="+98"/>
         <source>Month &quot;%1&quot; is not a month from 1 to 12: ComicInfo.xml leaves it out</source>
         <translation>Месяц «%1» не является месяцем от 1 до 12: в ComicInfo.xml он не записывается</translation>
     </message>
@@ -4147,7 +4416,7 @@ STA восстановит эти файлы, когда они понадобя
         <translation>День «%1» не является днем от 1 до 31: в ComicInfo.xml он не записывается</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+48"/>
         <source>Reading copy</source>
         <translation>Копия для чтения</translation>
     </message>
@@ -4157,54 +4426,65 @@ STA восстановит эти файлы, когда они понадобя
         <translation>Архив</translation>
     </message>
     <message>
-        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+72"/>
+        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+75"/>
         <location line="+1"/>
         <source>Triple-click to reset to the default value.</source>
         <translation>Тройной щелчок — сброс к значению по умолчанию.</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/OutputSectionHeader.h" line="-156"/>
-        <location line="+5"/>
+        <location filename="../core/OutputSectionHeader.h" line="-273"/>
+        <location line="+25"/>
         <source>Apply to…</source>
         <translation>Применить к…</translation>
     </message>
     <message>
-        <location line="-3"/>
+        <location line="-17"/>
         <source>Expand or collapse section</source>
         <translation>Развернуть или свернуть раздел</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Expand or collapse %1</source>
         <translation>Развернуть или свернуть %1</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/Task.cpp" line="+97"/>
+        <location filename="../core/filters/output/Task.cpp" line="+121"/>
         <source>Open Fill Zones to fix sources manually</source>
         <translation>Откройте зоны заливки, чтобы исправить источники вручную</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Find replacement sources and keep texture fills</source>
         <translation>Найти замену источников и сохранить текстурные заливки</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Switch texture zones on this page back to solid fill</source>
         <translation>Вернуть текстурные зоны на этой странице к сплошной заливке</translation>
     </message>
     <message>
-        <location line="+469"/>
+        <location line="+351"/>
         <source>Texture sources unchanged</source>
         <translation>Источники текстуры не изменены</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/TextureSourceInteraction.cpp" line="+14"/>
+        <location line="+359"/>
+        <source>The output could not be written to:
+%1
+
+Check that the disk has free space, that the output folder can be written to, and that no other program keeps the files open.</source>
+        <translation>Не удалось записать результат в:
+%1
+
+Проверьте, есть ли на диске свободное место, можно ли записывать в выходную папку и не держит ли файлы открытыми другая программа.</translation>
+    </message>
+    <message>
+        <location filename="../core/filters/output/editing/TextureSourceInteraction.cpp" line="+14"/>
         <source>Drag a rectangle over clean paper to use as texture. Avoid printed marks and damaged paper. Escape cancels.</source>
         <translation>Выделите прямоугольник на чистой бумаге, который будет использоваться как текстура. Избегайте печатных отметок и повреждений. Esc отменяет.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+69"/>
         <source>Texture source</source>
         <translation>Источник текстуры</translation>
     </message>
@@ -4234,8 +4514,13 @@ STA восстановит эти файлы, когда они понадобя
         <translation>Не удалось прочитать PDF.</translation>
     </message>
     <message>
-        <location line="+157"/>
-        <location line="+52"/>
+        <location line="+5"/>
+        <source>Page %1 is too large to draw at this resolution. Choose a lower resolution.</source>
+        <translation>Страница %1 слишком велика для этого разрешения. Выберите более низкое разрешение.</translation>
+    </message>
+    <message>
+        <location line="+175"/>
+        <location line="+54"/>
         <source>The PDF has no pages.</source>
         <translation>В PDF нет страниц.</translation>
     </message>
@@ -4255,12 +4540,12 @@ STA восстановит эти файлы, когда они понадобя
         <translation>%1 уже существует в этой папке. Выберите пустую папку.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+26"/>
         <source>Page %1 could not be written to %2.</source>
         <translation>Не удалось записать страницу %1 в %2.</translation>
     </message>
     <message>
-        <location filename="../core/StageSequence.cpp" line="+29"/>
+        <location filename="../core/StageSequence.cpp" line="+31"/>
         <source>Rotation and oblique are not measured yet.</source>
         <translation>Угол поворота и скоса еще не измерены.</translation>
     </message>
@@ -4280,7 +4565,7 @@ STA восстановит эти файлы, когда они понадобя
         <translation>Поворот %1° (%2) · Скос %3° (%4)</translation>
     </message>
     <message>
-        <location filename="../core/WorkerThreadPool.cpp" line="+20"/>
+        <location filename="../core/WorkerThreadPool.cpp" line="+31"/>
         <source>Page processing stopped because of an error.
 You can save the project and retry after correcting the problem.
 
@@ -4289,6 +4574,11 @@ You can save the project and retry after correcting the problem.
 Вы можете сохранить проект и повторить попытку после устранения проблемы.
 
 %1</translation>
+    </message>
+    <message>
+        <location line="+74"/>
+        <source>An unexpected error occurred.</source>
+        <translation>Произошла непредвиденная ошибка.</translation>
     </message>
 </context>
 <context>
@@ -4304,7 +4594,7 @@ You can save the project and retry after correcting the problem.
         <translation>Исправить путь к файлу…</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Choose the folder that now holds the selected file. Every file from the same folder moves along.</source>
         <translation>Выберите папку, в которой теперь находится выбранный файл. Вместе с ним переместятся все файлы из той же папки.</translation>
     </message>
@@ -4329,22 +4619,21 @@ You can save the project and retry after correcting the problem.
         <translation>Это изменение объединит несколько файлов в один.</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+16"/>
         <source>All files were found.</source>
         <translation>Все файлы найдены.</translation>
     </message>
-    <message>
-        <location line="+1"/>
-        <source>1 file or folder is missing.</source>
-        <translation>Не найден 1 файл или папка.</translation>
-    </message>
-    <message>
+    <message numerus="yes">
         <location line="+0"/>
-        <source>%1 files or folders are missing.</source>
-        <translation>Не найдено файлов и папок: %1.</translation>
+        <source>%n file(s) or folder(s) are missing.</source>
+        <translation>
+            <numerusform>Не найден %n файл или папка.</numerusform>
+            <numerusform>Не найдено файлов или папок: %n.</numerusform>
+            <numerusform>Не найдено файлов или папок: %n.</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Select a missing one, then click the folder in its path above the list, or use Relink folder… or Relink file…. A relinked folder takes every file from that folder along. Check the result, then OK.</source>
         <translation>Выберите ненайденный элемент, затем щелкните папку в его пути над списком или используйте «Исправить путь к папке…» или «Исправить путь к файлу…». При исправлении папки все файлы из нее тоже получают новый путь. Проверьте результат и нажмите «ОК».</translation>
     </message>
@@ -4363,7 +4652,7 @@ You can save the project and retry after correcting the problem.
 <context>
     <name>RelinkingModel</name>
     <message>
-        <location filename="../app/RelinkingModel.cpp" line="+164"/>
+        <location filename="../app/RelinkingModel.cpp" line="+167"/>
         <source>Missing</source>
         <translation>Не найден</translation>
     </message>
@@ -4373,7 +4662,7 @@ You can save the project and retry after correcting the problem.
         <translation>Найден</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Checking…</source>
         <translation>Проверка…</translation>
     </message>
@@ -4519,7 +4808,7 @@ You can save the project and retry after correcting the problem.
         <translation>Сохранение</translation>
     </message>
     <message>
-        <location filename="../app/SettingsDialog.cpp" line="+54"/>
+        <location filename="../app/SettingsDialog.cpp" line="+100"/>
         <source>Dark</source>
         <translation>Темная</translation>
     </message>
@@ -4529,7 +4818,7 @@ You can save the project and retry after correcting the problem.
         <translation>Светлая</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>Restart ScanTailor to apply the new color scheme.</source>
         <translation>Перезапустите ScanTailor, чтобы применить новую цветовую схему.</translation>
     </message>
@@ -4562,68 +4851,68 @@ You can save the project and retry after correcting the problem.
         <translation>JPEG</translation>
     </message>
     <message>
-        <location line="-13"/>
-        <location line="+29"/>
+        <location line="-12"/>
+        <location line="+31"/>
         <source>Information</source>
         <translation>Информация</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-92"/>
         <source>Image editor:</source>
         <translation>Редактор изображений:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Use the system default application</source>
         <translation>Использовать программу по умолчанию в системе</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Browse…</source>
         <translation>Обзор…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+3"/>
         <source>Clear</source>
         <translation>Очистить</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Used when opening source images from the thumbnails. Select the editor&apos;s program file, or leave this empty to use the system default application.</source>
         <translation>Используется при открытии исходных изображений из миниатюр. Выберите файл программы редактора или оставьте поле пустым, чтобы использовать программу по умолчанию в системе.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>Experimental features</source>
         <translation>Экспериментальные функции</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Level presets</source>
         <translation>Пресеты уровней</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Adds a Level Presets panel to the Output stage that lightens Color/Grayscale and Mixed pages: Levels white point, Auto Contrast and a midtone shift, as in Photoshop. Pages that already use level presets keep them when this is turned off.</source>
         <translation>Добавляет на этап «Вывод» панель «Пресеты уровней», которая осветляет страницы «Цветной / Серый» и «Смешанный»: точка белого, автоконтраст и сдвиг средних тонов, как в Photoshop. Страницы, которые уже используют пресеты уровней, сохраняют их после отключения этой опции.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+12"/>
         <source>Select image editor</source>
         <translation>Выберите редактор изображений</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Programs (*.exe);;All files (*)</source>
         <translation>Программы (*.exe);;Все файлы (*)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Miscellaneous</source>
         <translation>Прочее</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+47"/>
         <source>Restart ScanTailor to show the new language everywhere.</source>
         <translation>Перезапустите ScanTailor, чтобы новый язык отображался везде.</translation>
     </message>
@@ -4658,7 +4947,7 @@ You can save the project and retry after correcting the problem.
         <translation>Авто-определение на стадии выхода</translation>
     </message>
     <message>
-        <location filename="../app/SettingsDialog.cpp" line="-35"/>
+        <location filename="../app/SettingsDialog.cpp" line="-37"/>
         <source>Native</source>
         <translation>Нативная</translation>
     </message>
@@ -4693,7 +4982,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 Страницы сохраняют заданные вами настройки; страницы без настроек используют параметры по умолчанию.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Process all pages up to this stage</source>
         <translation>Обработать все страницы до этого этапа</translation>
     </message>
@@ -4756,7 +5045,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>Имя страницы и тип.</translation>
     </message>
     <message>
-        <location filename="../app/StatusBarPanel.cpp" line="+27"/>
+        <location filename="../app/StatusBarPanel.cpp" line="+30"/>
         <source>Press and hold to see page dimensions in pixels, millimeters, centimeters and inches.</source>
         <translation>Нажмите и удерживайте, чтобы увидеть размеры страницы в пикселях, миллиметрах, сантиметрах и дюймах.</translation>
     </message>
@@ -4766,7 +5055,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>Размеры страницы</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+28"/>
         <source>Page %1 of %2</source>
         <translation>Страница %1 из %2</translation>
     </message>
@@ -4786,7 +5075,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>Исходный файл: %1</translation>
     </message>
     <message>
-        <location line="+132"/>
+        <location line="+157"/>
         <source>Pixels</source>
         <translation>Пиксели</translation>
     </message>
@@ -4834,12 +5123,12 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>TabbedImageView</name>
     <message>
-        <location filename="../core/filters/output/TabbedImageView.cpp" line="+18"/>
+        <location filename="../core/filters/output/editing/TabbedImageView.cpp" line="+18"/>
         <source>Use Alt+1 to Alt+5 to switch the tabs.</source>
         <translation>Используйте Alt+1 … Alt+5 для переключения вкладок.</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+19"/>
         <location line="+14"/>
         <source> (Alt+%1)</source>
         <translation> (Alt+%1)</translation>
@@ -4856,7 +5145,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>ZoneContextMenuInteraction</name>
     <message>
-        <location filename="../core/zones/ZoneContextMenuInteraction.cpp" line="+121"/>
+        <location filename="../core/zones/ZoneContextMenuInteraction.cpp" line="+140"/>
         <source>Delete all fill zones on this page</source>
         <translation>Удалить все зоны заливки на этой странице</translation>
     </message>
@@ -4866,7 +5155,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>Объединить изменения с исходным изображением (Ctrl+M)</translation>
     </message>
     <message>
-        <location line="+77"/>
+        <location line="+78"/>
         <source>Delete</source>
         <translation>Удалить</translation>
     </message>
@@ -4879,7 +5168,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>ZoneCreationInteraction</name>
     <message>
-        <location filename="../core/zones/ZoneCreationInteraction.cpp" line="+321"/>
+        <location filename="../core/zones/ZoneCreationInteraction.cpp" line="+324"/>
         <source>Click to finish this rectangular zone.  ESC to cancel.</source>
         <translation>Кликните для завершения этой прямоугольной зоны.  ESC для отмены.</translation>
     </message>
@@ -4932,22 +5221,22 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>Щелкните, чтобы начать создание новой зоны. Ctrl+Alt+щелчок — копировать последнюю созданную зону. Клавиши Z, X и C переключают режим создания зон.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Shift-drag for a rectangle. Ctrl+Shift-drag outside a zone fills everything outside the rectangle. Click to draw a polygon. Shift+Ctrl-drag on a zone copies it. Esc, Del or Backspace right after creating a zone removes it.</source>
         <translation>Shift и перетаскивание — прямоугольник. Ctrl+Shift и перетаскивание вне зоны заливает все за пределами прямоугольника. Щелчок — нарисовать многоугольник. Shift+Ctrl и перетаскивание по зоне копирует ее. Esc, Del или Backspace сразу после создания зоны удаляет ее.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+6"/>
         <source>Drag to resize the fill rectangle. Release to finish. Escape cancels.</source>
         <translation>Перетащите, чтобы изменить размер прямоугольника заливки. Отпустите, чтобы завершить. Esc отменяет.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Right click to edit this zone. Shift-drag creates a rectangle; Shift+Ctrl-drag copies this zone. Del deletes it.</source>
         <translation>Щелчок правой кнопкой — редактировать эту зону. Shift и перетаскивание создает прямоугольник; Shift+Ctrl и перетаскивание копирует эту зону. Del удаляет ее.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Shift-drag to create a rectangular fill zone.</source>
         <translation>Shift и перетаскивание — создать прямоугольную зону заливки.</translation>
     </message>
@@ -4963,7 +5252,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>ZoneVertexDragInteraction</name>
     <message>
-        <location filename="../core/zones/ZoneVertexDragInteraction.cpp" line="+157"/>
+        <location filename="../core/zones/ZoneVertexDragInteraction.cpp" line="+159"/>
         <source>Merge these two vertices.</source>
         <translation>Объединить эти две вершины.</translation>
     </message>
@@ -5086,7 +5375,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>Перетащите этот угол для задания скоса: совместите сторону с краем колонки.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Use Alt+Wheel to rotate or Alt+Shift+Wheel for finer rotation. Ctrl+Wheel zooms.</source>
         <translation>Alt и колесо — поворот, Alt+Shift и колесо — точный поворот. Ctrl и колесо — масштаб.</translation>
     </message>
@@ -5104,7 +5393,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>deskew::OptionsWidget</name>
     <message>
-        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+155"/>
+        <location filename="../core/filters/deskew/OptionsWidget.cpp" line="+169"/>
         <source>Apply Deskew</source>
         <translation>Область примененияомпенсацию наклона</translation>
     </message>
@@ -5386,7 +5675,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>Сбросить</translation>
     </message>
     <message>
-        <location filename="../core/filters/fix_orientation/OptionsWidget.cpp" line="+39"/>
+        <location filename="../core/filters/fix_orientation/OptionsWidget.cpp" line="+40"/>
         <source>Turn on Enable manual trim first.</source>
         <translation>Сначала включите опцию «Включить ручную обрезку».</translation>
     </message>
@@ -5429,7 +5718,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
         <translation>Используйте Ctrl+Клик / Shift+Клик для выбора группы страниц.</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/ApplyColorsDialog.cpp" line="+19"/>
+        <location filename="../core/filters/output/ApplyColorsDialog.cpp" line="+22"/>
         <source>This page only</source>
         <translation>Только к этой странице</translation>
     </message>
@@ -5440,184 +5729,31 @@ Pages keep the settings you set; pages without settings use Default parameters.<
     </message>
 </context>
 <context>
-    <name>output::ChangeDewarpingDialog</name>
-    <message>
-        <location filename="../core/filters/output/ChangeDewarpingDialog.ui" line="+17"/>
-        <source>Apply dewarping mode</source>
-        <translation>Применить режим выпрямления</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Mode</source>
-        <translation>Режим</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Off</source>
-        <translation>Отключено</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Auto (experimental)</source>
-        <translation>Автоматически (эксперимент.)</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Marginal (experimental)</source>
-        <translation>По краям (эксперимент.)</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Manual</source>
-        <translation>Вручную</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Options</source>
-        <translation>Настройки</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Post deskew</source>
-        <translation>Компенсировать поворот</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Apply to</source>
-        <translation>Область применения</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>This page only</source>
-        <translation>Только к этой странице</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>All pages</source>
-        <translation>Ко всем страницам</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>This page and the following ones</source>
-        <translation>К этой странице и всем последующим</translation>
-    </message>
-    <message>
-        <location line="+25"/>
-        <source>Selected pages</source>
-        <translation>Выбранные страницы</translation>
-    </message>
-    <message>
-        <location line="+33"/>
-        <source>Use Ctrl+Click / Shift+Click to select multiple pages.</source>
-        <translation>Используйте Ctrl+Клик / Shift+Клик для выбора группы страниц.</translation>
-    </message>
-    <message>
-        <location filename="../core/filters/output/ChangeDewarpingDialog.cpp" line="+32"/>
-        <source>Select 2 or more pages in Thumbnails to use this option.</source>
-        <translation>Выберите 2 или более страниц в панели «Миниатюры», чтобы использовать эту опцию.</translation>
-    </message>
-</context>
-<context>
-    <name>output::ChangeDpiDialog</name>
-    <message>
-        <location filename="../core/filters/output/ChangeDpiDialog.cpp" line="+29"/>
-        <source>Select 2 or more pages in Thumbnails to use this option.</source>
-        <translation>Выберите 2 или более страниц в панели «Миниатюры», чтобы использовать эту опцию.</translation>
-    </message>
-    <message>
-        <location line="+20"/>
-        <source>Custom</source>
-        <translation>Особый</translation>
-    </message>
-    <message>
-        <location line="+40"/>
-        <location line="+6"/>
-        <location line="+5"/>
-        <source>Error</source>
-        <translation>Ошибка</translation>
-    </message>
-    <message>
-        <location line="-11"/>
-        <source>DPI is not set.</source>
-        <translation>DPI не указан.</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>DPI is too low!</source>
-        <translation>DPI слишком маленький!</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>DPI is too high!</source>
-        <translation>DPI слишком большой!</translation>
-    </message>
-    <message>
-        <location filename="../core/filters/output/ChangeDpiDialog.ui" line="+17"/>
-        <source>Apply output resolution</source>
-        <translation>Применить разрешение на выходе</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>DPI</source>
-        <translation>DPI</translation>
-    </message>
-    <message>
-        <location line="+45"/>
-        <source>Apply to</source>
-        <translation>Область применения</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>This page only</source>
-        <translation>Только к этой странице</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>All pages</source>
-        <translation>Ко всем страницам</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>This page and the following ones</source>
-        <translation>К этой странице и всем последующим</translation>
-    </message>
-    <message>
-        <location line="+25"/>
-        <source>Selected pages</source>
-        <translation>Выбранные страницы</translation>
-    </message>
-    <message>
-        <location line="+33"/>
-        <source>Use Ctrl+Click / Shift+Click to select multiple pages.</source>
-        <translation>Используйте Ctrl+Клик / Shift+Клик для выбора группы страниц.</translation>
-    </message>
-</context>
-<context>
     <name>output::FillZoneEditor</name>
     <message>
-        <location filename="../core/filters/output/FillZoneEditor.cpp" line="+114"/>
+        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+157"/>
         <source>Apply fill preset %1: %2</source>
         <translation>Применить пресет заливки %1: %2</translation>
     </message>
     <message>
-        <location line="+152"/>
-        <location line="+1"/>
+        <location line="+368"/>
         <location line="+4"/>
+        <location line="+16"/>
         <source>Merge changes into source image</source>
         <translation>Объединить изменения с исходным изображением</translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-20"/>
         <source>There are no fill zones on this page.</source>
         <translation>На этой странице нет зон заливки.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Merging into a multipage source file is not supported. The source was not changed.</source>
         <translation>Объединение с многостраничным исходным файлом не поддерживается. Исходный файл не изменен.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Merge this page&apos;s fill-zone repairs into the source image?
 
 A byte-for-byte backup will be saved beside the source. Page dimensions and visual orientation are retained. Deskew, cropping, offcut filling, grayscale conversion and background replacement are not merged. The merged zones will be cleared and STA will save the project. Image metadata may not all be retained.</source>
@@ -5626,7 +5762,7 @@ A byte-for-byte backup will be saved beside the source. Page dimensions and visu
 Рядом с исходным файлом будет сохранена побайтовая копия. Размеры страницы и визуальная ориентация сохраняются. Компенсация наклона, обрезка, заливка обрезанной части, перевод в оттенки серого и замена фона не объединяются. Объединенные зоны будут очищены, и STA сохранит проект. Метаданные изображения могут сохраниться не полностью.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+7"/>
         <source>
 
 JPEG must be recompressed, which can change pixels outside the repairs. The original JPEG will remain in the backup.</source>
@@ -5635,12 +5771,12 @@ JPEG must be recompressed, which can change pixels outside the repairs. The orig
 JPEG нужно пересжать, что может изменить пиксели за пределами исправлений. Исходный JPEG останется в копии.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+25"/>
         <source>Fill repairs merged</source>
         <translation>Исправления заливки объединены</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>The source image has been updated and the merged fill zones cleared.
 
 Backup:
@@ -5651,43 +5787,44 @@ Backup:
 %1</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-12"/>
+        <location line="+16"/>
         <source>Merge failed</source>
         <translation>Объединение не удалось</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <location line="+5"/>
+        <location line="+11"/>
+        <location line="+14"/>
         <source>Delete all fill zones</source>
         <translation>Удалить все зоны заливки</translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-14"/>
         <source>Delete all fill zones on this page?</source>
         <translation>Удалить все зоны заливки на этой странице?</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+15"/>
         <source>Delete all fill zones from all pages? Saved fill presets will remain available.</source>
         <translation>Удалить все зоны заливки со всех страниц? Сохраненные пресеты заливки останутся доступны.</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+58"/>
         <source>Fill zone conflicts with a texture source</source>
         <translation>Зона заливки конфликтует с источником текстуры</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>This edit was not saved because it makes a texture source invalid. Your previous zones and texture settings have been kept. Select another source first.</source>
         <translation>Изменение не сохранено, так как делает источник текстуры недопустимым. Предыдущие зоны и настройки текстуры сохранены. Сначала выберите другой источник.</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+33"/>
         <source>Convert textured fills to white fills</source>
         <translation>Преобразовать текстурные заливки в белые</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+61"/>
         <source>Solid fill: pick color</source>
         <translation>Сплошная заливка: выбрать цвет</translation>
     </message>
@@ -5697,55 +5834,55 @@ Backup:
         <translation>Текстурная заливка: выбрать область источника…</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Texture fill: feather…</source>
         <translation>Текстурная заливка: растушевка…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Regenerate texture</source>
         <translation>Пересоздать текстуру</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location line="+160"/>
+        <location line="+3"/>
+        <location line="+399"/>
         <source>Join connected fill zones</source>
         <translation>Объединить связанные зоны заливки</translation>
     </message>
     <message>
-        <location line="-159"/>
+        <location line="-397"/>
         <source>Save as fill preset…</source>
         <translation>Сохранить как пресет заливки…</translation>
     </message>
     <message>
-        <location line="+120"/>
+        <location line="+304"/>
         <source>Texture fill feather</source>
         <translation>Растушевка текстурной заливки</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Blend width OUTSIDE the fill zone (mm):
 Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>Ширина перехода ЗА ПРЕДЕЛАМИ зоны заливки (мм):
 Держите эту полосу свободной от текста и изображений. Ноль отключает растушевку.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+17"/>
         <source>Texture fill</source>
         <translation>Текстурная заливка</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Texture fill is available in Color mode. Color to grayscale replaces the paper that texture fill needs to sample.</source>
         <translation>Текстурная заливка доступна в режиме «Цветной». Перевод в оттенки серого заменяет бумагу, по которой берется образец для текстурной заливки.</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+75"/>
         <source>No overlapping fill zones connect to this zone.</source>
         <translation>Ни одна перекрывающаяся зона заливки не соединена с этой зоной.</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+25"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
@@ -5755,32 +5892,32 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>Пусто</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location line="+2"/>
-        <location line="+26"/>
-        <location line="+168"/>
+        <location line="+3"/>
+        <location line="+5"/>
+        <location line="+71"/>
+        <location line="+313"/>
         <source>Fill preset</source>
         <translation>Пресет заливки</translation>
     </message>
     <message>
-        <location line="-196"/>
+        <location line="-389"/>
         <source>Choose hotkey (an existing slot will be replaced):</source>
         <translation>Выберите клавишу (существующий слот будет заменен):</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location line="+194"/>
-        <location line="+22"/>
+        <location line="+5"/>
+        <location line="+384"/>
+        <location line="+66"/>
         <source>Name:</source>
         <translation>Имя:</translation>
     </message>
     <message>
-        <location line="-212"/>
+        <location line="-435"/>
         <source>Saved %1 on key %2. Save the project to keep it.</source>
         <translation>%1 сохранен на клавишу %2. Сохраните проект, чтобы не потерять его.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+54"/>
         <source>%1 is already applied.</source>
         <translation>%1 уже применен.</translation>
     </message>
@@ -5790,27 +5927,31 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>%1 применен.</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+34"/>
         <source>Remove %1 from pages</source>
         <translation>Удалить %1 со страниц</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Apply %1</source>
         <translation>Применить %1</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+59"/>
         <source>%1 removed from %2 page(s). %3 older page(s) will be checked when opened or output. The preset is still available.</source>
         <translation>%1 удален с %2 стр. Более ранние стр. (%3) будут проверены при открытии или выводе. Пресет остается доступным.</translation>
     </message>
-    <message>
-        <location line="+0"/>
-        <source>%1 applied. %2 incompatible page(s) skipped.</source>
-        <translation>%1 применен. Несовместимые страницы пропущены: %2.</translation>
+    <message numerus="yes">
+        <location line="+5"/>
+        <source>%1 applied. %n incompatible page(s) skipped.</source>
+        <translation>
+            <numerusform>%1 применен. Несовместимая страница пропущена: %n.</numerusform>
+            <numerusform>%1 применен. Несовместимые страницы пропущены: %n.</numerusform>
+            <numerusform>%1 применен. Несовместимых страниц пропущено: %n.</numerusform>
+        </translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+83"/>
         <source>The new fill zone was removed.</source>
         <translation>Новая зона заливки удалена.</translation>
     </message>
@@ -5820,17 +5961,17 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>Перетащите прямоугольник внутрь страницы; все, что за его пределами, станет зоной заливки.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+35"/>
         <source>No clean paper was found for a texture, so this zone has a solid fill.</source>
         <translation>Чистая бумага для текстуры не найдена, поэтому зона залита сплошным цветом.</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+68"/>
         <source>Click: polygon  •  Shift-drag: rectangle  •  Ctrl+Shift-drag: fill outside rectangle  •  Ctrl-click: isolated spot</source>
         <translation>Щелчок: многоугольник  •  Shift+перетаскивание: прямоугольник  •  Ctrl+Shift+перетаскивание: заливка вне прямоугольника  •  Ctrl+щелчок: отдельное пятно</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>Polygon: click to place vertices, then click the first vertex to close. Escape cancels.
 Ctrl+Shift-drag, started outside any zone: everything on the page outside the rectangle becomes one fill zone, so all four margins are filled at once.
 Right after creating a zone, Esc, Del or Backspace removes it.
@@ -5841,7 +5982,7 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
 Щелчок внутри существующей зоны выбирает ее для «Добавить» или «Заменить».</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+18"/>
         <source>Replace fill preset</source>
         <translation>Заменить пресет заливки</translation>
     </message>
@@ -5851,97 +5992,97 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
         <translation>Заменить %1 выбранной зоной?</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+18"/>
         <source>Select a fill zone</source>
         <translation>Выберите зону заливки</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Click inside an existing fill zone to select it, then use Add or Replace.</source>
         <translation>Щелкните внутри существующей зоны заливки, чтобы выбрать ее, затем нажмите «Добавить» или «Заменить».</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+12"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+16"/>
         <source>Apply %1 (key %2)</source>
         <translation>Применить %1 (клавиша %2)</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+9"/>
         <source>Apply to…</source>
         <translation>Применить к…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Remove from pages…</source>
         <translation>Удалить со страниц…</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Rename…</source>
         <translation>Переименовать…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+3"/>
         <source>Rename fill preset</source>
         <translation>Переименовать пресет заливки</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+8"/>
         <source>Replace with selected zone…</source>
         <translation>Заменить выбранной зоной…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete preset…</source>
         <translation>Удалить пресет…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Delete preset</source>
         <translation>Удалить пресет</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Delete this saved preset? Zones already applied to pages will remain.</source>
         <translation>Удалить этот сохраненный пресет? Зоны, уже примененные к страницам, останутся.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+15"/>
         <source>Fill zone operations</source>
         <translation>Операции с зонами заливки</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+8"/>
         <source>Add</source>
         <translation>Добавить</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+8"/>
         <source>Delete all fill zones from this page</source>
         <translation>Удалить все зоны заливки с этой страницы</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Delete all fill zones from all pages</source>
         <translation>Удалить все зоны заливки со всех страниц</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Convert textured fills to white fills…</source>
         <translation>Преобразовать текстурные заливки в белые…</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+20"/>
         <source>New zones</source>
         <translation>Новые зоны</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Solid</source>
         <translation>Сплошная</translation>
     </message>
@@ -5956,12 +6097,12 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
         <translation>Новые зоны получают сплошную заливку (цвет заливки по умолчанию, обычно белый).</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>New zones get a texture of paper found automatically on the page (Color mode).</source>
         <translation>Новые зоны получают текстуру бумаги, найденную автоматически на странице (режим «Цветной»).</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+11"/>
         <source>Available in color mode. In this mode new zones get a solid fill.</source>
         <translation>Доступно в режиме «Цветной». В этом режиме новые зоны получают сплошную заливку.</translation>
     </message>
@@ -5969,12 +6110,12 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
 <context>
     <name>output::Filter</name>
     <message>
-        <location filename="../core/filters/output/Filter.cpp" line="+39"/>
+        <location filename="../core/filters/output/Filter.cpp" line="+41"/>
         <source>Output</source>
         <translation>Вывод</translation>
     </message>
     <message>
-        <location line="-9"/>
+        <location line="-11"/>
         <source>Natural order</source>
         <translation>Естественный порядок</translation>
     </message>
@@ -5987,7 +6128,7 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
 <context>
     <name>output::ImageView</name>
     <message>
-        <location filename="../core/filters/output/ImageView.cpp" line="+47"/>
+        <location filename="../core/filters/output/editing/ImageView.cpp" line="+47"/>
         <source>Show guides</source>
         <translation>Показать направляющие</translation>
     </message>
@@ -6006,18 +6147,18 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
     </message>
     <message>
         <location line="+11"/>
-        <location line="+12"/>
-        <location line="+7"/>
+        <location line="+17"/>
+        <location line="+10"/>
         <source>Off</source>
         <translation>Отключено</translation>
     </message>
     <message>
-        <location line="-17"/>
+        <location line="-23"/>
         <source>Step 1: the Levels white slider moved in by this much (Photoshop Levels, input white 255 minus the value). Higher values lighten more.</source>
         <translation>Шаг 1: на столько сдвигается белый ползунок уровней (Photoshop, входной белый 255 минус значение). Чем больше значение, тем светлее.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Lighten paper</source>
         <translation>Осветлить бумагу</translation>
     </message>
@@ -6027,27 +6168,27 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
         <translation>Автоконтраст</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Step 2: stretches the darkest ink to black, measured on each page as Photoshop&apos;s Auto Contrast does. Blank pages, which have nothing to measure, get the black point of a typical text page.</source>
         <translation>Шаг 2: растягивает самые темные чернила до черного. Измеряется на каждой странице, как в Photoshop «Автоконтраст». Пустые страницы, где измерять нечего, получают точку черного, характерную для обычной текстовой страницы.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+10"/>
         <source>Step 2, after Auto contrast: the Levels middle slider moved left by this much. Higher values lighten the gray tones more.</source>
         <translation>Шаг 2, после автоконтраста: средний ползунок уровней сдвигается влево на столько. Чем больше значение, тем светлее серые тона.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Midtones</source>
         <translation>Средние тона</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Last step: pulls dark ink towards black. Paper and light tones keep their color. Higher values darken more.</source>
         <translation>Последний шаг: сдвигает темные чернила к черному. Бумага и светлые тона сохраняют свой цвет. Чем больше значение, тем темнее.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Darken ink</source>
         <translation>Затемнить текст</translation>
     </message>
@@ -6057,7 +6198,7 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
         <translation>Экспериментальная функция. Работает с цветным и смешанным выводом.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <source>Recreates a Photoshop lightening routine: Levels white point, then Auto Contrast and a midtone shift.</source>
         <translation>Воспроизводит алгоритм осветления из Photoshop: точка белого в уровнях, затем автоконтраст и сдвиг средних тонов.</translation>
     </message>
@@ -6065,12 +6206,12 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
 <context>
     <name>output::OptionsWidget</name>
     <message>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="+58"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="+59"/>
         <source>Apply grayscale conversion, paper cleanup and tolerance to other pages. Background settings and exclusions are kept separately.</source>
         <translation>Применить преобразование в оттенки серого, очистку бумаги и допуск к другим страницам. Настройки фона и исключения сохраняются отдельно.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Lighter</source>
         <translation>Светлее</translation>
     </message>
@@ -6080,32 +6221,32 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
         <translation>Темнее</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Make the paper lighter ([).</source>
         <translation>Осветлить бумагу ([).</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Make the paper darker (]).</source>
         <translation>Затемнить бумагу (]).</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Levels adjustment. Positive values darken; negative values lighten. Set 0 to reset.</source>
         <translation>Коррекция уровней. Положительные значения затемняют, отрицательные осветляют. Установите 0, чтобы сбросить.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>White point</source>
         <translation>Точка белого</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Input white point for Levels. Lower values lighten gray pixels. 225 gives a gentle adjustment; 255 leaves them unchanged. Black stays black. Applied after the Lighter/Darker adjustment and before background replacement.</source>
         <translation>Входная точка белого для уровней. Меньшие значения осветляют серые пиксели. 225 дает мягкую коррекцию; 255 оставляет их без изменений. Черный остается черным. Применяется после коррекции «Светлее/Темнее» и перед заменой фона.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Reset</source>
         <translation>Сбросить</translation>
     </message>
@@ -6115,7 +6256,7 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
         <translation>Сбросить точку белого до 255.</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+13"/>
         <source>Replace background</source>
         <translation>Заменить фон</translation>
     </message>
@@ -6195,12 +6336,12 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
         <translation>Применить только зоны заливки и цвет заливки к другим страницам.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Solid color for enabled offcut, margin and outside-page filling: detected paper background, white or black. This does not select a background image or texture source.</source>
         <translation>Сплошной цвет для включенной заливки обрезанной части, полей и области за пределами страницы: определенный цвет фона бумаги, белый или черный. Источник фонового изображения или текстуры здесь не выбирается.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>White</source>
         <translation>Белый</translation>
     </message>
@@ -6220,12 +6361,12 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
         <translation>Прямоугольная</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+109"/>
         <source>Apply Color to grayscale settings</source>
         <translation>Применить настройки «Цветной в оттенки серого»</translation>
     </message>
     <message>
-        <location line="+212"/>
+        <location line="+200"/>
         <source>Apply splitting settings</source>
         <translation>Применить настройки разрезки</translation>
     </message>
@@ -6240,72 +6381,77 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
         <translation>Применить глубину</translation>
     </message>
     <message>
-        <location line="+136"/>
+        <location line="+143"/>
         <source>Not used in color to grayscale mode: Paper cleanup replaces it.</source>
         <translation>В режиме «Цветной в оттенки серого» не используется: его заменяет очистка бумаги.</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+23"/>
         <source>Available in color mode.</source>
         <translation>Доступно в режиме «Цветной».</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Turn on Fill offcut first.</source>
         <translation>Сначала включите «Заливку обрезанной части».</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Not available while Fill outside page box is on.</source>
         <translation>Недоступно, пока включена «Заливка вне границы страницы».</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+73"/>
         <source>Available in color and mixed modes.</source>
         <translation>Доступно в режимах «Цветной» и «Смешанный».</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Available in Color to grayscale mode with Convert paper to grayscale turned on.</source>
         <translation>Доступно в режиме «Цветной в оттенки серого» при включенном «Преобразовать бумагу в оттенки серого».</translation>
     </message>
     <message>
-        <location line="+383"/>
+        <location line="+3"/>
+        <source>Turn on Convert paper to grayscale to use this.</source>
+        <translation>Сначала включите «Преобразовать бумагу в оттенки серого», чтобы использовать это.</translation>
+    </message>
+    <message>
+        <location line="+397"/>
         <source>Apply processing settings</source>
         <translation>Применить настройки обработки</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+59"/>
         <source>Apply %1 settings</source>
         <translation>Применить настройки: %1</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+32"/>
         <source>Convert textured fills</source>
         <translation>Преобразовать текстурные заливки</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>These pages contain textured fills. Convert them to white fills and continue? Zone shapes and positions will be kept. Saved fill presets will remain unchanged.</source>
         <translation>Эти страницы содержат текстурные заливки. Преобразовать их в белые заливки и продолжить? Формы и положение зон сохранятся. Сохраненные пресеты заливки не изменятся.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Convert and continue</source>
         <translation>Преобразовать и продолжить</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+11"/>
         <source>Image preparation</source>
         <translation>Подготовка изображения</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+32"/>
         <source>Apply output resolution</source>
         <translation>Применить разрешение вывода</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+9"/>
         <source>Auto (experimental)</source>
         <translation>Автоматически (эксперимент.)</translation>
     </message>
@@ -6325,36 +6471,36 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
         <translation>Сбросить выпрямление</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Turn dewarping off for this page and forget its grid and depth perception. Choose Auto again for a freshly detected grid.</source>
         <translation>Отключить выпрямление для этой страницы и забыть ее сетку и глубину восприятия. Выберите «Автоматически» снова, чтобы заново определить сетку.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+17"/>
         <source>Apply dewarping settings</source>
         <translation>Применить настройки выпрямления</translation>
     </message>
     <message>
         <location filename="../core/filters/output/OptionsWidget.ui" line="+182"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1202"/>
-        <location line="+788"/>
-        <location line="+396"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1325"/>
+        <location line="+831"/>
+        <location line="+465"/>
         <source>Off</source>
         <translation>Отключено</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-393"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-462"/>
         <source>Auto</source>
         <translation>Автоматически</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+393"/>
+        <location line="+462"/>
         <source>Manual</source>
         <translation>Вручную</translation>
     </message>
     <message>
-        <location line="-390"/>
+        <location line="-459"/>
         <source>Marginal</source>
         <translation>По краям</translation>
     </message>
@@ -6410,7 +6556,7 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
     </message>
     <message>
         <location line="+25"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="+412"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="+523"/>
         <source>Filling</source>
         <translation>Заливка</translation>
     </message>
@@ -6512,7 +6658,7 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
     </message>
     <message>
         <location line="-1523"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-2"/>
         <source>Paper cleanup</source>
         <translation>Очистка бумаги</translation>
     </message>
@@ -6600,7 +6746,7 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+66"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1270"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-1425"/>
         <source>Color</source>
         <translation>Цветной</translation>
     </message>
@@ -6660,7 +6806,7 @@ surrounding paper</source>
         <location line="+143"/>
         <location line="+93"/>
         <location line="+77"/>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="-50"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="-65"/>
         <source>Apply to…</source>
         <translation>Применить к…</translation>
     </message>
@@ -6720,7 +6866,7 @@ surrounding paper</source>
         <translation>Выпрямление</translation>
     </message>
     <message>
-        <location filename="../core/filters/output/OptionsWidget.cpp" line="+907"/>
+        <location filename="../core/filters/output/OptionsWidget.cpp" line="+967"/>
         <source>deskew</source>
         <translation>компенс. наклона</translation>
     </message>
@@ -6853,27 +6999,27 @@ surrounding paper</source>
 <context>
     <name>output::PaperTextureWidget</name>
     <message>
-        <location filename="../core/filters/output/PaperTextureWidget.cpp" line="+16"/>
+        <location filename="../core/filters/output/PaperTextureWidget.cpp" line="+17"/>
         <source>Replace background</source>
         <translation>Заменить фон</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Enable background replacement</source>
         <translation>Включить замену фона</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Background images are shared by all pages in this project.</source>
         <translation>Фоновые изображения общие для всех страниц этого проекта.</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+4"/>
         <source>Enable or disable replacement for this page. Use Apply to… to copy this choice and ink opacity to other pages.</source>
         <translation>Включить или выключить замену для этой страницы. Используйте «Применить к…», чтобы скопировать этот выбор и непрозрачность чернил на другие страницы.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+11"/>
         <source>One background image</source>
         <translation>Одно фоновое изображение</translation>
     </message>
@@ -6888,62 +7034,63 @@ surrounding paper</source>
         <translation>Использовать изображение 1 для всех страниц с включенной заменой фона.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Alternate images by project page order: image 1 for odd pages, image 2 for even pages. The first project page is odd.</source>
         <translation>Чередовать изображения по порядку страниц проекта: изображение 1 для нечетных страниц, изображение 2 для четных. Первая страница проекта считается нечетной.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+15"/>
         <source>Choose background…</source>
         <translation>Выбрать фон…</translation>
     </message>
     <message>
+        <location line="+8"/>
         <location line="+1"/>
         <source>Choose background image %1</source>
         <translation>Выбрать фоновое изображение %1</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Background image %1</source>
         <translation>Фоновое изображение %1</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Choose background image</source>
         <translation>Выбрать фоновое изображение</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Background images (*.tif *.tiff *.png *.jpg *.jpeg *.bmp *.psd)</source>
         <translation>Фоновые изображения (*.tif *.tiff *.png *.jpg *.jpeg *.bmp *.psd)</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+20"/>
         <source>Ink opacity</source>
         <translation>Непрозрачность чернил</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>89% follows the Photoshop action. Higher values keep ink darker.</source>
         <translation>89% соответствует действию Photoshop. Большие значения делают чернила темнее.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Background images are shared by the whole project. Enable replacement and ink opacity are per-page settings. Fits the whole page without stretching. First project page is odd. Output with a background image is 24-bit RGB.</source>
         <translation>Фоновые изображения общие для всего проекта. Включение замены и непрозрачность чернил задаются для каждой страницы. Изображение вписывается во всю страницу без растяжения. Первая страница проекта считается нечетной. Вывод с фоновым изображением выполняется в 24-битном RGB.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Apply to…</source>
         <translation>Применить к…</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+22"/>
         <source>Available in color to grayscale mode, with Paper cleanup turned on.</source>
         <translation>Доступно в режиме «Цветной в оттенки серого» при включенной очистке бумаги.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Turn on “Enable background replacement” first.</source>
         <translation>Сначала включите «Включить замену фона».</translation>
     </message>
@@ -6951,7 +7098,7 @@ surrounding paper</source>
 <context>
     <name>output::PictureZonePropDialog</name>
     <message>
-        <location filename="../core/filters/output/PictureZonePropDialog.ui" line="+14"/>
+        <location filename="../core/filters/output/editing/PictureZonePropDialog.ui" line="+14"/>
         <source>Zone properties</source>
         <translation>Свойства зоны</translation>
     </message>
@@ -6984,33 +7131,33 @@ surrounding paper</source>
 <context>
     <name>output::Task::UiUpdater</name>
     <message>
-        <location filename="../core/filters/output/Task.cpp" line="+346"/>
-        <location line="+143"/>
+        <location filename="../core/filters/output/Task.cpp" line="+520"/>
+        <location line="+233"/>
         <source>Picture zones are only available in Mixed mode.</source>
         <translation>Зоны картинок доступны только в режиме &quot;Смешанный&quot;.</translation>
     </message>
     <message>
-        <location line="-8"/>
+        <location line="-7"/>
         <source>Output</source>
         <translation>Вывод</translation>
     </message>
     <message>
-        <location line="-178"/>
+        <location line="-256"/>
         <source>Click a blue curve to add a point  •  Drag a point (Ctrl or Shift: along an axis)  •  D deletes the point under the cursor  •  Editing switches to Manual</source>
         <translation>Щелкните синюю кривую, чтобы добавить точку  •  Перетащите точку (Ctrl или Shift: вдоль оси)  •  D удаляет точку под курсором  •  Редактирование переключает на «Вручную»</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Showing the dewarped page. Switch to Grid to edit the curves.</source>
         <translation>Показана выпрямленная страница. Переключитесь на «Сетку», чтобы редактировать кривые.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-97"/>
         <source>Mode</source>
         <translation>Режим</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Off</source>
         <translation>Отключено</translation>
     </message>
@@ -7040,7 +7187,7 @@ surrounding paper</source>
         <translation>Определять изгиб страницы по строкам текста (экспериментально).</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Detect the curve from the page edges (experimental).</source>
         <translation>Определять изгиб по краям страницы (экспериментально).</translation>
     </message>
@@ -7055,18 +7202,18 @@ surrounding paper</source>
         <translation>Глубина</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+8"/>
         <source>How deep the page curves away near the spine. Higher stretches the text near the spine more.</source>
         <translation>Насколько сильно страница изгибается у корешка. Большие значения сильнее растягивают текст у корешка.</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <location line="+3"/>
+        <location line="+6"/>
+        <location line="+16"/>
         <source>Used when dewarping is Auto or Manual.</source>
         <translation>Используется, когда выпрямление «Автоматически» или «Вручную».</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-4"/>
         <source>Post deskew</source>
         <translation>Повторная компенсация наклона</translation>
     </message>
@@ -7076,22 +7223,22 @@ surrounding paper</source>
         <translation>Повторно компенсировать наклон страницы после выпрямления.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+9"/>
         <source>Reset</source>
         <translation>Сбросить</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Turn dewarping off for this page and forget its grid and depth. Choose Auto again for a freshly detected grid.</source>
         <translation>Отключить выпрямление для этой страницы и забыть ее сетку и глубину. Выберите «Автоматически» снова, чтобы заново определить сетку.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+14"/>
         <source>View</source>
         <translation>Вид</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Grid</source>
         <translation>Сетка</translation>
     </message>
@@ -7101,7 +7248,7 @@ surrounding paper</source>
         <translation>Результат</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>The scan with the dewarping grid; drag the curves here.</source>
         <translation>Скан с сеткой выпрямления; перетаскивайте кривые здесь.</translation>
     </message>
@@ -7111,23 +7258,23 @@ surrounding paper</source>
         <translation>Выпрямленная страница в том виде, в каком она будет сохранена.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+7"/>
         <source>Apply to…</source>
         <translation>Применить к…</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Copy this page&apos;s dewarping mode and Post deskew to other pages.</source>
         <translation>Скопировать режим выпрямления и повторную компенсацию наклона этой страницы на другие страницы.</translation>
     </message>
     <message>
-        <location line="+75"/>
-        <location line="+86"/>
+        <location line="+150"/>
+        <location line="+142"/>
         <source>Despeckling is available in black and white or mixed mode.</source>
         <translation>Удаление пятен доступно в режимах «Черно-белый» или «Смешанный».</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-79"/>
         <source>Fill preset key %1 is empty.</source>
         <translation>Клавиша пресета заливки %1 не назначена.</translation>
     </message>
@@ -7142,17 +7289,17 @@ surrounding paper</source>
         <translation>%1 уже применен.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>%1 applied. Esc, Del or Backspace removes it.</source>
         <translation>%1 применен. Esc, Del или Backspace удаляет его.</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+14"/>
         <source>%1 was removed.</source>
         <translation>%1 удален.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+40"/>
         <source>Picture zones</source>
         <translation>Зоны картинок</translation>
     </message>
@@ -7363,7 +7510,7 @@ surrounding paper</source>
         <translation>Отпустите левую кнопку мыши для завершения перетаскивания.</translation>
     </message>
     <message>
-        <location line="+562"/>
+        <location line="+564"/>
         <source>Add a horizontal guide</source>
         <translation>Добавить горизонтальн. направл.</translation>
     </message>
@@ -7388,7 +7535,7 @@ surrounding paper</source>
         <translation>Показывать жесткие поля</translation>
     </message>
     <message>
-        <location line="+208"/>
+        <location line="+216"/>
         <source>Drag the guide.</source>
         <translation>Перетаскивайте направляющую.</translation>
     </message>
@@ -7396,12 +7543,12 @@ surrounding paper</source>
 <context>
     <name>page_layout::OptionsWidget</name>
     <message>
-        <location filename="../core/filters/page_layout/OptionsWidget.cpp" line="+66"/>
+        <location filename="../core/filters/page_layout/OptionsWidget.cpp" line="+71"/>
         <source>Triple-click to set to 0.</source>
         <translation>Тройной щелчок: установить 0.</translation>
     </message>
     <message>
-        <location line="+364"/>
+        <location line="+372"/>
         <source>Apply Margins</source>
         <translation>Применить поля</translation>
     </message>
@@ -7411,7 +7558,7 @@ surrounding paper</source>
         <translation>Применить выравнивание</translation>
     </message>
     <message>
-        <location line="+225"/>
+        <location line="+227"/>
         <source>Custom</source>
         <translation>Пользовательский</translation>
     </message>
@@ -7436,7 +7583,7 @@ surrounding paper</source>
         <translation>Разрешение, с которым была отсканирована страница, в DPI (одинаковое по горизонтали и вертикали). Выберите «Пользовательский», чтобы ввести его вручную.</translation>
     </message>
     <message>
-        <location line="+78"/>
+        <location line="+79"/>
         <source>DPI is too large and most likely wrong.</source>
         <translation>Слишком большой DPI и, скорее всего, неправильный.</translation>
     </message>
@@ -7835,7 +7982,7 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+16"/>
-        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="+48"/>
+        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="+55"/>
         <source>Apply content box</source>
         <translation>Применить полезную область</translation>
     </message>
@@ -7903,12 +8050,12 @@ surrounding paper</source>
         <translation>Текущая страница будет включена в список.</translation>
     </message>
     <message>
-        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="-29"/>
+        <location filename="../core/filters/select_content/ApplyDialog.cpp" line="-30"/>
         <source>Apply page size calculation</source>
         <translation>Применить расчет размера страницы</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <location line="+4"/>
         <source>Select 2 or more pages in Thumbnails to use this option.</source>
         <translation>Выберите 2 или более страниц в Миниатюрах, чтобы использовать этот параметр.</translation>
@@ -7937,7 +8084,7 @@ surrounding paper</source>
         <translation>Сортировка по убывающему отклонению</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+18"/>
         <source>Select Content</source>
         <translation>Полезная область</translation>
     </message>
@@ -8038,9 +8185,9 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+69"/>
-        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="+84"/>
-        <location line="+66"/>
-        <location line="+88"/>
+        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="+105"/>
+        <location line="+92"/>
+        <location line="+89"/>
         <source>Apply to…</source>
         <translation>Применить к…</translation>
     </message>
@@ -8055,24 +8202,24 @@ surrounding paper</source>
         <translation>Высота</translation>
     </message>
     <message>
-        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="-157"/>
+        <location filename="../core/filters/select_content/OptionsWidget.cpp" line="-194"/>
         <source>Page size calculation</source>
         <translation>Расчет размера страницы</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Use this page to determine
 the common page size</source>
         <translation>Эта страница определяет
 общий размер страниц</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>Excluded pages still use the common output size, but do not determine its dimensions.</source>
         <translation>Исключенные страницы по-прежнему используют общий размер вывода, но не определяют его размеры.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+37"/>
         <source>Deskew</source>
         <translation>Компенсация наклона</translation>
     </message>
@@ -8087,7 +8234,7 @@ the common page size</source>
         <translation>Перейдите к этапу «Компенсация наклона», чтобы задать углы вручную.</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+12"/>
         <source>Auto deskew</source>
         <translation>Авто поворот</translation>
     </message>
@@ -8102,7 +8249,7 @@ the common page size</source>
         <translation>Сбросить</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Detect rotation and oblique for this page, as Auto in the Deskew stage.</source>
         <translation>Определить угол поворота и скоса для этой страницы, как «Автоматически» на этапе «Компенсация наклона».</translation>
     </message>
@@ -8127,7 +8274,7 @@ the common page size</source>
         <translation>После изменения угла поворота или скоса установите полезную область в «Автоматически» и определите ее заново.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>Apply Deskew</source>
         <translation>Применить компенсацию наклона</translation>
     </message>
@@ -8142,7 +8289,7 @@ the common page size</source>
         <translation>Обрезка полезной области с каждой стороны в миллиметрах. Отрицательные значения увеличивают ее.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+38"/>
         <source>Link top and bottom: changing one changes both</source>
         <translation>Связать верх и низ: изменение одного меняет оба</translation>
     </message>
@@ -8173,7 +8320,7 @@ the common page size</source>
     </message>
     <message>
         <location line="+13"/>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Apply trim</source>
         <translation>Применить обрезку</translation>
     </message>
@@ -8187,7 +8334,7 @@ the common page size</source>
         </translation>
     </message>
     <message>
-        <location line="+136"/>
+        <location line="+138"/>
         <source> or </source>
         <translation> или </translation>
     </message>

@@ -67,7 +67,8 @@ DefaultParams::DeskewParams::DeskewParams(const double deskewAngleDeg,
                                           const bool frameView)
     : m_deskewAngleDeg(deskewAngleDeg), m_mode(mode), m_autoOblique(autoOblique), m_frameView(frameView) {}
 
-DefaultParams::DeskewParams::DeskewParams() : m_deskewAngleDeg(0.0), m_mode(MODE_AUTO), m_autoOblique(false), m_frameView(false) {}
+DefaultParams::DeskewParams::DeskewParams()
+    : m_deskewAngleDeg(0.0), m_mode(MODE_AUTO), m_autoOblique(false), m_frameView(false) {}
 
 DefaultParams::DeskewParams::DeskewParams(const QDomElement& el)
     : m_deskewAngleDeg(el.attribute("deskewAngleDeg").toDouble()),

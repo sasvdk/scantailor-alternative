@@ -237,26 +237,40 @@ std::vector<PageInfo> ProjectPages::insertImage(const ImageInfo& newImage,
 
 // Drag and drop in the thumbnails (1.0.81): moves whole scans, keeping their order, in front of
 // (BEFORE) or behind (AFTER) another scan. BEFORE a null image means to the end.
-bool ProjectPages::moveImages(const std::vector<ImageId>& images,BeforeOrAfter beforeOrAfter,const ImageId& existing) {
-  bool moved=false;
+bool ProjectPages::moveImages(const std::vector<ImageId>& images,
+                              BeforeOrAfter beforeOrAfter,
+                              const ImageId& existing) {
+  bool moved = false;
   {
     QMutexLocker locker(&m_mutex);
-    std::vector<ImageDesc> taken,kept;
-    for(const ImageDesc& image:m_images){
-      if(std::find(images.begin(),images.end(),image.id)!=images.end())taken.push_back(image);else kept.push_back(image);
+    std::vector<ImageDesc> taken, kept;
+    for (const ImageDesc& image : m_images) {
+      if (std::find(images.begin(), images.end(), image.id) != images.end())
+        taken.push_back(image);
+      else
+        kept.push_back(image);
     }
-    if(taken.empty())return false;
-    auto at=kept.end();
-    if(!existing.isNull()){
-      at=std::find_if(kept.begin(),kept.end(),[&](const ImageDesc& image){return image.id==existing;});
-      if(at==kept.end())return false;  // the anchor is one of the moved scans, or gone
-      if(beforeOrAfter==AFTER)++at;
+    if (taken.empty())
+      return false;
+    auto at = kept.end();
+    if (!existing.isNull()) {
+      at = std::find_if(kept.begin(), kept.end(), [&](const ImageDesc& image) { return image.id == existing; });
+      if (at == kept.end())
+        return false;  // the anchor is one of the moved scans, or gone
+      if (beforeOrAfter == AFTER)
+        ++at;
     }
-    kept.insert(at,taken.begin(),taken.end());
-    for(size_t i=0;i<kept.size();++i)if(!(kept[i].id==m_images[i].id)){moved=true;break;}
-    if(moved)m_images=std::move(kept);
+    kept.insert(at, taken.begin(), taken.end());
+    for (size_t i = 0; i < kept.size(); ++i)
+      if (!(kept[i].id == m_images[i].id)) {
+        moved = true;
+        break;
+      }
+    if (moved)
+      m_images = std::move(kept);
   }
-  if(moved)emit modified();
+  if (moved)
+    emit modified();
   return moved;
 }
 

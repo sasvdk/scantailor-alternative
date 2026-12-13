@@ -498,8 +498,8 @@ void ImageView::showFrameRotation(const bool preserveScale) {
 
 void ImageView::resetFrame() {
   const QRectF page(m_xform.resultingRect());
-  const QRectF inner(page.adjusted(0.1 * page.width(), 0.08 * page.height(), -0.1 * page.width(),
-                                   -0.08 * page.height()));
+  const QRectF inner(
+      page.adjusted(0.1 * page.width(), 0.08 * page.height(), -0.1 * page.width(), -0.08 * page.height()));
   const QPolygonF frame(frameForOutputRect(m_xform, inner));
   m_frameTopLeft = frame[0];
   m_frameTopRight = frame[1];
@@ -598,7 +598,8 @@ void ImageView::updateStatusTips() {
     }
     return;
   }
-  interactionState().setDefaultStatusTip(tr("Use Alt+Wheel to rotate or Alt+Shift+Wheel for finer rotation. Ctrl+Wheel zooms."));
+  interactionState().setDefaultStatusTip(
+      tr("Use Alt+Wheel to rotate or Alt+Shift+Wheel for finer rotation. Ctrl+Wheel zooms."));
   const QString rotationTip(tr("Drag this handle to rotate the image."));
   const QString obliqueTip(tr("Drag this handle to adjust oblique (shear)."));
   for (int i = 0; i < 4; ++i) {

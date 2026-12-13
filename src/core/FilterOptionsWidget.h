@@ -18,6 +18,12 @@ class FilterOptionsWidget : public QWidget {
    */
   void reloadRequested();
 
+  /**
+   * \brief To be emitted by subclasses when the project should be saved now (for instance after the
+   * source image was changed on disk).
+   */
+  void projectSaveRequested();
+
   void invalidateThumbnail(const PageId& pageId);
 
   /**

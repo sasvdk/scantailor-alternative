@@ -11,16 +11,21 @@
 #include <QTimer>
 #include <array>
 #include <functional>
+#include <vector>
+
+#include "PageId.h"
+#include "PageProblems.h"
+#include "ProjectInfoLogic.h"
 
 class QLabel;
 class QFrame;
-class QProgressBar;
 class QPushButton;
 class QVBoxLayout;
+class SegmentBar;
 
 // Everything the Project info window shows, gathered by MainWindow in one pass.
 struct ProjectInfo {
-  QString projectFile;            // empty: not saved yet
+  QString projectFile;  // empty: not saved yet
   QString projectName;
   QDateTime created;              // when the project was begun
   bool createdEstimated = false;  // older project: estimated from its files
@@ -51,6 +56,9 @@ struct ProjectInfo {
   QStringList presets;
   int sizeIncluded = 0;
   int sizeExcluded = 0;
+
+  std::vector<PageProblem> problems;  // the failed pages in project order
+  QStringList keptFiles;              // output files STA left alone because it did not write them
 };
 
 /**
@@ -66,6 +74,8 @@ class ProjectInfoDialog : public QDialog {
     std::function<ProjectInfo(bool exact)> collect;  // exact: run the full unsaved-changes test (1.0.90)
     std::function<void()> relink;
     std::function<bool()> clearEditingCache;  // false when it cannot run now
+    // Select the page and the stage (0-5) in the main window; fillZones: the Fill Zones tab of Output.
+    std::function<void(const PageId& page, int stage, bool fillZones)> openPage;
   };
 
   ProjectInfoDialog(QWidget* parent, Actions actions);
@@ -77,6 +87,8 @@ class ProjectInfoDialog : public QDialog {
 
   const ProjectInfo& info() const { return m_info; }
   QString summaryText() const;
+  // The status line under the title, without markup.
+  QString statusText() const;
   bool diskMeasured() const { return m_diskMeasured; }
 
  protected:
@@ -89,7 +101,28 @@ class ProjectInfoDialog : public QDialog {
   };
 
   void build();
+  void buildHeader(QVBoxLayout* into, QWidget* content);
+  void buildAttention(QVBoxLayout* into, QWidget* content);
+  void buildProgress(QVBoxLayout* into, QWidget* content);
+  void buildFooter(QVBoxLayout* outer);
   void refreshLive(bool exact = true);
+  void updateStatusLine();
+  void updateAttention();
+  void updateProgress();
+  void updateOutputSection();
+  void updateSourceRows();
+  void updateSettingsRows();
+  QStringList projectWarnings() const;
+  QStringList attentionLines(const QStringList& warnings) const;
+  void rebuildAttentionRows(const QStringList& warnings);
+  QWidget* warningsRow(const QStringList& warnings);
+  QWidget* problemRow(const ProjectInfoLogic::ProblemRow& row);
+  QWidget* keptFilesRow();
+  QString stageName(int stage) const;
+  QPushButton* fixButton(ProjectInfoLogic::Fix fix, const QString& objectSuffix, QWidget* parent);
+  void runFix(ProjectInfoLogic::Fix fix, const PageProblem& problem);
+  void openProblemPage(const PageProblem& problem);
+  void openOutputFolder();
   void measureDisk();
   void diskMeasuredResult(quint64 generation, const DiskInfo& disk);
   void updateDiskLabels();
@@ -97,8 +130,12 @@ class ProjectInfoDialog : public QDialog {
   void pathRow(QVBoxLayout* into, const QString& label, QLabel** value, const QString& what, bool isFile);
   QLabel* valueRow(QVBoxLayout* into, const QString& label, QWidget* trailing = nullptr);
   QLabel* sectionTitle(const QString& text, QVBoxLayout* into);
+  QString colored(const ProjectInfoLogic::TextPart& part) const;
   QColor accent() const;
   QColor muted() const;
+  QColor warningColor() const;
+  QColor errorColor() const;
+  bool dark() const;
 
   Actions m_actions;
   ProjectInfo m_info;
@@ -108,15 +145,17 @@ class ProjectInfoDialog : public QDialog {
   QElapsedTimer m_diskAge;
   QTimer m_refreshTimer, m_ageTimer;
 
-  QLabel *m_title = nullptr, *m_summary = nullptr, *m_live = nullptr;
-  QFrame* m_warnings = nullptr;
-  QLabel* m_warningText = nullptr;
-  QPushButton* m_relinkButton = nullptr;
+  QLabel *m_title = nullptr, *m_status = nullptr, *m_live = nullptr;
+  QFrame* m_attention = nullptr;
+  QVBoxLayout* m_attentionRows = nullptr;
+  QString m_attentionSignature;
+  QStringList m_attentionPlain;  // the same list as plain lines, for Copy all
+  QString m_statusPlain;
   QLabel *m_projectFile = nullptr, *m_begun = nullptr, *m_lastSaved = nullptr;
   QLabel *m_sourceFolder = nullptr, *m_scans = nullptr, *m_pages = nullptr, *m_resolution = nullptr;
-  QLabel *m_outputFolder = nullptr, *m_exported = nullptr, *m_pageSize = nullptr, *m_onDisk = nullptr;
+  QLabel *m_outputFolder = nullptr, *m_pageSize = nullptr, *m_onDisk = nullptr;
   QPushButton* m_clearCache = nullptr;
-  std::array<QProgressBar*, 6> m_stageBars{};
+  std::array<SegmentBar*, 6> m_stageBars{};
   std::array<QLabel*, 6> m_stageCounts{};
   QLabel *m_modes = nullptr, *m_background = nullptr, *m_fillZones = nullptr, *m_sizeFrom = nullptr;
   QLabel* m_age = nullptr;

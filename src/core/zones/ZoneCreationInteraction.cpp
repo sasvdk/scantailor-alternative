@@ -57,7 +57,10 @@ void ZoneCreationInteraction::onPaint(QPainter& painter, const InteractionState&
   const QTransform toScreen(m_context.imageView().imageToWidget());
   const QTransform fromScreen(m_context.imageView().widgetToImage());
 
-  m_visualizer.drawSplines(painter, toScreen, m_context.zones());
+  for (const EditableZoneSet::Zone& zone : m_context.zones()) {
+    if (!m_context.isOutlineHidden(zone.spline()))
+      m_visualizer.drawSpline(painter, toScreen, zone.spline());
+  }
 
   QPen solidLinePen(m_visualizer.solidColor());
   solidLinePen.setCosmetic(true);

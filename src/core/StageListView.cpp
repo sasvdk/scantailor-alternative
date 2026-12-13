@@ -101,7 +101,8 @@ StageListView::StageListView(QWidget* parent)
   static_cast<QToolButton*>(m_launchBtn)->setIconSize(accent::goButtonSize());
   m_launchBtn->setStatusTip(tr("Launch batch processing"));
   m_launchBtn->setToolTip(
-      tr("Process all pages up to this stage.\nPages keep the settings you set; pages without settings use Default parameters."));
+      tr("Process all pages up to this stage.\nPages keep the settings you set; pages without settings use Default "
+         "parameters."));
   m_launchBtn->setAccessibleName(tr("Process all pages up to this stage"));
   m_launchBtn->hide();
 
@@ -292,7 +293,8 @@ void StageListView::updateRowSpans() {
 QRect StageListView::launchButtonGeometry(const QRect& row) {
   // The pill at the right end of the row, centred vertically, 5 px from the edge.
   const QSize size = accent::goButtonSize();
-  return QRect(row.right() + 1 - 5 - size.width(), row.top() + (row.height() - size.height()) / 2, size.width(), size.height());
+  return QRect(row.right() + 1 - 5 - size.width(), row.top() + (row.height() - size.height()) / 2, size.width(),
+               size.height());
 }
 
 int StageListView::selectedRow() const {

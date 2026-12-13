@@ -92,27 +92,37 @@ class OptionsWidget : public FilterOptionsWidget, public UnitsListener, private 
   OptionsWidget(std::shared_ptr<Settings> settings, const PageSelectionAccessor& pageSelectionAccessor);
 
   ~OptionsWidget() override;
-  void setSizeReferenceProvider(std::function<bool(const PageId&)> get,std::function<void(const PageId&,bool)> set){m_getReference=std::move(get);m_setReference=std::move(set);}
-  void setGeometryHandler(std::function<void(const std::set<PageId>&, int)> handler){m_geometry=std::move(handler);}
+  void setSizeReferenceProvider(std::function<bool(const PageId&)> get, std::function<void(const PageId&, bool)> set) {
+    m_getReference = std::move(get);
+    m_setReference = std::move(set);
+  }
+  void setGeometryHandler(std::function<void(const std::set<PageId>&, int)> handler) {
+    m_geometry = std::move(handler);
+  }
+
  private:
   /** Runs a Geometry action (0 auto deskew, 1 auto oblique, 2 reset) on \p pages. */
   void runGeometry(const std::set<PageId>& pages, int action);
   std::function<void(const std::set<PageId>&, int)> m_geometry;
-  QCheckBox* m_redetect=nullptr;
+  QCheckBox* m_redetect = nullptr;
   // UI-022 (1.0.67): the page's current rotation and oblique, read-only, with a link to Deskew.
  public:
-  void setGeometryInfoProvider(std::function<QString(const PageId&)> provider){m_geometryInfo=std::move(provider);updateGeometryInfo();}
+  void setGeometryInfoProvider(std::function<QString(const PageId&)> provider) {
+    m_geometryInfo = std::move(provider);
+    updateGeometryInfo();
+  }
+
  private:
   std::function<QString(const PageId&)> m_geometryInfo;
-  QLabel* m_geometryValues=nullptr;
-  QLabel* m_editInDeskew=nullptr;
+  QLabel* m_geometryValues = nullptr;
+  QLabel* m_editInDeskew = nullptr;
   void updateGeometryInfo();
-  QWidget* m_pageBoxSection=nullptr;
-  QWidget* m_contentBoxSection=nullptr;
+  QWidget* m_pageBoxSection = nullptr;
+  QWidget* m_contentBoxSection = nullptr;
   void setBoxesUpdatesEnabled(bool enabled);
-  QCheckBox* m_reference=nullptr;
+  QCheckBox* m_reference = nullptr;
   std::function<bool(const PageId&)> m_getReference;
-  std::function<void(const PageId&,bool)> m_setReference;
+  std::function<void(const PageId&, bool)> m_setReference;
 
   // Trim panel: trims the content box per side, in millimetres, measured from the untrimmed box.
   void buildTrimPanel();
@@ -132,11 +142,11 @@ class OptionsWidget : public FilterOptionsWidget, public UnitsListener, private 
   // Field changes are collected for a moment and applied together (typing "16" is one change),
   // and wait while the page is still loading instead of being dropped (1.0.61).
   QTimer m_trimApply;
-  PageId m_trimPage;   // the page the pending change was typed for
+  PageId m_trimPage;  // the page the pending change was typed for
   Margins m_trimValue;
   void applyTrimToCurrentPage();
- public:
 
+ public:
   void preUpdateUI(const PageInfo& pageInfo);
 
   void postUpdateUI(const UiData& uiData);

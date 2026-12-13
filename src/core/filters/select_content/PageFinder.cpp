@@ -5,6 +5,7 @@
 
 #include <Binarize.h>
 #include <BinaryImage.h>
+#include <Constants.h>
 #include <GrayRasterOp.h>
 #include <Transform.h>
 
@@ -30,7 +31,7 @@ QRectF PageFinder::findPageBox(const TaskStatus& status,
     return QRectF();
   }
 
-  double to150 = 150.0 / 25.4;
+  double to150 = 150.0 / constants::INCH2MM;
   auto expWidth = int(to150 * box.width());
   auto expHeight = int(to150 * box.height());
 

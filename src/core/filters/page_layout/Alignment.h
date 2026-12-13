@@ -37,8 +37,8 @@ class Alignment {
   void setHorizontal(Horizontal horizontal);
 
   bool isNull() const;
-  bool useForSize() const {return m_useForSize;}
-  void setUseForSize(bool value){m_useForSize=value;}
+  bool useForSize() const { return m_useForSize; }
+  void setUseForSize(bool value) { m_useForSize = value; }
 
   void setNull(bool isNull);
 
@@ -56,7 +56,7 @@ class Alignment {
   Vertical m_vertical;
   Horizontal m_horizontal;
   bool m_isNull;
-  bool m_useForSize=true;
+  bool m_useForSize = true;
 };
 
 

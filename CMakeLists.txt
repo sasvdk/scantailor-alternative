@@ -31,11 +31,6 @@ if (NOT DEFAULT_COMPILER_FLAGS_IS_SET)
     # Disable checked iterators for extra performance.
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} /D_SECURE_SCL=0")
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /D_SECURE_SCL=0")
-
-    if (DEBUG_CLI)
-      set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} /DDEBUG_CLI")
-      set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /DDEBUG_CLI")
-    endif()
   elseif (WIN_XP)
     unset(WIN_XP CACHE)
     message(WARNING "Only MSVC toolchain is supported to build for Windows XP.")
@@ -217,37 +212,23 @@ endif()
 
 #=================================== Qt ===================================#
 
-set(qt_min_version 5.9)
-
-find_package(
-    Qt6
-    COMPONENTS Core Gui Widgets Xml Network LinguistTools Svg Pdf Test
-    CONFIG)
-if (Qt6_FOUND)
-    set(QT_BINDIR "${QT6_INSTALL_PREFIX}/bin")
-else()
-  find_package(Qt5 ${qt_min_version}
-    COMPONENTS Core Gui Widgets Xml Network LinguistTools Svg Test
-    CONFIG REQUIRED)
-    set(QT_BINDIR "${QT5_INSTALL_PREFIX}/bin")
+set(qt_components Core Gui Widgets Xml LinguistTools Svg Pdf)
+if (BUILD_TESTS)
+  # Only the tests use Qt Test; a build without them must not need it (Flatpak and other minimal installs).
+  list(APPEND qt_components Test)
 endif()
+find_package(
+    Qt6 REQUIRED
+    COMPONENTS ${qt_components}
+    CONFIG)
+set(QT_BINDIR "${QT6_INSTALL_PREFIX}/bin")
 
-if(Qt6_FOUND)
-  set(Qt_Core_lib Qt::Core)
-  set(Qt_Gui_lib Qt::Gui)
-  set(Qt_Network_lib Qt::Network)
-  set(Qt_Svg_lib Qt::Svg)
-  set(Qt_Widgets_lib Qt::Widgets)
-  set(Qt_Xml_lib Qt::Xml)
+set(Qt_Core_lib Qt::Core)
+set(Qt_Gui_lib Qt::Gui)
+set(Qt_Widgets_lib Qt::Widgets)
+set(Qt_Xml_lib Qt::Xml)
+if (BUILD_TESTS)
   set(Qt_Test_lib Qt::Test)
-else()
-  set(Qt_Core_lib Qt5::Core)
-  set(Qt_Gui_lib Qt5::Gui)
-  set(Qt_Network_lib Qt5::Network)
-  set(Qt_Svg_lib Qt5::Svg)
-  set(Qt_Widgets_lib Qt5::Widgets)
-  set(Qt_Xml_lib Qt5::Xml)
-  set(Qt_Test_lib Qt5::Test)
 endif()
 
 
@@ -279,7 +260,14 @@ if (BUILD_TESTS)
 endif()
 
 # Prepare config.h
-option(PORTABLE_VERSION "Whether to build the portable version." ON)
+# A settings folder inside the .app would break its code signature, so the Mac build keeps the settings in the
+# user's folder unless it is asked otherwise.
+if (APPLE)
+  set(portable_version_default OFF)
+else()
+  set(portable_version_default ON)
+endif()
+option(PORTABLE_VERSION "Whether to build the portable version." ${portable_version_default})
 if (PORTABLE_VERSION)
   set(PORTABLE_CONFIG_DIR "config")
 endif()
@@ -287,6 +275,10 @@ set(APPLICATION_NAME "${target_name}")
 if (WIN32)
   set(TRANSLATION_DIRS ".:translations")
   set(PLUGIN_DIRS ".")
+elseif (APPLE)
+  # The program is in <app>/Contents/MacOS; the translations are in <app>/Contents/Resources/translations.
+  set(TRANSLATION_DIRS ".:translations:../Resources/translations:../share/${APPLICATION_NAME}/translations")
+  set(PLUGIN_DIRS ".:../lib/${APPLICATION_NAME}")
 else()
   set(TRANSLATION_DIRS ".:translations:../share/${APPLICATION_NAME}/translations")
   set(PLUGIN_DIRS ".:../lib/${APPLICATION_NAME}")
@@ -348,13 +340,18 @@ finalize_translations(scantailor ${translation_files})
 update_translations_target(update_translations scantailor)
 
 list(FILTER translation_files EXCLUDE REGEX ".*untranslated.ts")
-if(Qt6_FOUND)
-  Qt_add_translation(qm_files ${translation_files})
-else()
-  Qt5_add_translation(qm_files ${translation_files})
-endif()
+Qt_add_translation(qm_files ${translation_files})
 add_custom_target(compile_translations ALL DEPENDS ${qm_files})
-if (WIN32)
+if (APPLE)
+  # The .app finds them where Application.cpp looks (TRANSLATION_DIRS above), in the build tree and when installed.
+  add_custom_command(
+      TARGET compile_translations POST_BUILD
+      COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_BUNDLE_CONTENT_DIR:${target_name}>/Resources/translations"
+      COMMAND "${CMAKE_COMMAND}" -E copy_if_different ${qm_files}
+              "$<TARGET_BUNDLE_CONTENT_DIR:${target_name}>/Resources/translations"
+      COMMENT "Copying the translations into the app bundle")
+  install(FILES ${qm_files} DESTINATION "${target_name}.app/Contents/Resources/translations")
+elseif (WIN32)
   install(FILES ${qm_files} DESTINATION "${CMAKE_INSTALL_BINDIR}/translations")
 else()
   install(FILES ${qm_files} DESTINATION "share/${APPLICATION_NAME}/translations")
@@ -383,17 +380,10 @@ if (WIN32)
   endmacro()
 
   # Install the DLLs of the dependencies.
-  if(Qt6_FOUND)
-    set(dep_libs
-        JPEG::JPEG PNG::PNG ZLIB::ZLIB TIFF::TIFF
-        Qt::Core Qt::Gui Qt::Widgets Qt::Xml
-        Qt::Network Qt::Svg Qt::Pdf)
-  else()
-    set(dep_libs
-        JPEG::JPEG PNG::PNG ZLIB::ZLIB TIFF::TIFF
-        Qt5::Core Qt5::Gui Qt5::Widgets Qt5::Xml
-        Qt5::Network Qt5::Svg)
-  endif()
+  set(dep_libs
+      JPEG::JPEG PNG::PNG ZLIB::ZLIB TIFF::TIFF
+      Qt::Core Qt::Gui Qt::Widgets Qt::Xml
+      Qt::Svg Qt::Pdf)
 
   foreach (_target ${dep_libs})
     get_target_property(target_type ${_target} TYPE)
@@ -412,36 +402,7 @@ if (WIN32)
     add_runtime_libs_to_install(DEBUG "${debug_loc}")
   endforeach()
 
-  #with Qt6, winqtdeploy is used to deploy plugins; the method below does not work anymore.
-  if (NOT Qt6_FOUND)
-    # Install Qt plugins.
-    macro (install_qt_plugin SubDir Target)
-      if (TARGET ${Target})
-        get_target_property(target_type ${Target} TYPE)
-        if (target_type STREQUAL "MODULE_LIBRARY")
-          get_target_property(release_loc ${Target} LOCATION_RELEASE)
-          get_target_property(debug_loc ${Target} LOCATION_DEBUG)
-          set_if_undefined(debug_loc "${release_loc}")
-
-          copy_to_build_dir("${release_loc}" SUBDIR ${SubDir} CONFIGURATIONS Release MinSizeRel RelWithDebInfo)
-          install(PROGRAMS "${release_loc}"
-            CONFIGURATIONS Release MinSizeRel RelWithDebInfo
-            DESTINATION "${CMAKE_INSTALL_BINDIR}/${SubDir}")
-          copy_to_build_dir("${debug_loc}" SUBDIR ${SubDir} CONFIGURATIONS Debug)
-          install(PROGRAMS "${debug_loc}"
-            CONFIGURATIONS Debug
-            DESTINATION "${CMAKE_INSTALL_BINDIR}/${SubDir}")
-        endif()
-      endif()
-    endmacro()
-
-    install_qt_plugin("platforms" Qt::QWindowsIntegrationPlugin)
-    install_qt_plugin("styles" Qt::QWindowsVistaStylePlugin)
-    install_qt_plugin("imageformats" Qt::QJpegPlugin)
-    install_qt_plugin("accessible"  Qt::QAccessiblePlugin)
-    install_qt_plugin("iconengines" Qt::QSvgIconPlugin)
-    install_qt_plugin("imageformats" Qt::QSvgPlugin)
-  endif()
+  # Qt plugins are deployed by windeployqt (see src/app/CMakeLists.txt).
 
   # Install MinGW runtime components.
   if (MINGW)
@@ -462,7 +423,7 @@ if (WIN32)
   install(PROGRAMS ${ADDITIONAL_RUNTIME_LIBS_DEBUG} TYPE BIN CONFIGURATIONS Debug)
 endif()
 
-if (UNIX)
+if (UNIX AND NOT APPLE)
   install(FILES "${CMAKE_BINARY_DIR}/${target_name}.desktop"
       DESTINATION "share/applications")
   install(FILES "${SCANTAILOR_RESOURCES_DIR}/appicon.svg"
@@ -483,7 +444,7 @@ set(CPACK_PACKAGE_NAME "${APPLICATION_NAME}")
 set(CPACK_PACKAGE_VERSION_MAJOR "${APPLICATION_VERSION_MAJOR}")
 set(CPACK_PACKAGE_VERSION_MINOR "${APPLICATION_VERSION_MINOR}")
 set(CPACK_PACKAGE_VERSION_PATCH "${APPLICATION_VERSION_PATCH}")
-set(CPACK_PACKAGE_VENDOR "4lex4 <4lex49@zoho.com>")
+set(CPACK_PACKAGE_VENDOR "ScanTailor Alternative")
 set(CPACK_PACKAGE_CONTACT "${CPACK_PACKAGE_VENDOR}")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Interactive post-processing tool for scanned pages.")
 set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/LICENSE")

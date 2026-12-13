@@ -99,9 +99,9 @@ QRectF textBlockInOutput(const QImage& image, const ImageTransformation& xform) 
   if (out.width() < 20 || out.height() < 20) {
     return QRectF();
   }
-  const QTransform toOutput(QTransform::fromScale(xform.origRect().width() / image.width(),
-                                                  xform.origRect().height() / image.height())
-                            * xform.transform());
+  const QTransform toOutput(
+      QTransform::fromScale(xform.origRect().width() / image.width(), xform.origRect().height() / image.height())
+      * xform.transform());
   const int columns = std::clamp(static_cast<int>(out.width() / 2), 50, 2000);
   const int rows = std::clamp(static_cast<int>(out.height() / 2), 50, 2000);
   std::vector<int> colHist(columns), rowHist(rows);

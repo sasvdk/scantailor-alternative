@@ -13,12 +13,12 @@
 #include "PageSelectionAccessor.h"
 #include "FillZonePropFactory.h"
 #include "FilterResult.h"
+#include "ImageViewTab.h"
 #include "NonCopyable.h"
 #include "PageView.h"
 #include "PictureZonePropFactory.h"
 #include "SafeDeletingQObjectPtr.h"
 
-class HomeScreenChecks;
 class PageSelectionAccessor;
 class ThumbnailPixmapCache;
 class OutputFileNameGenerator;
@@ -70,11 +70,14 @@ class Filter : public AbstractFilter {
 
   QWidget* optionsPanel() override;
   bool fillZoneTabActive();
+  // The Output tab the next page shows (Alt+1 .. Alt+5 change it in the shown view); setLastTab()
+  // only chooses it, for a stage that is not on screen.
+  ImageViewTab lastTab() const;
+  void setLastTab(ImageViewTab tab);
   // Connects OptionsWidget::fillZonesEdited(const PageId&) to receiver's slot (SLOT() string).
-  void connectFillZonesEdited(QObject* receiver,const char* slot);
+  void connectFillZonesEdited(QObject* receiver, const char* slot);
   // See OptionsWidget::markOutputRefreshed.
   void markOutputRefreshed(const PageId& page);
-  bool hasFillZones(const PageId& page) const;
 
   std::vector<PageOrderOption> pageOrderOptions() const override;
 
@@ -86,8 +89,6 @@ class Filter : public AbstractFilter {
   void writePageSettings(QDomDocument& doc, QDomElement& filterEl, const PageId& pageId, int numericId) const;
 
   PageSelectionAccessor m_pageSelectionAccessor;
-  friend class TextureFillChecks;
-  friend class ::HomeScreenChecks;
   std::shared_ptr<Settings> m_settings;
   SafeDeletingQObjectPtr<OptionsWidget> m_optionsWidget;
   PictureZonePropFactory m_pictureZonePropFactory;

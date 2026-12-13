@@ -94,7 +94,9 @@ class ZoneInteractionContext {
 
   QPoint lastContextMenuScreenPos() const { return m_lastContextMenuScreenPos; }
 
-  ZoneCreationMode getZoneCreationMode() const { return m_rectangleDragEnabled ? ZoneCreationMode::POLYGONAL : m_zoneCreationMode; }
+  ZoneCreationMode getZoneCreationMode() const {
+    return m_rectangleDragEnabled ? ZoneCreationMode::POLYGONAL : m_zoneCreationMode;
+  }
 
   void setZoneCreationMode(ZoneCreationMode zoneCreationMode) { m_zoneCreationMode = zoneCreationMode; }
 
@@ -106,12 +108,15 @@ class ZoneInteractionContext {
   std::function<QRectF()> pageAreaProvider;
   /** Removes the zone created last, if nothing else happened since. Returns false otherwise. */
   std::function<bool()> removeLastCreatedZone;
-  std::function<void()> deleteAllZonesCommand,mergeSourceCommand;
+  std::function<void()> deleteAllZonesCommand, mergeSourceCommand;
   /** Set while a zone is being drawn: drops the unfinished zone. */
   std::function<void()> cancelZoneCreation;
+  /** Optional: zones whose outline is neither drawn nor picked (empty: every zone is shown). */
+  std::function<bool(const EditableSpline::Ptr&)> outlineHidden;
+  bool isOutlineHidden(const EditableSpline::Ptr& spline) const { return outlineHidden && outlineHidden(spline); }
   std::function<std::vector<ZoneContextMenuItem>()> pageMenuItems;
   bool rectangleDragEnabled() const { return m_rectangleDragEnabled; }
-  void setRectangleDragEnabled(bool enabled) { m_rectangleDragEnabled=enabled; }
+  void setRectangleDragEnabled(bool enabled) { m_rectangleDragEnabled = enabled; }
 
  private:
   /**
@@ -143,7 +148,7 @@ class ZoneInteractionContext {
 
   static void showPropertiesStub(const EditableZoneSet::Zone&) {}
 
-  bool m_rectangleDragEnabled=false;
+  bool m_rectangleDragEnabled = false;
   ImageViewBase& m_imageView;
   EditableZoneSet& m_zones;
   DefaultInteractionCreator m_defaultInteractionCreator;

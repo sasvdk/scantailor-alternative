@@ -126,8 +126,7 @@ int marginSpeckInset(const BinaryImage& ink, const BinaryImage& content, const Q
 
   const int edge = fromLeft ? area.left() : area.right();
   const int step = fromLeft ? 1 : -1;
-  const QRect strip(fromLeft ? area.left() : area.right() - searchWidth + 1,
-                    area.top(), searchWidth, area.height());
+  const QRect strip(fromLeft ? area.left() : area.right() - searchWidth + 1, area.top(), searchWidth, area.height());
   const SlicedHistogram columns(ink, strip, SlicedHistogram::COLS);
   int lastInk = -1;
   int pixels = 0;
@@ -142,8 +141,8 @@ int marginSpeckInset(const BinaryImage& ink, const BinaryImage& content, const Q
       BinaryImage mark(markArea.size(), WHITE);
       rasterOp<RopSrc>(mark, mark.rect(), ink, markArea.topLeft());
       const QRect bounds = mark.contentBoundingBox().translated(markArea.topLeft());
-      if (bounds.height() > maxSpeckExtent
-          || bounds.top() - area.top() < maxSpeckExtent || area.bottom() - bounds.bottom() < maxSpeckExtent) {
+      if (bounds.height() > maxSpeckExtent || bounds.top() - area.top() < maxSpeckExtent
+          || area.bottom() - bounds.bottom() < maxSpeckExtent) {
         return 0;
       }
       const bool tiny = bounds.width() <= 3 && bounds.height() <= 3 && pixels <= 8;
@@ -176,10 +175,8 @@ bool followsSheetEdge(const QRect& box, const QRect& area, const QPolygonF& outl
   if (!vertical && !horizontal) {
     return false;
   }
-  const QPointF first = vertical ? QPointF(box.center().x(), box.top())
-                                 : QPointF(box.left(), box.center().y());
-  const QPointF last = vertical ? QPointF(box.center().x(), box.bottom())
-                                : QPointF(box.right(), box.center().y());
+  const QPointF first = vertical ? QPointF(box.center().x(), box.top()) : QPointF(box.left(), box.center().y());
+  const QPointF last = vertical ? QPointF(box.center().x(), box.bottom()) : QPointF(box.right(), box.center().y());
   for (int i = 0; i < outline.size(); ++i) {
     const QPointF a = outline[i];
     const QPointF delta = outline[(i + 1) % outline.size()] - a;
@@ -199,8 +196,7 @@ bool followsSheetEdge(const QRect& box, const QRect& area, const QPolygonF& outl
   return false;
 }
 
-bool isFaintEdgeMark(const QImage& gray, const BinaryImage& content, const QRect& box, int glyph,
-                    bool allowMedian) {
+bool isFaintEdgeMark(const QImage& gray, const BinaryImage& content, const QRect& box, int glyph, bool allowMedian) {
   const QRect sample = box.adjusted(-2 * glyph, -glyph, 2 * glyph, glyph).intersected(gray.rect());
   int darkestMark = 255;
   std::vector<uint8_t> mark;
@@ -247,10 +243,9 @@ bool isFaintEdgeMark(const QImage& gray, const BinaryImage& content, const QRect
   return 100 * (*paperMedian - *markMedian) <= 75 * printContrast;
 }
 
-bool separatedSideMark(const QImage& gray, const BinaryImage& content, const QRect& box,
-                       const QRect& area, int glyph) {
-  if (box.top() < area.top() + 2 * glyph || box.bottom() > area.bottom() - 2 * glyph
-      || box.width() > 3 * glyph / 4 || box.height() > 3 * glyph / 4) {
+bool separatedSideMark(const QImage& gray, const BinaryImage& content, const QRect& box, const QRect& area, int glyph) {
+  if (box.top() < area.top() + 2 * glyph || box.bottom() > area.bottom() - 2 * glyph || box.width() > 3 * glyph / 4
+      || box.height() > 3 * glyph / 4) {
     return false;
   }
   const bool atLeft = box.left() - area.left() <= 2 * glyph;
@@ -271,15 +266,17 @@ bool separatedSideMark(const QImage& gray, const BinaryImage& content, const QRe
   // Short, very faint lateral streaks can be closer to print. Still require
   // two clear columns and keep the stricter darkest-pixel contrast test.
   const QRect narrowGap(atLeft ? box.right() + 1 : box.left() - 2, gap.top(), 2, gap.height());
-  return box.height() <= glyph / 3 && box.width() <= 3 * glyph / 5
-         && content.countBlackPixels(narrowGap) == 0
+  return box.height() <= glyph / 3 && box.width() <= 3 * glyph / 5 && content.countBlackPixels(narrowGap) == 0
          && isFaintEdgeMark(gray, content, box, glyph, false);
 }
 
-bool hasPhysicalDamageEvidence(const QImage& gray, const BinaryImage& ink, const QRect& mark,
-                               const QRect& area, int glyph, bool checkHoleRim = false) {
-  const bool nearCorner = mark.top() < area.top() + 3 * glyph
-                          || mark.bottom() > area.bottom() - 3 * glyph;
+bool hasPhysicalDamageEvidence(const QImage& gray,
+                               const BinaryImage& ink,
+                               const QRect& mark,
+                               const QRect& area,
+                               int glyph,
+                               bool checkHoleRim = false) {
+  const bool nearCorner = mark.top() < area.top() + 3 * glyph || mark.bottom() > area.bottom() - 3 * glyph;
   if (mark.height() > 2 * glyph || mark.width() > (nearCorner ? 5 : 2) * glyph) {
     return false;
   }
@@ -304,8 +301,7 @@ bool hasPhysicalDamageEvidence(const QImage& gray, const BinaryImage& ink, const
   const auto darkQuartile = dark.begin() + dark.size() / 4;
   std::nth_element(paper.begin(), paperMedian, paper.end());
   std::nth_element(dark.begin(), darkQuartile, dark.end());
-  if (checkHoleRim && !nearCorner && *paperMedian < 200
-      && mark.width() <= 3 * glyph / 2 && mark.height() <= glyph) {
+  if (checkHoleRim && !nearCorner && *paperMedian < 200 && mark.width() <= 3 * glyph / 2 && mark.height() <= glyph) {
     // A small hole can have a dark rim and only a few exposed bright
     // pixels. Require the highlight right beside the shadow.
     const int radius = mark.width() <= 2 && mark.height() <= 2 ? qMax(3, glyph / 2) : 3;
@@ -351,9 +347,14 @@ int lastOccupiedColumn(const BinaryImage& ink, const QRect& result, int edge, in
   return edge;
 }
 
-void trimDamagedSides(const TaskStatus& status, const QImage& gray, const BinaryImage& ink,
-                      const QRect& area, const std::vector<ConnComp>& marks, int glyph,
-                      QRect& result, QVector<QRect>& rejected) {
+void trimDamagedSides(const TaskStatus& status,
+                      const QImage& gray,
+                      const BinaryImage& ink,
+                      const QRect& area,
+                      const std::vector<ConnComp>& marks,
+                      int glyph,
+                      QRect& result,
+                      QVector<QRect>& rejected) {
   // Tears may cross the paper gap at the corners. Keep those rows out of
   // gap discovery, then require evidence for every mark there as well.
   const QRect body = result.adjusted(0, 3 * glyph, 0, -3 * glyph);
@@ -414,8 +415,13 @@ void trimDamagedSides(const TaskStatus& status, const QImage& gray, const Binary
   }
 }
 
-bool looksLikeStain(const QImage& gray, const BinaryImage& ink, const QRect& mark,
-                    int printDark, int glyph, int contrastMargin = 14, int contrastPercent = 83,
+bool looksLikeStain(const QImage& gray,
+                    const BinaryImage& ink,
+                    const QRect& mark,
+                    int printDark,
+                    int glyph,
+                    int contrastMargin = 14,
+                    int contrastPercent = 83,
                     bool lateralStreak = false) {
   const int maxWidth = lateralStreak ? 2 * glyph : 3 * glyph / 2;
   if (mark.width() > maxWidth || mark.height() > 3 * glyph / 2) {
@@ -446,8 +452,7 @@ bool looksLikeStain(const QImage& gray, const BinaryImage& ink, const QRect& mar
          && 100 * (*paperMedian - *markDark) <= contrastPercent * printContrast;
 }
 
-bool looksLikeScratch(const QImage& gray, const BinaryImage& ink, const QRect& mark,
-                      int printDark, int glyph) {
+bool looksLikeScratch(const QImage& gray, const BinaryImage& ink, const QRect& mark, int printDark, int glyph) {
   const bool vertical = mark.height() >= mark.width();
   const int length = vertical ? mark.height() : mark.width();
   const int width = vertical ? mark.width() : mark.height();
@@ -475,9 +480,13 @@ bool looksLikeScratch(const QImage& gray, const BinaryImage& ink, const QRect& m
          && (2 * length >= 5 * width || looksLikeStain(gray, ink, mark, printDark, glyph, 9, 90));
 }
 
-QVector<QRect> findTearShadows(const TaskStatus& status, const QImage& gray, const BinaryImage& ink,
-                              const QRect& area, const QPolygonF& sheet,
-                              const std::vector<ConnComp>& marks, int glyph) {
+QVector<QRect> findTearShadows(const TaskStatus& status,
+                               const QImage& gray,
+                               const BinaryImage& ink,
+                               const QRect& area,
+                               const QPolygonF& sheet,
+                               const std::vector<ConnComp>& marks,
+                               int glyph) {
   // Flood only bright regions connected to the scan perimeter. Isolated
   // white areas inside illustrations cannot corroborate a tear.
   BinaryImage bright(gray, BinaryThreshold(220));
@@ -537,9 +546,14 @@ QVector<QRect> findTearShadows(const TaskStatus& status, const QImage& gray, con
   return shadows;
 }
 
-void trimSeparatedOutliers(const TaskStatus& status, const QImage& gray, const BinaryImage& ink,
-                           const QRect& area, const std::vector<ConnComp>& marks, int glyph,
-                           QRect& result, QVector<QRect>& rejected,
+void trimSeparatedOutliers(const TaskStatus& status,
+                           const QImage& gray,
+                           const BinaryImage& ink,
+                           const QRect& area,
+                           const std::vector<ConnComp>& marks,
+                           int glyph,
+                           QRect& result,
+                           QVector<QRect>& rejected,
                            const QVector<QRect>& tears = {}) {
   BinaryImage gapMask = ink;
   for (const QRect& tear : tears) {
@@ -553,8 +567,8 @@ void trimSeparatedOutliers(const TaskStatus& status, const QImage& gray, const B
       return horizontal ? QRect(result.left(), pos, result.width(), width)
                         : QRect(pos, result.top(), width, result.height());
     };
-    const int outer = horizontal ? (forward ? result.top() : result.bottom())
-                                 : (forward ? result.left() : result.right());
+    const int outer
+        = horizontal ? (forward ? result.top() : result.bottom()) : (forward ? result.left() : result.right());
     const int extent = horizontal ? area.height() : area.width();
     const int minInset = side == Top ? glyph / 2 : glyph;
     for (int inset = minInset; inset <= extent / 8; ++inset) {
@@ -566,9 +580,9 @@ void trimSeparatedOutliers(const TaskStatus& status, const QImage& gray, const B
       const int gapBudget = side == Top ? qMax(1, glyph * glyph / 12) : 0;
       const int gapInk = gapMask.countBlackPixels(gap);
       const int shortWidth = glyph / 2;
-      const bool narrowGap = !horizontal && tears.isEmpty() && gapInk > 0
-                             && !gapMask.countBlackPixels(
-                                 strip(forward ? edge - shortWidth : edge + 1, shortWidth).intersected(result));
+      const bool narrowGap
+          = !horizontal && tears.isEmpty() && gapInk > 0
+            && !gapMask.countBlackPixels(strip(forward ? edge - shortWidth : edge + 1, shortWidth).intersected(result));
       if (gapInk > gapBudget && !narrowGap) {
         continue;
       }
@@ -636,7 +650,8 @@ void trimSeparatedOutliers(const TaskStatus& status, const QImage& gray, const B
         }
         const QRect mark = marks[i].rect().translated(area.topLeft());
         const bool beyond = horizontal ? (forward ? mark.top() < edge : mark.bottom() > edge)
-                                       : forward ? mark.left() < edge : mark.right() > edge;
+                            : forward  ? mark.left() < edge
+                                       : mark.right() > edge;
         if (!beyond) {
           continue;
         }
@@ -656,18 +671,16 @@ void trimSeparatedOutliers(const TaskStatus& status, const QImage& gray, const B
         // A crease can break into a diagonal mark followed by a narrow stroke.
         // Require both to be well below print and away from usual folio positions.
         const int fromCenter = std::abs(mark.center().x() - result.center().x());
-        const bool scratchFragment = lastScratch.isValid() && mark.top() - edge > 2 * glyph
-                                     && fromCenter > result.width() / 10 && fromCenter < result.width() / 3
-                                     && mark.width() <= glyph / 3 && mark.height() <= glyph + 2
-                                     && lastScratch.adjusted(-glyph / 2, -glyph / 2, glyph / 2, glyph / 2)
-                                            .intersects(mark);
+        const bool scratchFragment
+            = lastScratch.isValid() && mark.top() - edge > 2 * glyph && fromCenter > result.width() / 10
+              && fromCenter < result.width() / 3 && mark.width() <= glyph / 3 && mark.height() <= glyph + 2
+              && lastScratch.adjusted(-glyph / 2, -glyph / 2, glyph / 2, glyph / 2).intersects(mark);
         if (bottomScratch) {
           lastScratch = mark;
         }
         const bool weakFragment = side == Bottom && mark.width() <= 2 && mark.height() <= 3 * glyph / 4
                                   && looksLikeStain(gray, ink, mark, *printDark, glyph, 9, 92);
-        const bool lateralStreak = !horizontal && mark.height() <= glyph / 2
-                                   && mark.width() >= 3 * mark.height()
+        const bool lateralStreak = !horizontal && mark.height() <= glyph / 2 && mark.width() >= 3 * mark.height()
                                    && looksLikeStain(gray, ink, mark, *printDark, glyph, 25, 72, true);
         const bool possibleFolio = side == Bottom && mark.width() >= 3 && mark.height() >= glyph / 2;
         if (narrowGap && !alreadyRejected && !lateralStreak) {
@@ -690,10 +703,8 @@ void trimSeparatedOutliers(const TaskStatus& status, const QImage& gray, const B
       const bool compactCluster = cluster.width() <= 5 * glyph && cluster.height() <= 5 * glyph;
       const bool nearTear = tearBounds.isValid()
                             && (!cluster.isValid()
-                                || tearBounds.adjusted(-2 * glyph, -2 * glyph, 2 * glyph, 2 * glyph)
-                                     .contains(cluster));
-      if (!uncertain && (tears.isEmpty() ? cluster.isValid() && (side == Bottom || compactCluster)
-                                       : nearTear)) {
+                                || tearBounds.adjusted(-2 * glyph, -2 * glyph, 2 * glyph, 2 * glyph).contains(cluster));
+      if (!uncertain && (tears.isEmpty() ? cluster.isValid() && (side == Bottom || compactCluster) : nearTear)) {
         switch (side) {
           case Top: {
             // The anchor window can reach the header before its leading
@@ -705,8 +716,12 @@ void trimSeparatedOutliers(const TaskStatus& status, const QImage& gray, const B
             result.setTop(firstRow - 1);
             break;
           }
-          case Left: result.setLeft(edge - 1); break;
-          case Right: result.setRight(lastOccupiedColumn(ink, result, edge, glyph) + 1); break;
+          case Left:
+            result.setLeft(edge - 1);
+            break;
+          case Right:
+            result.setRight(lastOccupiedColumn(ink, result, edge, glyph) + 1);
+            break;
           case Bottom: {
             int lastRow = edge;
             while (lastRow > anchor.top() && !ink.countBlackPixels(strip(lastRow, 1))) {
@@ -726,8 +741,12 @@ void trimSeparatedOutliers(const TaskStatus& status, const QImage& gray, const B
   }
 }
 
-QRect structuredContentBox(const TaskStatus& status, const QImage& gray, const BinaryImage& ink,
-                           const BinaryImage& content, const QRect& area, const QPolygonF& sheet) {
+QRect structuredContentBox(const TaskStatus& status,
+                           const QImage& gray,
+                           const BinaryImage& ink,
+                           const BinaryImage& content,
+                           const QRect& area,
+                           const QPolygonF& sheet) {
   BinaryImage clipped(area.size(), WHITE);
   rasterOp<RopSrc>(clipped, clipped.rect(), ink, area.topLeft());
   ConnCompEraser components(clipped.release(), CONN8);
@@ -738,8 +757,8 @@ QRect structuredContentBox(const TaskStatus& status, const QImage& gray, const B
     if ((marks.size() & 255) == 0) {
       status.throwIfCancelled();
     }
-    if (mark.height() >= 5 && mark.height() <= 24 && mark.width() >= 2
-        && mark.width() <= 2 * mark.height() && mark.pixCount() >= 10) {
+    if (mark.height() >= 5 && mark.height() <= 24 && mark.width() >= 2 && mark.width() <= 2 * mark.height()
+        && mark.pixCount() >= 10) {
       heights.push_back(mark.height());
     }
   }
@@ -760,10 +779,10 @@ QRect structuredContentBox(const TaskStatus& status, const QImage& gray, const B
     }
     const auto& mark = marks[i];
     const QRect box = mark.rect().translated(area.topLeft());
-    const bool compact = mark.width() <= 1.25 * glyph && mark.height() <= 1.25 * glyph
-                         && mark.pixCount() <= 0.42 * glyph * glyph;
-    const bool plausibleGlyph = mark.height() >= 0.72 * glyph && mark.width() >= 0.32 * glyph
-                                && mark.pixCount() >= 0.18 * glyph * glyph;
+    const bool compact
+        = mark.width() <= 1.25 * glyph && mark.height() <= 1.25 * glyph && mark.pixCount() <= 0.42 * glyph * glyph;
+    const bool plausibleGlyph
+        = mark.height() >= 0.72 * glyph && mark.width() >= 0.32 * glyph && mark.pixCount() >= 0.18 * glyph * glyph;
     if (compact && !plausibleGlyph && separatedSideMark(gray, content, box, area, glyph)) {
       uncertain.push_back(box);
       continue;
@@ -780,8 +799,7 @@ QRect structuredContentBox(const TaskStatus& status, const QImage& gray, const B
     // Nearby strokes protect punctuation, detached glyph fragments and
     // illustration details. A second, wider window checks line alignment.
     const QRect neighbours = box.adjusted(-near, -near, near, near).intersected(content.rect());
-    const QRect line = box.adjusted(-glyph * 3 / 2, -near / 2, glyph * 3 / 2, near / 2)
-                           .intersected(content.rect());
+    const QRect line = box.adjusted(-glyph * 3 / 2, -near / 2, glyph * 3 / 2, near / 2).intersected(content.rect());
     const bool nearPrint = content.countBlackPixels(neighbours) > mark.pixCount()
                            || content.countBlackPixels(line) - mark.pixCount() >= qMax(5, glyph * glyph / 5);
     const bool tiny = box.width() <= glyph / 2 && box.height() <= glyph / 2;
@@ -797,9 +815,8 @@ QRect structuredContentBox(const TaskStatus& status, const QImage& gray, const B
   // Leave one analysis pixel for faint ink and antialiased stroke edges.
   const QRect padded = supported.adjusted(-1, -1, 1, 1).intersected(area);
   QRect result = area;
-  const auto canInset = [glyph](int inset, int extent) {
-    return inset > 0 && inset <= extent / 8 && inset >= qMax(2, glyph / 4);
-  };
+  const auto canInset
+      = [glyph](int inset, int extent) { return inset > 0 && inset <= extent / 8 && inset >= qMax(2, glyph / 4); };
   // Move a side only when an excluded region actually extends past the
   // supported print on that side. Retain the original side on large changes.
   for (const QRect& mark : uncertain) {
@@ -838,10 +855,13 @@ QRect structuredContentBox(const TaskStatus& status, const QImage& gray, const B
 // paper) and the strip is sparse (at most 4 ink pixels per 1000), the side moves in to the
 // text or the outermost letter-shaped piece. Any darker piece (a hyphen, a quote, a picture)
 // leaves the side as it is.
-QRect trimFaintSideMarks(const TaskStatus& status, const QImage& gray, const BinaryImage& content,
-                         const BinaryImage& textLines, const QRect& area) {
-  if (area.width() < 64 || area.height() < 64 || gray.format() != QImage::Format_Grayscale8
-      && gray.format() != QImage::Format_Indexed8) {
+QRect trimFaintSideMarks(const TaskStatus& status,
+                         const QImage& gray,
+                         const BinaryImage& content,
+                         const BinaryImage& textLines,
+                         const QRect& area) {
+  if (area.width() < 64 || area.height() < 64
+      || gray.format() != QImage::Format_Grayscale8 && gray.format() != QImage::Format_Indexed8) {
     return area;
   }
   // Text rows: rows where the wide-line text mask has ink.
@@ -872,7 +892,8 @@ QRect trimFaintSideMarks(const TaskStatus& status, const QImage& gray, const Bin
     const bool onText = textRow[y - area.top()];
     for (int x = area.left(); x <= area.right(); ++x) {
       if (content.getPixel(x, y) == BLACK) {
-        if (onText) printPx.push_back(row[x]);
+        if (onText)
+          printPx.push_back(row[x]);
       } else if (((x + y) & 3) == 0) {
         paperPx.push_back(row[x]);
       }
@@ -940,7 +961,8 @@ QRect trimFaintSideMarks(const TaskStatus& status, const QImage& gray, const Bin
       for (int y = 0; y < pixels.height(); ++y) {
         const uint8_t* row = gray.constScanLine(r.top() + y);
         for (int x = 0; x < pixels.width(); ++x) {
-          if (pixels.getPixel(x, y) == BLACK) darkest = std::min(darkest, int(row[r.left() + x]));
+          if (pixels.getPixel(x, y) == BLACK)
+            darkest = std::min(darkest, int(row[r.left() + x]));
         }
       }
       if (100 * (paper - darkest) >= 65 * (paper - printDark)) {
@@ -1298,7 +1320,8 @@ QRectF ContentBoxFinder::findContentBox(const TaskStatus& status,
     painter.setPen(QPen(Qt::red, 2));
     painter.drawRect(box);
     painter.end();
-    dbg->add(canvas, QStringLiteral("%1 %2,%3 %4x%5").arg(label).arg(box.x()).arg(box.y()).arg(box.width()).arg(box.height()));
+    dbg->add(canvas,
+             QStringLiteral("%1 %2,%3 %4x%5").arg(label).arg(box.x()).arg(box.y()).arg(box.width()).arg(box.height()));
   };
   showBox(contentRect, "box_after_trimming");
   if (!contentRect.isEmpty()) {
@@ -1312,8 +1335,7 @@ QRectF ContentBoxFinder::findContentBox(const TaskStatus& status,
     if (dbg) {
       dbg->add(ink, "ink");
     }
-    contentRect = structuredContentBox(status, gray150, ink, content, contentRect,
-                                       xform150dpi.resultingPreCropArea());
+    contentRect = structuredContentBox(status, gray150, ink, content, contentRect, xform150dpi.resultingPreCropArea());
     showBox(contentRect, "box_after_structured");
     contentRect = trimFaintSideMarks(status, gray150, content, lateralTextMask, contentRect);
     showBox(contentRect, "box_after_faint_marks");
@@ -2050,7 +2072,13 @@ QRect ContentBoxFinder::trim(const imageproc::BinaryImage& content,
       painter.drawRect(removedArea);
       painter.drawRect(newArea);
       painter.end();
-      dbg->add(visualized, QStringLiteral("trim_too_much removed %1,%2 %3x%4 kept %5x%6").arg(removedArea.x()).arg(removedArea.y()).arg(removedArea.width()).arg(removedArea.height()).arg(newArea.width()).arg(newArea.height()));
+      dbg->add(visualized, QStringLiteral("trim_too_much removed %1,%2 %3x%4 kept %5x%6")
+                               .arg(removedArea.x())
+                               .arg(removedArea.y())
+                               .arg(removedArea.width())
+                               .arg(removedArea.height())
+                               .arg(newArea.width())
+                               .arg(newArea.height()));
     }
     return area;
   }
@@ -2143,7 +2171,15 @@ QRect ContentBoxFinder::trim(const imageproc::BinaryImage& content,
       painter.setBrush(QColor(0xff, 0x20, 0x1e, 50));
       painter.drawRect(removedArea);
       painter.end();
-      dbg->add(visualized, QStringLiteral("trimmed garbage %1 others %2 bias %3 count %4 removed %5,%6 %7x%8").arg(sumDistToGarbage, 0, 'f', 0).arg(sumDistToOthers, 0, 'f', 0).arg(proximityBias, 0, 'f', 2).arg(count).arg(removedArea.x()).arg(removedArea.y()).arg(removedArea.width()).arg(removedArea.height()));
+      dbg->add(visualized, QStringLiteral("trimmed garbage %1 others %2 bias %3 count %4 removed %5,%6 %7x%8")
+                               .arg(sumDistToGarbage, 0, 'f', 0)
+                               .arg(sumDistToOthers, 0, 'f', 0)
+                               .arg(proximityBias, 0, 'f', 2)
+                               .arg(count)
+                               .arg(removedArea.x())
+                               .arg(removedArea.y())
+                               .arg(removedArea.width())
+                               .arg(removedArea.height()));
     }
     return newArea;
   } else {
@@ -2154,7 +2190,15 @@ QRect ContentBoxFinder::trim(const imageproc::BinaryImage& content,
       painter.drawRect(removedArea);
       painter.drawRect(newArea);
       painter.end();
-      dbg->add(visualized, QStringLiteral("not_trimmed garbage %1 others %2 bias %3 count %4 removed %5,%6 %7x%8").arg(sumDistToGarbage, 0, 'f', 0).arg(sumDistToOthers, 0, 'f', 0).arg(proximityBias, 0, 'f', 2).arg(count).arg(removedArea.x()).arg(removedArea.y()).arg(removedArea.width()).arg(removedArea.height()));
+      dbg->add(visualized, QStringLiteral("not_trimmed garbage %1 others %2 bias %3 count %4 removed %5,%6 %7x%8")
+                               .arg(sumDistToGarbage, 0, 'f', 0)
+                               .arg(sumDistToOthers, 0, 'f', 0)
+                               .arg(proximityBias, 0, 'f', 2)
+                               .arg(count)
+                               .arg(removedArea.x())
+                               .arg(removedArea.y())
+                               .arg(removedArea.width())
+                               .arg(removedArea.height()));
     }
     canRetryGrouped = (proximityBias < 0.85);
     return area;

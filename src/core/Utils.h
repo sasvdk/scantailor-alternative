@@ -6,10 +6,13 @@
 
 #include <QObject>
 #include <QString>
+#include <functional>
 #include <map>
 #include <unordered_map>
 
 #include "ThumbnailPixmapCache.h"
+
+class QIODevice;
 
 namespace core {
 class Utils {
@@ -44,6 +47,33 @@ class Utils {
   static bool overwritingRename(const QString& from, const QString& to);
 
   /**
+   * \brief Writes a file through a temporary file in the same folder that replaces
+   *        \p filePath only after \p write succeeded and every byte reached the disk.
+   *
+   * After any failure, the previous file is left as it was and no temporary file stays
+   * behind. \p write may close the device; the commit happens afterwards. When only the
+   * final replace fails (on Windows, while another handle has the file open), the whole
+   * write is repeated a few times over about 1.5 seconds before giving up.
+   */
+  static bool writeFileAtomically(const QString& filePath, const std::function<bool(QIODevice&)>& write);
+
+  /**
+   * \brief Copies \p sourcePath to \p targetPath through writeFileAtomically(): an existing
+   *        target is replaced only by a complete copy, and stays as it was when the copy fails
+   *        (for example because the source cannot be read).
+   */
+  static bool copyFileAtomically(const QString& sourcePath, const QString& targetPath);
+
+  /**
+   * \brief Creates \p dirPath and any missing parents; true when the folder exists afterwards.
+   *
+   * QDir::mkpath() returns false when another thread creates the same folder at the same
+   * moment, although the folder is there. Batch workers create the cache folders together.
+   * A failure is retried for up to 75 ms before it is reported.
+   */
+  static bool makePath(const QString& dirPath);
+
+  /**
    * \brief Generate rich text, complete with headers and stuff,
    *        for a clickable link.
    *
@@ -56,6 +86,12 @@ class Utils {
   static QString richTextForLink(const QString& label, const QString& target = QString(QChar('#')));
 
   static QString qssConvertPxToEm(const QString& stylesheet, double base, int precise);
+
+  /**
+   * \brief A file or folder size for display: "?" when unknown (negative), "0 KB" when empty,
+   *        otherwise KB, MB (no decimal from 100 MB up) or GB.
+   */
+  static QString formatFileSize(qint64 bytes);
 
   Utils() = delete;
 };

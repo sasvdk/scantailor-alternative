@@ -77,8 +77,6 @@ class CollapsibleGroupBox : public QGroupBox {
 
   void saveState();
 
-  QString getSettingsKey() const;
-
  private:
   bool m_collapsible = true;
   bool m_collapsed = false;

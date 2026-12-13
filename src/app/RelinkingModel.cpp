@@ -108,10 +108,12 @@ int RelinkingModel::rowCount(const QModelIndex& parent) const {
 // The file or folder icon with a green check (found) or red cross (missing) in its corner (1.0.83).
 QPixmap RelinkingModel::statusIcon(int type, int status) const {
   const QPixmap& base = (type == RelinkablePath::Dir) ? m_folderIcon : m_fileIcon;
-  if (status != Exists && status != Missing) return base;
+  if (status != Exists && status != Missing)
+    return base;
   const int key = type * 2 + (status == Missing ? 1 : 0);
   auto found = m_statusIcons.find(key);
-  if (found != m_statusIcons.end()) return found->second;
+  if (found != m_statusIcons.end())
+    return found->second;
   QPixmap icon(base.size().isEmpty() ? QSize(16, 16) : base.size());
   icon.fill(Qt::transparent);
   QPainter p(&icon);
@@ -140,7 +142,8 @@ QPixmap RelinkingModel::statusIcon(int type, int status) const {
 int RelinkingModel::missingCount() const {
   int n = 0;
   for (const Item& item : m_items)
-    if (item.uncommittedStatus == Missing) ++n;
+    if (item.uncommittedStatus == Missing)
+      ++n;
   return n;
 }
 
@@ -161,8 +164,9 @@ QVariant RelinkingModel::data(const QModelIndex& index, int role) const {
         path = QDir::toNativeSeparators(path);
       }
       // The status in words, not only as the colored bar (1.0.83).
-      const QString status = item.uncommittedStatus == Missing ? tr("Missing")
-                             : item.uncommittedStatus == Exists ? tr("Found") : tr("Checking…");
+      const QString status = item.uncommittedStatus == Missing  ? tr("Missing")
+                             : item.uncommittedStatus == Exists ? tr("Found")
+                                                                : tr("Checking…");
       return status + QStringLiteral("  \·  ") + path;
     }
     case Qt::ToolTipRole:

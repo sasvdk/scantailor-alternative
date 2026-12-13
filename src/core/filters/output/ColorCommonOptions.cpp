@@ -19,7 +19,7 @@ ColorCommonOptions::ColorCommonOptions(const QDomElement& el)
     : m_paperTexture(el.namedItem("paper-texture").toElement()),
       m_paperRestoration(el.namedItem("paper-restoration").toElement()),
       m_levelPresets(el.namedItem("level-presets").toElement()),
-      m_fillOffcutFromPaper(el.attribute("fillOffcutFromPaper")=="1"),
+      m_fillOffcutFromPaper(el.attribute("fillOffcutFromPaper") == "1"),
       m_fillOffcut(el.attribute("fillOffcut") == "1"),
       m_fillOutsidePageBox(el.attribute("fillOutsidePageBox") == "1"),
       m_fillMargins(el.attribute("fillMargins") == "1"),
@@ -42,7 +42,7 @@ QDomElement ColorCommonOptions::toXml(QDomDocument& doc, const QString& name) co
   el.appendChild(m_paperRestoration.toXml(doc));
   m_levelPresets.appendXml(doc, el);
   el.setAttribute("fillMargins", m_fillMargins ? "1" : "0");
-  el.setAttribute("fillOffcutFromPaper",m_fillOffcutFromPaper?"1":"0");
+  el.setAttribute("fillOffcutFromPaper", m_fillOffcutFromPaper ? "1" : "0");
   el.setAttribute("fillOffcut", m_fillOffcut ? "1" : "0");
   el.setAttribute("fillOutsidePageBox", m_fillOutsidePageBox ? "1" : "0");
   el.setAttribute("normalizeIlluminationColor", m_normalizeIllumination ? "1" : "0");
@@ -54,11 +54,12 @@ QDomElement ColorCommonOptions::toXml(QDomDocument& doc, const QString& name) co
 }
 
 bool ColorCommonOptions::operator==(const ColorCommonOptions& other) const {
-  return (m_paperTexture == other.m_paperTexture) && (m_paperRestoration == other.m_paperRestoration) && (m_levelPresets == other.m_levelPresets)
-         && (m_normalizeIllumination == other.m_normalizeIllumination) && (m_fillMargins == other.m_fillMargins)
-         && (m_fillOffcutFromPaper == other.m_fillOffcutFromPaper) && (m_fillOffcut == other.m_fillOffcut) && (m_fillOutsidePageBox == other.m_fillOutsidePageBox) && (m_fillingColor == other.m_fillingColor)
-         && (m_posterizationOptions == other.m_posterizationOptions) && (m_wienerCoef == other.m_wienerCoef)
-         && (m_wienerWindowSize == other.m_wienerWindowSize);
+  return (m_paperTexture == other.m_paperTexture) && (m_paperRestoration == other.m_paperRestoration)
+         && (m_levelPresets == other.m_levelPresets) && (m_normalizeIllumination == other.m_normalizeIllumination)
+         && (m_fillMargins == other.m_fillMargins) && (m_fillOffcutFromPaper == other.m_fillOffcutFromPaper)
+         && (m_fillOffcut == other.m_fillOffcut) && (m_fillOutsidePageBox == other.m_fillOutsidePageBox)
+         && (m_fillingColor == other.m_fillingColor) && (m_posterizationOptions == other.m_posterizationOptions)
+         && (m_wienerCoef == other.m_wienerCoef) && (m_wienerWindowSize == other.m_wienerWindowSize);
 }
 
 bool ColorCommonOptions::operator!=(const ColorCommonOptions& other) const {

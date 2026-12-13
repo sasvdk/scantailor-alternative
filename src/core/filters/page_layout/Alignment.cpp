@@ -14,7 +14,7 @@ Alignment::Alignment(Vertical vertical, Horizontal horizontal)
 Alignment::Alignment(const QDomElement& el) {
   const QString vert = el.attribute("vert");
   const QString hor = el.attribute("hor");
-  m_useForSize = el.attribute("size-reference","1")!="0";
+  m_useForSize = el.attribute("size-reference", "1") != "0";
   m_isNull = (el.attribute("null").toInt() != 0);
 
   if (vert == "top") {
@@ -84,13 +84,14 @@ QDomElement Alignment::toXml(QDomDocument& doc, const QString& name) const {
   QDomElement el(doc.createElement(name));
   el.setAttribute("vert", QString::fromLatin1(vert));
   el.setAttribute("hor", QString::fromLatin1(hor));
-  el.setAttribute("size-reference",m_useForSize?1:0);
+  el.setAttribute("size-reference", m_useForSize ? 1 : 0);
   el.setAttribute("null", m_isNull ? 1 : 0);
   return el;
 }
 
 bool Alignment::operator==(const Alignment& other) const {
-  return (m_vertical == other.m_vertical) && (m_horizontal == other.m_horizontal) && (m_isNull == other.m_isNull) && m_useForSize==other.m_useForSize;
+  return (m_vertical == other.m_vertical) && (m_horizontal == other.m_horizontal) && (m_isNull == other.m_isNull)
+         && m_useForSize == other.m_useForSize;
 }
 
 bool Alignment::operator!=(const Alignment& other) const {

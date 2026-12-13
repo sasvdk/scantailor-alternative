@@ -36,38 +36,50 @@ LevelPresetsWidget::LevelPresetsWidget(QWidget* parent) : CollapsibleGroupBox(tr
   m_lighten = new QComboBox(m_controls);
   m_lighten->setObjectName("levelPresetsLighten");
   m_lighten->addItem(tr("Off"), 0);
-  for (int v = 20; v <= 70; v += 10) m_lighten->addItem(QString::number(v), v);
-  m_lighten->setToolTip(tr("Step 1: the Levels white slider moved in by this much (Photoshop Levels, input white 255 minus the value). Higher values lighten more."));
+  for (int v = 20; v <= 70; v += 10)
+    m_lighten->addItem(QString::number(v), v);
+  m_lighten->setToolTip(
+      tr("Step 1: the Levels white slider moved in by this much (Photoshop Levels, input white 255 minus the value). "
+         "Higher values lighten more."));
   form->addRow(tr("Lighten paper"), m_lighten);
 
   m_autoContrast = new QCheckBox(tr("Auto contrast"), m_controls);
   m_autoContrast->setObjectName("levelPresetsAutoContrast");
-  m_autoContrast->setToolTip(tr("Step 2: stretches the darkest ink to black, measured on each page as Photoshop's Auto Contrast does. Blank pages, which have nothing to measure, get the black point of a typical text page."));
+  m_autoContrast->setToolTip(
+      tr("Step 2: stretches the darkest ink to black, measured on each page as Photoshop's Auto Contrast does. Blank "
+         "pages, which have nothing to measure, get the black point of a typical text page."));
   form->addRow(QString(), m_autoContrast);
 
   m_midtones = new QComboBox(m_controls);
   m_midtones->setObjectName("levelPresetsMidtones");
   m_midtones->addItem(tr("Off"), 0);
-  for (int v : {25, 50, 75}) m_midtones->addItem(QString::number(v), v);
-  m_midtones->setToolTip(tr("Step 2, after Auto contrast: the Levels middle slider moved left by this much. Higher values lighten the gray tones more."));
+  for (int v : {25, 50, 75})
+    m_midtones->addItem(QString::number(v), v);
+  m_midtones->setToolTip(
+      tr("Step 2, after Auto contrast: the Levels middle slider moved left by this much. Higher values lighten the "
+         "gray tones more."));
   form->addRow(tr("Midtones"), m_midtones);
 
   m_darkenInk = new QComboBox(m_controls);
   m_darkenInk->setObjectName("levelPresetsDarkenInk");
   m_darkenInk->addItem(tr("Off"), 0);
-  for (int v : {25, 50, 75, 100}) m_darkenInk->addItem(QString::number(v), v);
-  m_darkenInk->setToolTip(tr("Last step: pulls dark ink towards black. Paper and light tones keep their color. Higher values darken more."));
+  for (int v : {25, 50, 75, 100})
+    m_darkenInk->addItem(QString::number(v), v);
+  m_darkenInk->setToolTip(tr(
+      "Last step: pulls dark ink towards black. Paper and light tones keep their color. Higher values darken more."));
   form->addRow(tr("Darken ink"), m_darkenInk);
 
   auto* note = new QLabel(tr("Experimental. Works on color and mixed output."), this);
   note->setWordWrap(true);
   note->setObjectName("levelPresetsNote");
   layout->addWidget(note);
-  setToolTip(tr("Recreates a Photoshop lightening routine: Levels white point, then Auto Contrast and a midtone shift."));
+  setToolTip(
+      tr("Recreates a Photoshop lightening routine: Levels white point, then Auto Contrast and a midtone shift."));
 
   auto emitChanged = [this] {
     updateEnabled();
-    if (!m_updating) emit changed();
+    if (!m_updating)
+      emit changed();
   };
   connect(m_enabled, &QCheckBox::toggled, this, emitChanged);
   connect(m_autoContrast, &QCheckBox::toggled, this, emitChanged);

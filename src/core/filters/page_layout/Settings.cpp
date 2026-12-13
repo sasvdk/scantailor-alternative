@@ -122,7 +122,7 @@ class Settings::Impl {
   std::unique_ptr<Params> getPageParams(const PageId& pageId) const;
 
   bool isParamsNull(const PageId& pageId) const;
-  QString hasSimilarContentBoxes(const PageId& page,const PageSequence& activePages) const;
+  QString hasSimilarContentBoxes(const PageId& page, const PageSequence& activePages) const;
 
   void setPageParams(const PageId& pageId, const Params& params);
 
@@ -236,7 +236,9 @@ bool Settings::checkEverythingDefined(const PageSequence& pages, const PageId* i
   return m_impl->checkEverythingDefined(pages, ignore);
 }
 
-QString Settings::hasSimilarContentBoxes(const PageId& page,const PageSequence& pages) const {return m_impl->hasSimilarContentBoxes(page,pages);}
+QString Settings::hasSimilarContentBoxes(const PageId& page, const PageSequence& pages) const {
+  return m_impl->hasSimilarContentBoxes(page, pages);
+}
 
 std::unique_ptr<Params> Settings::getPageParams(const PageId& pageId) const {
   return m_impl->getPageParams(pageId);
@@ -450,32 +452,72 @@ bool Settings::Impl::checkEverythingDefined(const PageSequence& pages, const Pag
   return true;
 }
 
-QString Settings::Impl::hasSimilarContentBoxes(const PageId& page,const PageSequence& pages) const {
+QString Settings::Impl::hasSimilarContentBoxes(const PageId& page, const PageSequence& pages) const {
   const QMutexLocker locker(&m_mutex);
-  auto current=m_items.find(page);if(current==m_items.end())return {};
-  const auto& c=*current;
-  if(!regularContentLayout({c.pageRect,c.contentRect,c.contentSizeMM}))return {};
-  double l=1e9,t=1e9,r=-1e9,b=-1e9;int nv=0,nh=0;
-  for(const auto& g:m_guides){double p=g.getPosition();if(!std::isfinite(p))return {};
-    if(g.getOrientation()==Qt::Vertical){l=std::min(l,p);r=std::max(r,p);++nv;}
-    else{t=std::min(t,p);b=std::max(b,p);++nh;}}
-  if(nv<2||nh<2||r<=l||b<=t)return {};
-  // Only a validated regular layout may strengthen cleanup. Boxes never erase pixels.
-  auto size=getAggregateHardSizeMMLocked();
-  if(c.alignment.horizontal()!=Alignment::HCENTER||c.alignment.vertical()!=Alignment::TOP)return {};
-  const double x=-c.contentSizeMM.width()/2+(c.hardMarginsMM.left()-c.hardMarginsMM.right())/2,y=c.hardMarginsMM.top()-size.height()/2;
-  if(std::max({std::abs(x-l),std::abs(y-t),std::abs(x+c.contentSizeMM.width()-r),std::abs(y+c.contentSizeMM.height()-b)})>2.)return {};
-  int support=0;
-  for(const auto& p:pages){if(p.id()==page)continue;auto it=m_items.find(p.id());if(it==m_items.end())continue;const auto& q=*it;
-    if(q.alignment!=c.alignment)continue;
-    if(!regularContentLayout({q.pageRect,q.contentRect,q.contentSizeMM}))continue;
-    if(std::abs(q.contentSizeMM.width()/c.contentSizeMM.width()-1)>.03||std::abs(q.contentSizeMM.height()/c.contentSizeMM.height()-1)>.03)continue;
-    const double qx=-q.contentSizeMM.width()/2+(q.hardMarginsMM.left()-q.hardMarginsMM.right())/2,qy=q.hardMarginsMM.top()-size.height()/2;
-    // Compare resulting placement, not equality of the settings used to reach it.
-    if(std::max({std::abs(qx-l),std::abs(qy-t),std::abs(qx+q.contentSizeMM.width()-r),std::abs(qy+q.contentSizeMM.height()-b)})<=2.)++support;
+  auto current = m_items.find(page);
+  if (current == m_items.end())
+    return {};
+  const auto& c = *current;
+  if (!regularContentLayout({c.pageRect, c.contentRect, c.contentSizeMM}))
+    return {};
+  double l = 1e9, t = 1e9, r = -1e9, b = -1e9;
+  int nv = 0, nh = 0;
+  for (const auto& g : m_guides) {
+    double p = g.getPosition();
+    if (!std::isfinite(p))
+      return {};
+    if (g.getOrientation() == Qt::Vertical) {
+      l = std::min(l, p);
+      r = std::max(r, p);
+      ++nv;
+    } else {
+      t = std::min(t, p);
+      b = std::max(b, p);
+      ++nh;
+    }
   }
-  if(support<5)return {};
-  return QString("|context-edge-v5,%1,%2,%3,%4").arg(l,0,'g',16).arg(t,0,'g',16).arg(r,0,'g',16).arg(b,0,'g',16);
+  if (nv < 2 || nh < 2 || r <= l || b <= t)
+    return {};
+  // Only a validated regular layout may strengthen cleanup. Boxes never erase pixels.
+  auto size = getAggregateHardSizeMMLocked();
+  if (c.alignment.horizontal() != Alignment::HCENTER || c.alignment.vertical() != Alignment::TOP)
+    return {};
+  const double x = -c.contentSizeMM.width() / 2 + (c.hardMarginsMM.left() - c.hardMarginsMM.right()) / 2,
+               y = c.hardMarginsMM.top() - size.height() / 2;
+  if (std::max({std::abs(x - l), std::abs(y - t), std::abs(x + c.contentSizeMM.width() - r),
+                std::abs(y + c.contentSizeMM.height() - b)})
+      > 2.)
+    return {};
+  int support = 0;
+  for (const auto& p : pages) {
+    if (p.id() == page)
+      continue;
+    auto it = m_items.find(p.id());
+    if (it == m_items.end())
+      continue;
+    const auto& q = *it;
+    if (q.alignment != c.alignment)
+      continue;
+    if (!regularContentLayout({q.pageRect, q.contentRect, q.contentSizeMM}))
+      continue;
+    if (std::abs(q.contentSizeMM.width() / c.contentSizeMM.width() - 1) > .03
+        || std::abs(q.contentSizeMM.height() / c.contentSizeMM.height() - 1) > .03)
+      continue;
+    const double qx = -q.contentSizeMM.width() / 2 + (q.hardMarginsMM.left() - q.hardMarginsMM.right()) / 2,
+                 qy = q.hardMarginsMM.top() - size.height() / 2;
+    // Compare resulting placement, not equality of the settings used to reach it.
+    if (std::max({std::abs(qx - l), std::abs(qy - t), std::abs(qx + q.contentSizeMM.width() - r),
+                  std::abs(qy + q.contentSizeMM.height() - b)})
+        <= 2.)
+      ++support;
+  }
+  if (support < 5)
+    return {};
+  return QString("|context-edge-v5,%1,%2,%3,%4")
+      .arg(l, 0, 'g', 16)
+      .arg(t, 0, 'g', 16)
+      .arg(r, 0, 'g', 16)
+      .arg(b, 0, 'g', 16);
 }
 
 std::unique_ptr<Params> Settings::Impl::getPageParams(const PageId& pageId) const {
@@ -647,7 +689,15 @@ QSizeF Settings::Impl::computeAggregateHardSizeMMLocked() const {
 
   const double width = maxWidthItem.influenceHardWidthMM();
   const double height = maxHeightItem.influenceHardHeightMM();
-  if(width<=0||height<=0){double w=0,h=0;for(const auto& item:m_items)if(!item.alignment.isNull()){w=std::max(w,item.hardWidthMM());h=std::max(h,item.hardHeightMM());}return QSizeF(w,h);}
+  if (width <= 0 || height <= 0) {
+    double w = 0, h = 0;
+    for (const auto& item : m_items)
+      if (!item.alignment.isNull()) {
+        w = std::max(w, item.hardWidthMM());
+        h = std::max(h, item.hardHeightMM());
+      }
+    return QSizeF(w, h);
+  }
   return QSizeF(width, height);
 }
 
@@ -768,5 +818,10 @@ void Settings::Impl::enableShowingMiddleRect(const bool state) {
   m_showMiddleRect = state;
 }
 }  // namespace page_layout
-void page_layout::Settings::setGuides(std::vector<Guide> guides){m_impl->setGuides(std::move(guides));}
-void page_layout::Settings::Impl::setGuides(std::vector<Guide> guides){const QMutexLocker locker(&m_mutex);m_guides=std::move(guides);}
+void page_layout::Settings::setGuides(std::vector<Guide> guides) {
+  m_impl->setGuides(std::move(guides));
+}
+void page_layout::Settings::Impl::setGuides(std::vector<Guide> guides) {
+  const QMutexLocker locker(&m_mutex);
+  m_guides = std::move(guides);
+}

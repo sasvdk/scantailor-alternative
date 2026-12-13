@@ -1,6 +1,6 @@
-#include "FillEditingCache.h"
 #include "Dpm.h"
-#include "TextureFill.h"
+#include "filters/output/render/FillEditingCache.h"
+#include "filters/output/restoration/TextureFill.h"
 // Copyright (C) 2019  Joseph Artsimovich <joseph.artsimovich@gmail.com>, 4lex4 <4lex49@zoho.com>
 // Use of this source code is governed by the GNU GPLv3 license that can be found in the LICENSE file.
 
@@ -10,20 +10,19 @@
 #include <QFileInfo>
 #include <utility>
 
-#include "FillZoneComparator.h"
 #include "IncompleteThumbnail.h"
-#include "OutputGenerator.h"
+#include "OutputFreshness.h"
 #include "OutputParams.h"
 #include "PageInfo.h"
 #include "Params.h"
-#include "PictureZoneComparator.h"
 #include "RenderParams.h"
 #include "Settings.h"
-#include "PaperTexture.h"
 #include "Thumbnail.h"
 #include "Utils.h"
 #include "core/AbstractFilterDataCollector.h"
 #include "core/ThumbnailCollector.h"
+#include "filters/output/render/OutputGenerator.h"
+#include "filters/output/restoration/PaperTexture.h"
 
 namespace output {
 CacheDrivenTask::CacheDrivenTask(std::shared_ptr<Settings> settings, const OutputFileNameGenerator& outFileNameGen)
@@ -35,10 +34,11 @@ void CacheDrivenTask::process(const PageInfo& pageInfo,
                               AbstractFilterDataCollector* collector,
                               const ImageTransformation& xform,
                               const QPolygonF& contentRectPhys) {
-  auto* thumbCol=dynamic_cast<ThumbnailCollector*>(collector);
-  auto* readiness=dynamic_cast<OutputReadinessCollector*>(collector);
+  auto* thumbCol = dynamic_cast<ThumbnailCollector*>(collector);
+  auto* readiness = dynamic_cast<OutputReadinessCollector*>(collector);
   if (thumbCol || readiness) {
-    if(readiness)readiness->reachedOutput=true;
+    if (readiness)
+      readiness->reachedOutput = true;
     const QFileInfo sourceFileInfo(pageInfo.id().imageId().filePath());
     const QString outFilePath(m_outFileNameGen.filePathFor(pageInfo.id()));
     const QFileInfo outFileInfo(outFilePath);
@@ -58,19 +58,11 @@ void CacheDrivenTask::process(const PageInfo& pageInfo,
     ImageTransformation newXform(xform);
     newXform.postScaleToDpi(params.outputDpi());
 
-    bool needReprocess = false;
+    OutputFreshness freshness;
+    const std::unique_ptr<OutputParams> storedOutputParams(m_settings->getOutputParams(pageInfo.id()));
 
-    do {  // Just to be able to break from it.
-      std::unique_ptr<OutputParams> storedOutputParams(m_settings->getOutputParams(pageInfo.id()));
-
-      if (!storedOutputParams) {
-        needReprocess = true;
-        break;
-      }
-
-      if(readiness)readiness->sourceUnchanged=storedOutputParams->sourceFileParams().matches(OutputFileParams(sourceFileInfo));
-
-      const QString edgeSignature=m_settings->edgeCleanupSignature(pageInfo.id(),params);
+    if (storedOutputParams) {
+      const QString edgeSignature = m_settings->edgeCleanupSignature(pageInfo.id(), params);
       const OutputGenerator generator(newXform, contentRectPhys);
       OutputImageParams newOutputImageParams(
           generator.outputImageSize(), generator.outputContentRect(), newXform, params.outputDpi(),
@@ -78,65 +70,34 @@ void CacheDrivenTask::process(const PageInfo& pageInfo,
           params.depthPerception(), params.despeckleLevel(), params.pictureShapeOptions(),
           m_settings->getOutputProcessingParams(pageInfo.id()), params.isBlackOnWhite());
 
-      newOutputImageParams.setTextureSignature(paperTextureSignature(m_settings->texturePath(pageInfo.id()))+textureFillCacheSignature(m_settings->fillZonesForPage(pageInfo.id()))+edgeSignature);
-      if (!storedOutputParams->outputImageParams().matches(newOutputImageParams)
-          && (readiness || !m_settings->hasToneThumbnailPreview(pageInfo.id())
-              || !storedOutputParams->outputImageParams().matchesExceptGrayscaleTone(newOutputImageParams))) {
-        needReprocess = true;
-        break;
-      }
-
+      newOutputImageParams.setTextureSignature(paperTextureSignature(m_settings->texturePath(pageInfo.id()))
+                                               + textureFillCacheSignature(m_settings->fillZonesForPage(pageInfo.id()))
+                                               + edgeSignature);
       const ZoneSet newPictureZones(m_settings->pictureZonesForPage(pageInfo.id()));
-      if (!PictureZoneComparator::equal(storedOutputParams->pictureZones(), newPictureZones)) {
-        needReprocess = true;
-        break;
-      }
-
       const ZoneSet newFillZones(m_settings->fillZonesForPage(pageInfo.id()));
-      if (!FillZoneComparator::equal(storedOutputParams->fillZones(), newFillZones) && (readiness || !m_settings->hasFillThumbnailPreview(pageInfo.id()))) {
-        needReprocess = true;
-        break;
+      const OutputFileSet files{sourceFileInfo, outFileInfo, foregroundFileInfo, backgroundFileInfo,
+                                originalBackgroundFileInfo};
+      // Export readiness stays strict; only thumbnails may show an unexported preview.
+      const OutputFreshnessRequest request{
+          newOutputImageParams,
+          newPictureZones,
+          newFillZones,
+          renderParams,
+          files,
+          !readiness && m_settings->hasToneThumbnailPreview(pageInfo.id()),
+          !readiness && m_settings->hasFillThumbnailPreview(pageInfo.id()),
+      };
+      freshness = checkOutputFreshness(storedOutputParams.get(), request);
+      if (readiness) {
+        readiness->sourceUnchanged = freshness.sourceUnchanged;
       }
+    }
+    const bool needReprocess = !freshness.current();
 
-      if (!storedOutputParams->sourceFileParams().matches(OutputFileParams(sourceFileInfo))) {
-        needReprocess = true;
-        break;
-      }
-      if (!renderParams.splitOutput()) {
-        if (!outFileInfo.exists()) {
-          needReprocess = true;
-          break;
-        }
-        if (!storedOutputParams->outputFileParams().matches(OutputFileParams(outFileInfo))) {
-          needReprocess = true;
-          break;
-        }
-      } else {
-        if (!foregroundFileInfo.exists() || !backgroundFileInfo.exists()) {
-          needReprocess = true;
-          break;
-        }
-        if (!(storedOutputParams->foregroundFileParams().matches(OutputFileParams(foregroundFileInfo)))
-            || !(storedOutputParams->backgroundFileParams().matches(OutputFileParams(backgroundFileInfo)))) {
-          needReprocess = true;
-          break;
-        }
-        if (renderParams.originalBackground()) {
-          if (!originalBackgroundFileInfo.exists()) {
-            needReprocess = true;
-            break;
-          }
-          if (!(storedOutputParams->originalBackgroundFileParams().matches(
-                  OutputFileParams(originalBackgroundFileInfo)))) {
-            needReprocess = true;
-            break;
-          }
-        }
-      }
-    } while (false);
-
-    if(readiness){readiness->current=!needReprocess;
-      return;}
+    if (readiness) {
+      readiness->current = !needReprocess;
+      return;
+    }
 
     if (needReprocess) {
       thumbCol->processThumbnail(std::unique_ptr<QGraphicsItem>(new IncompleteThumbnail(

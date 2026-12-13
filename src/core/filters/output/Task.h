@@ -7,6 +7,7 @@
 #include <QColor>
 #include <QImage>
 #include <memory>
+#include <stdexcept>
 
 #include "FilterResult.h"
 #include "ImageViewTab.h"
@@ -28,9 +29,22 @@ namespace imageproc {
 class BinaryImage;
 }
 
+namespace dewarping {
+class DistortionModel;
+}
+
 namespace output {
 class Filter;
 class Settings;
+class Params;
+class OutputImage;
+class DespeckleState;
+class DespeckleVisualization;
+struct ProcessPlan;
+struct PageImages;
+struct ExportTargets;
+struct ExportWrites;
+struct RenderAttempt;
 
 class Task {
   DECLARE_NON_COPYABLE(Task)
@@ -52,6 +66,70 @@ class Task {
   class UiUpdater;
 
   void deleteMutuallyExclusiveOutputFiles();
+
+  // Steps of process(); see Task.cpp.
+  FilterResultPtr checkRequiredPaperTexture(const Params& params) const;
+  QImage loadNeutralToneBase(const ProcessPlan& plan) const;
+  QImage loadReusablePaperBase(const ProcessPlan& plan) const;
+  bool reuseSolidFillPreview(const TaskStatus& status, const ProcessPlan& plan, PageImages& images);
+  FilterResultPtr renderAndExport(const TaskStatus& status,
+                                  const FilterData& data,
+                                  const QPolygonF& contentRectPhys,
+                                  ProcessPlan& plan,
+                                  PageImages& images);
+  RenderAttempt renderOutput(const TaskStatus& status,
+                             const FilterData& data,
+                             ProcessPlan& plan,
+                             PageImages& images,
+                             dewarping::DistortionModel& distortionModel,
+                             const ExportTargets& targets);
+  std::unique_ptr<OutputImage> renderFromToneBase(const TaskStatus& status,
+                                                  const ProcessPlan& plan,
+                                                  const PageImages& images) const;
+  std::unique_ptr<OutputImage> renderFromPaperBase(const TaskStatus& status,
+                                                   const FilterData& data,
+                                                   ProcessPlan& plan,
+                                                   PageImages& images,
+                                                   dewarping::DistortionModel& distortionModel);
+  void writePaperBaseCache(const ProcessPlan& plan, const QImage& paperBase) const;
+  std::unique_ptr<OutputImage> renderFull(const TaskStatus& status,
+                                          const FilterData& data,
+                                          ProcessPlan& plan,
+                                          PageImages& images,
+                                          dewarping::DistortionModel& distortionModel,
+                                          const ExportTargets& targets);
+  FilterResultPtr textureFailureResult(const TaskStatus& status,
+                                       const FilterData& data,
+                                       const ProcessPlan& plan,
+                                       const dewarping::DistortionModel& distortionModel,
+                                       const std::runtime_error& error);
+  FilterResultPtr fillZonesRecoveryView(const TaskStatus& status,
+                                        const FilterData& data,
+                                        const ProcessPlan& plan,
+                                        const dewarping::DistortionModel& distortionModel);
+  void reloadParamsAfterRender(ProcessPlan& plan, const dewarping::DistortionModel& distortionModel);
+  bool needsSecondPassForLegacyFills(const ProcessPlan& plan, const dewarping::DistortionModel& distortionModel);
+  void refreshImageParams(ProcessPlan& plan) const;
+  // Returns false when the file could not be written.
+  bool writeMainOutput(const ProcessPlan& plan, const QImage& image, ExportWrites& writes);
+  void storeOutputParams(const ProcessPlan& plan, const ExportTargets& targets, const ExportWrites& writes);
+  QImage fillZoneEditingBase(const TaskStatus& status,
+                             const FilterData& data,
+                             const ProcessPlan& plan,
+                             const PageImages& images,
+                             bool needReprocess);
+  QImage buildFillZoneBase(const TaskStatus& status,
+                           const FilterData& data,
+                           const ProcessPlan& plan,
+                           const PageImages& images);
+  QImage renderCleanBase(const TaskStatus& status, const FilterData& data, const ProcessPlan& plan) const;
+  void storeNeutralToneBase(const TaskStatus& status, const ProcessPlan& plan, const QImage& neutralToneBase) const;
+  FilterResultPtr makeUiResult(const FilterData& data,
+                               const ProcessPlan& plan,
+                               const PageImages& images,
+                               const QImage& fillZoneBase,
+                               const DespeckleState& despeckleState,
+                               const DespeckleVisualization& despeckleVisualization);
 
   std::shared_ptr<Filter> m_filter;
   std::shared_ptr<Settings> m_settings;

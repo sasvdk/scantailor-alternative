@@ -63,7 +63,7 @@ class Settings {
   std::unique_ptr<Params> getPageParams(const PageId& pageId) const;
 
   bool isParamsNull(const PageId& pageId) const;
-  QString hasSimilarContentBoxes(const PageId& page,const PageSequence& activePages) const;
+  QString hasSimilarContentBoxes(const PageId& page, const PageSequence& activePages) const;
 
   /**
    * \brief Set all page parameters at once.

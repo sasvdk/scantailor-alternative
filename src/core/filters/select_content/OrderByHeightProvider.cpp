@@ -26,8 +26,8 @@ bool OrderByHeightProvider::precedes(const PageId& lhsPage,
 
   // A page that is not up to date sorts by its stored size like the others (1.0.77): putting it
   // at the back made it jump to its real place once visited, so End never stayed on the last page.
-  (void)lhsIncomplete;
-  (void)rhsIncomplete;
+  (void) lhsIncomplete;
+  (void) rhsIncomplete;
   const bool lhsValid = lhsSize.isValid();
   const bool rhsValid = rhsSize.isValid();
 
@@ -35,7 +35,8 @@ bool OrderByHeightProvider::precedes(const PageId& lhsPage,
     // Invalid (unknown) sizes go to the back.
     return lhsValid;
   }
-  if (lhsSize.height() != rhsSize.height()) return lhsSize.height() < rhsSize.height();
+  if (lhsSize.height() != rhsSize.height())
+    return lhsSize.height() < rhsSize.height();
   return lhsPage < rhsPage;  // equal sizes keep one order (1.0.77)
 }
 }  // namespace select_content
