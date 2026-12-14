@@ -260,6 +260,17 @@ void checkPanelWidth(Panel& panel) {
   Access::updateThumbViewMinWidth(panel.window);
   panel.window.resizeDocks({dock}, {40}, Qt::Horizontal);
   settle();
+  if (panel.view.horizontalScrollBar()->maximum() != 0) {
+    // The widths involved, so a failure on another system (other fonts, other screen) can be understood.
+    auto* filters = child<QDockWidget>(panel.window, "filterDockWidget");
+    std::cout << "window " << panel.window.width() << " (minimum " << panel.window.minimumWidth() << ", hint "
+              << panel.window.minimumSizeHint().width() << "), screen "
+              << panel.window.screen()->availableGeometry().width() << ", filters " << filters->width() << " (minimum "
+              << filters->minimumSizeHint().width() << "), thumbnails dock " << dock->width() << ", list "
+              << panel.view.width() << " (minimum " << panel.view.minimumWidth() << "), viewport "
+              << panel.view.viewport()->width() << ", spread " << thumbnails.facingPagesWidth() << ", page area "
+              << panel.window.centralWidget()->width() << std::endl;
+  }
   require(panel.view.horizontalScrollBar()->maximum() == 0, "the panel did not widen to fit a spread");
   require(panel.view.viewport()->width() + 1 >= thumbnails.facingPagesWidth(), "the panel is narrower than a spread");
 
