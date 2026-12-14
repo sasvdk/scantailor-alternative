@@ -5,6 +5,7 @@
 
 #include <QIconEngine>
 #include <QPalette>
+#include <QPixmapCache>
 #include <QtCore/QFile>
 #include <QtGui/QPainter>
 #include <QtSvg/QSvgRenderer>
@@ -46,6 +47,8 @@ QIcon StyledIconPack::getIcon(const QString& iconKey) const {
 }
 
 namespace {
+QColor getIconColor(QIcon::Mode iconMode);
+
 class SvgStyledIconEngine : public QIconEngine {
  public:
   void paint(QPainter* painter, const QRect& rect, QIcon::Mode mode, QIcon::State state) override;
@@ -60,6 +63,8 @@ class SvgStyledIconEngine : public QIconEngine {
   static QByteArray generateIcon(const QString& fileName, QIcon::Mode mode);
 
   const QString& getIconFilePath(QIcon::State state);
+
+  QString pixmapCacheKey(const QSize& size, QIcon::Mode mode, QIcon::State state);
 
   std::map<QIcon::State, QString> m_iconFilePathMap;
 };
@@ -77,14 +82,34 @@ void SvgStyledIconEngine::paint(QPainter* painter, const QRect& rect, QIcon::Mod
   renderer.render(painter, fitKeepingAspectRatio(renderer.viewBoxF().size(), rect));
 }
 
+QString SvgStyledIconEngine::pixmapCacheKey(const QSize& size, QIcon::Mode mode, QIcon::State state) {
+  // The color is part of the key because it follows the palette: after a color scheme
+  // change the same request must get a newly drawn icon.
+  return QStringLiteral("sta-styled-icon:%1:%2x%3:%4:%5")
+      .arg(getIconFilePath(state))
+      .arg(size.width())
+      .arg(size.height())
+      .arg(int(mode))
+      .arg(getIconColor(mode).rgba(), 0, 16);
+}
+
 QPixmap SvgStyledIconEngine::pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) {
+  // Drawing reads, recolors and parses the SVG file. The thumbnail list asks for the same
+  // two page icons once per page on every rebuild, so a drawn icon is kept.
+  const QString cacheKey = pixmapCacheKey(size, mode, state);
+  QPixmap pixmap;
+  if (QPixmapCache::find(cacheKey, &pixmap)) {
+    return pixmap;
+  }
+
   QImage img(size, QImage::Format_ARGB32_Premultiplied);
   img.fill(qRgba(0, 0, 0, 0));
-  QPixmap pixmap = QPixmap::fromImage(img, Qt::NoFormatConversion);
+  pixmap = QPixmap::fromImage(img, Qt::NoFormatConversion);
   {
     QPainter painter(&pixmap);
     paint(&painter, QRect(QPoint(0, 0), size), mode, state);
   }
+  QPixmapCache::insert(cacheKey, pixmap);
   return pixmap;
 }
 

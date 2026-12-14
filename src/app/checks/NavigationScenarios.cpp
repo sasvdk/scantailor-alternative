@@ -348,6 +348,40 @@ void HomeScreenChecks::navigation(MainWindow& window, const QString& path) {
   Access::closeWithoutSaving(window);
 }
 
+// Holding Page Up or Page Down (or Q or W) keeps turning pages, as holding an arrow key does: the keyboard repeats
+// the key press, and the page actions must accept the repeats.
+static void checkHeldPageKeysRepeat(MainWindow& window) {
+  auto leader = [&] { return Access::thumbnails(window).selectionLeader().id(); };
+  QWindow* handle = window.windowHandle();
+  require(handle != nullptr, "the main window has no native window");
+  const PageSequence pages = Access::thumbnails(window).toPageSequence();
+  require(pages.numPages() >= 3, "the held key check needs three pages");
+  Access::goToPage(window, pages.pageAt(pages.numPages() / 2).id());
+  waitForIdle(window, 30s, "the held key check");
+  struct HeldKey {
+    Qt::Key key;
+    Qt::KeyboardModifiers modifiers;
+    bool forward;
+    const char* name;
+  };
+  const HeldKey keys[] = {{Qt::Key_PageDown, Qt::NoModifier, true, "Page Down"},
+                          {Qt::Key_PageUp, Qt::NoModifier, false, "Page Up"},
+                          {Qt::Key_W, Qt::NoModifier, true, "W"},
+                          {Qt::Key_Q, Qt::NoModifier, false, "Q"}};
+  for (const HeldKey& held : keys) {
+    const PageId before = leader();
+    const PageId expected = held.forward ? Access::thumbnails(window).nextPage(before).id()
+                                         : Access::thumbnails(window).prevPage(before).id();
+    require(!expected.isNull(), std::string("no page to turn to with ") + held.name);
+    // Only the repeated press: a key that is held down sends these after the first press.
+    QTest::simulateEvent(handle, true, held.key, held.modifiers, QString(), true);
+    QTest::simulateEvent(handle, false, held.key, held.modifiers, QString(), true);
+    waitForIdle(window, 30s, "the held key check");
+    require(leader() == expected, std::string("holding ") + held.name + " did not keep turning pages");
+  }
+  std::cout << "held Page Up, Page Down, Q and W keep turning pages" << std::endl;
+}
+
 void HomeScreenChecks::hotkeys(MainWindow& window, const QString& path) {
   window.show();
   window.openProject(path);
@@ -479,6 +513,7 @@ void HomeScreenChecks::hotkeys(MainWindow& window, const QString& path) {
       throw std::runtime_error("A second Esc changed the page");
     std::cout << "output preset keys ok" << std::endl;
   }
+  checkHeldPageKeysRepeat(window);
   Access::closeWithoutSaving(window);
   std::cout << "hotkeys check ok" << std::endl;
 }

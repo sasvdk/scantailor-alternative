@@ -40,6 +40,7 @@ ScenarioMode pathMode(const char* flag, void (*check)(const QString& path), cons
 void registerProjectModes(std::vector<ScenarioMode>& modes);
 void registerImportAndDialogModes(std::vector<ScenarioMode>& modes);
 void registerNavigationModes(std::vector<ScenarioMode>& modes);
+void registerFacingPagesModes(std::vector<ScenarioMode>& modes);
 void registerStageModes(std::vector<ScenarioMode>& modes);
 void registerDetectionModes(std::vector<ScenarioMode>& modes);
 void registerOutputModes(std::vector<ScenarioMode>& modes);

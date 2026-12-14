@@ -6,17 +6,72 @@
 #include <Connectivity.h>
 #include <Grayscale.h>
 #include <SeedFill.h>
+#include <SeedFillGeneric.h>
 
 #include <QImage>
 #include <QPoint>
 #include <QSize>
+#include <algorithm>
 #include <boost/test/unit_test.hpp>
+#include <cstdint>
+#include <random>
+#include <vector>
 
 #include "Utils.h"
 
 namespace imageproc {
 namespace tests {
 using namespace utils;
+
+namespace {
+uint8_t brighter(uint8_t lhs, uint8_t rhs) {
+  return std::max(lhs, rhs);
+}
+
+uint8_t darker(uint8_t lhs, uint8_t rhs) {
+  return std::min(lhs, rhs);
+}
+
+/** Random pixels in a buffer whose rows are \p stride wide; the padding is random as well. */
+std::vector<uint8_t> randomBuffer(std::mt19937& generator, int stride, int height) {
+  std::vector<uint8_t> buffer(stride * height);
+  for (uint8_t& value : buffer) {
+    value = static_cast<uint8_t>(generator() & 0xff);
+  }
+  return buffer;
+}
+
+/** The first \p width values of each row, without the padding. */
+std::vector<uint8_t> packedRows(const std::vector<uint8_t>& buffer, int stride, int width, int height) {
+  std::vector<uint8_t> packed;
+  for (int y = 0; y < height; ++y) {
+    packed.insert(packed.end(), buffer.begin() + y * stride, buffer.begin() + y * stride + width);
+  }
+  return packed;
+}
+
+/**
+ * Fills once with seed and mask rows of different widths and once with the same pixels in
+ * tightly packed rows. The row widths must not change the result.
+ */
+bool fillIgnoresRowWidths(std::mt19937& generator, Connectivity connectivity) {
+  const int width = 9;
+  const int height = 7;
+  const int seedStride = width + 3;
+  // The wider one, so that a pointer moved by the wrong row width stays inside the buffer.
+  const int maskStride = width + 7;
+
+  std::vector<uint8_t> seed(randomBuffer(generator, seedStride, height));
+  const std::vector<uint8_t> mask(randomBuffer(generator, maskStride, height));
+  std::vector<uint8_t> packedSeed(packedRows(seed, seedStride, width, height));
+  const std::vector<uint8_t> packedMask(packedRows(mask, maskStride, width, height));
+
+  const QSize size(width, height);
+  seedFillGenericInPlace(&brighter, &darker, connectivity, seed.data(), seedStride, size, mask.data(), maskStride);
+  seedFillGenericInPlace(&brighter, &darker, connectivity, packedSeed.data(), width, size, packedMask.data(), width);
+  return packedRows(seed, seedStride, width, height) == packedSeed;
+}
+}  // namespace
 
 BOOST_AUTO_TEST_SUITE(SeedFillTestSuite)
 
@@ -141,6 +196,20 @@ BOOST_AUTO_TEST_CASE(test_gray_vs_binary) {
       dumpBinaryImage(binMask, "mask");
       dumpBinaryImage(fillBin8, "bin_fill");
       dumpBinaryImage(BinaryImage(fillGray8), "gray_fill");
+      break;
+    }
+  }
+}
+
+BOOST_AUTO_TEST_CASE(test_generic_different_row_widths) {
+  std::mt19937 generator(20261214);
+  for (int i = 0; i < 200; ++i) {
+    if (!fillIgnoresRowWidths(generator, CONN4)) {
+      BOOST_ERROR("4-fill depends on the row widths at iteration " << i);
+      break;
+    }
+    if (!fillIgnoresRowWidths(generator, CONN8)) {
+      BOOST_ERROR("8-fill depends on the row widths at iteration " << i);
       break;
     }
   }

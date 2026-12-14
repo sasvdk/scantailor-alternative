@@ -24,6 +24,8 @@ set(gui_only_sources
     OutOfMemoryDialog.cpp OutOfMemoryDialog.h
     ThumbnailSequence.cpp ThumbnailSequence.h
     ThumbnailDragDrop.cpp ThumbnailDragDrop.h
+    FacingPagesLayout.cpp FacingPagesLayout.h
+    ThumbnailLayoutControl.cpp ThumbnailLayoutControl.h
     ProjectFilesDialog.cpp ProjectFilesDialog.h
     NewOpenProjectPanel.cpp NewOpenProjectPanel.h
     ProjectInfoDialog.cpp ProjectInfoDialog.h
@@ -158,6 +160,15 @@ if(WIN32)
 endif()
 
 if(BUILD_TESTS)
+  # The thumbnail list's "Facing pages" arithmetic, without any widget.
+  add_executable(facing_pages_layout_tests tests/main.cpp tests/TestFacingPagesLayout.cpp FacingPagesLayout.cpp
+                 FacingPagesLayout.h)
+  target_include_directories(facing_pages_layout_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+  target_link_libraries(facing_pages_layout_tests PRIVATE Qt6::Core Boost::unit_test_framework)
+  add_test(NAME facing_pages_layout_tests COMMAND facing_pages_layout_tests --log_level=message)
+endif()
+
+if(BUILD_TESTS)
   add_executable(deskew_upgrade_checks DeskewUpgradeChecks.cpp ${resource_files})
   target_include_directories(deskew_upgrade_checks PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_BINARY_DIR}/src/core/filters/deskew/deskew_autogen/include")
   target_link_libraries(deskew_upgrade_checks PRIVATE core)
@@ -191,6 +202,11 @@ if(BUILD_TESTS)
   add_executable(style_sheet_template_checks StyleSheetTemplateChecks.cpp ${resource_files})
   target_link_libraries(style_sheet_template_checks PRIVATE core)
   add_test(NAME style_sheet_template_checks COMMAND style_sheet_template_checks)
+  # The recolored SVG icons are drawn once and reused, and follow the palette.
+  add_executable(styled_icon_checks StyledIconChecks.cpp ${resource_files})
+  target_link_libraries(styled_icon_checks PRIVATE core)
+  add_test(NAME styled_icon_checks COMMAND styled_icon_checks)
+  set_tests_properties(styled_icon_checks PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()
 
 if(BUILD_TESTS)
@@ -216,7 +232,7 @@ if(BUILD_TESTS)
                  checks/SyntheticProject.cpp checks/SyntheticProject.h checks/SyntheticRecipes.cpp
                  checks/SyntheticSettings.cpp checks/SyntheticSettings.h
                  checks/ProjectScenarios.cpp checks/ImportAndDialogScenarios.cpp
-                 checks/NavigationScenarios.cpp checks/StageScenarios.cpp checks/DetectionProbes.cpp
+                 checks/NavigationScenarios.cpp checks/FacingPagesScenarios.cpp checks/StageScenarios.cpp checks/DetectionProbes.cpp
                  checks/OutputScenarios.cpp checks/PreviewScenarios.cpp checks/ComicScenarios.cpp
                  checks/LookScenarios.cpp checks/TextScenarios.cpp ${resource_files})
   target_link_libraries(home_screen_checks PRIVATE sta_gui core Qt6::Test ${EXTRA_LIBS})
@@ -262,6 +278,7 @@ if(BUILD_TESTS)
   sta_scenario_check(window --window-project 120)
   sta_scenario_check(theme --theme-project 120)
   sta_scenario_check(thumb_dnd --thumb-dnd-project 120)
+  sta_scenario_check(facing_pages --facing-pages-project 180)
   sta_scenario_check(dialogs_ux --dialogs-ux 120)
   sta_scenario_check(tab_order --tab-order-project 120)
   sta_scenario_check(insert_order --insert-order-project 120)

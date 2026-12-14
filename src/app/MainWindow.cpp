@@ -99,6 +99,7 @@
 #include "SystemLoadWidget.h"
 #include "TabbedDebugImages.h"
 #include "ThumbnailFactory.h"
+#include "ThumbnailLayoutControl.h"
 #include "UnitsProvider.h"
 #include "Utils.h"
 #include "WrappedToolTips.h"
@@ -286,10 +287,7 @@ MainWindow::MainWindow()
   ApplicationSettings& settings = ApplicationSettings::getInstance();
 
   m_maxLogicalThumbSize = settings.getMaxLogicalThumbnailSize();
-  const ThumbnailSequence::ViewMode viewMode = settings.isSingleColumnThumbnailDisplayEnabled()
-                                                   ? ThumbnailSequence::SINGLE_COLUMN
-                                                   : ThumbnailSequence::MULTI_COLUMN;
-  m_thumbSequence = std::make_unique<ThumbnailSequence>(m_maxLogicalThumbSize, viewMode);
+  m_thumbSequence = std::make_unique<ThumbnailSequence>(m_maxLogicalThumbSize, viewModeOf(settings.thumbnailLayout()));
 
   connect(m_session.get(), &ProjectSession::autoSaveDue, this, &MainWindow::autoSaveProject);
 
@@ -521,7 +519,7 @@ MainWindow::MainWindow()
     }
   });
 
-  thumbColumnViewBtn->setChecked(settings.isSingleColumnThumbnailDisplayEnabled());
+  setupThumbnailLayoutControl();
   deviationHighlightingBtn->setChecked(settings.isHighlightDeviationEnabled());
 
   addAction(actionFirstPage);
@@ -611,11 +609,6 @@ MainWindow::MainWindow()
   connect(thumbView->verticalScrollBar(), SIGNAL(valueChanged(int)), this, SLOT(thumbViewScrolled()));
   connect(focusButton, SIGNAL(clicked(bool)), this, SLOT(thumbViewFocusToggled(bool)));
   connect(sortOptions, SIGNAL(currentIndexChanged(int)), this, SLOT(pageOrderingChanged(int)));
-  connect(thumbColumnViewBtn, &QToolButton::clicked, this, [this, &settings](bool checked) {
-    settings.setSingleColumnThumbnailDisplayEnabled(checked);
-    updateThumbnailViewMode();
-    m_thumbSequence->updateSceneItemsPos();
-  });
   connect(sortingOrderBtn, &QToolButton::clicked, this,
           [this](bool) { pageOrderingChanged(m_session->stages()->filterAt(m_curFilter)->selectedPageOrder()); });
   connect(pauseSortingBtn, &QToolButton::toggled, this, [this](bool) {
@@ -942,6 +935,12 @@ void MainWindow::updateThumbViewMinWidth() {
   if (widest > 0) {
     width = std::min(width, widest);
   }
+  // Facing pages always show two columns, so the panel widens to fit a spread, up to half the window; a list still
+  // wider scrolls sideways.
+  const double facingWidth = m_thumbSequence ? m_thumbSequence->facingPagesWidth() : 0.0;
+  if (facingWidth > 0) {
+    width = std::max(width, std::min(facingWidth, this->width() / 2.0 - deltaX));
+  }
   thumbView->setMinimumWidth((int) std::ceil(width + deltaX));
   if (m_pendingThumbnailsWidth > 0 || m_pendingFiltersWidth > 0) {
     QTimer::singleShot(0, this, &MainWindow::applyPendingDockWidths);
@@ -1209,6 +1208,9 @@ void MainWindow::resetThumbSequence(const std::shared_ptr<const PageOrderProvide
   PageSequence visible;
   const bool filtering = pageSizeFilterAvailable();
   m_sizeFilterRow->setVisible(filtering);
+  if (m_thumbLayout) {
+    m_thumbLayout->listingChanged(currentThumbnailListing());
+  }
   updateSizeFilterCounts();
   for (const auto& page : all)
     if (!filtering || pageInSizeFilter(page.id()))
@@ -1820,6 +1822,7 @@ void MainWindow::pageContextMenuRequested(const PageInfo& pageInfo_, const QPoin
   QAction* excludeSize = menu.addAction(tr("Exclude from page-size calculation"));
   menu.addSeparator();
   QAction* remove = menu.addAction(iconProvider.getIcon("user-trash"), tr("Remove from project…"));
+  m_thumbLayout->addMenuItem(menu);
 
   QAction* action = menu.exec(screenPos);
   if (action == includeSize || action == excludeSize) {
@@ -1856,9 +1859,10 @@ void MainWindow::pastLastPageContextMenuRequested(const QPoint& screenPos) {
   }
 
   QMenu menu(thumbView);
-  menu.addAction(IconProvider::getInstance().getIcon("insert-here"), tr("Insert here…"));
+  QAction* insertHere = menu.addAction(IconProvider::getInstance().getIcon("insert-here"), tr("Insert here…"));
+  m_thumbLayout->addMenuItem(menu);
 
-  if (menu.exec(screenPos)) {
+  if (menu.exec(screenPos) == insertHere) {
     showInsertFileDialog(BEFORE, ImageId());
   }
 }
@@ -2530,7 +2534,7 @@ void MainWindow::onSettingsChanged() {
     }
   }
 
-  updateThumbnailViewMode();
+  m_thumbLayout->reloadFromSettings();
 
   const QSizeF maxLogicalThumbSize = settings.getMaxLogicalThumbnailSize();
   if (m_maxLogicalThumbSize != maxLogicalThumbSize) {
@@ -3861,7 +3865,6 @@ void MainWindow::setupIcons() {
   filterSelectedBtn->setIcon(iconProvider.getIcon("check-mark"));
   gotoPageBtn->setIcon(iconProvider.getIcon("right-pointing"));
   selectionModeBtn->setIcon(iconProvider.getIcon("checkbox-styled"));
-  thumbColumnViewBtn->setIcon(iconProvider.getIcon("column-view"));
   pauseSortingBtn->setIcon(iconProvider.getIcon("stop"));
   sortingOrderBtn->setIcon(iconProvider.getIcon("sorting-order"));
   deviationHighlightingBtn->setIcon(iconProvider.getIcon("six-spoked-asterisk"));
@@ -3888,13 +3891,40 @@ void MainWindow::execGotoPageDialog() {
   }
 }
 
-void MainWindow::updateThumbnailViewMode() {
-  const ThumbnailSequence::ViewMode viewMode
-      = (ApplicationSettings::getInstance().isSingleColumnThumbnailDisplayEnabled()) ? ThumbnailSequence::SINGLE_COLUMN
-                                                                                     : ThumbnailSequence::MULTI_COLUMN;
-  if (m_thumbSequence->getViewMode() != viewMode) {
-    m_thumbSequence->setViewMode(viewMode);
+void MainWindow::setupThumbnailLayoutControl() {
+  ThumbnailLayoutControl::Parts parts;
+  parts.button = thumbColumnViewBtn;
+  parts.view = thumbView;
+  parts.panelLayout = verticalLayout;
+  parts.thumbnails = m_thumbSequence.get();
+  m_thumbLayout = new ThumbnailLayoutControl(parts, this);
+  connect(m_thumbLayout, &ThumbnailLayoutControl::naturalOrderRequested, this, &MainWindow::restoreNaturalOrder);
+  connect(m_thumbLayout, &ThumbnailLayoutControl::allPagesRequested, this,
+          [this] { m_sizeFilter->setCurrentIndex(0); });
+}
+
+// What the thumbnail list shows now, for the facing pages rule. While sorting is paused the list is in natural
+// order whatever the sort options say; only the direction button still turns it around.
+ThumbnailListing MainWindow::currentThumbnailListing() const {
+  ThumbnailListing listing;
+  if (!pauseSortingBtn->isChecked() && sortOptions->currentIndex() > 0) {
+    listing.sortName = sortOptions->currentText();
   }
+  listing.reversed = sortingOrderBtn->isChecked();
+  listing.hidesPages = pageSizeFilterAvailable() && m_sizeFilter->currentIndex() != 0;
+  listing.rightToLeft = m_session->pages() && m_session->pages()->layoutDirection() == Qt::RightToLeft;
+  return listing;
+}
+
+void MainWindow::restoreNaturalOrder() {
+  {
+    const ScopedIncDec<int> guard(m_ignorePageOrderingChanges);
+    sortingOrderBtn->setChecked(false);
+    if (sortOptions->count() > 0) {
+      sortOptions->setCurrentIndex(0);
+    }
+  }
+  pageOrderingChanged(0);
 }
 
 PageSequence MainWindow::currentPageSequence() {

@@ -2242,25 +2242,19 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+981"/>
-        <location filename="../app/MainWindow.cpp" line="+3881"/>
+        <location line="+972"/>
+        <location filename="../app/MainWindow.cpp" line="+3884"/>
         <source>Go to page</source>
         <translation>페이지로 이동</translation>
     </message>
     <message>
-        <location line="-924"/>
+        <location line="-915"/>
         <location line="+3"/>
         <source>Select several pages with a click</source>
         <translation>클릭으로 여러 페이지 선택</translation>
     </message>
     <message>
-        <location line="+72"/>
-        <location line="+3"/>
-        <source>One or more thumbnail columns</source>
-        <translation>하나 이상의 썸네일 열</translation>
-    </message>
-    <message>
-        <location line="+60"/>
+        <location line="+126"/>
         <location line="+3"/>
         <source>Pause automatic reordering of the thumbnails while they refresh</source>
         <translation>썸네일을 새로 고치는 동안 썸네일의 자동 재정렬 일시 중지</translation>
@@ -2294,7 +2288,7 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2736"/>
+        <location filename="../app/MainWindow.cpp" line="-2740"/>
         <source>Save project</source>
         <translation>프로젝트 저장</translation>
     </message>
@@ -2472,17 +2466,17 @@ surrounding paper</source>
         <translation>인치</translation>
     </message>
     <message>
-        <location filename="../app/MainWindow.cpp" line="-241"/>
+        <location filename="../app/MainWindow.cpp" line="-247"/>
         <source>Stop batch processing</source>
         <translation>일괄 작업 종료하기</translation>
     </message>
     <message>
-        <location line="+241"/>
+        <location line="+247"/>
         <source>Save the project?</source>
         <translation>프로젝트를 저장하시겠습니까?</translation>
     </message>
     <message>
-        <location line="-843"/>
+        <location line="-844"/>
         <source>Fit page to window</source>
         <translation>페이지를 창에 맞추기</translation>
     </message>
@@ -2519,29 +2513,29 @@ surrounding paper</source>
     </message>
     <message>
         <location line="-5"/>
-        <location line="+1115"/>
+        <location line="+1119"/>
         <source>All pages</source>
         <translation>모든 페이지</translation>
     </message>
     <message>
-        <location line="-1115"/>
-        <location line="+1116"/>
+        <location line="-1119"/>
+        <location line="+1120"/>
         <source>Included in size calculation</source>
         <translation>크기 계산에 포함됨</translation>
     </message>
     <message>
-        <location line="-1116"/>
-        <location line="+1117"/>
+        <location line="-1120"/>
+        <location line="+1121"/>
         <source>Excluded from size calculation</source>
         <translation>크기 계산에서 제외됨</translation>
     </message>
     <message>
-        <location line="-1113"/>
+        <location line="-1117"/>
         <source>Filter:</source>
         <translation>필터:</translation>
     </message>
     <message>
-        <location line="+211"/>
+        <location line="+206"/>
         <source>Import PDF…</source>
         <translation>PDF 가져오기…</translation>
     </message>
@@ -2586,7 +2580,7 @@ surrounding paper</source>
         <translation>렌더링된 페이지를 만화책 표지와 함께 첫 페이지부터 전체 화면으로 표시합니다</translation>
     </message>
     <message>
-        <location line="+275"/>
+        <location line="+281"/>
         <source>Open a project first.</source>
         <translation>먼저 프로젝트를 여십시오.</translation>
     </message>
@@ -2601,7 +2595,7 @@ surrounding paper</source>
         <translation>페이지는 정렬 순서가 일반적인 순서대로 정렬하기로 설정된 경우에만 이동하거나 삽입할 수 있습니다.</translation>
     </message>
     <message>
-        <location line="+578"/>
+        <location line="+581"/>
         <source>%1 (%2 %3)</source>
         <translation>%1 (%2 %3)</translation>
     </message>
@@ -2646,12 +2640,12 @@ surrounding paper</source>
         <translation>프로젝트에서 제거…</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>Insert here…</source>
         <translation>여기에 삽입…</translation>
     </message>
     <message>
-        <location line="+455"/>
+        <location line="+456"/>
         <location line="+146"/>
         <source>ScanTailor projects</source>
         <translation>ScanTailor 프로젝트</translation>
@@ -2769,14 +2763,14 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+356"/>
+        <location line="+382"/>
         <source>Open %n source image(s)? This may open many windows.</source>
         <translation>
             <numerusform>원본 이미지 %n개를 여시겠습니까? 창이 많이 열릴 수 있습니다.</numerusform>
         </translation>
     </message>
     <message>
-        <location line="-341"/>
+        <location line="-367"/>
         <source>[ and ] work on grayscale pages with &quot;Convert paper to grayscale&quot; on (Output, Paper cleanup).</source>
         <translation>[ 및 ] 키는 &quot;종이를 회색조로 변환&quot; 옵션(출력, 종이 정리)을 켠 회색조 페이지에서 작동합니다.</translation>
     </message>
@@ -2821,7 +2815,7 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         <translation>컬러를 회색조로</translation>
     </message>
     <message>
-        <location line="+176"/>
+        <location line="+202"/>
         <location line="+11"/>
         <source>Open source images</source>
         <translation>원본 이미지 열기</translation>
@@ -2848,18 +2842,18 @@ Open requests that failed:
 </translation>
     </message>
     <message>
-        <location line="-1117"/>
+        <location line="-1143"/>
         <location line="+46"/>
         <source>Error saving the project file!</source>
         <translation>프로젝트를 저장하는 데 실패했습니다!</translation>
     </message>
     <message>
-        <location line="-2190"/>
+        <location line="-2201"/>
         <source>Edit fill zones full screen, without the rest of the window (Esc or Ctrl+P leaves)</source>
         <translation>다른 창 부분 없이 채우기 영역을 전체 화면으로 편집합니다 (Esc 또는 Ctrl+P로 나가기)</translation>
     </message>
     <message>
-        <location line="+2193"/>
+        <location line="+2204"/>
         <source>Project saved: %1</source>
         <translation>프로젝트 저장됨: %1</translation>
     </message>
@@ -2900,7 +2894,7 @@ Open requests that failed:
         <translation>현재 페이지 다시 로드</translation>
     </message>
     <message>
-        <location filename="../app/MainWindow.cpp" line="+855"/>
+        <location filename="../app/MainWindow.cpp" line="+854"/>
         <source>Enter the page number:</source>
         <translation>페이지 번호를 입력하십시오:</translation>
     </message>
@@ -4182,12 +4176,12 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>in</translation>
     </message>
     <message>
-        <location filename="../app/ThumbnailSequence.cpp" line="+322"/>
+        <location filename="../app/ThumbnailSequence.cpp" line="+369"/>
         <source>Excluded from common page-size calculation</source>
         <translation>공통 페이지 크기 계산에서 제외됨</translation>
     </message>
     <message>
-        <location line="+472"/>
+        <location line="+560"/>
         <source>Canceling multi page selection</source>
         <translation>여러 페이지 선택 취소 중</translation>
     </message>
@@ -4514,6 +4508,36 @@ You can save the project and retry after correcting the problem.
         <source>An unexpected error occurred.</source>
         <translation>예기치 않은 오류가 발생했습니다.</translation>
     </message>
+    <message>
+        <location filename="../app/ThumbnailLayoutControl.cpp" line="+31"/>
+        <source>Facing pages is paused: sort order is &quot;%1&quot;.</source>
+        <translation>펼침 페이지가 일시 중지되었습니다: 정렬 순서는 "%1"입니다.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Facing pages is paused: the list is in reverse order.</source>
+        <translation>펼침 페이지가 일시 중지되었습니다: 목록이 역순입니다.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Facing pages is paused: only some of the pages are shown.</source>
+        <translation>펼침 페이지가 일시 중지되었습니다: 일부 페이지만 표시됩니다.</translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>Thumbnails: one column. Click for facing pages.</source>
+        <translation>미리 보기: 한 열. 클릭하면 펼침 페이지.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Thumbnails: facing pages. Click for a grid.</source>
+        <translation>미리 보기: 펼침 페이지. 클릭하면 격자.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Thumbnails: grid. Click for one column.</source>
+        <translation>미리 보기: 격자. 클릭하면 한 열.</translation>
+    </message>
 </context>
 <context>
     <name>RelinkingDialog</name>
@@ -4676,7 +4700,32 @@ You can save the project and retry after correcting the problem.
         <translation>썸네일 패널에 표시되는 썸네일의 최대 크기(픽셀)입니다. 기본값: 250 px.</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+35"/>
+        <source>Thumbnail layout:</source>
+        <translation>미리 보기 배치:</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>How the thumbnail list arranges the pages. Facing pages shows page 1 alone, then two pages side by side along a middle line, as a book lies open.</source>
+        <translation>미리 보기 목록이 페이지를 배치하는 방식입니다. 펼침 페이지는 펼친 책처럼 1페이지를 따로 보여 주고, 그다음부터 가운데 선을 따라 두 페이지씩 나란히 보여 줍니다.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>One column</source>
+        <translation>한 열</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Facing pages</source>
+        <translation>펼침 페이지</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Grid</source>
+        <translation>격자</translation>
+    </message>
+    <message>
+        <location line="+23"/>
         <source>Ask before clearing a multi-page selection</source>
         <translation>여러 페이지 선택을 해제하기 전에 확인</translation>
     </message>
@@ -4859,12 +4908,12 @@ You can save the project and retry after correcting the problem.
         <translation>설치된 언어가 하나뿐입니다.</translation>
     </message>
     <message>
-        <location filename="../app/SettingsDialog.ui" line="-116"/>
+        <location filename="../app/SettingsDialog.ui" line="-158"/>
         <source>Thumbnails</source>
         <translation>미리보기</translation>
     </message>
     <message>
-        <location line="+182"/>
+        <location line="+224"/>
         <source>White on black detection</source>
         <translation>검은색 위 흰색 인식</translation>
     </message>
@@ -4889,12 +4938,7 @@ You can save the project and retry after correcting the problem.
         <translation>네이티브</translation>
     </message>
     <message>
-        <location filename="../app/SettingsDialog.ui" line="-102"/>
-        <source>Single column thumbnail display</source>
-        <translation>썸네일 한 열 표시</translation>
-    </message>
-    <message>
-        <location line="+133"/>
+        <location filename="../app/SettingsDialog.ui" line="+31"/>
         <source>Deskew:</source>
         <translation>기울기 보정:</translation>
     </message>
@@ -5067,9 +5111,42 @@ Pages keep the settings you set; pages without settings use Default parameters.<
     </message>
 </context>
 <context>
+    <name>ThumbnailLayoutControl</name>
+    <message>
+        <location filename="../app/ThumbnailLayoutControl.cpp" line="+8"/>
+        <source>Facing pages</source>
+        <translation>펼침 페이지</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Show the pages as a book lies open: page 1 alone, then two pages side by side along a middle line</source>
+        <translation>펼친 책처럼 페이지를 표시합니다: 1페이지는 따로, 그다음부터 가운데 선을 따라 두 페이지씩</translation>
+    </message>
+    <message>
+        <location line="+111"/>
+        <source>All pages</source>
+        <translation>모든 페이지</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Natural order</source>
+        <translation>일반 순서</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show every page again, and facing pages with it</source>
+        <translation>모든 페이지를 다시 표시하고 펼침 페이지도 함께 표시</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sort in natural order again, and show facing pages</source>
+        <translation>일반적인 순서로 다시 정렬하고 펼침 페이지 표시</translation>
+    </message>
+</context>
+<context>
     <name>ThumbnailSequence</name>
     <message>
-        <location filename="../app/ThumbnailSequence.cpp" line="+677"/>
+        <location filename="../app/ThumbnailSequence.cpp" line="+683"/>
         <source>%1 (page %2)</source>
         <translation>%1 (페이지 %2)</translation>
     </message>

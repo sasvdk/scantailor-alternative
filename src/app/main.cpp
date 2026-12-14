@@ -9,6 +9,7 @@
 #include <core/ColorSchemeManager.h>
 #include <core/FontIconPack.h>
 #include <core/IconProvider.h>
+#include <core/ImageAllocationLimit.h>
 #include <core/StyledIconPack.h>
 #include <filters/output/restoration/MatBufferCache.h>
 #include <version.h>
@@ -27,6 +28,8 @@ int main(int argc, char* argv[]) {
   // Before any page processing starts, so every worker thread allocates through the cache.
   output::matcache::install();
   PerformanceDiagnostics::startSampling();
+  // Before the first image is read: large JPEG and PNG scans pass Qt's own decoding limit.
+  core::raiseImageAllocationLimit();
 
 #ifdef _WIN32
   // Get rid of all references to Qt's installation directory.

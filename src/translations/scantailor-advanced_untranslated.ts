@@ -2238,25 +2238,19 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+981"/>
-        <location filename="../app/MainWindow.cpp" line="+3881"/>
+        <location line="+972"/>
+        <location filename="../app/MainWindow.cpp" line="+3884"/>
         <source>Go to page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-924"/>
+        <location line="-915"/>
         <location line="+3"/>
         <source>Select several pages with a click</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+72"/>
-        <location line="+3"/>
-        <source>One or more thumbnail columns</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+60"/>
+        <location line="+126"/>
         <location line="+3"/>
         <source>Pause automatic reordering of the thumbnails while they refresh</source>
         <translation type="unfinished"></translation>
@@ -2290,7 +2284,7 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2736"/>
+        <location filename="../app/MainWindow.cpp" line="-2740"/>
         <source>Save project</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2484,17 +2478,17 @@ surrounding paper</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../app/MainWindow.cpp" line="-241"/>
+        <location filename="../app/MainWindow.cpp" line="-247"/>
         <source>Stop batch processing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+241"/>
+        <location line="+247"/>
         <source>Save the project?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-843"/>
+        <location line="-844"/>
         <source>Fit page to window</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2531,29 +2525,29 @@ surrounding paper</source>
     </message>
     <message>
         <location line="-5"/>
-        <location line="+1115"/>
+        <location line="+1119"/>
         <source>All pages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1115"/>
-        <location line="+1116"/>
+        <location line="-1119"/>
+        <location line="+1120"/>
         <source>Included in size calculation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1116"/>
-        <location line="+1117"/>
+        <location line="-1120"/>
+        <location line="+1121"/>
         <source>Excluded from size calculation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1113"/>
+        <location line="-1117"/>
         <source>Filter:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+211"/>
+        <location line="+206"/>
         <source>Import PDF…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2598,7 +2592,7 @@ surrounding paper</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+275"/>
+        <location line="+281"/>
         <source>Open a project first.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2613,7 +2607,7 @@ surrounding paper</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+578"/>
+        <location line="+581"/>
         <source>%1 (%2 %3)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2658,12 +2652,12 @@ surrounding paper</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>Insert here…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+455"/>
+        <location line="+456"/>
         <location line="+146"/>
         <source>ScanTailor projects</source>
         <translation type="unfinished"></translation>
@@ -2748,7 +2742,7 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+901"/>
+        <location line="+927"/>
         <source>Open %n source image(s)? This may open many windows.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -2779,18 +2773,18 @@ Open requests that failed:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1117"/>
+        <location line="-1143"/>
         <location line="+46"/>
         <source>Error saving the project file!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2190"/>
+        <location line="-2201"/>
         <source>Edit fill zones full screen, without the rest of the window (Esc or Ctrl+P leaves)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2193"/>
+        <location line="+2204"/>
         <source>Project saved: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2892,7 +2886,7 @@ Open requests that failed:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+134"/>
+        <location line="+133"/>
         <source>Enter the page number:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4147,12 +4141,12 @@ STA rebuilds these files when it needs them, so the first visit to a page in Fil
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../app/ThumbnailSequence.cpp" line="+322"/>
+        <location filename="../app/ThumbnailSequence.cpp" line="+369"/>
         <source>Excluded from common page-size calculation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+472"/>
+        <location line="+560"/>
         <source>Canceling multi page selection</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4493,6 +4487,36 @@ You can save the project and retry after correcting the problem.
         <source>An unexpected error occurred.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../app/ThumbnailLayoutControl.cpp" line="+31"/>
+        <source>Facing pages is paused: sort order is &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Facing pages is paused: the list is in reverse order.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Facing pages is paused: only some of the pages are shown.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>Thumbnails: one column. Click for facing pages.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Thumbnails: facing pages. Click for a grid.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Thumbnails: grid. Click for one column.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RelinkingDialog</name>
@@ -4619,17 +4643,12 @@ You can save the project and retry after correcting the problem.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+99"/>
-        <source>Single column thumbnail display</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+17"/>
+        <location line="+158"/>
         <source>Saving</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-187"/>
+        <location line="-229"/>
         <source>User interface</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4670,7 +4689,32 @@ You can save the project and retry after correcting the problem.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+35"/>
+        <source>Thumbnail layout:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>How the thumbnail list arranges the pages. Facing pages shows page 1 alone, then two pages side by side along a middle line, as a book lies open.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>One column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Facing pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Grid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+23"/>
         <source>Ask before clearing a multi-page selection</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5045,9 +5089,42 @@ Pages keep the settings you set; pages without settings use Default parameters.<
     </message>
 </context>
 <context>
+    <name>ThumbnailLayoutControl</name>
+    <message>
+        <location filename="../app/ThumbnailLayoutControl.cpp" line="+8"/>
+        <source>Facing pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Show the pages as a book lies open: page 1 alone, then two pages side by side along a middle line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+111"/>
+        <source>All pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Natural order</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show every page again, and facing pages with it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sort in natural order again, and show facing pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ThumbnailSequence</name>
     <message>
-        <location filename="../app/ThumbnailSequence.cpp" line="+677"/>
+        <location filename="../app/ThumbnailSequence.cpp" line="+683"/>
         <source>%1 (page %2)</source>
         <translation type="unfinished"></translation>
     </message>

@@ -125,6 +125,8 @@ ThumbnailDragDrop::Gap ThumbnailDragDrop::gapAt(const QPointF& p) const {
   struct Row {
     int first, last;
     double top, bottom, left, right;
+    // The later page stands on the left: a page of a right-to-left project with facing pages.
+    bool reversed = false;
   };
   std::vector<Row> rows;
   std::vector<int> rowOf(static_cast<size_t>(n), 0);
@@ -136,8 +138,9 @@ ThumbnailDragDrop::Gap ThumbnailDragDrop::gapAt(const QPointF& p) const {
       row.bottom = std::max(row.bottom, r.bottom());
       row.left = std::min(row.left, r.left());
       row.right = std::max(row.right, r.right());
+      row.reversed = r.left() < rects[size_t(i - 1)].second.left();
     } else {
-      rows.push_back({i, i, r.top(), r.bottom(), r.left(), r.right()});
+      rows.push_back({i, i, r.top(), r.bottom(), r.left(), r.right(), false});
     }
     rowOf[size_t(i)] = int(rows.size()) - 1;
   }
@@ -149,12 +152,15 @@ ThumbnailDragDrop::Gap ThumbnailDragDrop::gapAt(const QPointF& p) const {
     if (!r.contains(p))
       continue;
     const bool sideBySide = rows[size_t(rowOf[size_t(i)])].first != rows[size_t(rowOf[size_t(i)])].last;
+    const bool reversed = rows[size_t(rowOf[size_t(i)])].reversed;
     const double extent = sideBySide ? r.width() : r.height();
     const double band = std::min(extent / 3, std::max(24.0, extent / 4));
     const double at = sideBySide ? p.x() - r.left() : p.y() - r.top();
-    if (at < band)
+    const bool before = reversed ? at > extent - band : at < band;
+    const bool after = reversed ? at < band : at > extent - band;
+    if (before)
       index = i;
-    else if (at > extent - band)
+    else if (after)
       index = i + 1;
     else
       return gap;  // the middle of a thumbnail: never
@@ -165,11 +171,13 @@ ThumbnailDragDrop::Gap ThumbnailDragDrop::gapAt(const QPointF& p) const {
         // Beside thumbnails: only the space between two of them in one row counts.
         if (row.first == row.last || p.x() < row.left || p.x() > row.right)
           return gap;
-        for (int i = row.first + 1; i <= row.last; ++i)
-          if (p.x() < rects[size_t(i)].second.left()) {
+        for (int i = row.first + 1; i <= row.last; ++i) {
+          const QRectF& page = rects[size_t(i)].second;
+          if (row.reversed ? p.x() > page.right() : p.x() < page.left()) {
             index = i;
             break;
           }
+        }
         if (index < 0)
           return gap;
         break;
@@ -190,7 +198,9 @@ ThumbnailDragDrop::Gap ThumbnailDragDrop::gapAt(const QPointF& p) const {
   if (index > 0 && index < n && rowOf[size_t(index - 1)] == rowOf[size_t(index)]) {
     const QRectF& a = rects[size_t(index - 1)].second;
     const QRectF& b = rects[size_t(index)].second;
-    const double x = (a.right() + b.left()) / 2;
+    const QRectF& leftOne = a.left() < b.left() ? a : b;
+    const QRectF& rightOne = a.left() < b.left() ? b : a;
+    const double x = (leftOne.right() + rightOne.left()) / 2;
     gap.line = QLineF(x, std::min(a.top(), b.top()), x, std::max(a.bottom(), b.bottom()));
   } else if (index == 0) {
     const QRectF& r = rects[0].second;

@@ -81,6 +81,10 @@ cmake --build build
 ctest --test-dir build        # with QT_QPA_PLATFORM=offscreen
 ```
 
+For a build that only your own computer runs, `-DENABLE_NATIVE_ARCH=ON` optimizes release builds
+for its processor (`-march=native`, GCC and Clang). Do not use it for packages: on a processor
+without the same instructions the program stops with "Illegal instruction".
+
 On macOS the build makes `scantailor-advanced.app` (Info.plist, icon and translations are inside).
 `PORTABLE_VERSION` is off there by default, because a settings folder inside the app would break
 its code signature; add `-DPORTABLE_VERSION=OFF` on other systems for the same effect. The Qt

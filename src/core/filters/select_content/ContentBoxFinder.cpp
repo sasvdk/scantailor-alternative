@@ -984,6 +984,22 @@ QRect trimFaintSideMarks(const TaskStatus& status,
   }
   return result;
 }
+
+/**
+ * The page box, which is in the coordinates of \p xform, in those of the 150 dpi working
+ * image. The mapping is the inverse of the one findContentBox() uses for its result, so
+ * it covers the place of the page box in the image, the resolution of each axis and the
+ * rotation.
+ */
+QRectF pageBoxAt150Dpi(const QRectF& pageRect,
+                       const ImageTransformation& xform,
+                       const ImageTransformation& xform150dpi) {
+  const QTransform to150Dpi(xform.transform().inverted() * xform150dpi.transform());
+  // About 1 mm more on every side: everything outside is painted black, and the shadow
+  // filter takes print that touches black for part of a shadow.
+  const double marginAt150Dpi = 6.0;
+  return to150Dpi.mapRect(pageRect).adjusted(-marginAt150Dpi, -marginAt150Dpi, marginAt150Dpi, marginAt150Dpi);
+}
 }  // namespace
 
 QRectF ContentBoxFinder::findContentBox(const TaskStatus& status,
@@ -1015,11 +1031,7 @@ QRectF ContentBoxFinder::findContentBox(const TaskStatus& status,
     dbg->add(bw150, "bw150");
   }
 
-  const double xscale = 150.0 / data.xform().origDpi().horizontal();
-  const double yscale = 150.0 / data.xform().origDpi().vertical();
-  QRectF pageRect150(pageRect.left() * xscale, pageRect.top() * yscale, pageRect.right() * xscale,
-                     pageRect.bottom() * yscale);
-  PolygonRasterizer::fillExcept(bw150, BLACK, pageRect150, Qt::WindingFill);
+  PolygonRasterizer::fillExcept(bw150, BLACK, pageBoxAt150Dpi(pageRect, data.xform(), xform150dpi), Qt::WindingFill);
 
   PolygonRasterizer::fillExcept(bw150, BLACK, xform150dpi.resultingPreCropArea(), Qt::WindingFill);
   if (dbg) {

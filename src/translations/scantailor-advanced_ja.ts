@@ -2242,25 +2242,19 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+981"/>
-        <location filename="../app/MainWindow.cpp" line="+3881"/>
+        <location line="+972"/>
+        <location filename="../app/MainWindow.cpp" line="+3884"/>
         <source>Go to page</source>
         <translation>ページ指定</translation>
     </message>
     <message>
-        <location line="-924"/>
+        <location line="-915"/>
         <location line="+3"/>
         <source>Select several pages with a click</source>
         <translation>クリックで複数のページを選択</translation>
     </message>
     <message>
-        <location line="+72"/>
-        <location line="+3"/>
-        <source>One or more thumbnail columns</source>
-        <translation>サムネイルを1列以上で表示</translation>
-    </message>
-    <message>
-        <location line="+60"/>
+        <location line="+126"/>
         <location line="+3"/>
         <source>Pause automatic reordering of the thumbnails while they refresh</source>
         <translation>サムネイルの更新中は、自動的な並べ替えを一時停止します</translation>
@@ -2294,7 +2288,7 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2736"/>
+        <location filename="../app/MainWindow.cpp" line="-2740"/>
         <source>Save project</source>
         <translation>プロジェクトを保存</translation>
     </message>
@@ -2488,7 +2482,7 @@ surrounding paper</source>
         <translation>現在のページを再読み込み</translation>
     </message>
     <message>
-        <location filename="../app/MainWindow.cpp" line="-843"/>
+        <location filename="../app/MainWindow.cpp" line="-844"/>
         <source>Fit page to window</source>
         <translation>ページをウィンドウに合わせる</translation>
     </message>
@@ -2525,29 +2519,29 @@ surrounding paper</source>
     </message>
     <message>
         <location line="-5"/>
-        <location line="+1115"/>
+        <location line="+1119"/>
         <source>All pages</source>
         <translation>すべてのページ</translation>
     </message>
     <message>
-        <location line="-1115"/>
-        <location line="+1116"/>
+        <location line="-1119"/>
+        <location line="+1120"/>
         <source>Included in size calculation</source>
         <translation>サイズ計算に含める</translation>
     </message>
     <message>
-        <location line="-1116"/>
-        <location line="+1117"/>
+        <location line="-1120"/>
+        <location line="+1121"/>
         <source>Excluded from size calculation</source>
         <translation>サイズ計算から除外</translation>
     </message>
     <message>
-        <location line="-1113"/>
+        <location line="-1117"/>
         <source>Filter:</source>
         <translation>フィルター:</translation>
     </message>
     <message>
-        <location line="+211"/>
+        <location line="+206"/>
         <source>Import PDF…</source>
         <translation>PDF をインポート…</translation>
     </message>
@@ -2602,7 +2596,7 @@ surrounding paper</source>
         <translation>一括処理を停止</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+63"/>
         <source>Open a project first.</source>
         <translation>まずプロジェクトを開いてください。</translation>
     </message>
@@ -2622,7 +2616,7 @@ surrounding paper</source>
         <translation>プロジェクトを保存しますか？</translation>
     </message>
     <message>
-        <location line="+398"/>
+        <location line="+401"/>
         <source>%1 (%2 %3)</source>
         <translation>%1 (%2 %3)</translation>
     </message>
@@ -2667,12 +2661,12 @@ surrounding paper</source>
         <translation>プロジェクトから削除…</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>Insert here…</source>
         <translation>ここに挿入…</translation>
     </message>
     <message>
-        <location line="+455"/>
+        <location line="+456"/>
         <location line="+146"/>
         <source>ScanTailor projects</source>
         <translation>ScanTailor プロジェクト</translation>
@@ -2791,14 +2785,14 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+356"/>
+        <location line="+382"/>
         <source>Open %n source image(s)? This may open many windows.</source>
         <translation>
             <numerusform>%n 個の元のスキャンを開きますか？多数のウィンドウが開く可能性があります。</numerusform>
         </translation>
     </message>
     <message>
-        <location line="-898"/>
+        <location line="-924"/>
         <source>Remove</source>
         <translation>削除</translation>
     </message>
@@ -2873,12 +2867,12 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         <translation>カラーからグレースケールへ</translation>
     </message>
     <message>
-        <location line="+134"/>
+        <location line="+133"/>
         <source>Enter the page number:</source>
         <translation>ページ番号を入力してください：</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+69"/>
         <location line="+11"/>
         <source>Open source images</source>
         <translation>元のスキャンを開く</translation>
@@ -4237,12 +4231,12 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>%1 をコピーできませんでした。</translation>
     </message>
     <message>
-        <location filename="../app/ThumbnailSequence.cpp" line="+322"/>
+        <location filename="../app/ThumbnailSequence.cpp" line="+369"/>
         <source>Excluded from common page-size calculation</source>
         <translation>共通のページサイズ計算から除外</translation>
     </message>
     <message>
-        <location line="+472"/>
+        <location line="+560"/>
         <source>Canceling multi page selection</source>
         <translation>複数ページの選択を取り消しています</translation>
     </message>
@@ -4514,6 +4508,36 @@ You can save the project and retry after correcting the problem.
         <source>An unexpected error occurred.</source>
         <translation>予期しないエラーが発生しました。</translation>
     </message>
+    <message>
+        <location filename="../app/ThumbnailLayoutControl.cpp" line="+31"/>
+        <source>Facing pages is paused: sort order is &quot;%1&quot;.</source>
+        <translation>見開きページは一時停止中です: 並べ替え順は「%1」です。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Facing pages is paused: the list is in reverse order.</source>
+        <translation>見開きページは一時停止中です: 一覧が逆順になっています。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Facing pages is paused: only some of the pages are shown.</source>
+        <translation>見開きページは一時停止中です: 一部のページだけが表示されています。</translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>Thumbnails: one column. Click for facing pages.</source>
+        <translation>サムネイル: 1列。クリックで見開きページ表示。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Thumbnails: facing pages. Click for a grid.</source>
+        <translation>サムネイル: 見開きページ。クリックでグリッド表示。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Thumbnails: grid. Click for one column.</source>
+        <translation>サムネイル: グリッド。クリックで1列表示。</translation>
+    </message>
 </context>
 <context>
     <name>RelinkingDialog</name>
@@ -4681,12 +4705,32 @@ You can save the project and retry after correcting the problem.
         <translation>サムネイル パネルに表示するサムネイルの最大サイズ（ピクセル単位）です。既定値: 250 px。</translation>
     </message>
     <message>
-        <location line="+33"/>
-        <source>Single column thumbnail display</source>
-        <translation>サムネイルを1列で表示</translation>
+        <location line="+35"/>
+        <source>Thumbnail layout:</source>
+        <translation>サムネイルの配置:</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+10"/>
+        <source>How the thumbnail list arranges the pages. Facing pages shows page 1 alone, then two pages side by side along a middle line, as a book lies open.</source>
+        <translation>サムネイル一覧のページの並べ方です。見開きページでは、1ページ目を単独で表示し、その後は中央の線をはさんで2ページずつ並べます。開いた本のような表示です。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>One column</source>
+        <translation>1列</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Facing pages</source>
+        <translation>見開きページ</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Grid</source>
+        <translation>グリッド</translation>
+    </message>
+    <message>
+        <location line="+23"/>
         <source>Ask before clearing a multi-page selection</source>
         <translation>複数ページの選択を解除する前に確認する</translation>
     </message>
@@ -5067,9 +5111,42 @@ Pages keep the settings you set; pages without settings use Default parameters.<
     </message>
 </context>
 <context>
+    <name>ThumbnailLayoutControl</name>
+    <message>
+        <location filename="../app/ThumbnailLayoutControl.cpp" line="+8"/>
+        <source>Facing pages</source>
+        <translation>見開きページ</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Show the pages as a book lies open: page 1 alone, then two pages side by side along a middle line</source>
+        <translation>開いた本のようにページを表示します: 1ページ目を単独で、その後は中央の線をはさんで2ページずつ</translation>
+    </message>
+    <message>
+        <location line="+111"/>
+        <source>All pages</source>
+        <translation>すべてのページ</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Natural order</source>
+        <translation>元の順序</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show every page again, and facing pages with it</source>
+        <translation>すべてのページを再表示し、見開きページも合わせて表示</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sort in natural order again, and show facing pages</source>
+        <translation>元の順序に並べ直し、見開きページを表示</translation>
+    </message>
+</context>
+<context>
     <name>ThumbnailSequence</name>
     <message>
-        <location filename="../app/ThumbnailSequence.cpp" line="+677"/>
+        <location filename="../app/ThumbnailSequence.cpp" line="+683"/>
         <source>%1 (page %2)</source>
         <translation>%1 (ページ %2)</translation>
     </message>

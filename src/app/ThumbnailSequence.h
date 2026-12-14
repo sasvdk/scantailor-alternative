@@ -60,7 +60,9 @@ class ThumbnailSequence : public QObject {
     SELECTION_CLEARED = 1 << 3
   };
 
-  enum ViewMode { SINGLE_COLUMN, MULTI_COLUMN };
+  // FACING_PAGES pairs the pages as a book lies open (see FacingPagesLayout). While the list is paused for it
+  // (setFacingPagesPaused) it lays out as SINGLE_COLUMN.
+  enum ViewMode { SINGLE_COLUMN, MULTI_COLUMN, FACING_PAGES };
 
   explicit ThumbnailSequence(const QSizeF& maxLogicalThumbSize, ViewMode viewMode);
 
@@ -239,9 +241,25 @@ class ThumbnailSequence : public QObject {
   // Width of the widest thumbnail (with its label) now in the list; 0 when the list is empty.
   double widestItemWidth() const;
 
+  // While facing pages are shown: the narrowest list width in which every spread fits side by side; otherwise 0.
+  double facingPagesWidth() const;
+
   ViewMode getViewMode() const;
 
   void setViewMode(ViewMode mode);
+
+  /**
+   * Facing pages only make sense when the list shows every page in natural order: the caller, who knows how the
+   * list is sorted, pauses the layout otherwise. The page order of the list itself is not changed.
+   * Takes effect with the next updateSceneItemsPos().
+   */
+  void setFacingPagesPaused(bool paused);
+
+  /** Page 1 stands on the left and the spreads are mirrored (a right-to-left project). */
+  void setRightToLeft(bool rightToLeft);
+
+  /** True when the list is laid out as facing pages now: the mode is FACING_PAGES and it is not paused. */
+  bool facingPagesActive() const;
 
  public slots:
   void setSelectionModeEnabled(bool enabled);

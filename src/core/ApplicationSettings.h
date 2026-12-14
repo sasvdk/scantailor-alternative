@@ -21,6 +21,9 @@ struct Settings;
 struct Profile;
 }  // namespace comic
 
+// The layouts of the thumbnail list, in the order the toolbar button steps through them.
+enum class ThumbnailLayout { OneColumn, FacingPages, Grid };
+
 class ApplicationSettings {
   DECLARE_NON_COPYABLE(ApplicationSettings)
  private:
@@ -97,9 +100,12 @@ class ApplicationSettings {
 
   void setMaxLogicalThumbnailSize(const QSizeF& size);
 
-  bool isSingleColumnThumbnailDisplayEnabled() const;
+  // How the thumbnail list lays pages out. The default is the grid. A settings file from before the list
+  // had three layouts holds only the old on/off key (single column or grid); that counts until a layout is
+  // stored under the new key.
+  ThumbnailLayout thumbnailLayout() const;
 
-  void setSingleColumnThumbnailDisplayEnabled(bool enabled);
+  void setThumbnailLayout(ThumbnailLayout layout);
 
   QString getLanguage() const;
 
@@ -210,7 +216,6 @@ class ApplicationSettings {
   static const double DEFAULT_MARGINS_DEVIATION_THRESHOLD;
   static const QSize DEFAULT_THUMBNAIL_QUALITY;
   static const QSizeF DEFAULT_MAX_LOGICAL_THUMBNAIL_SIZE;
-  static const bool DEFAULT_SINGLE_COLUMN_THUMBNAIL_DISPLAY;
   static const QString DEFAULT_LANGUAGE;
   static const QString DEFAULT_UNITS;
   static const QString DEFAULT_PROFILE;
@@ -232,7 +237,8 @@ class ApplicationSettings {
   static const QString MARGINS_DEVIATION_THRESHOLD_KEY;
   static const QString THUMBNAIL_QUALITY_KEY;
   static const QString MAX_LOGICAL_THUMBNAIL_SIZE_KEY;
-  static const QString SINGLE_COLUMN_THUMBNAIL_DISPLAY_KEY;
+  static const QString THUMBNAIL_LAYOUT_KEY;
+  static const QString LEGACY_SINGLE_COLUMN_THUMBNAIL_DISPLAY_KEY;
   static const QString LANGUAGE_KEY;
   static const QString UNITS_KEY;
   static const QString CURRENT_PROFILE_KEY;

@@ -23,7 +23,7 @@ ProjectReader::ProjectReader(const QDomDocument& doc, const QString& projectFile
   QDomElement projectEl(m_doc.documentElement());
 
   m_version = projectEl.attribute("version");
-  if (m_version.isNull() || (m_version.toInt() != PROJECT_VERSION)) {
+  if (!isVersionReadable(m_version)) {
     return;
   }
   // A file without these attributes was saved before STA 1.0.99 and counts as revision 0.
@@ -72,6 +72,15 @@ ProjectReader::ProjectReader(const QDomDocument& doc, const QString& projectFile
 }
 
 ProjectReader::~ProjectReader() = default;
+
+bool ProjectReader::isVersionReadable(const QString& version) {
+  // Version 3 files (ScanTailor Advanced 1.0.x and 1.1.x) differ from version 4 only in
+  // elements and attributes that have defaults when they are missing.
+  const int oldestReadableVersion = 3;
+  bool isNumber = false;
+  const int value = version.toInt(&isNumber);
+  return isNumber && (value >= oldestReadableVersion) && (value <= PROJECT_VERSION);
+}
 
 bool ProjectReader::savedByNewerBuild() const {
   return m_staRevision > STA_PROJECT_REVISION;

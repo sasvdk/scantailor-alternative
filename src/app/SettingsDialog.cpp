@@ -158,7 +158,7 @@ SettingsDialog::SettingsDialog(QWidget* parent) : QDialog(parent) {
   ui.thumbnailQualitySB->setValue(settings.getThumbnailQuality().width());
   ui.thumbnailSizeSB->setValue(settings.getMaxLogicalThumbnailSize().toSize().width());
 
-  ui.singleColumnThumbnailsCB->setChecked(settings.isSingleColumnThumbnailDisplayEnabled());
+  ui.thumbnailLayoutCB->setCurrentIndex(int(settings.thumbnailLayout()));
   ui.cancelingSelectionQuestionCB->setChecked(settings.isCancelingSelectionQuestionEnabled());
 
   connect(ui.buttonBox, SIGNAL(accepted()), SLOT(commitChanges()));
@@ -199,7 +199,7 @@ void SettingsDialog::commitChanges() {
     settings.setMaxLogicalThumbnailSize(QSizeF(width, height));
   }
 
-  settings.setSingleColumnThumbnailDisplayEnabled(ui.singleColumnThumbnailsCB->isChecked());
+  settings.setThumbnailLayout(ThumbnailLayout(ui.thumbnailLayoutCB->currentIndex()));
   settings.setCancelingSelectionQuestionEnabled(ui.cancelingSelectionQuestionCB->isChecked());
 
   emit settingsChanged();

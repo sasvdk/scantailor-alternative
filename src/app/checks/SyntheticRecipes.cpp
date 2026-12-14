@@ -105,6 +105,7 @@ const std::map<QString, SyntheticRecipe>& recipes() {
     built["--window-project"] = projectRecipe(plainProject(12));
     built["--theme-project"] = projectRecipe(plainProject(8));
     built["--thumb-dnd-project"] = projectRecipe(jpegPages(12));
+    built["--facing-pages-project"] = projectRecipe(plainProject(12));
     built["--dialogs-ux"] = folderRecipe("dialogs");
     built["--tab-order-project"] = projectRecipe(plainProject(24));
     built["--insert-order-project"] = projectRecipe(plainProject(12));

@@ -221,6 +221,68 @@ BOOST_AUTO_TEST_CASE(a_project_with_another_format_version_is_refused) {
   BOOST_CHECK(!reader.success());
 }
 
+BOOST_AUTO_TEST_CASE(format_versions_3_and_4_are_readable) {
+  BOOST_CHECK_EQUAL(PROJECT_VERSION, 4);
+  BOOST_CHECK(ProjectReader::isVersionReadable("4"));
+  // ScanTailor Advanced 1.0.x and 1.1.x.
+  BOOST_CHECK(ProjectReader::isVersionReadable("3"));
+  BOOST_CHECK(!ProjectReader::isVersionReadable("2"));
+  BOOST_CHECK(!ProjectReader::isVersionReadable("5"));
+  BOOST_CHECK(!ProjectReader::isVersionReadable("0"));
+  BOOST_CHECK(!ProjectReader::isVersionReadable("-3"));
+  BOOST_CHECK(!ProjectReader::isVersionReadable(QString()));
+  BOOST_CHECK(!ProjectReader::isVersionReadable(""));
+  BOOST_CHECK(!ProjectReader::isVersionReadable("abc"));
+  BOOST_CHECK(!ProjectReader::isVersionReadable("3.5"));
+  BOOST_CHECK(!ProjectReader::isVersionReadable("4x"));
+}
+
+BOOST_AUTO_TEST_CASE(a_version_3_project_opens) {
+  ProjectFixture fixture;
+  BOOST_REQUIRE(fixture.save({}, fixture.sequence().pageAt(size_t(0)).id()));
+  QDomDocument doc;
+  BOOST_REQUIRE(fixture.load(doc));
+  // As ScanTailor Advanced 1.1.x wrote it: version 3, nothing of STA's own.
+  doc.documentElement().setAttribute("version", 3);
+  doc.documentElement().removeAttribute("staRevision");
+  doc.documentElement().removeAttribute("staVersion");
+
+  const ProjectReader reader(doc, fixture.projectPath);
+  BOOST_REQUIRE(reader.success());
+  BOOST_CHECK_EQUAL(reader.getVersion().toStdString(), "3");
+  BOOST_CHECK_EQUAL(reader.pages()->numImages(), int(fixture.images.size()));
+  BOOST_CHECK(!reader.savedByNewerBuild());
+  BOOST_CHECK(!reader.skippedRecords().any());
+}
+
+BOOST_AUTO_TEST_CASE(a_minimal_version_3_project_opens) {
+  QDomDocument doc;
+  BOOST_REQUIRE(doc.setContent(
+      QString("<project layoutDirection=\"LTR\" outputDirectory=\"/out\" version=\"3\">"
+              "<directories><directory id=\"1\" path=\"/in\"/></directories>"
+              "<files><file id=\"2\" dirId=\"1\" name=\"a.tif\"/></files>"
+              "<images><image id=\"3\" fileId=\"2\" fileImage=\"0\" subPages=\"1\">"
+              "<size width=\"100\" height=\"200\"/><dpi horizontal=\"300\" vertical=\"300\"/></image></images>"
+              "<pages><page id=\"4\" imageId=\"3\" subPage=\"single\" selected=\"selected\"/></pages>"
+              "<file-name-disambiguation/><filters/></project>")));
+
+  const ProjectReader reader(doc);
+  BOOST_REQUIRE(reader.success());
+  BOOST_CHECK(reader.outputDirectory() == QString("/out"));
+  BOOST_CHECK_EQUAL(reader.pages()->numImages(), 1);
+}
+
+BOOST_AUTO_TEST_CASE(a_version_2_project_is_refused) {
+  ProjectFixture fixture;
+  BOOST_REQUIRE(fixture.save({}, fixture.sequence().pageAt(size_t(0)).id()));
+  QDomDocument doc;
+  BOOST_REQUIRE(fixture.load(doc));
+  doc.documentElement().setAttribute("version", 2);
+
+  const ProjectReader reader(doc, fixture.projectPath);
+  BOOST_CHECK(!reader.success());
+}
+
 BOOST_AUTO_TEST_CASE(writing_replaces_the_file_as_a_whole) {
   ProjectFixture fixture;
   const PageId first = fixture.sequence().pageAt(size_t(0)).id();

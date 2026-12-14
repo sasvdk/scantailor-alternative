@@ -38,6 +38,7 @@ class HomeScreenChecks {
   static void theme(const QString& path);
   static void comicBook(const QString& path);
   static void thumbnailDragDrop(MainWindow& window, const QString& path);
+  static void facingPages(MainWindow& window, const QString& path);
   static void dialogsUx(const QString& dir);
   static std::map<QString, QString> panelState(MainWindow& window);
   static void panelSteady(MainWindow& window, const QString& path, int pageIndex);

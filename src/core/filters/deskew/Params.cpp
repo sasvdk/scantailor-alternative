@@ -20,6 +20,12 @@ AutoManualMode obliqueModeFromXml(const QDomElement& deskewEl) {
   if (deskewEl.hasAttribute("autoOblique")) {
     return deskewEl.attribute("autoOblique", "1") != "0" ? MODE_AUTO : MODE_MANUAL;
   }
+  if (!deskewEl.hasAttribute("oblique")) {
+    // Saved before oblique correction existed (ScanTailor Advanced). The page was processed
+    // without a shear; automatic oblique here would shear it the next time Deskew measures
+    // the page, and every later stage with it. The user can still switch it on.
+    return MODE_MANUAL;
+  }
   return deskewEl.attribute("mode") == "manual" ? MODE_MANUAL : MODE_AUTO;
 }
 

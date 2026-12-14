@@ -10,6 +10,7 @@
 
 #include "Application.h"
 #include "DefaultParams.h"
+#include "ProjectReader.h"
 #include "Utils.h"
 #include "version.h"
 
@@ -79,7 +80,7 @@ std::unique_ptr<DefaultParams> DefaultParamsProfileManager::readProfile(const QS
 
   const QDomElement profileElement(doc.documentElement());
   const QString version = profileElement.attribute("version");
-  if (version.isNull() || (version.toInt() != PROJECT_VERSION)) {
+  if (!ProjectReader::isVersionReadable(version)) {
     if (status) {
       *status = INCOMPATIBLE_VERSION_ERROR;
     }

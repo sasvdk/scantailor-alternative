@@ -27,7 +27,6 @@ const double ApplicationSettings::DEFAULT_MARGINS_DEVIATION_COEF = 0.35;
 const double ApplicationSettings::DEFAULT_MARGINS_DEVIATION_THRESHOLD = 1.0;
 const QSize ApplicationSettings::DEFAULT_THUMBNAIL_QUALITY = QSize(200, 200);
 const QSizeF ApplicationSettings::DEFAULT_MAX_LOGICAL_THUMBNAIL_SIZE = QSizeF(250, 160);
-const bool ApplicationSettings::DEFAULT_SINGLE_COLUMN_THUMBNAIL_DISPLAY = false;
 const QString ApplicationSettings::DEFAULT_LANGUAGE = QLocale::system().name();
 const QString ApplicationSettings::DEFAULT_UNITS = "mm";
 const QString ApplicationSettings::DEFAULT_PROFILE = "Default";
@@ -49,7 +48,8 @@ const QString ApplicationSettings::MARGINS_DEVIATION_COEF_KEY = "margins_deviati
 const QString ApplicationSettings::MARGINS_DEVIATION_THRESHOLD_KEY = "margins_deviation_threshold";
 const QString ApplicationSettings::THUMBNAIL_QUALITY_KEY = "thumbnail_quality";
 const QString ApplicationSettings::MAX_LOGICAL_THUMBNAIL_SIZE_KEY = "max_logical_thumb_size";
-const QString ApplicationSettings::SINGLE_COLUMN_THUMBNAIL_DISPLAY_KEY = "single_column_thumbnail_display";
+const QString ApplicationSettings::THUMBNAIL_LAYOUT_KEY = "thumbnail_layout";
+const QString ApplicationSettings::LEGACY_SINGLE_COLUMN_THUMBNAIL_DISPLAY_KEY = "single_column_thumbnail_display";
 const QString ApplicationSettings::LANGUAGE_KEY = "language";
 const QString ApplicationSettings::UNITS_KEY = "units";
 const QString ApplicationSettings::CURRENT_PROFILE_KEY = "current_profile";
@@ -193,13 +193,43 @@ void ApplicationSettings::setMaxLogicalThumbnailSize(const QSizeF& size) {
   m_settings.setValue(getKey(MAX_LOGICAL_THUMBNAIL_SIZE_KEY), size);
 }
 
-bool ApplicationSettings::isSingleColumnThumbnailDisplayEnabled() const {
-  return m_settings.value(getKey(SINGLE_COLUMN_THUMBNAIL_DISPLAY_KEY), DEFAULT_SINGLE_COLUMN_THUMBNAIL_DISPLAY)
-      .toBool();
+namespace {
+const char* const kOneColumnName = "one_column";
+const char* const kFacingPagesName = "facing_pages";
+const char* const kGridName = "grid";
+
+const char* thumbnailLayoutName(const ThumbnailLayout layout) {
+  switch (layout) {
+    case ThumbnailLayout::OneColumn:
+      return kOneColumnName;
+    case ThumbnailLayout::FacingPages:
+      return kFacingPagesName;
+    case ThumbnailLayout::Grid:
+      break;
+  }
+  return kGridName;
+}
+}  // namespace
+
+ThumbnailLayout ApplicationSettings::thumbnailLayout() const {
+  const QString key = getKey(THUMBNAIL_LAYOUT_KEY);
+  if (m_settings.contains(key)) {
+    const QString name = m_settings.value(key).toString();
+    if (name == kOneColumnName) {
+      return ThumbnailLayout::OneColumn;
+    }
+    return name == kFacingPagesName ? ThumbnailLayout::FacingPages : ThumbnailLayout::Grid;
+  }
+  const QString legacyKey = getKey(LEGACY_SINGLE_COLUMN_THUMBNAIL_DISPLAY_KEY);
+  if (!m_settings.contains(legacyKey)) {
+    return ThumbnailLayout::Grid;
+  }
+  // Until the user picks a layout, the old choice counts. The old key stays, so an older build still finds it.
+  return m_settings.value(legacyKey).toBool() ? ThumbnailLayout::OneColumn : ThumbnailLayout::Grid;
 }
 
-void ApplicationSettings::setSingleColumnThumbnailDisplayEnabled(bool enabled) {
-  m_settings.setValue(getKey(SINGLE_COLUMN_THUMBNAIL_DISPLAY_KEY), enabled);
+void ApplicationSettings::setThumbnailLayout(const ThumbnailLayout layout) {
+  m_settings.setValue(getKey(THUMBNAIL_LAYOUT_KEY), thumbnailLayoutName(layout));
 }
 
 QString ApplicationSettings::getLanguage() const {

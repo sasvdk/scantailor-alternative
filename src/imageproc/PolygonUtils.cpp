@@ -5,6 +5,7 @@
 
 #include <QLineF>
 #include <QPolygonF>
+#include <QRectF>
 #include <cassert>
 #include <cmath>
 
@@ -86,6 +87,12 @@ bool PolygonUtils::fuzzyCompare(const QPolygonF& poly1, const QPolygonF& poly2) 
   std::sort(edges2.begin(), edges2.end(), Before());
   return fuzzyCompareImpl(edges1, edges2);
 }  // PolygonUtils::fuzzyCompare
+
+QPolygonF PolygonUtils::clipToRect(const QPolygonF& poly, const QRectF& rect) {
+  QPolygonF rectPoly;
+  rectPoly << rect.topLeft() << rect.topRight() << rect.bottomRight() << rect.bottomLeft();
+  return round(poly).intersected(rectPoly);
+}
 
 QPointF PolygonUtils::roundPoint(const QPointF& p) {
   return QPointF(roundValue(p.x()), roundValue(p.y()));

@@ -2,9 +2,11 @@ set(sources
     main.cpp
     TestBatchMemoryPlan.cpp
     TestComicArchive.cpp
+    TestContentBoxFinder.cpp
     TestContentSpanFinder.cpp
     TestDeskewParams.cpp
     TestDeskewFrame.cpp
+    TestDeviationProvider.cpp
     TestFormatFileSize.cpp
     TestObliqueFinder.cpp
     TestImageId.cpp

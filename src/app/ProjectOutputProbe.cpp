@@ -43,6 +43,7 @@
 #include <cstdint>
 
 #include "BatchMemoryGate.h"
+#include "ImageAllocationLimit.h"
 #include "PageInfo.h"
 #include "SystemMemory.h"
 #include "filters/output/BatchMemoryEstimate.h"
@@ -141,6 +142,8 @@ int main(int argc, char** argv) {
   });
   Application app(argc, argv);
   output::matcache::install();
+  // As the application does at startup, so the probe reads the same scans.
+  core::raiseImageAllocationLimit();
   QTemporaryDir config;
   // Measurement switch: OpenCV threads per process (cv::setNumThreads); unset = OpenCV default.
   if (qEnvironmentVariableIsSet("STA_CV_THREADS"))

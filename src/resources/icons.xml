@@ -153,9 +153,14 @@
   <icon name="right-pointing" styled="on">
     <file>:icons/right-pointing.svg</file>
   </icon>
-  <icon name="column-view" styled="on">
-    <file state="off">:/icons/multi-column-view.svg</file>
-    <file state="on">:/icons/single-column-view.svg</file>
+  <icon name="thumbnail-layout-one-column" styled="on">
+    <file>:/icons/single-column-view.svg</file>
+  </icon>
+  <icon name="thumbnail-layout-facing-pages" styled="on">
+    <file>:/icons/facing-pages-view.svg</file>
+  </icon>
+  <icon name="thumbnail-layout-grid" styled="on">
+    <file>:/icons/multi-column-view.svg</file>
   </icon>
   <icon name="sorting-order" styled="on">
     <file state="off">:icons/ascending_sorting_order.svg</file>

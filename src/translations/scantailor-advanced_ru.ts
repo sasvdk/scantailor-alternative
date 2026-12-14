@@ -2257,25 +2257,19 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+981"/>
-        <location filename="../app/MainWindow.cpp" line="+3881"/>
+        <location line="+972"/>
+        <location filename="../app/MainWindow.cpp" line="+3884"/>
         <source>Go to page</source>
         <translation>Перейти к странице</translation>
     </message>
     <message>
-        <location line="-924"/>
+        <location line="-915"/>
         <location line="+3"/>
         <source>Select several pages with a click</source>
         <translation>Выбирать несколько страниц щелчком</translation>
     </message>
     <message>
-        <location line="+72"/>
-        <location line="+3"/>
-        <source>One or more thumbnail columns</source>
-        <translation>Один или несколько столбцов миниатюр</translation>
-    </message>
-    <message>
-        <location line="+60"/>
+        <location line="+126"/>
         <location line="+3"/>
         <source>Pause automatic reordering of the thumbnails while they refresh</source>
         <translation>Приостановить автоматическую сортировку миниатюр во время обновления</translation>
@@ -2309,7 +2303,7 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2736"/>
+        <location filename="../app/MainWindow.cpp" line="-2740"/>
         <source>Save project</source>
         <translation>Сохранить проект</translation>
     </message>
@@ -2503,17 +2497,17 @@ surrounding paper</source>
         <translation>Перезагрузить текущую страницу</translation>
     </message>
     <message>
-        <location filename="../app/MainWindow.cpp" line="-241"/>
+        <location filename="../app/MainWindow.cpp" line="-247"/>
         <source>Stop batch processing</source>
         <translation>Остановить пакетную обработку</translation>
     </message>
     <message>
-        <location line="+241"/>
+        <location line="+247"/>
         <source>Save the project?</source>
         <translation>Сохранить этот проект?</translation>
     </message>
     <message>
-        <location line="-843"/>
+        <location line="-844"/>
         <source>Fit page to window</source>
         <translation>Вписать страницу в окно</translation>
     </message>
@@ -2550,29 +2544,29 @@ surrounding paper</source>
     </message>
     <message>
         <location line="-5"/>
-        <location line="+1115"/>
+        <location line="+1119"/>
         <source>All pages</source>
         <translation>Ко всем страницам</translation>
     </message>
     <message>
-        <location line="-1115"/>
-        <location line="+1116"/>
+        <location line="-1119"/>
+        <location line="+1120"/>
         <source>Included in size calculation</source>
         <translation>Включено в расчет размера</translation>
     </message>
     <message>
-        <location line="-1116"/>
-        <location line="+1117"/>
+        <location line="-1120"/>
+        <location line="+1121"/>
         <source>Excluded from size calculation</source>
         <translation>Исключено из расчета размера</translation>
     </message>
     <message>
-        <location line="-1113"/>
+        <location line="-1117"/>
         <source>Filter:</source>
         <translation>Фильтр:</translation>
     </message>
     <message>
-        <location line="+211"/>
+        <location line="+206"/>
         <source>Import PDF…</source>
         <translation>Импорт PDF…</translation>
     </message>
@@ -2617,7 +2611,7 @@ surrounding paper</source>
         <translation>Показать обработанные страницы на весь экран с первой страницы, с обложками комикса</translation>
     </message>
     <message>
-        <location line="+275"/>
+        <location line="+281"/>
         <source>Open a project first.</source>
         <translation>Сначала откройте проект.</translation>
     </message>
@@ -2632,7 +2626,7 @@ surrounding paper</source>
         <translation>Страницы можно переместить или вставить, только если в поле «Порядок сортировки» выбран «Естественный порядок».</translation>
     </message>
     <message>
-        <location line="+578"/>
+        <location line="+581"/>
         <source>%1 (%2 %3)</source>
         <translation>%1 (%2 %3)</translation>
     </message>
@@ -2677,12 +2671,12 @@ surrounding paper</source>
         <translation>Удалить из проекта…</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>Insert here…</source>
         <translation>Вставить здесь…</translation>
     </message>
     <message>
-        <location line="+455"/>
+        <location line="+456"/>
         <location line="+146"/>
         <source>ScanTailor projects</source>
         <translation>Проекты ScanTailor</translation>
@@ -2770,7 +2764,7 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+901"/>
+        <location line="+927"/>
         <source>Open %n source image(s)? This may open many windows.</source>
         <translation>
             <numerusform>Открыть %n исходное изображение? Может открыться много окон.</numerusform>
@@ -2806,18 +2800,18 @@ Open requests that failed:
 </translation>
     </message>
     <message>
-        <location line="-1117"/>
+        <location line="-1143"/>
         <location line="+46"/>
         <source>Error saving the project file!</source>
         <translation>Ошибка при сохранении файла!</translation>
     </message>
     <message>
-        <location line="-2190"/>
+        <location line="-2201"/>
         <source>Edit fill zones full screen, without the rest of the window (Esc or Ctrl+P leaves)</source>
         <translation>Редактировать зоны заливки на весь экран, без остальной части окна (Esc или Ctrl+P — выход)</translation>
     </message>
     <message>
-        <location line="+2193"/>
+        <location line="+2204"/>
         <source>Project saved: %1</source>
         <translation>Проект сохранён: %1</translation>
     </message>
@@ -2921,7 +2915,7 @@ Open requests that failed:
         <translation>Цветной в серый</translation>
     </message>
     <message>
-        <location line="+134"/>
+        <location line="+133"/>
         <source>Enter the page number:</source>
         <translation>Введите номер страницы:</translation>
     </message>
@@ -4246,12 +4240,12 @@ STA восстановит эти файлы, когда они понадобя
         <translation>in</translation>
     </message>
     <message>
-        <location filename="../app/ThumbnailSequence.cpp" line="+322"/>
+        <location filename="../app/ThumbnailSequence.cpp" line="+369"/>
         <source>Excluded from common page-size calculation</source>
         <translation>Исключено из общего расчета размера страницы</translation>
     </message>
     <message>
-        <location line="+472"/>
+        <location line="+560"/>
         <source>Canceling multi page selection</source>
         <translation>Отмена выбора нескольких страниц</translation>
     </message>
@@ -4580,6 +4574,36 @@ You can save the project and retry after correcting the problem.
         <source>An unexpected error occurred.</source>
         <translation>Произошла непредвиденная ошибка.</translation>
     </message>
+    <message>
+        <location filename="../app/ThumbnailLayoutControl.cpp" line="+31"/>
+        <source>Facing pages is paused: sort order is &quot;%1&quot;.</source>
+        <translation>Развороты приостановлены: порядок сортировки — «%1».</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Facing pages is paused: the list is in reverse order.</source>
+        <translation>Развороты приостановлены: список в обратном порядке.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Facing pages is paused: only some of the pages are shown.</source>
+        <translation>Развороты приостановлены: показаны не все страницы.</translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>Thumbnails: one column. Click for facing pages.</source>
+        <translation>Миниатюры: один столбец. Нажмите для разворотов.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Thumbnails: facing pages. Click for a grid.</source>
+        <translation>Миниатюры: развороты. Нажмите для сетки.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Thumbnails: grid. Click for one column.</source>
+        <translation>Миниатюры: сетка. Нажмите для одного столбца.</translation>
+    </message>
 </context>
 <context>
     <name>RelinkingDialog</name>
@@ -4744,7 +4768,32 @@ You can save the project and retry after correcting the problem.
         <translation>Максимальный размер миниатюры на панели «Миниатюры» в пикселях. По умолчанию: 250 px.</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+35"/>
+        <source>Thumbnail layout:</source>
+        <translation>Расположение миниатюр:</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>How the thumbnail list arranges the pages. Facing pages shows page 1 alone, then two pages side by side along a middle line, as a book lies open.</source>
+        <translation>Как список миниатюр располагает страницы. Разворот показывает страницу 1 отдельно, затем две страницы рядом по средней линии, как открытая книга.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>One column</source>
+        <translation>Один столбец</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Facing pages</source>
+        <translation>Развороты</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Grid</source>
+        <translation>Сетка</translation>
+    </message>
+    <message>
+        <location line="+23"/>
         <source>Ask before clearing a multi-page selection</source>
         <translation>Спрашивать перед сбросом выбора нескольких страниц</translation>
     </message>
@@ -4922,12 +4971,12 @@ You can save the project and retry after correcting the problem.
         <translation>Установлен только один язык.</translation>
     </message>
     <message>
-        <location filename="../app/SettingsDialog.ui" line="-116"/>
+        <location filename="../app/SettingsDialog.ui" line="-158"/>
         <source>Thumbnails</source>
         <translation>Миниатюры</translation>
     </message>
     <message>
-        <location line="+182"/>
+        <location line="+224"/>
         <source>White on black detection</source>
         <translation>Определение белого на черном</translation>
     </message>
@@ -4952,12 +5001,7 @@ You can save the project and retry after correcting the problem.
         <translation>Нативная</translation>
     </message>
     <message>
-        <location filename="../app/SettingsDialog.ui" line="-102"/>
-        <source>Single column thumbnail display</source>
-        <translation>Одноколоночное отображение миниатюр</translation>
-    </message>
-    <message>
-        <location line="+125"/>
+        <location filename="../app/SettingsDialog.ui" line="+23"/>
         <source>Parameters</source>
         <translation>Параметры</translation>
     </message>
@@ -5135,9 +5179,42 @@ Pages keep the settings you set; pages without settings use Default parameters.<
     </message>
 </context>
 <context>
+    <name>ThumbnailLayoutControl</name>
+    <message>
+        <location filename="../app/ThumbnailLayoutControl.cpp" line="+8"/>
+        <source>Facing pages</source>
+        <translation>Развороты</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Show the pages as a book lies open: page 1 alone, then two pages side by side along a middle line</source>
+        <translation>Показывать страницы как открытую книгу: страница 1 отдельно, затем две страницы рядом по средней линии</translation>
+    </message>
+    <message>
+        <location line="+111"/>
+        <source>All pages</source>
+        <translation>Все страницы</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Natural order</source>
+        <translation>Естественный порядок</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show every page again, and facing pages with it</source>
+        <translation>Показать все страницы снова и развороты вместе с ними</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sort in natural order again, and show facing pages</source>
+        <translation>Снова отсортировать в естественном порядке и показать развороты</translation>
+    </message>
+</context>
+<context>
     <name>ThumbnailSequence</name>
     <message>
-        <location filename="../app/ThumbnailSequence.cpp" line="+677"/>
+        <location filename="../app/ThumbnailSequence.cpp" line="+683"/>
         <source>%1 (page %2)</source>
         <translation>%1 (стр. %2)</translation>
     </message>

@@ -45,6 +45,14 @@ class ProjectReader {
 
   const QString& getVersion() const { return m_version; }
 
+  /**
+   * \brief Whether a file with this "version" attribute can be read.
+   *
+   * The one rule for project files and Default Params profiles: version 3 (ScanTailor
+   * Advanced 1.0.x and 1.1.x) up to PROJECT_VERSION. Files are always written as PROJECT_VERSION.
+   */
+  static bool isVersionReadable(const QString& version);
+
   // STA_PROJECT_REVISION of the build that saved the file; 0 for files without one.
   int staRevision() const { return m_staRevision; }
 

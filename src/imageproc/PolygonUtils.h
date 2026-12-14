@@ -9,6 +9,7 @@
 class QPolygonF;
 class QPointF;
 class QLineF;
+class QRectF;
 
 namespace imageproc {
 class PolygonUtils {
@@ -36,6 +37,16 @@ class PolygonUtils {
   static bool fuzzyCompare(const QPolygonF& poly1, const QPolygonF& poly2);
 
   static QPolygonF convexHull(std::vector<QPointF> pointCloud);
+
+  /**
+   * \brief The part of a polygon that lies inside a rectangle.
+   *
+   * QPolygonF::intersected() alone returns a sliver without area when an edge of the
+   * polygon runs within about 1e-4 of an edge of the rectangle, as a page box along the
+   * border of a scan does after it was mapped between coordinate systems. The vertices
+   * are therefore rounded first, as PolygonRasterizer does.
+   */
+  static QPolygonF clipToRect(const QPolygonF& poly, const QRectF& rect);
 
  private:
   class Before;

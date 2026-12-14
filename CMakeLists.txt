@@ -39,7 +39,6 @@ if (NOT DEFAULT_COMPILER_FLAGS_IS_SET)
   if (CMAKE_COMPILER_IS_GNUCC AND CMAKE_COMPILER_IS_GNUCXX)
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra -Wpedantic -Werror=return-type -Wno-unused")
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wpedantic -Werror=return-type -Wno-unused")
-    add_compile_options("$<$<CONFIG:RELEASE>:-march=native;-mtune=native>")
   endif()
 
   set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS}"
@@ -50,6 +49,20 @@ if (NOT DEFAULT_COMPILER_FLAGS_IS_SET)
       CACHE STRING "Common link flags for all build configurations." FORCE)
 
   set(DEFAULT_COMPILER_FLAGS_IS_SET YES CACHE INTERNAL "" FORCE)
+endif()
+
+# Programs built with -march=native can stop with "Illegal instruction" on another processor,
+# so packages must not use it: off by default.
+option(ENABLE_NATIVE_ARCH
+       "Optimize release builds for the processor of the build machine (-march=native -mtune=native)" OFF)
+# add_compile_options() is not cached, so this stays outside the block above, which runs on
+# the first configure only.
+if (ENABLE_NATIVE_ARCH)
+  if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
+    add_compile_options("$<$<CONFIG:RELEASE>:-march=native;-mtune=native>")
+  else()
+    message(WARNING "ENABLE_NATIVE_ARCH has an effect with GCC and Clang only.")
+  endif()
 endif()
 
 if (UNIX)

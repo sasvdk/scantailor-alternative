@@ -43,6 +43,8 @@ class PdfImportDialog;
 #include "ui_MainWindow.h"
 
 class ComicBookExporter;
+class ThumbnailLayoutControl;
+struct ThumbnailListing;
 class QLabel;
 namespace output {
 class FillZoneEditor;
@@ -428,7 +430,11 @@ class MainWindow : public QMainWindow, private FilterUiInterface, private Ui::Ma
 
   void updateMaxLogicalThumbSize();
 
-  void updateThumbnailViewMode();
+  void setupThumbnailLayoutControl();
+
+  ThumbnailListing currentThumbnailListing() const;
+
+  void restoreNaturalOrder();
 
   PageSequence currentPageSequence();
 
@@ -446,6 +452,7 @@ class MainWindow : public QMainWindow, private FilterUiInterface, private Ui::Ma
   // Declared before the thumbnail list and the scheduler, so it is destroyed after them.
   std::unique_ptr<ProjectSession> m_session;
   std::unique_ptr<ThumbnailSequence> m_thumbSequence;
+  ThumbnailLayoutControl* m_thumbLayout = nullptr;  // a child of the window
   std::unique_ptr<PageJobScheduler> m_scheduler;
   // Tools > Create comic book file: the dialog and the Process pages loop.
   std::unique_ptr<ComicBookExporter> m_comicExporter;

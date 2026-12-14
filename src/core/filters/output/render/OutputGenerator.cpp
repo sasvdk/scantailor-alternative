@@ -681,10 +681,7 @@ void BinaryImageXOR(BinaryImage& image, const BinaryImage& bwMask, const BWColor
 namespace {
 // Clip content polygon to image rect to avoid exception when dewarp pushes content outside (issue #30).
 QPolygonF clipContentPolyToRect(const QPolygonF& contentPoly, const QRect& imageRect) {
-  const QRectF r(imageRect);
-  QPolygonF rectPoly;
-  rectPoly << r.topLeft() << r.topRight() << r.bottomRight() << r.bottomLeft();
-  return contentPoly.intersected(rectPoly);
+  return PolygonUtils::clipToRect(contentPoly, QRectF(imageRect));
 }
 }  // namespace
 

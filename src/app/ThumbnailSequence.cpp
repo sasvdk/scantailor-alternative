@@ -16,6 +16,7 @@
 #include <QGraphicsSceneMouseEvent>
 #include <QGraphicsView>
 #include <QMouseEvent>
+#include <QPainter>
 #include <QRubberBand>
 #include <QStyleOptionGraphicsItem>
 #include <QtWidgets/QCheckBox>
@@ -31,6 +32,7 @@
 #include <memory>
 
 #include "ColorSchemeManager.h"
+#include "FacingPagesLayout.h"
 #include "IncompleteThumbnail.h"
 #include "PageSequence.h"
 #include "ThumbnailFactory.h"
@@ -69,7 +71,29 @@ class ThumbnailSequence::GraphicsScene : public QGraphicsScene {
 
   void setContextMenuEventCallback(ContextMenuEventCallback callback) { m_contextMenuEventCallback = callback; }
 
+  // The line down the middle of the facing pages list, beside spreads only. It is painted as background, so
+  // thousands of pages add no graphics items.
+  void setSpine(const double x, std::vector<FacingPagesLayout::SpineSegment> segments) {
+    m_spineX = x;
+    m_spine = std::move(segments);
+    update();
+  }
+
  protected:
+  void drawBackground(QPainter* painter, const QRectF& rect) override {
+    QGraphicsScene::drawBackground(painter, rect);
+    // The text color, faded: a quiet line that still shows in the dark scheme, where the palette's mid gray is
+    // almost the list's own background.
+    QColor color = QApplication::palette().color(QPalette::WindowText);
+    color.setAlpha(90);
+    for (const FacingPagesLayout::SpineSegment& segment : m_spine) {
+      const QRectF line(m_spineX - 0.5, segment.top, 1.0, segment.bottom - segment.top);
+      if (line.intersects(rect)) {
+        painter->fillRect(line, color);
+      }
+    }
+  }
+
   void contextMenuEvent(QGraphicsSceneContextMenuEvent* event) override {
     QGraphicsScene::contextMenuEvent(event);
 
@@ -80,6 +104,8 @@ class ThumbnailSequence::GraphicsScene : public QGraphicsScene {
 
  private:
   ContextMenuEventCallback m_contextMenuEventCallback;
+  double m_spineX = 0;
+  std::vector<FacingPagesLayout::SpineSegment> m_spine;
 };
 
 
@@ -147,9 +173,17 @@ class ThumbnailSequence::Impl {
 
   double widestItemWidth() const;
 
+  double facingPagesWidth() const;
+
   ViewMode getViewMode() const;
 
   void setViewMode(ViewMode mode);
+
+  void setFacingPagesPaused(bool paused);
+
+  void setRightToLeft(bool rightToLeft);
+
+  bool facingPagesActive() const;
 
   void setSelectionModeEnabled(bool enabled);
 
@@ -226,14 +260,27 @@ class ThumbnailSequence::Impl {
 
   int getGraphicsViewWidth() const;
 
+  FacingPagesLayout::Input facingPagesInput(double panelWidth) const;
+
+  void updateFacingPagesPos(int viewWidth);
+
+  void untrimSelectionFrames();
+
   void orderItems();
 
   bool cancelingSelectionAccepted();
 
   static const int SPACING = 3;
+  // Facing pages: the selection frame reaches this far beyond a thumbnail (see CompositeItem::boundingRect).
+  static constexpr double FACING_FRAME_MARGIN = 10.0;
+  // Facing pages: the gutter is 2 px of space, the 1 px spine line, 2 px of space.
+  static constexpr double FACING_GUTTER = 5.0;
   ThumbnailSequence& m_owner;
   QSizeF m_maxLogicalThumbSize;
   ViewMode m_viewMode;
+  bool m_facingPagesPaused = false;
+  bool m_rightToLeft = false;
+  bool m_framesTrimmed = false;
   Container m_items;
   ItemsById& m_itemsById;
   ItemsInOrder& m_itemsInOrder;
@@ -330,6 +377,16 @@ class ThumbnailSequence::CompositeItem : public QGraphicsItemGroup {
 
   bool incompleteThumbnail() const;
 
+  // The thumbnail itself, in the item's coordinates: without the selection frame and the label below it.
+  QRectF pageRect() const { return m_thumb->boundingRect().translated(m_thumb->pos()); }
+
+  // Facing pages: the selection frame stops short of the spine, so it does not paint over the other page.
+  void trimSelectionFrame(const double left, const double right) {
+    m_frameTrimLeft = left;
+    m_frameTrimRight = right;
+    update();
+  }
+
   void updateSceneRect(QRectF& sceneRect);
 
   void updateAppearence(bool selected, bool selectionLeader);
@@ -356,6 +413,8 @@ class ThumbnailSequence::CompositeItem : public QGraphicsItemGroup {
   QGraphicsItem* m_thumb;
   LabelGroup* m_labelGroup;
   QGraphicsPolygonItem* m_sizeMarker = nullptr;
+  double m_frameTrimLeft = 0;
+  double m_frameTrimRight = 0;
 };
 
 
@@ -487,6 +546,18 @@ double ThumbnailSequence::Impl::widestItemWidth() const {
   return widest;
 }
 
+double ThumbnailSequence::facingPagesWidth() const {
+  return m_impl->facingPagesWidth();
+}
+
+double ThumbnailSequence::Impl::facingPagesWidth() const {
+  if (!facingPagesActive() || m_itemsInOrder.empty()) {
+    return 0.0;
+  }
+  // Laid out in a list of no width, the scene is exactly as wide as the spreads need.
+  return FacingPagesLayout::compute(facingPagesInput(0.0)).sceneSize.width();
+}
+
 void ThumbnailSequence::updateSceneItemsPos() {
   m_impl->updateSceneItemsPos();
 }
@@ -497,6 +568,18 @@ ThumbnailSequence::ViewMode ThumbnailSequence::getViewMode() const {
 
 void ThumbnailSequence::setViewMode(ThumbnailSequence::ViewMode mode) {
   m_impl->setViewMode(mode);
+}
+
+void ThumbnailSequence::setFacingPagesPaused(bool paused) {
+  m_impl->setFacingPagesPaused(paused);
+}
+
+void ThumbnailSequence::setRightToLeft(bool rightToLeft) {
+  m_impl->setRightToLeft(rightToLeft);
+}
+
+bool ThumbnailSequence::facingPagesActive() const {
+  return m_impl->facingPagesActive();
 }
 
 void ThumbnailSequence::setSelectionModeEnabled(bool enabled) {
@@ -665,6 +748,12 @@ void ThumbnailSequence::Impl::updateSceneItemsPos() {
 
   const int viewWidth = getGraphicsViewWidth();
   assert(viewWidth > 0);
+  m_graphicsScene.setSpine(0.0, {});
+  if (facingPagesActive()) {
+    updateFacingPagesPos(viewWidth);
+    return;
+  }
+  untrimSelectionFrames();
   double yOffset = SPACING;
 
   ItemsInOrder::iterator ordIt = m_itemsInOrder.begin();
@@ -720,6 +809,52 @@ void ThumbnailSequence::Impl::updateSceneItemsPos() {
     m_sceneRect.setRight(std::max(m_sceneRect.right(), double(viewWidth)));
   }
   commitSceneRect();
+}
+
+FacingPagesLayout::Input ThumbnailSequence::Impl::facingPagesInput(const double panelWidth) const {
+  FacingPagesLayout::Input input;
+  input.panelWidth = panelWidth;
+  input.spacing = SPACING;
+  input.edgeMargin = SPACING + FACING_FRAME_MARGIN;
+  input.gutter = FACING_GUTTER;
+  input.rightToLeft = m_rightToLeft;
+  input.sizes.reserve(m_itemsInOrder.size());
+  for (const Item& item : m_itemsInOrder) {
+    input.sizes.emplace_back(item.composite->pageRect().width(), item.composite->boundingRect().height());
+  }
+  return input;
+}
+
+void ThumbnailSequence::Impl::updateFacingPagesPos(const int viewWidth) {
+  FacingPagesLayout::Result layout = FacingPagesLayout::compute(facingPagesInput(viewWidth));
+
+  // The frame may reach 2 px past the thumbnail toward the spine: the half of the gutter that is space.
+  const double frameTrim = FACING_FRAME_MARGIN - (FACING_GUTTER - 1.0) / 2;
+  size_t index = 0;
+  for (const Item& item : m_itemsInOrder) {
+    const QPointF pagePos = layout.positions[index++];
+    item.composite->setPos(pagePos - item.composite->pageRect().topLeft());
+    const bool leftOfSpine = pagePos.x() < layout.spineX;
+    item.composite->trimSelectionFrame(leftOfSpine ? 0.0 : frameTrim, leftOfSpine ? frameTrim : 0.0);
+    item.composite->updateSceneRect(m_sceneRect);
+  }
+  m_framesTrimmed = true;
+  if (!m_sceneRect.isNull()) {
+    m_sceneRect.setLeft(0.0);
+    m_sceneRect.setRight(layout.sceneSize.width());
+  }
+  m_graphicsScene.setSpine(layout.spineX, std::move(layout.spine));
+  commitSceneRect();
+}
+
+void ThumbnailSequence::Impl::untrimSelectionFrames() {
+  if (!m_framesTrimmed) {
+    return;
+  }
+  for (const Item& item : m_itemsInOrder) {
+    item.composite->trimSelectionFrame(0.0, 0.0);
+  }
+  m_framesTrimmed = false;
 }
 
 void ThumbnailSequence::Impl::invalidateThumbnailImpl(const ItemsById::iterator idIt) {
@@ -1033,6 +1168,9 @@ void ThumbnailSequence::Impl::insert(const PageInfo& newPage, BeforeOrAfter befo
   }
 
   commitSceneRect();
+  if (facingPagesActive()) {
+    updateSceneItemsPos();  // the pairs shift
+  }
 }  // ThumbnailSequence::Impl::insert
 
 void ThumbnailSequence::Impl::removePages(const std::set<PageId>& pagesToRemove) {
@@ -1063,6 +1201,9 @@ void ThumbnailSequence::Impl::removePages(const std::set<PageId>& pagesToRemove)
   }
 
   commitSceneRect();
+  if (facingPagesActive()) {
+    updateSceneItemsPos();  // the pairs shift
+  }
 }
 
 bool ThumbnailSequence::Impl::multipleItemsSelected() const {
@@ -1561,6 +1702,18 @@ void ThumbnailSequence::Impl::setViewMode(ThumbnailSequence::ViewMode mode) {
   m_viewMode = mode;
 }
 
+void ThumbnailSequence::Impl::setFacingPagesPaused(const bool paused) {
+  m_facingPagesPaused = paused;
+}
+
+void ThumbnailSequence::Impl::setRightToLeft(const bool rightToLeft) {
+  m_rightToLeft = rightToLeft;
+}
+
+bool ThumbnailSequence::Impl::facingPagesActive() const {
+  return m_viewMode == FACING_PAGES && !m_facingPagesPaused;
+}
+
 void ThumbnailSequence::Impl::setSelectionModeEnabled(bool enabled) {
   m_selectionMode = enabled;
 }
@@ -1734,7 +1887,8 @@ void ThumbnailSequence::CompositeItem::paint(QPainter* painter,
     outline.setAlpha(150);
   painter->setPen(QPen(outline, pen));
   painter->setBrush(leader ? selectionLeaderBackgroundColor : selectedItemBackgroundColor);
-  painter->drawRoundedRect(boundingRect().adjusted(pen / 2, pen / 2, -pen / 2, -pen / 2), 6, 6);
+  const QRectF frame = boundingRect().adjusted(m_frameTrimLeft, 0, -m_frameTrimRight, 0);
+  painter->drawRoundedRect(frame.adjusted(pen / 2, pen / 2, -pen / 2, -pen / 2), 6, 6);
   painter->restore();
 }
 

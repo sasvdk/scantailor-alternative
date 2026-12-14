@@ -86,6 +86,41 @@ BOOST_AUTO_TEST_CASE(params_oblique_mode_attribute_roundtrip_xml) {
 }
 
 /** Selective Apply To… merge semantics (issue #117): deskew-only must not overwrite oblique. */
+BOOST_AUTO_TEST_CASE(params_without_oblique_attributes_stay_unsheared) {
+  // A page saved before oblique correction existed (ScanTailor Advanced) was processed
+  // without a shear. Loading it must not switch automatic oblique on, or the next Deskew
+  // run would shear a finished page.
+  QDomDocument doc;
+  QDomElement el = doc.createElement("params");
+  el.setAttribute("mode", "auto");
+  el.setAttribute("angle", "0.1875");
+
+  const Params restored(el);
+  BOOST_CHECK(restored.mode() == MODE_AUTO);
+  BOOST_CHECK(restored.obliqueMode() == MODE_MANUAL);
+  BOOST_CHECK(!restored.autoOblique());
+  BOOST_CHECK_SMALL(restored.obliqueAngle(), 1e-12);
+  BOOST_CHECK_CLOSE(restored.deskewAngle(), 0.1875, 1e-6);
+}
+
+BOOST_AUTO_TEST_CASE(params_with_oblique_but_no_oblique_mode_follow_the_rotation_mode) {
+  // As before: only a file without any oblique attribute reads differently.
+  QDomDocument doc;
+  QDomElement el = doc.createElement("params");
+  el.setAttribute("mode", "auto");
+  el.setAttribute("angle", "0.5");
+  el.setAttribute("oblique", "0.25");
+  BOOST_CHECK(Params(el).obliqueMode() == MODE_AUTO);
+  BOOST_CHECK_CLOSE(Params(el).obliqueAngle(), 0.25, 1e-6);
+
+  el.setAttribute("mode", "manual");
+  BOOST_CHECK(Params(el).obliqueMode() == MODE_MANUAL);
+
+  el.removeAttribute("oblique");
+  el.setAttribute("autoOblique", "1");
+  BOOST_CHECK(Params(el).obliqueMode() == MODE_AUTO);
+}
+
 BOOST_AUTO_TEST_CASE(apply_merge_deskew_only_preserves_oblique) {
   const Dependencies deps;
   const Params existing(1.0, 3.0, deps, MODE_MANUAL, MODE_MANUAL);

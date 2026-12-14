@@ -31,6 +31,8 @@
 #include "ColorSchemeManager.h"
 #include "ComicBook.h"
 #include "DarkColorScheme.h"
+#include "DefaultParams.h"
+#include "DefaultParamsProfileManager.h"
 #include "FileNameDisambiguator.h"
 #include "FilterUiInterface.h"
 #include "ImageInfo.h"
@@ -542,6 +544,56 @@ Opening openProject(const QString& path, const QDomDocument& doc, QMessageBox::S
   return outcome;
 }
 
+// Format version 3 (ScanTailor Advanced 1.0.x and 1.1.x) opens like version 4; other versions
+// are refused with the message about the application version, and nothing opens.
+void checkFormatVersions(const QString& path, const QByteArray& savedBytes) {
+  const auto withVersion = [&](const QString& version) {
+    QDomDocument doc;
+    doc.setContent(savedBytes);
+    QDomElement root = doc.documentElement();
+    root.setAttribute("version", version);
+    root.removeAttribute("staRevision");
+    root.removeAttribute("staVersion");
+    return doc;
+  };
+  Opening outcome = openProject(path, withVersion("3"), QMessageBox::Cancel);
+  require(outcome.opened && !outcome.asked, "A version 3 project did not open quietly");
+  for (const char* refused : {"2", "5", "abc"}) {
+    outcome = openProject(path, withVersion(refused), QMessageBox::Ok);
+    require(!outcome.opened && outcome.asked && outcome.question.contains("not compatible"),
+            std::string("A project of version ") + refused + " was not refused as incompatible");
+  }
+  std::cout << "format version 3 opens; versions 2, 5 and text are refused" << std::endl;
+}
+
+// A saved Default Params profile of format version 3 loads; the dialog offers to remove a
+// profile it calls incompatible, so a wrong refusal costs the user the profile.
+void checkProfileVersions(const QString& folder) {
+  const DefaultParamsProfileManager profiles(folder);
+  require(profiles.writeProfile(DefaultParams(), "old"), "Profile fixture");
+  const QString profilePath = QDir(folder).filePath("old.stp");
+  const QByteArray written = readAll(profilePath);
+  require(written.contains("version=\"4\""), "A profile is no longer written as version 4");
+  const auto statusWithVersion = [&](const QByteArray& version) {
+    QByteArray changed = written;
+    changed.replace("version=\"4\"", "version=\"" + version + "\"");
+    QFile file(profilePath);
+    require(file.open(QIODevice::WriteOnly) && file.write(changed) == changed.size(), "Profile fixture rewrite");
+    file.close();
+    DefaultParamsProfileManager::LoadStatus status = DefaultParamsProfileManager::IO_ERROR;
+    const bool loaded = profiles.readProfile("old", &status) != nullptr;
+    require(loaded == (status == DefaultParamsProfileManager::SUCCESS), "Profile status and result disagree");
+    return status;
+  };
+  require(statusWithVersion("3") == DefaultParamsProfileManager::SUCCESS, "A version 3 profile did not load");
+  require(statusWithVersion("4") == DefaultParamsProfileManager::SUCCESS, "A version 4 profile did not load");
+  for (const char* refused : {"2", "5", "abc"}) {
+    require(statusWithVersion(refused) == DefaultParamsProfileManager::INCOMPATIBLE_VERSION_ERROR,
+            std::string("A profile of version ") + refused + " was not refused as incompatible");
+  }
+  std::cout << "profiles: version 3 and 4 load; versions 2, 5 and text are refused" << std::endl;
+}
+
 int projectRevision() {
   QTemporaryDir tmp;
   require(tmp.isValid(), "No temporary folder");
@@ -583,6 +635,8 @@ int projectRevision() {
   outcome = openProject(path, saved, QMessageBox::Cancel);
   require(outcome.opened && !outcome.asked, "Project of the same revision did not open quietly");
   std::cout << "revision 0 and the same revision open without a question" << std::endl;
+  checkFormatVersions(path, bytes);
+  checkProfileVersions(tmp.filePath("profiles"));
 
   const QDomDocument newer = withRoot([](QDomElement& el) {
     el.setAttribute("staRevision", STA_PROJECT_REVISION + 1);
@@ -1043,6 +1097,28 @@ void checkRecentProjectKeys(ApplicationSettings& settings, QSettings& raw) {
   require(!reread.isEmpty(), "RecentProjects::read lost the list");
 }
 
+// The thumbnail layout (facing pages): nothing stored means the grid, the old on/off key counts until the new key
+// exists, and the new key wins.
+void checkThumbnailLayoutKeys(ApplicationSettings& settings, QSettings& raw) {
+  require(settings.thumbnailLayout() == ThumbnailLayout::Grid, "Thumbnail layout default is the grid");
+  raw.setValue("settings/single_column_thumbnail_display", true);
+  require(settings.thumbnailLayout() == ThumbnailLayout::OneColumn, "The old single column key is not carried over");
+  raw.setValue("settings/single_column_thumbnail_display", false);
+  require(settings.thumbnailLayout() == ThumbnailLayout::Grid, "The old grid key is not carried over");
+  settings.setThumbnailLayout(ThumbnailLayout::FacingPages);
+  requireRaw(raw, "settings/thumbnail_layout", "facing_pages");
+  raw.setValue("settings/single_column_thumbnail_display", true);
+  require(settings.thumbnailLayout() == ThumbnailLayout::FacingPages, "The old key overrides the new one");
+  settings.setThumbnailLayout(ThumbnailLayout::OneColumn);
+  requireRaw(raw, "settings/thumbnail_layout", "one_column");
+  raw.setValue("settings/thumbnail_layout", "grid");
+  require(settings.thumbnailLayout() == ThumbnailLayout::Grid, "A raw grid value is not read back");
+  raw.setValue("settings/thumbnail_layout", "nonsense");
+  require(settings.thumbnailLayout() == ThumbnailLayout::Grid, "An unknown value must read as the grid");
+  raw.remove("settings/thumbnail_layout");
+  raw.remove("settings/single_column_thumbnail_display");
+}
+
 int settingsKeys() {
   // main() points QSettings at a temporary folder before anything creates the ApplicationSettings singleton, so its
   // QSettings member uses that folder too; the file name proves it.
@@ -1056,6 +1132,7 @@ int settingsKeys() {
   checkWindowKeys(settings, raw);
   checkFolderAndCommandKeys(settings, raw);
   checkSectionAndFlagKeys(settings, raw);
+  checkThumbnailLayoutKeys(settings, raw);
   checkComicDefaultsKeys(settings, raw);
   checkComicProfileKeys(settings, raw);
   checkRecentProjectKeys(settings, raw);

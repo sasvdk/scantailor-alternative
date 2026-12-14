@@ -2250,25 +2250,19 @@ o papel envolvente</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+981"/>
-        <location filename="../app/MainWindow.cpp" line="+3881"/>
+        <location line="+972"/>
+        <location filename="../app/MainWindow.cpp" line="+3884"/>
         <source>Go to page</source>
         <translation>Ir para a página</translation>
     </message>
     <message>
-        <location line="-924"/>
+        <location line="-915"/>
         <location line="+3"/>
         <source>Select several pages with a click</source>
         <translation>Seleccionar várias páginas com um clique</translation>
     </message>
     <message>
-        <location line="+72"/>
-        <location line="+3"/>
-        <source>One or more thumbnail columns</source>
-        <translation>Uma ou mais colunas de miniaturas</translation>
-    </message>
-    <message>
-        <location line="+60"/>
+        <location line="+126"/>
         <location line="+3"/>
         <source>Pause automatic reordering of the thumbnails while they refresh</source>
         <translation>Suspender a reordenação automática das miniaturas durante a atualização</translation>
@@ -2302,7 +2296,7 @@ o papel envolvente</translation>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2736"/>
+        <location filename="../app/MainWindow.cpp" line="-2740"/>
         <source>Save project</source>
         <translation>Guardar projeto</translation>
     </message>
@@ -2496,17 +2490,17 @@ o papel envolvente</translation>
         <translation>Recarregar a página actual</translation>
     </message>
     <message>
-        <location filename="../app/MainWindow.cpp" line="-241"/>
+        <location filename="../app/MainWindow.cpp" line="-247"/>
         <source>Stop batch processing</source>
         <translation>Parar o processamento em lote</translation>
     </message>
     <message>
-        <location line="+241"/>
+        <location line="+247"/>
         <source>Save the project?</source>
         <translation>Salvar o projeto?</translation>
     </message>
     <message>
-        <location line="-843"/>
+        <location line="-844"/>
         <source>Fit page to window</source>
         <translation>Ajustar página à janela</translation>
     </message>
@@ -2543,29 +2537,29 @@ o papel envolvente</translation>
     </message>
     <message>
         <location line="-5"/>
-        <location line="+1115"/>
+        <location line="+1119"/>
         <source>All pages</source>
         <translation>Todas as Páginas</translation>
     </message>
     <message>
-        <location line="-1115"/>
-        <location line="+1116"/>
+        <location line="-1119"/>
+        <location line="+1120"/>
         <source>Included in size calculation</source>
         <translation>Incluída no cálculo do tamanho</translation>
     </message>
     <message>
-        <location line="-1116"/>
-        <location line="+1117"/>
+        <location line="-1120"/>
+        <location line="+1121"/>
         <source>Excluded from size calculation</source>
         <translation>Excluída do cálculo do tamanho</translation>
     </message>
     <message>
-        <location line="-1113"/>
+        <location line="-1117"/>
         <source>Filter:</source>
         <translation>Filtro:</translation>
     </message>
     <message>
-        <location line="+211"/>
+        <location line="+206"/>
         <source>Import PDF…</source>
         <translation>Importar PDF…</translation>
     </message>
@@ -2610,7 +2604,7 @@ o papel envolvente</translation>
         <translation>Mostrar as páginas processadas em ecrã inteiro desde a primeira página, com as capas da banda desenhada</translation>
     </message>
     <message>
-        <location line="+275"/>
+        <location line="+281"/>
         <source>Open a project first.</source>
         <translation>Abra primeiro um projeto.</translation>
     </message>
@@ -2625,7 +2619,7 @@ o papel envolvente</translation>
         <translation>As páginas só podem ser movidas ou inseridas com a Ordem de classificação definida como Ordem natural.</translation>
     </message>
     <message>
-        <location line="+578"/>
+        <location line="+581"/>
         <source>%1 (%2 %3)</source>
         <translation>%1 (%2 %3)</translation>
     </message>
@@ -2670,12 +2664,12 @@ o papel envolvente</translation>
         <translation>Remover do projeto…</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>Insert here…</source>
         <translation>Inserir aqui…</translation>
     </message>
     <message>
-        <location line="+455"/>
+        <location line="+456"/>
         <location line="+146"/>
         <source>ScanTailor projects</source>
         <translation>Projetos ScanTailor</translation>
@@ -2762,7 +2756,7 @@ Para determinar o tamanho da páginas, execute o processamento em lote em &quot;
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+901"/>
+        <location line="+927"/>
         <source>Open %n source image(s)? This may open many windows.</source>
         <translation>
             <numerusform>Abrir %n imagem de origem? Isto poderá abrir muitas janelas.</numerusform>
@@ -2797,18 +2791,18 @@ Pedidos de abertura que falharam:
 </translation>
     </message>
     <message>
-        <location line="-1117"/>
+        <location line="-1143"/>
         <location line="+46"/>
         <source>Error saving the project file!</source>
         <translation>Erro ao guardar o ficheiro do projeto!</translation>
     </message>
     <message>
-        <location line="-2190"/>
+        <location line="-2201"/>
         <source>Edit fill zones full screen, without the rest of the window (Esc or Ctrl+P leaves)</source>
         <translation>Editar zonas de preenchimento em ecrã inteiro, sem o resto da janela (Esc ou Ctrl+P para sair)</translation>
     </message>
     <message>
-        <location line="+2193"/>
+        <location line="+2204"/>
         <source>Project saved: %1</source>
         <translation>Projeto guardado: %1</translation>
     </message>
@@ -2911,7 +2905,7 @@ Pedidos de abertura que falharam:
         <translation>Cor para escala de cinzentos</translation>
     </message>
     <message>
-        <location line="+134"/>
+        <location line="+133"/>
         <source>Enter the page number:</source>
         <translation>Introduza o número da página:</translation>
     </message>
@@ -4214,12 +4208,12 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>in</translation>
     </message>
     <message>
-        <location filename="../app/ThumbnailSequence.cpp" line="+322"/>
+        <location filename="../app/ThumbnailSequence.cpp" line="+369"/>
         <source>Excluded from common page-size calculation</source>
         <translation>Excluída do cálculo comum do tamanho de página</translation>
     </message>
     <message>
-        <location line="+472"/>
+        <location line="+560"/>
         <source>Canceling multi page selection</source>
         <translation>A cancelar a seleção de várias páginas</translation>
     </message>
@@ -4547,6 +4541,36 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
         <source>An unexpected error occurred.</source>
         <translation>Ocorreu um erro inesperado.</translation>
     </message>
+    <message>
+        <location filename="../app/ThumbnailLayoutControl.cpp" line="+31"/>
+        <source>Facing pages is paused: sort order is &quot;%1&quot;.</source>
+        <translation>Páginas lado a lado em pausa: a ordem de classificação é "%1".</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Facing pages is paused: the list is in reverse order.</source>
+        <translation>Páginas lado a lado em pausa: a lista está em ordem inversa.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Facing pages is paused: only some of the pages are shown.</source>
+        <translation>Páginas lado a lado em pausa: só algumas páginas são mostradas.</translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>Thumbnails: one column. Click for facing pages.</source>
+        <translation>Miniaturas: uma coluna. Clique para páginas lado a lado.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Thumbnails: facing pages. Click for a grid.</source>
+        <translation>Miniaturas: páginas lado a lado. Clique para uma grelha.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Thumbnails: grid. Click for one column.</source>
+        <translation>Miniaturas: grelha. Clique para uma coluna.</translation>
+    </message>
 </context>
 <context>
     <name>RelinkingDialog</name>
@@ -4710,7 +4734,32 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
         <translation>Tamanho máximo de uma miniatura no painel Miniaturas, em pixels. Padrão: 250 px.</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+35"/>
+        <source>Thumbnail layout:</source>
+        <translation>Disposição das miniaturas:</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>How the thumbnail list arranges the pages. Facing pages shows page 1 alone, then two pages side by side along a middle line, as a book lies open.</source>
+        <translation>Como a lista de miniaturas dispõe as páginas. Páginas lado a lado mostra a página 1 sozinha e depois duas páginas lado a lado ao longo de uma linha central, como um livro aberto.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>One column</source>
+        <translation>Uma coluna</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Facing pages</source>
+        <translation>Páginas lado a lado</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Grid</source>
+        <translation>Grelha</translation>
+    </message>
+    <message>
+        <location line="+23"/>
         <source>Ask before clearing a multi-page selection</source>
         <translation>Perguntar antes de limpar uma seleção de várias páginas</translation>
     </message>
@@ -4888,12 +4937,12 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
         <translation>Está instalado apenas um idioma.</translation>
     </message>
     <message>
-        <location filename="../app/SettingsDialog.ui" line="-116"/>
+        <location filename="../app/SettingsDialog.ui" line="-158"/>
         <source>Thumbnails</source>
         <translation>Miniaturas</translation>
     </message>
     <message>
-        <location line="+182"/>
+        <location line="+224"/>
         <source>White on black detection</source>
         <translation>Detecção de braco em preto</translation>
     </message>
@@ -4918,12 +4967,7 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
         <translation>Nativo</translation>
     </message>
     <message>
-        <location filename="../app/SettingsDialog.ui" line="-102"/>
-        <source>Single column thumbnail display</source>
-        <translation>Ver miniaturas em coluna simples</translation>
-    </message>
-    <message>
-        <location line="+125"/>
+        <location filename="../app/SettingsDialog.ui" line="+23"/>
         <source>Parameters</source>
         <translation>Parâmetros</translation>
     </message>
@@ -5101,9 +5145,42 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
     </message>
 </context>
 <context>
+    <name>ThumbnailLayoutControl</name>
+    <message>
+        <location filename="../app/ThumbnailLayoutControl.cpp" line="+8"/>
+        <source>Facing pages</source>
+        <translation>Páginas lado a lado</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Show the pages as a book lies open: page 1 alone, then two pages side by side along a middle line</source>
+        <translation>Mostrar as páginas como um livro aberto: página 1 sozinha e depois duas páginas lado a lado ao longo de uma linha central</translation>
+    </message>
+    <message>
+        <location line="+111"/>
+        <source>All pages</source>
+        <translation>Todas as páginas</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Natural order</source>
+        <translation>Ordem natural</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show every page again, and facing pages with it</source>
+        <translation>Mostrar outra vez todas as páginas, e as páginas lado a lado com elas</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sort in natural order again, and show facing pages</source>
+        <translation>Ordenar outra vez pela ordem natural e mostrar páginas lado a lado</translation>
+    </message>
+</context>
+<context>
     <name>ThumbnailSequence</name>
     <message>
-        <location filename="../app/ThumbnailSequence.cpp" line="+677"/>
+        <location filename="../app/ThumbnailSequence.cpp" line="+683"/>
         <source>%1 (page %2)</source>
         <translation>%1 (página %2)</translation>
     </message>

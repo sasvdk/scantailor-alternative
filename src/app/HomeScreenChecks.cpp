@@ -22,6 +22,7 @@ std::vector<scenario::ScenarioMode> allModes() {
   scenario::registerProjectModes(modes);
   scenario::registerImportAndDialogModes(modes);
   scenario::registerNavigationModes(modes);
+  scenario::registerFacingPagesModes(modes);
   scenario::registerStageModes(modes);
   scenario::registerDetectionModes(modes);
   scenario::registerOutputModes(modes);
