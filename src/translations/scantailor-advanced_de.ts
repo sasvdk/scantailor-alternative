@@ -2251,7 +2251,7 @@ umgebendem Papier füllen</translation>
     <message>
         <location line="+3"/>
         <location line="+972"/>
-        <location filename="../app/MainWindow.cpp" line="+3884"/>
+        <location filename="../app/MainWindow.cpp" line="+3898"/>
         <source>Go to page</source>
         <translation>Zu Seite springen</translation>
     </message>
@@ -2296,7 +2296,7 @@ umgebendem Papier füllen</translation>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2740"/>
+        <location filename="../app/MainWindow.cpp" line="-2752"/>
         <source>Save project</source>
         <translation>Projekt speichern</translation>
     </message>
@@ -2748,7 +2748,7 @@ Um sie zu ermitteln, führen Sie die Stapelverarbeitung unter &quot;Inhalt ausw�
         <translation>%2 - ScanTailor Alternative %3 [%1-Bit]</translation>
     </message>
     <message numerus="yes">
-        <location line="+244"/>
+        <location line="+246"/>
         <source>Remove %n page(s) from the project?</source>
         <translation>
             <numerusform>%n Seite aus dem Projekt entfernen?</numerusform>
@@ -2756,7 +2756,7 @@ Um sie zu ermitteln, führen Sie die Stapelverarbeitung unter &quot;Inhalt ausw�
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+927"/>
+        <location line="+937"/>
         <source>Open %n source image(s)? This may open many windows.</source>
         <translation>
             <numerusform>%n Quellbild öffnen? Dabei können viele Fenster geöffnet werden.</numerusform>
@@ -2791,7 +2791,7 @@ Fehlgeschlagene Öffnungsanfragen:
 </translation>
     </message>
     <message>
-        <location line="-1143"/>
+        <location line="-1155"/>
         <location line="+46"/>
         <source>Error saving the project file!</source>
         <translation>Fehler beim Speichern der Projektdatei!</translation>
@@ -2812,7 +2812,7 @@ Fehlgeschlagene Öffnungsanfragen:
         <translation>Dateien zum Einfügen</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Images not in project (%1)</source>
         <translation>Bilder nicht im Projekt (%1)</translation>
     </message>
@@ -2827,7 +2827,7 @@ Fehlgeschlagene Öffnungsanfragen:
         <translation>Entfernen</translation>
     </message>
     <message>
-        <location line="+477"/>
+        <location line="+487"/>
         <source>Front cover</source>
         <translation>Titelseite</translation>
     </message>
@@ -4575,7 +4575,7 @@ Sie können das Projekt speichern und nach Behebung des Problems erneut versuche
 <context>
     <name>RelinkingDialog</name>
     <message>
-        <location filename="../app/RelinkingDialog.cpp" line="+40"/>
+        <location filename="../app/RelinkingDialog.cpp" line="+41"/>
         <source>Relink folder…</source>
         <translation>Ordner neu verknüpfen…</translation>
     </message>
@@ -4595,17 +4595,17 @@ Sie können das Projekt speichern und nach Behebung des Problems erneut versuche
         <translation>Wählen Sie den neuen Speicherort nur für die ausgewählte Datei.</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+44"/>
         <source>Substitution file for %1</source>
         <translation>Ersatzdatei für %1</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>Substitution directory for %1</source>
         <translation>Ersatzordner für %1</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+20"/>
         <source>This change would merge several files into one.</source>
         <translation>Diese Änderung würde mehrere Dateien zu einer einzigen zusammenführen.</translation>
     </message>
@@ -4642,7 +4642,7 @@ Sie können das Projekt speichern und nach Behebung des Problems erneut versuche
 <context>
     <name>RelinkingModel</name>
     <message>
-        <location filename="../app/RelinkingModel.cpp" line="+167"/>
+        <location filename="../app/RelinkingModel.cpp" line="+169"/>
         <source>Missing</source>
         <translation>Fehlend</translation>
     </message>
@@ -4650,6 +4650,11 @@ Sie können das Projekt speichern und nach Behebung des Problems erneut versuche
         <location line="+1"/>
         <source>Found</source>
         <translation>Gefunden</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Will be created</source>
+        <translation>Wird erstellt</translation>
     </message>
     <message>
         <location line="+1"/>

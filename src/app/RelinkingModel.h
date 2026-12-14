@@ -26,7 +26,8 @@ class RelinkingModel : public QAbstractListModel {
   DECLARE_NON_COPYABLE(RelinkingModel)
 
  public:
-  enum Status { Exists, Missing, StatusUpdatePending };
+  // WillBeCreated: a missing output folder whose parent exists; relinking creates it (1.0.118).
+  enum Status { Exists, Missing, StatusUpdatePending, WillBeCreated };
 
   enum { TypeRole = Qt::UserRole, UncommittedPathRole, UncommittedStatusRole };
 
@@ -51,7 +52,8 @@ class RelinkingModel : public QAbstractListModel {
 
   void operator()(const RelinkablePath& path) { addPath(path); }
 
-  void addPath(const RelinkablePath& path);
+  /** \p createWhenMissing: the output folder, which relinking creates when only it is missing. */
+  void addPath(const RelinkablePath& path, bool createWhenMissing = false);
 
   void replacePrefix(const QString& prefix, const QString& replacement, RelinkablePath::Type type);
 
@@ -88,6 +90,7 @@ class RelinkingModel : public QAbstractListModel {
     Status uncommittedStatus;
 
     /**< Same as committedStatus when m_haveUncommittedChanges == false. */
+    bool createWhenMissing = false;
 
     explicit Item(const RelinkablePath& path);
   };

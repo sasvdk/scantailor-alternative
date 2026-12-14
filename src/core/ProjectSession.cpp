@@ -412,6 +412,8 @@ void ProjectSession::relink(const AbstractRelinker& relinker) {
   // Same for a background that was missing: a page that failed on it is processed again, not shown as failed.
   m_problems.clearReason(PageFailureReason::PaperBackgroundMissing);
 
+  // A moved project's output folder usually did not move along; the relink dialog shows it as "Will be created".
+  Utils::maybeCreateOutputDir(m_fileNames.outDir());
   Utils::maybeCreateCacheDir(m_fileNames.outDir());
 
   m_thumbnailCache->setThumbDir(Utils::outputDirToThumbDir(m_fileNames.outDir()));

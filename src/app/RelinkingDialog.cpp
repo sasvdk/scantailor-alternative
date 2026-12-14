@@ -11,6 +11,7 @@
 #include <QPushButton>
 #include <cassert>
 
+#include "FileChooserIcons.h"
 #include "RelinkingSortingModel.h"
 
 RelinkingDialog::RelinkingDialog(const QString& projectFilePath, QWidget* parent)
@@ -87,19 +88,13 @@ void RelinkingDialog::pathButtonClicked(const QString& prefixPath, const QString
 
   if (type == RelinkablePath::File) {
     const QDir dir(QFileInfo(prefixPath).dir());
-    replacementPath = QFileDialog::getOpenFileName(
-        this, tr("Substitution file for %1").arg(QDir::toNativeSeparators(prefixPath)),
-        dir.exists() ? dir.path() : m_projectFileDir, QString(), nullptr, QFileDialog::DontUseNativeDialog);
+    replacementPath = chooseSubstitution(tr("Substitution file for %1").arg(QDir::toNativeSeparators(prefixPath)),
+                                         dir.exists() ? dir.path() : m_projectFileDir, QFileDialog::ExistingFile);
   } else {
     const QDir dir(prefixPath);
-    replacementPath = QFileDialog::getExistingDirectory(
-        this, tr("Substitution directory for %1").arg(QDir::toNativeSeparators(prefixPath)),
-        dir.exists() ? prefixPath : m_projectFileDir, QFileDialog::DontUseNativeDialog);
+    replacementPath = chooseSubstitution(tr("Substitution directory for %1").arg(QDir::toNativeSeparators(prefixPath)),
+                                         dir.exists() ? prefixPath : m_projectFileDir, QFileDialog::Directory);
   }
-  // So what's wrong with native dialogs? The one for directory selection won't show files
-  // at all (if you ask it to, the non-native dialog will appear), which is inconvenient
-  // in this situation. So, if one of them has to be non-native, the other was made
-  // non-native as well, for consistency reasons.
   replacementPath = RelinkablePath::normalize(replacementPath);
 
   if (replacementPath.isEmpty()) {
@@ -148,6 +143,21 @@ void RelinkingDialog::updateButtons() {
   const int type = one ? rows.front().data(m_model.TypeRole).toInt() : -1;
   m_relinkFolder->setEnabled(one);
   m_relinkFile->setEnabled(one && type == RelinkablePath::File);
+}
+
+QString RelinkingDialog::chooseSubstitution(const QString& title, const QString& startDir, const int fileMode) {
+  // STA's own choosers with plain icons: Windows file icons can freeze them (see FileChooserIcons.h). The folder
+  // chooser shows folders only: with files shown, people opened the folder, picked a file and found Choose
+  // disabled. Choose with nothing picked takes the folder that is open.
+  QFileDialog dialog(this, title, startDir);
+  dialog.setFileMode(static_cast<QFileDialog::FileMode>(fileMode));
+  dialog.setOption(QFileDialog::ShowDirsOnly, fileMode == QFileDialog::Directory);
+  file_chooser::usePlainIcons(dialog);
+  if (dialog.exec() != QDialog::Accepted) {
+    return QString();
+  }
+  const QStringList chosen = dialog.selectedFiles();
+  return chosen.isEmpty() ? QString() : chosen.front();
 }
 
 // The buttons do what clicking the folder or the file name in the path above the list does.

@@ -61,6 +61,9 @@ class HomeScreenChecks {
   static void projectInfoListsFailedPage(MainWindow& window);
   static void projectInfoAfterFix(MainWindow& window);
   static void relinkBackgroundsAndCovers(MainWindow& window, const QString& path);
+  static void fileChooserIcons(MainWindow& window, const QString& path);
+  static void laptopPanels(MainWindow& window, const QString& path);
+  static void relinkOutputFolder(const QString& dir);
   static void previewQueueOnProjectSwitch(MainWindow& window, const QString& path);
   static void previewMode(MainWindow& window, const QString& path);
   static void panelStyle(MainWindow& window, const QString& path);

@@ -2251,7 +2251,7 @@ du papier environnant</translation>
     <message>
         <location line="+3"/>
         <location line="+972"/>
-        <location filename="../app/MainWindow.cpp" line="+3884"/>
+        <location filename="../app/MainWindow.cpp" line="+3898"/>
         <source>Go to page</source>
         <translation>Aller à la page</translation>
     </message>
@@ -2296,7 +2296,7 @@ du papier environnant</translation>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2740"/>
+        <location filename="../app/MainWindow.cpp" line="-2752"/>
         <source>Save project</source>
         <translation>Enregistrer le projet</translation>
     </message>
@@ -2748,7 +2748,7 @@ Pour la déterminer, exécuter le traitement de toutes les images à l&apos;éta
         <translation>%2 - ScanTailor Alternative %3 [%1bit]</translation>
     </message>
     <message numerus="yes">
-        <location line="+244"/>
+        <location line="+246"/>
         <source>Remove %n page(s) from the project?</source>
         <translation>
             <numerusform>Retirer %n page du projet ?</numerusform>
@@ -2756,7 +2756,7 @@ Pour la déterminer, exécuter le traitement de toutes les images à l&apos;éta
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+927"/>
+        <location line="+937"/>
         <source>Open %n source image(s)? This may open many windows.</source>
         <translation>
             <numerusform>Ouvrir %n image source ? Cela peut ouvrir de nombreuses fenêtres.</numerusform>
@@ -2791,7 +2791,7 @@ Demandes d&apos;ouverture ayant échoué :
 </translation>
     </message>
     <message>
-        <location line="-1143"/>
+        <location line="-1155"/>
         <location line="+46"/>
         <source>Error saving the project file!</source>
         <translation>Erreur lors de l&apos;enregistrement du fichier de projet!</translation>
@@ -2812,7 +2812,7 @@ Demandes d&apos;ouverture ayant échoué :
         <translation>Fichiers à insérer</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Images not in project (%1)</source>
         <translation>Images non-incluses (%1)</translation>
     </message>
@@ -2827,7 +2827,7 @@ Demandes d&apos;ouverture ayant échoué :
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location line="+477"/>
+        <location line="+487"/>
         <source>Front cover</source>
         <translation>Première de couverture</translation>
     </message>
@@ -4544,7 +4544,7 @@ Vous pouvez enregistrer le projet et réessayer après avoir corrigé le problè
     <message>
         <location filename="../app/ThumbnailLayoutControl.cpp" line="+31"/>
         <source>Facing pages is paused: sort order is &quot;%1&quot;.</source>
-        <translation>Pages en vis-à-vis suspendues : l'ordre de tri est « %1 ».</translation>
+        <translation>Pages en vis-à-vis suspendues : l&apos;ordre de tri est « %1 ».</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -4575,7 +4575,7 @@ Vous pouvez enregistrer le projet et réessayer après avoir corrigé le problè
 <context>
     <name>RelinkingDialog</name>
     <message>
-        <location filename="../app/RelinkingDialog.cpp" line="+40"/>
+        <location filename="../app/RelinkingDialog.cpp" line="+41"/>
         <source>Relink folder…</source>
         <translation>Réassocier le dossier…</translation>
     </message>
@@ -4595,17 +4595,17 @@ Vous pouvez enregistrer le projet et réessayer après avoir corrigé le problè
         <translation>Choisissez le nouvel emplacement du fichier sélectionné uniquement.</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+44"/>
         <source>Substitution file for %1</source>
         <translation>Fichier de substitution pour %1</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>Substitution directory for %1</source>
         <translation>Dossier de substitution pour %1</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+20"/>
         <source>This change would merge several files into one.</source>
         <translation>Ce changement combinerait plusieurs fichiers en un.</translation>
     </message>
@@ -4642,7 +4642,7 @@ Vous pouvez enregistrer le projet et réessayer après avoir corrigé le problè
 <context>
     <name>RelinkingModel</name>
     <message>
-        <location filename="../app/RelinkingModel.cpp" line="+167"/>
+        <location filename="../app/RelinkingModel.cpp" line="+169"/>
         <source>Missing</source>
         <translation>Manquant</translation>
     </message>
@@ -4650,6 +4650,11 @@ Vous pouvez enregistrer le projet et réessayer après avoir corrigé le problè
         <location line="+1"/>
         <source>Found</source>
         <translation>Trouvé</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Will be created</source>
+        <translation>Sera créé</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -4741,7 +4746,7 @@ Vous pouvez enregistrer le projet et réessayer après avoir corrigé le problè
     <message>
         <location line="+10"/>
         <source>How the thumbnail list arranges the pages. Facing pages shows page 1 alone, then two pages side by side along a middle line, as a book lies open.</source>
-        <translation>Comment la liste des vignettes dispose les pages. Pages en vis-à-vis affiche la page 1 seule, puis deux pages côte à côte de part et d'autre d'une ligne médiane, comme un livre ouvert.</translation>
+        <translation>Comment la liste des vignettes dispose les pages. Pages en vis-à-vis affiche la page 1 seule, puis deux pages côte à côte de part et d&apos;autre d&apos;une ligne médiane, comme un livre ouvert.</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -5154,7 +5159,7 @@ Les pages conservent les réglages que vous avez définis ; les pages sans régl
     <message>
         <location line="+7"/>
         <source>Show the pages as a book lies open: page 1 alone, then two pages side by side along a middle line</source>
-        <translation>Afficher les pages comme un livre ouvert : page 1 seule, puis deux pages côte à côte de part et d'autre d'une ligne médiane</translation>
+        <translation>Afficher les pages comme un livre ouvert : page 1 seule, puis deux pages côte à côte de part et d&apos;autre d&apos;une ligne médiane</translation>
     </message>
     <message>
         <location line="+111"/>

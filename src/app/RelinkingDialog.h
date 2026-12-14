@@ -26,6 +26,9 @@ class RelinkingDialog : public QDialog {
 
   explicit RelinkingDialog(const QString& projectFilePath, QWidget* parent = nullptr);
 
+  /** The project's output folder: when only it is missing, it shows as "Will be created" and relinking creates it. */
+  void addOutputFolder(const QString& path) { m_model.addPath(RelinkablePath(path, RelinkablePath::Dir), true); }
+
   ProxyFunction<RelinkingModel&, void, const RelinkablePath&> pathCollector() {
     return ProxyFunction<RelinkingModel&, void, const RelinkablePath&>(m_model);
   }
@@ -56,6 +59,8 @@ class RelinkingDialog : public QDialog {
   void updateSummary();
   void updateButtons();
   void relinkSelected(bool folder);
+  /** \p fileMode is a QFileDialog::FileMode. Returns an empty string when cancelled. */
+  QString chooseSubstitution(const QString& title, const QString& startDir, int fileMode);
   class QLabel* m_summary = nullptr;
   class QPushButton* m_relinkFolder = nullptr;
   class QPushButton* m_relinkFile = nullptr;

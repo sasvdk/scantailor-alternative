@@ -2243,7 +2243,7 @@ surrounding paper</source>
     <message>
         <location line="+3"/>
         <location line="+972"/>
-        <location filename="../app/MainWindow.cpp" line="+3884"/>
+        <location filename="../app/MainWindow.cpp" line="+3898"/>
         <source>Go to page</source>
         <translation>ページ指定</translation>
     </message>
@@ -2288,7 +2288,7 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2740"/>
+        <location filename="../app/MainWindow.cpp" line="-2752"/>
         <source>Save project</source>
         <translation>プロジェクトを保存</translation>
     </message>
@@ -2761,7 +2761,7 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         <translation>挿入するファイル</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Images not in project (%1)</source>
         <translation>プロジェクトにない画像 (%1)</translation>
     </message>
@@ -2778,7 +2778,7 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+545"/>
+        <location line="+555"/>
         <source>Rendering %n page(s) with changed fill zones…</source>
         <translation>
             <numerusform>変更された塗りつぶし領域を含む %n ページをレンダリングしています…</numerusform>
@@ -2792,12 +2792,12 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         </translation>
     </message>
     <message>
-        <location line="-924"/>
+        <location line="-934"/>
         <source>Remove</source>
         <translation>削除</translation>
     </message>
     <message>
-        <location line="+477"/>
+        <location line="+487"/>
         <source>Front cover</source>
         <translation>表紙</translation>
     </message>
@@ -4553,7 +4553,7 @@ You can save the project and retry after correcting the problem.
         <translation>直前の再リンクを元に戻す</translation>
     </message>
     <message>
-        <location filename="../app/RelinkingDialog.cpp" line="+40"/>
+        <location filename="../app/RelinkingDialog.cpp" line="+41"/>
         <source>Relink folder…</source>
         <translation>フォルダーを再リンク…</translation>
     </message>
@@ -4573,17 +4573,17 @@ You can save the project and retry after correcting the problem.
         <translation>選択したファイルの新しい場所のみを指定してください。</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+44"/>
         <source>Substitution file for %1</source>
         <translation>%1 の代替ファイル</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>Substitution directory for %1</source>
         <translation>%1 の代替フォルダー</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+20"/>
         <source>This change would merge several files into one.</source>
         <translation>この変更により、複数のファイルが1つにまとめられます。</translation>
     </message>
@@ -4608,7 +4608,7 @@ You can save the project and retry after correcting the problem.
 <context>
     <name>RelinkingModel</name>
     <message>
-        <location filename="../app/RelinkingModel.cpp" line="+167"/>
+        <location filename="../app/RelinkingModel.cpp" line="+169"/>
         <source>Missing</source>
         <translation>見つからない</translation>
     </message>
@@ -4616,6 +4616,11 @@ You can save the project and retry after correcting the problem.
         <location line="+1"/>
         <source>Found</source>
         <translation>見つかった</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Will be created</source>
+        <translation>作成されます</translation>
     </message>
     <message>
         <location line="+1"/>

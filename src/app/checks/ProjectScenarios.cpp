@@ -19,6 +19,7 @@
 #include <QDropEvent>
 #include <QElapsedTimer>
 #include <QFile>
+#include <QFileDialog>
 #include <QFontDatabase>
 #include <QGraphicsScene>
 #include <QGraphicsView>
@@ -92,6 +93,7 @@
 #include "DarkColorScheme.h"
 #include "DebugImages.h"
 #include "DefaultParamsDialog.h"
+#include "FileChooserIcons.h"
 #include "FilterData.h"
 #include "FilterOptionsWidget.h"
 #include "FixDpiDialog.h"
@@ -117,6 +119,7 @@
 #include "ProjectSession.h"
 #include "ProjectWriter.h"
 #include "RecentProjects.h"
+#include "RelinkablePath.h"
 #include "RelinkingDialog.h"
 #include "RelinkingDialogTestAccess.h"
 #include "ScenarioHarness.h"
@@ -124,6 +127,7 @@
 #include "SerializableSpline.h"
 #include "SettingsDialog.h"
 #include "ShowInExplorer.h"
+#include "SidePanelWidths.h"
 #include "StageListView.h"
 #include "StageSequence.h"
 #include "StyledIconPack.h"
@@ -2008,6 +2012,174 @@ void HomeScreenChecks::relinkBackgroundsAndCovers(MainWindow& window, const QStr
   Access::closeWithoutSaving(window);
 }
 
+// Runs \p open, which shows one of STA's own file choosers modally, and requires that chooser to use the plain
+// icons. Closes it right away.
+static void requirePlainIconChooser(const std::function<void()>& open, const std::string& name, bool foldersOnly) {
+  bool seen = false;
+  bool own = false;
+  bool plain = false;
+  bool dirsOnly = false;
+  QTimer::singleShot(200, [&] {
+    auto* chooser = qobject_cast<QFileDialog*>(QApplication::activeModalWidget());
+    if (!chooser) {
+      return;
+    }
+    seen = true;
+    own = chooser->testOption(QFileDialog::DontUseNativeDialog);
+    plain = chooser->iconProvider() == file_chooser::plainIcons();
+    dirsOnly = chooser->testOption(QFileDialog::ShowDirsOnly);
+    chooser->reject();
+  });
+  open();
+  settle();
+  require(seen, "the " + name + " chooser did not open");
+  require(own, "the " + name + " chooser is not STA's own");
+  require(plain, "the " + name + " chooser asks Windows for file icons");
+  require(dirsOnly == foldersOnly,
+          foldersOnly ? "the " + name + " chooser shows files" : "the " + name + " chooser hides files");
+}
+
+// STA's own file choosers never ask Windows for file icons. Those come from Explorer add-ons that load into
+// STA, and one (SageThumbs) deadlocked while loading and froze the Relink folder chooser for good.
+void HomeScreenChecks::fileChooserIcons(MainWindow& window, const QString& path) {
+  const file_chooser::PlainIconProvider* icons = file_chooser::plainIcons();
+  const qint64 fileKey = icons->icon(QAbstractFileIconProvider::File).cacheKey();
+  const qint64 folderKey = icons->icon(QAbstractFileIconProvider::Folder).cacheKey();
+  require(fileKey != folderKey, "files and folders get the same plain icon");
+  require(icons->icon(QFileInfo(path)).cacheKey() == fileKey, "a file does not get the plain file icon");
+  require(icons->icon(QFileInfo(QFileInfo(path).path())).cacheKey() == folderKey,
+          "a folder does not get the plain folder icon");
+  require(icons->icon(QDir::drives().front()).cacheKey() == folderKey, "a drive does not get the plain folder icon");
+
+  window.show();
+  window.openProject(path);
+  settle();
+  waitForIdle(window, 30s, "the project");
+  requirePlainIconChooser([&] { Access::showInsertFileDialog(window); }, "Files to insert", false);
+
+  RelinkingDialog relink(path);
+  relink.pathCollector()(RelinkablePath(QFileInfo(path).path() + "/gone/missing.png", RelinkablePath::File));
+  relink.show();
+  waitUntil([&] { return RelinkAccess::missingCount(relink) != 0; }, 5s, "the Relinking dialog to find the file");
+  auto* listView = child<QListView>(relink, "listView");
+  listView->setCurrentIndex(listView->model()->index(0, 0));
+  settle();
+  requirePlainIconChooser([&] { child<QPushButton>(relink, "relinkFolderButton")->click(); }, "Relink folder", true);
+  requirePlainIconChooser([&] { child<QPushButton>(relink, "relinkFileButton")->click(); }, "Relink file", false);
+  relink.reject();
+  std::cout << "file chooser icon checks passed" << std::endl;
+  Access::closeWithoutSaving(window);
+}
+
+// The row of \p dialog whose text ends with \p path (native separators), or an empty string.
+static QString relinkRowEndingWith(RelinkingDialog& dialog, const QString& path) {
+  QAbstractItemModel* rows = child<QListView>(dialog, "listView")->model();
+  for (int row = 0; row < rows->rowCount(); ++row) {
+    const QString text = rows->index(row, 0).data().toString();
+    if (text.endsWith(QDir::toNativeSeparators(path))) {
+      return text;
+    }
+  }
+  return QString();
+}
+
+// Relink folder in a moved project, the way people did it (1.0.118): the folder chooser lists folders only, and
+// Choose with nothing picked takes the folder that is open. The output folder that did not move along is not
+// "missing": inside a folder that exists it shows as "Will be created", and relinking creates it.
+void HomeScreenChecks::relinkOutputFolder(const QString& dir) {
+  const QString root = QDir::cleanPath(dir);
+  QDir().mkpath(root + "/moved");
+  QFile(root + "/moved/page.png").open(QIODevice::WriteOnly);
+  RelinkingDialog relink(root + "/x.ScanTailor");
+  relink.pathCollector()(RelinkablePath(root + "/gone/page.png", RelinkablePath::File));
+  relink.addOutputFolder(root + "/gone/out");
+  relink.show();
+  waitUntil([&] { return RelinkAccess::missingCount(relink) == 2; }, 5s, "the scan and the output folder missing");
+
+  auto* listView = child<QListView>(relink, "listView");
+  for (int row = 0; row < listView->model()->rowCount(); ++row) {
+    if (listView->model()->index(row, 0).data().toString().endsWith("page.png")) {
+      listView->setCurrentIndex(listView->model()->index(row, 0));
+    }
+  }
+  settle();
+  bool chooseEnabled = false;
+  QTimer::singleShot(200, [&] {
+    auto* chooser = qobject_cast<QFileDialog*>(QApplication::activeModalWidget());
+    if (!chooser) {
+      return;
+    }
+    chooser->setDirectory(root + "/moved");
+    settle();
+    QPushButton* choose = child<QDialogButtonBox>(*chooser, "buttonBox")->button(QDialogButtonBox::Open);
+    chooseEnabled = choose->isEnabled();
+    if (chooseEnabled) {
+      choose->click();
+    } else {
+      chooser->reject();
+    }
+  });
+  child<QPushButton>(relink, "relinkFolderButton")->click();
+  settle();
+  require(chooseEnabled, "Choose is disabled inside the folder");
+  waitUntil([&] { return RelinkAccess::missingCount(relink) == 0; }, 5s, "nothing missing after the relink");
+  require(relinkRowEndingWith(relink, root + "/moved/page.png").startsWith("Found"), "the scan is not found");
+  const QString outRow = relinkRowEndingWith(relink, root + "/moved/out");
+  std::cout << "output folder row: " << outRow.toStdString() << std::endl;
+  require(outRow.startsWith("Will be created"), "the moved output folder does not say it will be created");
+  require(child<QLabel>(relink, "relinkSummary")->text().startsWith("All files were found."),
+          "the summary still reports something missing");
+  relink.reject();
+  std::cout << "relink output folder checks passed" << std::endl;
+}
+
+// Where \p widget is, in \p window's coordinates.
+static QRect rectIn(QWidget& window, QWidget& widget) {
+  return QRect(widget.mapTo(&window, QPoint()), widget.size());
+}
+
+// On a laptop screen (1280 wide, from the screen file CTest gives this check) a maximized window must stay on the
+// screen when a project opens, with the thumbnail panel in view. Panel widths remembered from a big monitor
+// take at most two thirds of the window. Before 1.0.117 the window grew past the screen's edge.
+void HomeScreenChecks::laptopPanels(MainWindow& window, const QString& path) {
+  using side_panels::fitToWindow;
+  const side_panels::Widths kept = fitToWindow({300, 200}, 1280);
+  require(kept.filters == 300 && kept.thumbnails == 200, "widths that fit are changed");
+  const side_panels::Widths shrunk = fitToWindow({450, 700}, 1280);
+  require(shrunk.filters + shrunk.thumbnails <= 853 && shrunk.filters * 700 / 450 >= shrunk.thumbnails - 2,
+          "widths that do not fit are not shrunk in proportion");
+  const side_panels::Widths none = fitToWindow({0, 0}, 1280);
+  require(none.filters == 0 && none.thumbnails == 0, "no remembered widths become widths");
+  const QRect screen = window.screen()->availableGeometry();
+  std::cout << "screen " << screen.width() << " x " << screen.height() << std::endl;
+  require(screen.width() == 1280, "the check does not run on its 1280-pixel laptop screen");
+  ApplicationSettings& settings = ApplicationSettings::getInstance();
+  settings.setFiltersPanelWidth(450);
+  settings.setThumbnailsPanelWidth(700);
+  window.showMaximized();
+  settle();
+  window.openProject(path);
+  settle();
+  waitForIdle(window, 30s, "the project");
+  // Remembered widths are applied again for a few seconds while the thumbnails load.
+  QElapsedTimer clock;
+  clock.start();
+  while (clock.elapsed() < 1500) {
+    QCoreApplication::processEvents(QEventLoop::AllEvents, 50);
+  }
+  const QRect frame = window.frameGeometry();
+  const QRect thumbnails = rectIn(window, *child<QDockWidget>(window, "thumbnailsDockWidget"));
+  const QRect page = rectIn(window, *window.centralWidget());
+  std::cout << "window " << frame.width() << ", thumbnails " << thumbnails.left() << ".." << thumbnails.right()
+            << ", page " << page.width() << std::endl;
+  require(frame.width() <= screen.width(), "the maximized window grew wider than the screen");
+  require(thumbnails.right() < window.width(), "the thumbnail panel is cut off at the window's right edge");
+  const int panels = thumbnails.width() + child<QDockWidget>(window, "filterDockWidget")->width();
+  require(panels * 3 <= window.width() * 2 + 6, "the remembered panel widths take more than two thirds of the window");
+  std::cout << "laptop panel checks passed" << std::endl;
+  Access::closeWithoutSaving(window);
+}
+
 static int droppedTask(const QStringList&) {
   return scenario::runGuarded([] {
     const QString path = writeSyntheticProject(scenario::scratchFolder(), 12);
@@ -2044,7 +2216,10 @@ void scenario::registerProjectModes(std::vector<ScenarioMode>& modes) {
   modes.push_back({"--preview-queue", 0, 0, "", previewQueue});
   modes.push_back(pathMode("--shutdown-project", &HomeScreenChecks::shutdown));
   modes.push_back(pathMode("--window-project", &HomeScreenChecks::windowProject));
+  modes.push_back(pathMode("--relink-output-folder", &HomeScreenChecks::relinkOutputFolder, "<folder>"));
   modes.push_back(pathMode("--project-info-project", &HomeScreenChecks::projectInfo));
   modes.push_back(windowMode("--relink-extras-project", &HomeScreenChecks::relinkBackgroundsAndCovers));
+  modes.push_back(windowMode("--file-chooser-icons-project", &HomeScreenChecks::fileChooserIcons));
+  modes.push_back(windowMode("--laptop-panels-project", &HomeScreenChecks::laptopPanels));
   modes.push_back(pathMode("--insert-order-project", &HomeScreenChecks::insertOrder));
 }

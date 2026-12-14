@@ -98,7 +98,10 @@ void RelinkingListView::drawStatusLayer(QPainter* painter) {
     rect.setWidth(itemRect.height());
     rect.moveRight(drawingRect.right());
 
-    const int status = index.data(RelinkingModel::UncommittedStatusRole).toInt();
+    int status = index.data(RelinkingModel::UncommittedStatusRole).toInt();
+    if (status == RelinkingModel::WillBeCreated) {
+      status = RelinkingModel::Exists;  // nothing to fix: green, like a found one
+    }
     groupAggregator.process(rect, status);
 
     if ((row != topIndex.row()) && !itemRect.intersects(drawingRect)) {

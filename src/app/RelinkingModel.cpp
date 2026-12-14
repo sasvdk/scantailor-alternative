@@ -4,6 +4,7 @@
 #include "RelinkingModel.h"
 
 #include <core/IconProvider.h>
+#include <core/Utils.h>
 #include <foundation/Hashes.h>
 
 #include <QCoreApplication>
@@ -49,14 +50,15 @@ class RelinkingModel::StatusUpdateThread : private QThread {
    * Requesting the same item multiple times will just move the existing
    * record to the top of the stack.
    */
-  void requestStatusUpdate(const QString& path, int row);
+  void requestStatusUpdate(const QString& path, int row, bool createWhenMissing);
 
  private:
   struct Task {
     QString path;
     int row;
+    bool createWhenMissing;
 
-    Task(const QString& p, int r) : path(p), row(r) {}
+    Task(const QString& p, int r, bool create) : path(p), row(r), createWhenMissing(create) {}
   };
 
   class HashedByPathTag;
@@ -164,9 +166,10 @@ QVariant RelinkingModel::data(const QModelIndex& index, int role) const {
         path = QDir::toNativeSeparators(path);
       }
       // The status in words, not only as the colored bar (1.0.83).
-      const QString status = item.uncommittedStatus == Missing  ? tr("Missing")
-                             : item.uncommittedStatus == Exists ? tr("Found")
-                                                                : tr("Checking…");
+      const QString status = item.uncommittedStatus == Missing         ? tr("Missing")
+                             : item.uncommittedStatus == Exists        ? tr("Found")
+                             : item.uncommittedStatus == WillBeCreated ? tr("Will be created")
+                                                                       : tr("Checking…");
       return status + QStringLiteral("  ·  ") + path;
     }
     case Qt::ToolTipRole:
@@ -181,7 +184,7 @@ QVariant RelinkingModel::data(const QModelIndex& index, int role) const {
   return QVariant();
 }
 
-void RelinkingModel::addPath(const RelinkablePath& path) {
+void RelinkingModel::addPath(const RelinkablePath& path, const bool createWhenMissing) {
   const QString& normalizedPath(path.normalizedPath());
 
   const std::pair<std::set<QString>::iterator, bool> ins(m_origPathSet.insert(path.normalizedPath()));
@@ -192,6 +195,7 @@ void RelinkingModel::addPath(const RelinkablePath& path) {
 
   beginInsertRows(QModelIndex(), static_cast<int>(m_items.size()), static_cast<int>(m_items.size()));
   m_items.emplace_back(path);
+  m_items.back().createWhenMissing = createWhenMissing;
   endInsertRows();
 
   requestStatusUpdate(index(static_cast<int>(m_items.size() - 1)));
@@ -336,7 +340,7 @@ void RelinkingModel::requestStatusUpdate(const QModelIndex& index) {
   Item& item = m_items[index.row()];
   item.uncommittedStatus = StatusUpdatePending;
 
-  m_statusUpdateThread->requestStatusUpdate(item.uncommittedPath, index.row());
+  m_statusUpdateThread->requestStatusUpdate(item.uncommittedPath, index.row(), item.createWhenMissing);
 }
 
 void RelinkingModel::customEvent(QEvent* event) {
@@ -380,7 +384,9 @@ RelinkingModel::StatusUpdateThread::~StatusUpdateThread() {
   wait();
 }
 
-void RelinkingModel::StatusUpdateThread::requestStatusUpdate(const QString& path, int row) {
+void RelinkingModel::StatusUpdateThread::requestStatusUpdate(const QString& path,
+                                                             int row,
+                                                             const bool createWhenMissing) {
   const QMutexLocker locker(&m_mutex);
   if (m_exiting) {
     return;
@@ -391,7 +397,7 @@ void RelinkingModel::StatusUpdateThread::requestStatusUpdate(const QString& path
     return;
   }
 
-  const std::pair<TasksByPath::iterator, bool> ins(m_tasksByPath.insert(Task(path, row)));
+  const std::pair<TasksByPath::iterator, bool> ins(m_tasksByPath.insert(Task(path, row, createWhenMissing)));
 
   // Whether inserted or being already there, move it to the front of priority queue.
   m_tasksByPriority.relocate(m_tasksByPriority.end(), m_tasks.project<OrderedByPriorityTag>(ins.first));
@@ -437,8 +443,11 @@ void RelinkingModel::StatusUpdateThread::run() try {
     {
       const MutexUnlocker unlocker(&m_mutex);
 
-      const bool exists = QFile::exists(task.path);
-      const StatusUpdateResponse response(task.path, task.row, exists ? Exists : Missing);
+      Status status = QFile::exists(task.path) ? Exists : Missing;
+      if (status == Missing && task.createWhenMissing && core::Utils::canCreateOutputDir(task.path)) {
+        status = WillBeCreated;
+      }
+      const StatusUpdateResponse response(task.path, task.row, status);
       QCoreApplication::postEvent(m_owner, new PayloadEvent<StatusUpdateResponse>(response));
     }
 

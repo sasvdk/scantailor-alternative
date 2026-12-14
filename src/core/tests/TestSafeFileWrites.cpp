@@ -11,6 +11,7 @@
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QImage>
 #include <QTemporaryDir>
 #include <atomic>
@@ -266,6 +267,24 @@ BOOST_AUTO_TEST_CASE(make_path_reports_a_file_in_the_way) {
   BOOST_CHECK(!core::Utils::makePath(blocker));
   BOOST_CHECK(!core::Utils::makePath(blocker + QStringLiteral("/speckles")));
   BOOST_CHECK(core::Utils::makePath(temp.path() + QStringLiteral("/a/b")));
+}
+
+// Relinking a moved project creates its missing output folder, but only inside a folder that exists.
+BOOST_AUTO_TEST_CASE(relinking_creates_a_missing_output_folder_only_where_its_parent_exists) {
+  QTemporaryDir temp;
+  BOOST_REQUIRE(temp.isValid());
+  const QString out = temp.path() + QStringLiteral("/out");
+  BOOST_CHECK(core::Utils::canCreateOutputDir(out));
+  BOOST_CHECK(core::Utils::maybeCreateOutputDir(out));
+  BOOST_CHECK(QFileInfo(out).isDir());
+  BOOST_CHECK(!core::Utils::canCreateOutputDir(out));
+  BOOST_CHECK(core::Utils::maybeCreateOutputDir(out));
+
+  const QString stray = temp.path() + QStringLiteral("/gone/out");
+  BOOST_CHECK(!core::Utils::canCreateOutputDir(stray));
+  BOOST_CHECK(!core::Utils::maybeCreateOutputDir(stray));
+  BOOST_CHECK(!QFileInfo::exists(temp.path() + QStringLiteral("/gone")));
+  BOOST_CHECK(!core::Utils::canCreateOutputDir(QString()));
 }
 
 BOOST_AUTO_TEST_SUITE_END()

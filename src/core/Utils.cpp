@@ -106,6 +106,21 @@ void Utils::maybeCreateCacheDir(const QString& outputDir) {
   // so to prevent confusion this function return void.
 }
 
+bool Utils::canCreateOutputDir(const QString& outputDir) {
+  const QFileInfo folder(outputDir);
+  if (outputDir.isEmpty() || folder.exists()) {
+    return false;
+  }
+  return folder.absoluteDir().exists();
+}
+
+bool Utils::maybeCreateOutputDir(const QString& outputDir) {
+  if (canCreateOutputDir(outputDir)) {
+    QDir().mkdir(outputDir);
+  }
+  return !outputDir.isEmpty() && QFileInfo(outputDir).isDir();
+}
+
 QString Utils::outputDirToThumbDir(const QString& outputDir) {
   return outputDir + QLatin1String("/cache/thumbs");
 }

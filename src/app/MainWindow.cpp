@@ -63,6 +63,7 @@
 #include "DebugImages.h"
 #include "DefaultParamsDialog.h"
 #include "ErrorWidget.h"
+#include "FileChooserIcons.h"
 #include "FilterOptionsWidget.h"
 #include "FixDpiDialog.h"
 #include "ImageFileTypes.h"
@@ -93,6 +94,7 @@
 #include "RelinkingDialog.h"
 #include "ScopedIncDec.h"
 #include "SettingsDialog.h"
+#include "SidePanelWidths.h"
 #include "SkinnedButton.h"
 #include "SmartFilenameOrdering.h"
 #include "StageSequence.h"
@@ -1631,7 +1633,7 @@ void MainWindow::showRelinkingDialog() {
   dialog->setWindowModality(Qt::WindowModal);
 
   m_session->pages()->listRelinkablePaths(dialog->pathCollector());
-  dialog->pathCollector()(RelinkablePath(m_session->fileNames().outDir(), RelinkablePath::Dir));
+  dialog->addOutputFolder(m_session->fileNames().outDir());
   for (const RelinkablePath& path : m_session->otherRelinkablePaths()) {
     dialog->pathCollector()(path);
   }
@@ -2933,7 +2935,9 @@ void MainWindow::showInsertFileDialog(BeforeOrAfter beforeOrAfter, const ImageId
   }
   auto dialog = std::make_unique<QFileDialog>(this, tr("Files to insert"), dialogDir);
   dialog->setFileMode(QFileDialog::ExistingFiles);
+  // A proxy model makes this STA's own chooser, so it needs the plain icons (see FileChooserIcons.h).
   dialog->setProxyModel(new ProxyModel(*m_session->pages()));
+  file_chooser::usePlainIcons(*dialog);
   dialog->setNameFilter(tr("Images not in project (%1)").arg(imagefiles::scanNameFilter()));
   // XXX: Adding individual pages from a multi-page TIFF where
   // some of the pages are already in project is not supported right now.
@@ -3139,6 +3143,14 @@ void MainWindow::setDockWidgetsVisible(bool state) {
   if (!state && wasShown) {
     saveDockWidths();
   }
+  // While Qt lays out panels that just appeared, it counts the page area's current width into the window's
+  // minimum and widens the window to it, a maximized one too. On a laptop screen that put the thumbnail panel
+  // past the screen's edge. The minimum is right again once the layout has settled, so it waits until then.
+  if (state != wasShown && layout()->sizeConstraint() != QLayout::SetNoConstraint) {
+    const QLayout::SizeConstraint constraint = layout()->sizeConstraint();
+    layout()->setSizeConstraint(QLayout::SetNoConstraint);
+    QTimer::singleShot(0, this, [this, constraint] { layout()->setSizeConstraint(constraint); });
+  }
   filterDockWidget->setVisible(state);
   thumbnailsDockWidget->setVisible(state);
   if (state && !wasShown && isVisible()) {
@@ -3166,8 +3178,10 @@ void MainWindow::saveDockWidths() {
 
 void MainWindow::restoreDockWidths() {
   const ApplicationSettings& settings = ApplicationSettings::getInstance();
-  m_pendingFiltersWidth = settings.getFiltersPanelWidth();
-  m_pendingThumbnailsWidth = settings.getThumbnailsPanelWidth();
+  const side_panels::Widths fitted
+      = side_panels::fitToWindow({settings.getFiltersPanelWidth(), settings.getThumbnailsPanelWidth()}, width());
+  m_pendingFiltersWidth = fitted.filters;
+  m_pendingThumbnailsWidth = fitted.thumbnails;
   if (m_pendingFiltersWidth <= 0 && m_pendingThumbnailsWidth <= 0) {
     return;
   }

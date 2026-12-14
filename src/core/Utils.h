@@ -37,6 +37,16 @@ class Utils {
    */
   static void maybeCreateCacheDir(const QString& outputDir);
 
+  /**
+   * True when the output folder \p outputDir is missing but the folder it belongs in exists, so relinking
+   * can create it. A folder whose parent is missing too is not created: that path is most likely
+   * wrong (a project from another PC), and creating it would leave stray folders.
+   */
+  static bool canCreateOutputDir(const QString& outputDir);
+
+  /** Creates \p outputDir when canCreateOutputDir() says so. True when the folder exists afterwards. */
+  static bool maybeCreateOutputDir(const QString& outputDir);
+
   static QString outputDirToThumbDir(const QString& outputDir);
 
   static std::shared_ptr<ThumbnailPixmapCache> createThumbnailCache(const QString& outputDir);

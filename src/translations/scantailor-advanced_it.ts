@@ -2251,7 +2251,7 @@ la carta circostante</translation>
     <message>
         <location line="+3"/>
         <location line="+972"/>
-        <location filename="../app/MainWindow.cpp" line="+3884"/>
+        <location filename="../app/MainWindow.cpp" line="+3898"/>
         <source>Go to page</source>
         <translation>Vai a pagina</translation>
     </message>
@@ -2296,7 +2296,7 @@ la carta circostante</translation>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2740"/>
+        <location filename="../app/MainWindow.cpp" line="-2752"/>
         <source>Save project</source>
         <translation>Salva progetto</translation>
     </message>
@@ -2769,7 +2769,7 @@ Per determinarla, eseguire l&apos;elaborazione in batch in “Seleziona contenut
         <translation>File da inserire</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Images not in project (%1)</source>
         <translation>Immagini non presenti nel progetto (%1)</translation>
     </message>
@@ -2787,7 +2787,7 @@ Per determinarla, eseguire l&apos;elaborazione in batch in “Seleziona contenut
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+545"/>
+        <location line="+555"/>
         <source>Rendering %n page(s) with changed fill zones…</source>
         <translation>
             <numerusform>Rendering di %n pagina con zone di riempimento modificate…</numerusform>
@@ -2803,12 +2803,12 @@ Per determinarla, eseguire l&apos;elaborazione in batch in “Seleziona contenut
         </translation>
     </message>
     <message>
-        <location line="-924"/>
+        <location line="-934"/>
         <source>Remove</source>
         <translation>Rimuovi</translation>
     </message>
     <message>
-        <location line="+477"/>
+        <location line="+487"/>
         <source>Front cover</source>
         <translation>Copertina</translation>
     </message>
@@ -4544,12 +4544,12 @@ You can save the project and retry after correcting the problem.
     <message>
         <location filename="../app/ThumbnailLayoutControl.cpp" line="+31"/>
         <source>Facing pages is paused: sort order is &quot;%1&quot;.</source>
-        <translation>Pagine affiancate sospese: l'ordinamento è "%1".</translation>
+        <translation>Pagine affiancate sospese: l&apos;ordinamento è &quot;%1&quot;.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Facing pages is paused: the list is in reverse order.</source>
-        <translation>Pagine affiancate sospese: l'elenco è in ordine inverso.</translation>
+        <translation>Pagine affiancate sospese: l&apos;elenco è in ordine inverso.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -4586,7 +4586,7 @@ You can save the project and retry after correcting the problem.
         <translation>Annulla l&apos;ultimo ricollegamento</translation>
     </message>
     <message>
-        <location filename="../app/RelinkingDialog.cpp" line="+40"/>
+        <location filename="../app/RelinkingDialog.cpp" line="+41"/>
         <source>Relink folder…</source>
         <translation>Ricollega cartella…</translation>
     </message>
@@ -4606,17 +4606,17 @@ You can save the project and retry after correcting the problem.
         <translation>Scegliere la nuova posizione del solo file selezionato.</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+44"/>
         <source>Substitution file for %1</source>
         <translation>File sostitutivo per %1</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>Substitution directory for %1</source>
         <translation>Cartella sostitutiva per %1</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+20"/>
         <source>This change would merge several files into one.</source>
         <translation>Questa modifica unirebbe più file in uno solo.</translation>
     </message>
@@ -4642,7 +4642,7 @@ You can save the project and retry after correcting the problem.
 <context>
     <name>RelinkingModel</name>
     <message>
-        <location filename="../app/RelinkingModel.cpp" line="+167"/>
+        <location filename="../app/RelinkingModel.cpp" line="+169"/>
         <source>Missing</source>
         <translation>Mancante</translation>
     </message>
@@ -4650,6 +4650,11 @@ You can save the project and retry after correcting the problem.
         <location line="+1"/>
         <source>Found</source>
         <translation>Trovato</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Will be created</source>
+        <translation>Verrà creata</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -4746,7 +4751,7 @@ You can save the project and retry after correcting the problem.
     <message>
         <location line="+10"/>
         <source>How the thumbnail list arranges the pages. Facing pages shows page 1 alone, then two pages side by side along a middle line, as a book lies open.</source>
-        <translation>Come l'elenco delle miniature dispone le pagine. Pagine affiancate mostra la pagina 1 da sola, poi due pagine affiancate lungo una linea centrale, come un libro aperto.</translation>
+        <translation>Come l&apos;elenco delle miniature dispone le pagine. Pagine affiancate mostra la pagina 1 da sola, poi due pagine affiancate lungo una linea centrale, come un libro aperto.</translation>
     </message>
     <message>
         <location line="+4"/>

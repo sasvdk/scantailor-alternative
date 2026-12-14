@@ -2251,7 +2251,7 @@ o papel envolvente</translation>
     <message>
         <location line="+3"/>
         <location line="+972"/>
-        <location filename="../app/MainWindow.cpp" line="+3884"/>
+        <location filename="../app/MainWindow.cpp" line="+3898"/>
         <source>Go to page</source>
         <translation>Ir para a página</translation>
     </message>
@@ -2296,7 +2296,7 @@ o papel envolvente</translation>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2740"/>
+        <location filename="../app/MainWindow.cpp" line="-2752"/>
         <source>Save project</source>
         <translation>Guardar projeto</translation>
     </message>
@@ -2748,7 +2748,7 @@ Para determinar o tamanho da páginas, execute o processamento em lote em &quot;
         <translation>%2 - ScanTailor Alternative %3 [%1bit]</translation>
     </message>
     <message numerus="yes">
-        <location line="+244"/>
+        <location line="+246"/>
         <source>Remove %n page(s) from the project?</source>
         <translation>
             <numerusform>Remover %n página do projeto?</numerusform>
@@ -2756,7 +2756,7 @@ Para determinar o tamanho da páginas, execute o processamento em lote em &quot;
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+927"/>
+        <location line="+937"/>
         <source>Open %n source image(s)? This may open many windows.</source>
         <translation>
             <numerusform>Abrir %n imagem de origem? Isto poderá abrir muitas janelas.</numerusform>
@@ -2791,7 +2791,7 @@ Pedidos de abertura que falharam:
 </translation>
     </message>
     <message>
-        <location line="-1143"/>
+        <location line="-1155"/>
         <location line="+46"/>
         <source>Error saving the project file!</source>
         <translation>Erro ao guardar o ficheiro do projeto!</translation>
@@ -2812,7 +2812,7 @@ Pedidos de abertura que falharam:
         <translation>Arquivos a inserir</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Images not in project (%1)</source>
         <translation>Imagens que não pertencem ao projeto (%1)</translation>
     </message>
@@ -2827,7 +2827,7 @@ Pedidos de abertura que falharam:
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location line="+477"/>
+        <location line="+487"/>
         <source>Front cover</source>
         <translation>Capa frontal</translation>
     </message>
@@ -4544,7 +4544,7 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
     <message>
         <location filename="../app/ThumbnailLayoutControl.cpp" line="+31"/>
         <source>Facing pages is paused: sort order is &quot;%1&quot;.</source>
-        <translation>Páginas lado a lado em pausa: a ordem de classificação é "%1".</translation>
+        <translation>Páginas lado a lado em pausa: a ordem de classificação é &quot;%1&quot;.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -4575,7 +4575,7 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
 <context>
     <name>RelinkingDialog</name>
     <message>
-        <location filename="../app/RelinkingDialog.cpp" line="+40"/>
+        <location filename="../app/RelinkingDialog.cpp" line="+41"/>
         <source>Relink folder…</source>
         <translation>Voltar a ligar pasta…</translation>
     </message>
@@ -4595,17 +4595,17 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
         <translation>Escolha o novo local apenas do ficheiro selecionado.</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+44"/>
         <source>Substitution file for %1</source>
         <translation>Ficheiro de substituição para %1</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>Substitution directory for %1</source>
         <translation>Pasta de substituição para %1</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+20"/>
         <source>This change would merge several files into one.</source>
         <translation>Esta alteração poderá fundir vários ficheiros em apenas um.</translation>
     </message>
@@ -4642,7 +4642,7 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
 <context>
     <name>RelinkingModel</name>
     <message>
-        <location filename="../app/RelinkingModel.cpp" line="+167"/>
+        <location filename="../app/RelinkingModel.cpp" line="+169"/>
         <source>Missing</source>
         <translation>Em falta</translation>
     </message>
@@ -4650,6 +4650,11 @@ Pode guardar o projeto e tentar novamente depois de corrigir o problema.
         <location line="+1"/>
         <source>Found</source>
         <translation>Encontrado</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Will be created</source>
+        <translation>Será criada</translation>
     </message>
     <message>
         <location line="+1"/>

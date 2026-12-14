@@ -42,6 +42,8 @@ class MainWindow::TestAccess {
   static QStackedLayout& imageFrameLayout(MainWindow& window) { return *window.m_imageFrameLayout; }
   static FilterOptionsWidget* optionsWidget(MainWindow& window) { return window.m_optionsWidget.data(); }
   static StatusBarPanel& statusBarPanel(MainWindow& window) { return *window.m_statusBarPanel; }
+  // The "Files to insert" chooser of "Insert here…" past the last page. Modal: returns when it is closed.
+  static void showInsertFileDialog(MainWindow& window) { window.showInsertFileDialog(BEFORE, ImageId()); }
   static QWidget* sizeFilterRow(MainWindow& window) { return window.m_sizeFilterRow; }
   static ProjectInfoDialog* projectInfoDialog(MainWindow& window) { return window.m_projectInfoDialog.data(); }
 

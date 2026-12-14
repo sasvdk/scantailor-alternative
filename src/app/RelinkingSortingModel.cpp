@@ -3,8 +3,6 @@
 
 #include "RelinkingSortingModel.h"
 
-#include <cassert>
-
 #include "RelinkingModel.h"
 
 RelinkingSortingModel::RelinkingSortingModel(QObject* parent) : QSortFilterProxyModel(parent) {
@@ -15,17 +13,13 @@ RelinkingSortingModel::RelinkingSortingModel(QObject* parent) : QSortFilterProxy
 bool RelinkingSortingModel::lessThan(const QModelIndex& left, const QModelIndex& right) const {
   const int leftStatus = left.data(RelinkingModel::UncommittedStatusRole).toInt();
   const int rightStatus = right.data(RelinkingModel::UncommittedStatusRole).toInt();
-  if (leftStatus != rightStatus) {
-    if (leftStatus == RelinkingModel::Missing) {
-      return true;  // Missing items go before other ones.
-    } else if (rightStatus == RelinkingModel::Missing) {
-      return false;
-    } else if (leftStatus == RelinkingModel::StatusUpdatePending) {
-      return true;  // These go after missing ones.
-    } else if (rightStatus == RelinkingModel::StatusUpdatePending) {
-      return false;
-    }
-    assert(!"Unreachable");
+  // Missing items go first, then the ones still being checked; found ones and an output folder that will be
+  // created sort together by path.
+  const auto rank = [](const int status) {
+    return status == RelinkingModel::Missing ? 0 : status == RelinkingModel::StatusUpdatePending ? 1 : 2;
+  };
+  if (rank(leftStatus) != rank(rightStatus)) {
+    return rank(leftStatus) < rank(rightStatus);
   }
 
   const int leftType = left.data(RelinkingModel::TypeRole).toInt();

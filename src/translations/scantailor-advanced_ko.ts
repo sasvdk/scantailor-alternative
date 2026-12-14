@@ -2243,7 +2243,7 @@ surrounding paper</source>
     <message>
         <location line="+3"/>
         <location line="+972"/>
-        <location filename="../app/MainWindow.cpp" line="+3884"/>
+        <location filename="../app/MainWindow.cpp" line="+3898"/>
         <source>Go to page</source>
         <translation>페이지로 이동</translation>
     </message>
@@ -2288,7 +2288,7 @@ surrounding paper</source>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../app/MainWindow.cpp" line="-2740"/>
+        <location filename="../app/MainWindow.cpp" line="-2752"/>
         <source>Save project</source>
         <translation>프로젝트 저장</translation>
     </message>
@@ -2724,14 +2724,14 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Mar
         <translation>%2 - ScanTailor Alternative %3 [%1bit]</translation>
     </message>
     <message numerus="yes">
-        <location line="+244"/>
+        <location line="+246"/>
         <source>Remove %n page(s) from the project?</source>
         <translation>
             <numerusform>프로젝트에서 페이지 %n개를 제거하시겠습니까?</numerusform>
         </translation>
     </message>
     <message>
-        <location line="+480"/>
+        <location line="+490"/>
         <source>Front cover</source>
         <translation>앞표지</translation>
     </message>
@@ -2842,7 +2842,7 @@ Open requests that failed:
 </translation>
     </message>
     <message>
-        <location line="-1143"/>
+        <location line="-1155"/>
         <location line="+46"/>
         <source>Error saving the project file!</source>
         <translation>프로젝트를 저장하는 데 실패했습니다!</translation>
@@ -2863,7 +2863,7 @@ Open requests that failed:
         <translation>삽입할 파일</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Images not in project (%1)</source>
         <translation>프로젝트 (%1)에 이미지가 없습니다</translation>
     </message>
@@ -2894,7 +2894,7 @@ Open requests that failed:
         <translation>현재 페이지 다시 로드</translation>
     </message>
     <message>
-        <location filename="../app/MainWindow.cpp" line="+854"/>
+        <location filename="../app/MainWindow.cpp" line="+864"/>
         <source>Enter the page number:</source>
         <translation>페이지 번호를 입력하십시오:</translation>
     </message>
@@ -4511,7 +4511,7 @@ You can save the project and retry after correcting the problem.
     <message>
         <location filename="../app/ThumbnailLayoutControl.cpp" line="+31"/>
         <source>Facing pages is paused: sort order is &quot;%1&quot;.</source>
-        <translation>펼침 페이지가 일시 중지되었습니다: 정렬 순서는 "%1"입니다.</translation>
+        <translation>펼침 페이지가 일시 중지되었습니다: 정렬 순서는 &quot;%1&quot;입니다.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -4542,7 +4542,7 @@ You can save the project and retry after correcting the problem.
 <context>
     <name>RelinkingDialog</name>
     <message>
-        <location filename="../app/RelinkingDialog.cpp" line="+40"/>
+        <location filename="../app/RelinkingDialog.cpp" line="+41"/>
         <source>Relink folder…</source>
         <translation>폴더 다시 연결…</translation>
     </message>
@@ -4562,17 +4562,17 @@ You can save the project and retry after correcting the problem.
         <translation>선택한 파일의 새 위치만 지정하십시오.</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+44"/>
         <source>Substitution file for %1</source>
         <translation>%1의 대체 파일</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>Substitution directory for %1</source>
         <translation>%1의 대체 폴더</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+20"/>
         <source>This change would merge several files into one.</source>
         <translation>이 변경으로 여러 파일이 하나로 병합됩니다.</translation>
     </message>
@@ -4608,7 +4608,7 @@ You can save the project and retry after correcting the problem.
 <context>
     <name>RelinkingModel</name>
     <message>
-        <location filename="../app/RelinkingModel.cpp" line="+167"/>
+        <location filename="../app/RelinkingModel.cpp" line="+169"/>
         <source>Missing</source>
         <translation>누락됨</translation>
     </message>
@@ -4616,6 +4616,11 @@ You can save the project and retry after correcting the problem.
         <location line="+1"/>
         <source>Found</source>
         <translation>찾음</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Will be created</source>
+        <translation>생성 예정</translation>
     </message>
     <message>
         <location line="+1"/>

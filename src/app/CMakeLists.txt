@@ -15,6 +15,8 @@ set(gui_only_sources
     RelinkingSortingModel.cpp RelinkingSortingModel.h
     RelinkingListView.cpp RelinkingListView.h
     RelinkingDialog.cpp RelinkingDialog.h
+    FileChooserIcons.cpp FileChooserIcons.h
+    SidePanelWidths.cpp SidePanelWidths.h
     SettingsDialog.cpp SettingsDialog.h
     FixDpiDialog.cpp FixDpiDialog.h
     LoadFilesStatusDialog.cpp LoadFilesStatusDialog.h
@@ -306,6 +308,15 @@ if(BUILD_TESTS)
   sta_scenario_check(oblique_kept --oblique-kept-project 120)
   sta_scenario_check(project_info --project-info-project 180)
   sta_scenario_check(relink_extras --relink-extras-project 180)
+  sta_scenario_check(file_chooser_icons --file-chooser-icons-project 120)
+  sta_scenario_check(relink_output_folder --relink-output-folder 120)
+  # A 1280-pixel laptop screen (a 1920-pixel one at 150% scaling). Qt reads the file relative to the test's folder:
+  # a path with a drive letter would end the platform name at its colon.
+  file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/laptop-screen.json"
+       "{\"screens\": [{\"name\": \"laptop\", \"x\": 0, \"y\": 0, \"width\": 1280, \"height\": 720, "
+       "\"logicalDpi\": 96, \"logicalBaseDpi\": 96, \"dpr\": 1}]}\n")
+  sta_scenario_check(laptop_panels --laptop-panels-project 120
+                     ENV "QT_QPA_PLATFORM=offscreen:configfile=laptop-screen.json")
   # The slowest ones: seconds each on a quiet machine, a few times that under ctest -j.
   sta_scenario_check(languages --languages-project 300 LABELS slow)
   sta_scenario_check(preview --preview-project 300 LABELS slow)

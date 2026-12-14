@@ -107,9 +107,12 @@ const std::map<QString, SyntheticRecipe>& recipes() {
     built["--thumb-dnd-project"] = projectRecipe(jpegPages(12));
     built["--facing-pages-project"] = projectRecipe(plainProject(12));
     built["--dialogs-ux"] = folderRecipe("dialogs");
+    built["--relink-output-folder"] = folderRecipe("relink-output");
     built["--tab-order-project"] = projectRecipe(plainProject(24));
     built["--insert-order-project"] = projectRecipe(plainProject(12));
     built["--relink-extras-project"] = projectRecipe(plainProject(4));
+    built["--file-chooser-icons-project"] = projectRecipe(plainProject(2));
+    built["--laptop-panels-project"] = projectRecipe(plainProject(6));
     built["--level-presets-project"] = projectRecipe(yellowedPages(4));
     built["--pdf-import"] = folderRecipe("pdf");
     built["--hotkeys-project"] = projectRecipe(numberedProject(40));
