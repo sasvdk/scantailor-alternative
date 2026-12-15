@@ -249,7 +249,8 @@ name="ScanTailor-Alternative-$version-macos-arm64"
 stage="$out_dir/$name"
 zip="$out_dir/$name.zip"
 if [ -e "$stage" ] || [ -e "$zip" ]; then
-  fail "$name already exists in $out_dir; remove it first: rm -rf \"$stage\" \"$zip\""
+  echo "replacing the earlier $name in $out_dir"
+  rm -rf "$stage" "$zip"
 fi
 mkdir -p "$stage"
 app="$stage/ScanTailor Alternative.app"
@@ -261,7 +262,8 @@ step "Copying Qt and the other libraries into the app (macdeployqt)"
     tail -30 "$work_dir/macdeployqt.log"
     fail "macdeployqt failed"
   }
-grep -i "error" "$work_dir/macdeployqt.log" | sed 's/^/  macdeployqt: /' || true
+# macdeployqt checks the signature after changing the libraries, which breaks it; the app is signed below.
+grep -i "error" "$work_dir/macdeployqt.log" | grep -vi "codesign\|invalid signature" | sed 's/^/  macdeployqt: /' || true
 # Run paths into Homebrew would let the app find Homebrew's libraries on this Mac only.
 list_macho_files "$app" | while IFS= read -r file; do
   otool -l "$file" | awk '/cmd LC_RPATH/ { wanted = 1 } wanted && $1 == "path" { print $2; wanted = 0 }' |
@@ -271,6 +273,13 @@ list_macho_files "$app" | while IFS= read -r file; do
       esac
     done
 done
+# Homebrew's libraries find each other through @rpath, and their run paths pointed into Homebrew (removed
+# above). The system loader also searches the program's own run paths, so the program names the app's
+# library folder.
+executable="$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$app/Contents/Info.plist")"
+if ! otool -l "$executable" | grep -q "path @executable_path/../Frameworks ("; then
+  install_name_tool -add_rpath "@executable_path/../Frameworks" "$executable"
+fi
 
 step "Checking that the app needs nothing from Homebrew"
 check_bundle "$app" || fail "the app still needs files from outside it (listed above)"
