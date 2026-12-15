@@ -172,6 +172,7 @@ struct ArchiveReaders {
   QString unrar;
   QString libarchiveTar;
   QString unzip;
+  QString ditto;           // Apple's own ZIP reader (Archive Utility); macOS's unzip cannot read UTF-8 names
   bool dotNetZip = false;  // Windows PowerShell's .NET ZipFile
 };
 
@@ -186,15 +187,17 @@ static ArchiveReaders findArchiveReaders() {
   readers.unrar = existingFile("C:/Program Files/WinRAR/UnRAR.exe");
   readers.libarchiveTar = existingFile("C:/Windows/System32/tar.exe");
   readers.dotNetZip = true;
+#elif defined(Q_OS_MACOS)
+  readers.unrar = QStandardPaths::findExecutable("unrar");
+  readers.libarchiveTar = QStandardPaths::findExecutable("bsdtar");
+  if (readers.libarchiveTar.isEmpty()) {
+    readers.libarchiveTar = existingFile("/usr/bin/tar");  // the tar of macOS is libarchive's
+  }
+  readers.ditto = existingFile("/usr/bin/ditto");
 #else
   readers.unrar = QStandardPaths::findExecutable("unrar");
   readers.unzip = QStandardPaths::findExecutable("unzip");
   readers.libarchiveTar = QStandardPaths::findExecutable("bsdtar");
-#ifdef Q_OS_MACOS
-  if (readers.libarchiveTar.isEmpty()) {
-    readers.libarchiveTar = existingFile("/usr/bin/tar");  // the tar of macOS is libarchive's
-  }
-#endif
 #endif
   return readers;
 }
@@ -1130,6 +1133,14 @@ void HomeScreenChecks::comicBook(const QString& path) {
       used << "unzip";
       extracted = extracted.isEmpty() ? viaUnzip : extracted;
     }
+    if (!readers.ditto.isEmpty()) {
+      const QString viaDitto = work + "/ditto-cbz";
+      const auto d = run(readers.ditto, {"-x", "-k", cbz, viaDitto});
+      require(d.first == 0, "ditto could not extract the CBZ: " + d.second.toStdString());
+      sameFiles(viaDitto, withInfo, keptCbr, "ditto on the CBZ");
+      used << "ditto";
+      extracted = extracted.isEmpty() ? viaDitto : extracted;
+    }
     if (readers.dotNetZip) {
       const QString shellOut = work + "/dotnet-cbz";
       const auto z
@@ -1142,7 +1153,7 @@ void HomeScreenChecks::comicBook(const QString& path) {
       used << ".NET ZipFile";
       extracted = extracted.isEmpty() ? shellOut : extracted;
     }
-    require(!extracted.isEmpty(), "no program on this system extracts a ZIP file (tar or unzip)");
+    require(!extracted.isEmpty(), "no program on this system extracts a ZIP file (tar, unzip or ditto)");
     QFile info(extracted + "/ComicInfo.xml");
     info.open(QIODevice::ReadOnly);
     QDomDocument doc;
