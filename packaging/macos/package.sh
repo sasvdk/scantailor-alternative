@@ -130,7 +130,9 @@ $executable_rpaths"
 # The Homebrew package (formula) a bundled library or plugin came from, or nothing.
 formula_of() {
   local name="$1" brew_prefix="$2" candidate real
-  for candidate in "$brew_prefix"/opt/*/lib/"$name" "$brew_prefix"/opt/*/share/qt/plugins/*/"$name"; do
+  # GCC's runtime libraries (for OpenBLAS) are in lib/gcc/<version>.
+  for candidate in "$brew_prefix"/opt/*/lib/"$name" "$brew_prefix"/opt/*/share/qt/plugins/*/"$name" \
+    "$brew_prefix"/opt/*/lib/gcc/*/"$name"; do
     if [ -e "$candidate" ]; then
       real="$(cd "$(dirname "$candidate")" && pwd -P)"
       echo "$real" | sed -n 's#.*/Cellar/\([^/]*\)/.*#\1#p'
@@ -187,9 +189,21 @@ collect_licenses() {
         copied=$((copied + 1))
       fi
     done
+    # Homebrew's Qt and GLib packages have no license file. Qt's is the one its installer ships (GPL 3 and
+    # LGPL 3); GLib is "LGPL 2.1 or later", so the LGPL 3 text applies to it.
     if [ "$copied" -eq 0 ]; then
-      rmdir "$licenses/dependencies/$formula"
-      echo "  $formula: no license file in the Homebrew package; listed with its license name only" >&2
+      case "$formula:$license" in
+        qt*)
+          cp "$script_dir/licenses/Qt-LICENSE.txt" "$licenses/dependencies/$formula/"
+          ;;
+        *LGPL*)
+          cp "$script_dir/licenses/LGPL-3.0.txt" "$licenses/dependencies/$formula/"
+          ;;
+        *)
+          rmdir "$licenses/dependencies/$formula"
+          echo "  $formula: no license file in the Homebrew package; listed with its license name only" >&2
+          ;;
+      esac
     fi
     echo "$formula $version: $license, $homepage" >>"$listing"
   done <"$work_dir/formulas.txt"
