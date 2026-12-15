@@ -284,15 +284,11 @@ SyntheticRun projectInfoRun(const QString& folder, const QStringList&) {
   return run;
 }
 
-// The finished book: 126 pages, page-003 to page-128, in trs.ScanTailor. Needs WinRAR for the CBR part.
+// The finished book: 126 pages, page-003 to page-128, in trs.ScanTailor. Runs on every system: the comic files are
+// read back with the independent readers that system has (WinRAR on Windows, libarchive's tar, unzip, unrar).
 SyntheticRun comicRun(const QString& folder, const QStringList&) {
   constexpr int kBookPages = 126;
-  const QString rar = "C:/Program Files/WinRAR/Rar.exe";
   SyntheticRun run;
-  if (!QFileInfo::exists(rar)) {
-    run.skipReason = "the comic book check needs WinRAR (" + rar + ")";
-    return run;
-  }
   const QString projectFile = writeSyntheticProject(folder, numberedProject(kBookPages, 3));
   run.arguments << projectFile;
   run.preparation = standardPreparation(projectFile, DefaultOutput(), 0);
