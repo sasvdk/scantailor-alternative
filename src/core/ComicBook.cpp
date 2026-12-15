@@ -5,8 +5,8 @@
 #include "ImageMetadata.h"
 #include "ImageMetadataLoader.h"
 #include "RelinkablePath.h"
+#include "SmartFilenameOrdering.h"
 
-#include <QCollator>
 #include <QObject>
 #include <QDomDocument>
 #include <QDomElement>
@@ -225,11 +225,10 @@ Assignment assignCovers(const QStringList& files, const std::array<QString, kSlo
       rest << file;
     }
   }
-  QCollator collator;
-  collator.setNumericMode(true);
-  collator.setCaseSensitivity(Qt::CaseInsensitive);
-  std::sort(rest.begin(), rest.end(), [&](const QString& x, const QString& y) {
-    return collator.compare(QFileInfo(x).fileName(), QFileInfo(y).fileName()) < 0;
+  // The pages' own ordering ("scan 2" before "scan 10"), on names in lower case. QCollator's numeric mode was used
+  // before; it is ignored in the C locale (Linux with LANG=C), which put "scan 10" first.
+  std::stable_sort(rest.begin(), rest.end(), [](const QString& x, const QString& y) {
+    return SmartFilenameOrdering()(QFileInfo(x).fileName().toLower(), QFileInfo(y).fileName().toLower());
   });
   // Files without a telling word fill free slots in reading order: one file is the front cover,
   // two are the front and back cover, three skip the inner back cover.

@@ -226,6 +226,9 @@ void HomeScreenChecks::comicBook(const QString& path) {
     const auto two = comic::assignCovers({"c/scan 10.jpg", "c/scan 2.jpg"}, none);
     require(two.covers[FC] == "c/scan 2.jpg" && two.covers[BC] == "c/scan 10.jpg" && two.covers[IFC].isEmpty(),
             "two files: front and back, natural order");
+    const auto lowerFirst = comic::assignCovers({"c/B.jpg", "c/a.jpg"}, none);
+    require(lowerFirst.covers[FC] == "c/a.jpg" && lowerFirst.covers[BC] == "c/B.jpg",
+            "two files: the order ignores upper and lower case");
     const auto three = comic::assignCovers({"c/a.jpg", "c/b.jpg", "c/c.jpg"}, none);
     require(three.covers[FC] == "c/a.jpg" && three.covers[IFC] == "c/b.jpg" && three.covers[IBC].isEmpty()
                 && three.covers[BC] == "c/c.jpg",
