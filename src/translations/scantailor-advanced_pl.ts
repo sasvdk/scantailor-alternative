@@ -140,7 +140,7 @@
 <context>
     <name>ComicBookDialog</name>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="+373"/>
+        <location filename="../app/ComicBookDialog.cpp" line="+374"/>
         <source>Create comic book file</source>
         <translation>Utwórz plik komiksu</translation>
     </message>
@@ -165,7 +165,7 @@
         <translation>Dodaj okładki</translation>
     </message>
     <message numerus="yes">
-        <location line="+1153"/>
+        <location line="+1168"/>
         <source>%n page(s) had no free cover slot and stay in the project.</source>
         <translation>
             <numerusform>%n strona nie miała wolnego miejsca na okładkę i zostaje w projekcie.</numerusform>
@@ -230,7 +230,7 @@
         <translation>Okładki (*.jpg *.jpeg *.psd *.tif *.tiff)</translation>
     </message>
     <message>
-        <location line="-1344"/>
+        <location line="-1359"/>
         <source>Defaults</source>
         <translation>Domyślne</translation>
     </message>
@@ -301,18 +301,18 @@
     </message>
     <message>
         <location line="+18"/>
-        <location line="+908"/>
+        <location line="+923"/>
         <source>Process pages</source>
         <translation>Przetwórz strony</translation>
     </message>
     <message>
-        <location line="-905"/>
-        <location line="+907"/>
+        <location line="-920"/>
+        <location line="+922"/>
         <source>Process the pages that are not up to date in the background. This window stays open.</source>
         <translation>Przetwarzaj w tle strony, które są nieaktualne. To okno pozostaje otwarte.</translation>
     </message>
     <message>
-        <location line="-892"/>
+        <location line="-907"/>
         <source>Stop</source>
         <translation>Zatrzymaj</translation>
     </message>
@@ -551,12 +551,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+804"/>
+        <location line="+819"/>
         <source>Convert to the project&apos;s DPI</source>
         <translation>Konwertuj do DPI projektu</translation>
     </message>
     <message>
-        <location line="-801"/>
+        <location line="-816"/>
         <source>A cover or page with a higher DPI than the project&apos;s output is scaled down to it,
 for example a 600 dpi front cover to 300 dpi. JPG covers with a higher DPI are then converted too.</source>
         <translation>Okładka lub strona o wyższym DPI niż wyjście projektu jest do niego zmniejszana,
@@ -741,7 +741,7 @@ okładka PSD 600 dpi pozostaje 600 dpi. Aby zmniejszyć obrazy, użyj opcji Ogra
         <translation>Zatrzymać tworzenie pliku komiksu?</translation>
     </message>
     <message>
-        <location line="+71"/>
+        <location line="+83"/>
         <source>left out</source>
         <translation>pominięte</translation>
     </message>
@@ -751,7 +751,7 @@ okładka PSD 600 dpi pozostaje 600 dpi. Aby zmniejszyć obrazy, użyj opcji Ogra
         <translation>brak pliku</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+8"/>
         <source>JPG · copied as is</source>
         <translation>JPG · skopiowany bez zmian</translation>
     </message>
@@ -771,7 +771,7 @@ okładka PSD 600 dpi pozostaje 600 dpi. Aby zmniejszyć obrazy, użyj opcji Ogra
         <translation> Przetwarzanie zostało zatrzymane.</translation>
     </message>
     <message numerus="yes">
-        <location line="+360"/>
+        <location line="+366"/>
         <source>%n page(s) are not up to date and would go in as their older version. Continue anyway?</source>
         <translation>
             <numerusform>%n strona jest nieaktualna i trafi jako starsza wersja. Kontynuować mimo to?</numerusform>
@@ -794,12 +794,17 @@ okładka PSD 600 dpi pozostaje 600 dpi. Aby zmniejszyć obrazy, użyj opcji Ogra
         </translation>
     </message>
     <message>
-        <location line="-260"/>
+        <location line="-266"/>
         <source>Custom</source>
         <translation>Własne</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="-196"/>
+        <source>can&apos;t be read</source>
+        <translation>nie można odczytać</translation>
+    </message>
+    <message>
+        <location line="+214"/>
         <source>Convert to the project&apos;s DPI (%1 dpi)</source>
         <translation>Konwertuj do DPI projektu (%1 dpi)</translation>
     </message>
@@ -844,7 +849,12 @@ okładka PSD 600 dpi pozostaje 600 dpi. Aby zmniejszyć obrazy, użyj opcji Ogra
         <translation>Projekt nie zawiera stron.</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+25"/>
+        <source>The cover file %1 can&apos;t be read; it may be damaged. Replace it or leave that slot empty.</source>
+        <translation>Nie można odczytać pliku okładki %1; może być uszkodzony. Zastąp go lub pozostaw to miejsce puste.</translation>
+    </message>
+    <message>
+        <location line="+18"/>
         <source>%1 exists. Replace it?</source>
         <translation>%1 już istnieje. Zastąpić go?</translation>
     </message>
@@ -4265,7 +4275,7 @@ STA odtworzy te pliki, gdy będą potrzebne, więc pierwsze otwarcie strony w Ob
         <translation>Nie pokazuj ponownie tej wiadomości.</translation>
     </message>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="-1841"/>
+        <location filename="../app/ComicBookDialog.cpp" line="-1862"/>
         <source>Drop a file here</source>
         <translation>Upuść plik tutaj</translation>
     </message>
@@ -4365,7 +4375,7 @@ STA odtworzy te pliki, gdy będą potrzebne, więc pierwsze otwarcie strony w Ob
         <translation>%1 → %2 (nazwa)</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+57"/>
         <source>%1 → %2 (order)</source>
         <translation>%1 → %2 (kolejność)</translation>
     </message>
@@ -5815,7 +5825,7 @@ Strony zachowują ustawienia, które wybrano; strony bez ustawień używają war
 <context>
     <name>output::FillZoneEditor</name>
     <message>
-        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+157"/>
+        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+158"/>
         <source>Apply fill preset %1: %2</source>
         <translation>Zastosuj ustawienie wstępne wypełnienia %1: %2</translation>
     </message>
@@ -5966,7 +5976,7 @@ Zachowaj ten pas wolny od tekstu i grafiki. Zero wyłącza rozmycie krawędzi.</
         <translation>Do tego obszaru nie są połączone żadne nakładające się obszary wypełnienia.</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
@@ -5979,24 +5989,24 @@ Zachowaj ten pas wolny od tekstu i grafiki. Zero wyłącza rozmycie krawędzi.</
         <location line="+3"/>
         <location line="+5"/>
         <location line="+71"/>
-        <location line="+313"/>
+        <location line="+314"/>
         <source>Fill preset</source>
         <translation>Ustawienie wstępne wypełnienia</translation>
     </message>
     <message>
-        <location line="-389"/>
+        <location line="-390"/>
         <source>Choose hotkey (an existing slot will be replaced):</source>
         <translation>Wybierz skrót klawiszowy (istniejące miejsce zostanie zastąpione):</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+384"/>
-        <location line="+66"/>
+        <location line="+385"/>
+        <location line="+67"/>
         <source>Name:</source>
         <translation>Nazwa:</translation>
     </message>
     <message>
-        <location line="-435"/>
+        <location line="-437"/>
         <source>Saved %1 on key %2. Save the project to keep it.</source>
         <translation>Zapisano %1 na klawiszu %2. Zapisz projekt, aby go zachować.</translation>
     </message>
@@ -6066,7 +6076,7 @@ Zaraz po utworzeniu obszaru Esc, Del lub Backspace go usuwa.
 Kliknij wewnątrz istniejącego obszaru, aby go zaznaczyć do Dodaj lub Zastąp.</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Replace fill preset</source>
         <translation>Zastąp ustawienie wstępne wypełnienia</translation>
     </message>
@@ -6111,7 +6121,7 @@ Kliknij wewnątrz istniejącego obszaru, aby go zaznaczyć do Dodaj lub Zastąp.
         <translation>Zmień nazwę…</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Rename fill preset</source>
         <translation>Zmień nazwę ustawienia wstępnego wypełnienia</translation>
     </message>
@@ -6126,7 +6136,7 @@ Kliknij wewnątrz istniejącego obszaru, aby go zaznaczyć do Dodaj lub Zastąp.
         <translation>Usuń ustawienie wstępne…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete preset</source>
         <translation>Usuń ustawienie wstępne</translation>
     </message>

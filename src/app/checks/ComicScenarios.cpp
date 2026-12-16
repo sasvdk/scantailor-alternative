@@ -949,6 +949,30 @@ void HomeScreenChecks::comicBook(const QString& path) {
   };
   const ArchiveReaders readers = findArchiveReaders();
 
+  // A cover cut short by a failed copy (1.0.120): its tile says so, and the export stops and names it.
+  {
+    QFile whole(front);
+    require(whole.open(QIODevice::ReadOnly), "cannot read the front cover fixture");
+    const QByteArray half = whole.readAll().left(int(whole.size() / 2));
+    const QString damaged = work + "/covers/damaged front.jpg";
+    QFile cut(damaged);
+    require(cut.open(QIODevice::WriteOnly) && cut.write(half) == half.size(), "cannot write the damaged cover");
+    cut.close();
+    dialog->setCoverFile(FC, damaged);
+    bool flagged = false;
+    for (const QLabel* label : tile("fc")->findChildren<QLabel*>()) {
+      flagged = flagged || label->text() == "can't be read";
+    }
+    require(flagged, "the tile of a damaged cover does not say it can't be read");
+    DialogAccess::startExport(*dialog, true);
+    waitUntil([&] { return !warnings.isEmpty(); }, 5s, "the damaged cover warning");
+    require(warnings.last().contains("damaged front.jpg") && !dialog->exportRunning(),
+            "the export of a damaged cover did not stop with its name: " + warnings.join(" | ").toStdString());
+    warnings.clear();
+    dialog->setCoverFile(FC, front);
+    require(covers() == expected, "restoring the front cover after the damaged cover check failed");
+  }
+
   // CBR, JPG files kept.
   const QString cbr = exportNow(true);
   require(cbr == root + "/trs.cbr", "the CBR is not next to the project, named after it: " + cbr.toStdString());

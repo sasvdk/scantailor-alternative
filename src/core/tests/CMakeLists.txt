@@ -22,6 +22,7 @@ set(sources
     TestPageRange.cpp
     TestPageSequence.cpp
     TestPdfTiffLimits.cpp
+    TestPictureReadability.cpp
     TestProjectRoundTrip.cpp
     TestRelinking.cpp
     TestSafeFileWrites.cpp

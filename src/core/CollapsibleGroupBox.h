@@ -78,6 +78,8 @@ class CollapsibleGroupBox : public QGroupBox {
   void saveState();
 
  private:
+  void hideForCollapse(QWidget* widget);
+
   bool m_collapsible = true;
   bool m_collapsed = false;
   bool m_shown = false;

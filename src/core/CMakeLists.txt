@@ -129,6 +129,8 @@ set(common_sources
     OrderByCompletenessProvider.cpp OrderByCompletenessProvider.h
     SkinnedButton.cpp SkinnedButton.h
     CollapsibleGroupBox.cpp CollapsibleGroupBox.h
+    UpdatesPausedForDialog.cpp UpdatesPausedForDialog.h
+    PictureReadability.cpp PictureReadability.h
     TabOrder.h
     ColorSchemeFactory.cpp ColorSchemeFactory.h
     ApplicationSettings.cpp ApplicationSettings.h

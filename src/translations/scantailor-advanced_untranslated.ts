@@ -140,7 +140,7 @@
 <context>
     <name>ComicBookDialog</name>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="+373"/>
+        <location filename="../app/ComicBookDialog.cpp" line="+374"/>
         <source>Create comic book file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -165,7 +165,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location line="+1153"/>
+        <location line="+1168"/>
         <source>%n page(s) had no free cover slot and stay in the project.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -218,7 +218,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1344"/>
+        <location line="-1359"/>
         <source>Defaults</source>
         <translation type="unfinished"></translation>
     </message>
@@ -289,18 +289,18 @@
     </message>
     <message>
         <location line="+18"/>
-        <location line="+908"/>
+        <location line="+923"/>
         <source>Process pages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-905"/>
-        <location line="+907"/>
+        <location line="-920"/>
+        <location line="+922"/>
         <source>Process the pages that are not up to date in the background. This window stays open.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-892"/>
+        <location line="-907"/>
         <source>Stop</source>
         <translation type="unfinished"></translation>
     </message>
@@ -539,12 +539,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+804"/>
+        <location line="+819"/>
         <source>Convert to the project&apos;s DPI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-801"/>
+        <location line="-816"/>
         <source>A cover or page with a higher DPI than the project&apos;s output is scaled down to it,
 for example a 600 dpi front cover to 300 dpi. JPG covers with a higher DPI are then converted too.</source>
         <translation type="unfinished"></translation>
@@ -727,7 +727,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+71"/>
+        <location line="+83"/>
         <source>left out</source>
         <translation type="unfinished"></translation>
     </message>
@@ -737,7 +737,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+8"/>
         <source>JPG · copied as is</source>
         <translation type="unfinished"></translation>
     </message>
@@ -757,7 +757,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location line="+360"/>
+        <location line="+366"/>
         <source>%n page(s) are not up to date and would go in as their older version. Continue anyway?</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -776,12 +776,17 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         </translation>
     </message>
     <message>
-        <location line="-260"/>
+        <location line="-266"/>
         <source>Custom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="-196"/>
+        <source>can&apos;t be read</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+214"/>
         <source>Convert to the project&apos;s DPI (%1 dpi)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -826,7 +831,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+25"/>
+        <source>The cover file %1 can&apos;t be read; it may be damaged. Replace it or leave that slot empty.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+18"/>
         <source>%1 exists. Replace it?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4183,7 +4193,7 @@ STA rebuilds these files when it needs them, so the first visit to a page in Fil
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="-1841"/>
+        <location filename="../app/ComicBookDialog.cpp" line="-1862"/>
         <source>Drop a file here</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4283,7 +4293,7 @@ STA rebuilds these files when it needs them, so the first visit to a page in Fil
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+57"/>
         <source>%1 → %2 (order)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5720,7 +5730,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>output::FillZoneEditor</name>
     <message>
-        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+157"/>
+        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+158"/>
         <source>Apply fill preset %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5863,7 +5873,7 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>%1: %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5876,24 +5886,24 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <location line="+3"/>
         <location line="+5"/>
         <location line="+71"/>
-        <location line="+313"/>
+        <location line="+314"/>
         <source>Fill preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-389"/>
+        <location line="-390"/>
         <source>Choose hotkey (an existing slot will be replaced):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+384"/>
-        <location line="+66"/>
+        <location line="+385"/>
+        <location line="+67"/>
         <source>Name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-435"/>
+        <location line="-437"/>
         <source>Saved %1 on key %2. Save the project to keep it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5958,7 +5968,7 @@ Click inside an existing zone to select it for Add or Replace.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Replace fill preset</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6003,7 +6013,7 @@ Click inside an existing zone to select it for Add or Replace.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Rename fill preset</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6018,7 +6028,7 @@ Click inside an existing zone to select it for Add or Replace.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete preset</source>
         <translation type="unfinished"></translation>
     </message>

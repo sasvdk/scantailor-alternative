@@ -47,6 +47,7 @@
 #include "ApplicationSettings.h"
 #include "ColorSchemeManager.h"
 #include "ImageLoader.h"
+#include "PictureReadability.h"
 #include "ShowInExplorer.h"
 #include "SourceImageOpener.h"
 
@@ -1552,13 +1553,28 @@ QPixmap ComicBookDialog::thumbnail(const QString& path) {
   return pixmap;
 }
 
+bool ComicBookDialog::coverReadable(const QString& path) {
+  const QFileInfo info(path);
+  const QString key = path + QLatin1Char('|') + QString::number(info.lastModified().toMSecsSinceEpoch())
+                      + QLatin1Char('|') + QString::number(info.size());
+  if (const auto it = m_readable.constFind(key); it != m_readable.constEnd())
+    return *it;
+  const bool readable = pictureReadable(path);
+  m_readable.insert(key, readable);
+  return readable;
+}
+
 void ComicBookDialog::refreshCovers() {
+  const QColor problem(0xe0, 0xa8, 0x3a);
   for (int s = 0; s < comic::kSlots; ++s) {
     const QString& path = m_s.covers[size_t(s)];
     if (path.isEmpty()) {
       m_tiles[size_t(s)]->setCover(QString(), QPixmap(), tr("left out"), muted(), muted());
     } else if (!QFileInfo::exists(path)) {
-      m_tiles[size_t(s)]->setCover(path, QPixmap(), tr("file missing"), QColor(0xe0, 0xa8, 0x3a), muted());
+      m_tiles[size_t(s)]->setCover(path, QPixmap(), tr("file missing"), problem, muted());
+    } else if (!coverReadable(path)) {
+      // A file damaged by a failed copy: whatever part of it can be shown, with the reason.
+      m_tiles[size_t(s)]->setCover(path, thumbnail(path), tr("can't be read"), problem, muted());
     } else {
       QString type = QFileInfo(path).suffix().toUpper();
       if (type == QLatin1String("TIF"))
@@ -1937,6 +1953,12 @@ void ComicBookDialog::startExport(bool makeArchive) {
   refreshPagesState();
   QString error;
   const ComicExportJob job = buildJob(makeArchive, &error);
+  for (const auto& entry : job.entries) {
+    if (error.isEmpty() && entry.slot >= 0 && !coverReadable(entry.source)) {
+      error = tr("The cover file %1 can't be read; it may be damaged. Replace it or leave that slot empty.")
+                  .arg(QDir::toNativeSeparators(entry.source));
+    }
+  }
   if (!error.isEmpty()) {
     QMessageBox::warning(this, windowTitle(), error);
     return;

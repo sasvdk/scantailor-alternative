@@ -214,6 +214,7 @@ class ComicBookDialog : public QDialog {
   void onProgress(int step, int done, int total, const QString& current);
   void onFinished(const ComicExportResult& result);
   QPixmap thumbnail(const QString& path);
+  bool coverReadable(const QString& path);  // checked once per file version, then remembered
   QPixmap previewPixmap(const QString& path, const QSize& box);
   void showCoverPreview(int slot, bool show);
   void openCover(int slot);
@@ -243,6 +244,7 @@ class ComicBookDialog : public QDialog {
   std::vector<comic::Profile> m_profiles;
   bool m_updating = false;
   QHash<QString, QPixmap> m_thumbs;
+  QHash<QString, bool> m_readable;
   QHash<QString, QPixmap> m_previews;
   QLabel* m_coverPreview = nullptr;
   std::function<void(const QString& path)> m_openFile, m_editFile;  // opens a cover in its program (checks replace it)

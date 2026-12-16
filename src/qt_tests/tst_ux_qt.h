@@ -13,6 +13,8 @@ class TestUxQt : public QObject {
   void testCheckBoxToggleChangesState();
   void testLineEditAcceptsInput();
   void testCollapsibleGroupBoxStateAndSignal();
+  void testCollapsibleGroupBoxKeepsHiddenChildHidden();
+  void testUpdatesPausedForDialog();
   void testErrorWidgetCreation();
 };
 

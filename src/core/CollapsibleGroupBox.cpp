@@ -83,6 +83,15 @@ void CollapsibleGroupBox::toggleCollapsed() {
   }
 }
 
+void CollapsibleGroupBox::hideForCollapse(QWidget* widget) {
+  m_collapsedWidgets.insert(widget);
+  widget->hide();
+  // Qt ignores setVisible(false) on a widget that was hidden explicitly, and sends no HideToParent.
+  // Without the explicit mark, the owner's later setVisible(false) still reaches eventFilter, so a
+  // control that the owner hid while the section was closed stays hidden when it opens again.
+  widget->setAttribute(Qt::WA_WState_ExplicitShowHide, false);
+}
+
 void CollapsibleGroupBox::updateWidgets() {
   const ScopedIncDec<int> guard(m_ignoreVisibilityEvents);
 
@@ -90,8 +99,7 @@ void CollapsibleGroupBox::updateWidgets() {
     for (QObject* child : children()) {
       auto* widget = dynamic_cast<QWidget*>(child);
       if (widget && (widget != m_collapseButton) && !widget->isHidden()) {
-        m_collapsedWidgets.insert(widget);
-        widget->hide();
+        hideForCollapse(widget);
       }
     }
   } else {
@@ -140,8 +148,7 @@ void CollapsibleGroupBox::childEvent(QChildEvent* event) {
   if (childWidget && (event->type() == QEvent::ChildAdded)) {
     if (m_collapsed) {
       if (childWidget->isVisible()) {
-        m_collapsedWidgets.insert(childWidget);
-        childWidget->hide();
+        hideForCollapse(childWidget);
       }
     }
 
@@ -163,8 +170,7 @@ bool CollapsibleGroupBox::eventFilter(QObject* watched, QEvent* event) {
       if (event->type() == QEvent::ShowToParent) {
         const ScopedIncDec<int> guard(m_ignoreVisibilityEvents);
 
-        m_collapsedWidgets.insert(childWidget);
-        childWidget->hide();
+        hideForCollapse(childWidget);
       } else if (event->type() == QEvent::HideToParent) {
         m_collapsedWidgets.erase(childWidget);
       }

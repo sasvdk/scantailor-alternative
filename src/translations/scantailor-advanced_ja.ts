@@ -140,7 +140,7 @@
 <context>
     <name>ComicBookDialog</name>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="+373"/>
+        <location filename="../app/ComicBookDialog.cpp" line="+374"/>
         <source>Create comic book file</source>
         <translation>コミックファイルを作成</translation>
     </message>
@@ -165,7 +165,7 @@
         <translation>表紙を追加</translation>
     </message>
     <message numerus="yes">
-        <location line="+1153"/>
+        <location line="+1168"/>
         <source>%n page(s) had no free cover slot and stay in the project.</source>
         <translation>
             <numerusform>%n ページは空いている表紙の枠がなかったため、プロジェクトに残ります。</numerusform>
@@ -218,7 +218,7 @@
         <translation>表紙 (*.jpg *.jpeg *.psd *.tif *.tiff)</translation>
     </message>
     <message>
-        <location line="-1344"/>
+        <location line="-1359"/>
         <source>Defaults</source>
         <translation>既定値</translation>
     </message>
@@ -289,18 +289,18 @@
     </message>
     <message>
         <location line="+18"/>
-        <location line="+908"/>
+        <location line="+923"/>
         <source>Process pages</source>
         <translation>ページを処理</translation>
     </message>
     <message>
-        <location line="-905"/>
-        <location line="+907"/>
+        <location line="-920"/>
+        <location line="+922"/>
         <source>Process the pages that are not up to date in the background. This window stays open.</source>
         <translation>最新でないページをバックグラウンドで処理します。このウィンドウは開いたままになります。</translation>
     </message>
     <message>
-        <location line="-892"/>
+        <location line="-907"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
@@ -539,12 +539,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+804"/>
+        <location line="+819"/>
         <source>Convert to the project&apos;s DPI</source>
         <translation>プロジェクトの DPI に変換</translation>
     </message>
     <message>
-        <location line="-801"/>
+        <location line="-816"/>
         <source>A cover or page with a higher DPI than the project&apos;s output is scaled down to it,
 for example a 600 dpi front cover to 300 dpi. JPG covers with a higher DPI are then converted too.</source>
         <translation>プロジェクトの出力より高い DPI の表紙またはページは、その DPI に縮小されます。
@@ -729,7 +729,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>コミックファイルの作成を中止しますか？</translation>
     </message>
     <message>
-        <location line="+71"/>
+        <location line="+83"/>
         <source>left out</source>
         <translation>除外済み</translation>
     </message>
@@ -739,7 +739,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>ファイルがありません</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+8"/>
         <source>JPG · copied as is</source>
         <translation>JPG · そのままコピー</translation>
     </message>
@@ -759,7 +759,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation> 処理を停止しました。</translation>
     </message>
     <message numerus="yes">
-        <location line="+360"/>
+        <location line="+366"/>
         <source>%n page(s) are not up to date and would go in as their older version. Continue anyway?</source>
         <translation>
             <numerusform>%n ページは最新ではなく、古いバージョンのまま含まれます。このまま続行しますか？</numerusform>
@@ -778,12 +778,17 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         </translation>
     </message>
     <message>
-        <location line="-260"/>
+        <location line="-266"/>
         <source>Custom</source>
         <translation>カスタム</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="-196"/>
+        <source>can&apos;t be read</source>
+        <translation>読み取れません</translation>
+    </message>
+    <message>
+        <location line="+214"/>
         <source>Convert to the project&apos;s DPI (%1 dpi)</source>
         <translation>プロジェクトの DPI に変換（%1 dpi）</translation>
     </message>
@@ -828,7 +833,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>プロジェクトにページがありません。</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+25"/>
+        <source>The cover file %1 can&apos;t be read; it may be damaged. Replace it or leave that slot empty.</source>
+        <translation>表紙ファイル %1 を読み取れません。破損している可能性があります。差し替えるか、そのスロットを空にしてください。</translation>
+    </message>
+    <message>
+        <location line="+18"/>
         <source>%1 exists. Replace it?</source>
         <translation>%1 は既に存在します。置き換えますか？</translation>
     </message>
@@ -4156,7 +4166,7 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="-1841"/>
+        <location filename="../app/ComicBookDialog.cpp" line="-1862"/>
         <source>Drop a file here</source>
         <translation>ここにファイルをドロップ</translation>
     </message>
@@ -4278,7 +4288,7 @@ STA は必要に応じてこれらのファイルを再作成するため、「�
         <translation>%1 → %2（名前）</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+57"/>
         <source>%1 → %2 (order)</source>
         <translation>%1 → %2（順序）</translation>
     </message>
@@ -5742,7 +5752,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>output::FillZoneEditor</name>
     <message>
-        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+157"/>
+        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+158"/>
         <source>Apply fill preset %1: %2</source>
         <translation>塗りつぶしプリセット %1 を適用: %2</translation>
     </message>
@@ -5893,7 +5903,7 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>この領域に接続している重なり合う塗りつぶし領域はありません。</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
@@ -5906,24 +5916,24 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <location line="+3"/>
         <location line="+5"/>
         <location line="+71"/>
-        <location line="+313"/>
+        <location line="+314"/>
         <source>Fill preset</source>
         <translation>塗りつぶしプリセット</translation>
     </message>
     <message>
-        <location line="-389"/>
+        <location line="-390"/>
         <source>Choose hotkey (an existing slot will be replaced):</source>
         <translation>ホットキーを選択 (既存のスロットは置き換えられます):</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+384"/>
-        <location line="+66"/>
+        <location line="+385"/>
+        <location line="+67"/>
         <source>Name:</source>
         <translation>名前:</translation>
     </message>
     <message>
-        <location line="-435"/>
+        <location line="-437"/>
         <source>Saved %1 on key %2. Save the project to keep it.</source>
         <translation>%1 をキー %2 に保存しました。保持するにはプロジェクトを保存してください。</translation>
     </message>
@@ -5991,7 +6001,7 @@ Ctrl+Shift-ドラッグ (既存の領域の外側から開始): ページ上で�
 既存の領域の内側をクリックすると、「追加」または「置き換え」のためにその領域が選択されます。</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Replace fill preset</source>
         <translation>塗りつぶしプリセットを置き換え</translation>
     </message>
@@ -6036,7 +6046,7 @@ Ctrl+Shift-ドラッグ (既存の領域の外側から開始): ページ上で�
         <translation>名前を変更…</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Rename fill preset</source>
         <translation>塗りつぶしプリセットの名前を変更</translation>
     </message>
@@ -6051,7 +6061,7 @@ Ctrl+Shift-ドラッグ (既存の領域の外側から開始): ページ上で�
         <translation>プリセットを削除…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete preset</source>
         <translation>プリセットを削除</translation>
     </message>
