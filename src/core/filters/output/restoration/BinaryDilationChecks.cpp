@@ -36,9 +36,14 @@ bool sameBits(const cv::Mat& a, const cv::Mat& b) {
   return true;
 }
 
-void compare(const cv::Mat& mask, int radius, const std::string& what) {
+// Both ways give the same bits, so the equality alone cannot tell which way was taken: the
+// decision is checked as well.
+void compare(const cv::Mat& mask, int radius, const std::string& what, bool byRuns = true) {
+  const std::string where = what + ", radius " + std::to_string(radius);
+  require(restoration::dilatesBinaryEllipseByRuns(mask, radius) == byRuns,
+          where + (byRuns ? ": went to cv::dilate instead of the run-based way" : ": was not left to cv::dilate"));
   require(sameBits(restoration::dilateBinaryEllipse(mask, radius), reference(mask, radius)),
-          what + ", radius " + std::to_string(radius) + ": differs from cv::dilate");
+          where + ": differs from cv::dilate");
 }
 
 cv::Mat randomMask(int rows, int cols, unsigned perThousand, std::mt19937& rng) {
@@ -89,13 +94,13 @@ void specialMasks(std::mt19937& rng) {
   compare(paddedRows, 15, "mask with padded rows");
   // A view into a larger image: cv::dilate reads the pixels around the view.
   cv::Mat large = randomMask(300, 400, 20, rng);
-  compare(large(cv::Rect(37, 21, 211, 173)), 15, "view into a larger mask");
+  compare(large(cv::Rect(37, 21, 211, 173)), 15, "view into a larger mask", false);
   std::cout << "special masks: identical" << std::endl;
 }
 
-// The fast way must really be taken for a page-sized mask with padded rows: a fallback to
-// cv::dilate would pass every equality check above. Measured against cv::dilate on the same
-// machine (about 100 times slower at 300 dpi), so the margin holds on slow machines too.
+// A page-sized mask with padded rows, as textured fill passes it, takes the run-based way. The
+// times are only printed: how much faster that is depends on the OpenCV build (Homebrew's on a
+// Mac was only 3.7 times slower, the Windows build 45 times).
 void fastPathTaken(std::mt19937& rng) {
   const int rows = 2907;
   const int cols = 1928;
@@ -109,13 +114,13 @@ void fastPathTaken(std::mt19937& rng) {
     work();
     return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
   };
+  require(restoration::dilatesBinaryEllipseByRuns(page, 30), "page mask: went to cv::dilate");
   cv::Mat fast;
   cv::Mat slow;
   const double fastMs = timeIt([&] { fast = restoration::dilateBinaryEllipse(page, 30); });
   const double slowMs = timeIt([&] { slow = reference(page, 30); });
   std::cout << "page mask, radius 30: " << fastMs << " ms, cv::dilate " << slowMs << " ms" << std::endl;
   require(sameBits(fast, slow), "page mask: differs from cv::dilate");
-  require(fastMs * 5 < slowMs, "page mask: the fast dilation was not taken");
 }
 
 void otherMasks(std::mt19937& rng) {
@@ -125,9 +130,9 @@ void otherMasks(std::mt19937& rng) {
     for (int x = 0; x < gray.cols; ++x)
       gray.at<uchar>(y, x) = uchar(rng() % 256);
   }
-  compare(gray, 6, "gray mask");
+  compare(gray, 6, "gray mask", false);
   cv::Mat ones = randomMask(60, 70, 50, rng) / 255;
-  compare(ones, 6, "mask of 0 and 1");
+  compare(ones, 6, "mask of 0 and 1", false);
   std::cout << "other masks: identical" << std::endl;
 }
 }  // namespace
