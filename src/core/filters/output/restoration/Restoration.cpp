@@ -9,6 +9,7 @@
 #include <opencv2/core/utility.hpp>
 #include <opencv2/imgproc.hpp>
 #include <stdexcept>
+#include "BinaryDilation.h"
 #include "LevelStatistics.h"
 #include "Restoration.h"
 
@@ -614,13 +615,14 @@ void contextualMargins(const cv::Mat& adjusted,
         }
       }
     });
-  const auto holeKernel = cv::getStructuringElement(cv::MORPH_ELLIPSE, {2 * int(mm) + 1, 2 * int(mm) + 1});
+  // A 1 mm ellipse; the run-based dilation gives cv::dilate's bits in a fraction of the time.
+  const int holeRadius = int(mm);
   // Weak pages and pages without unresolved outside marks have no hole targets:
   // the dilations and scans below would only produce empty masks.
   const bool anyHoleTargets = strong && cv::countNonZero(holeTargets) > 0;
   cv::Mat needed;
   if (anyHoleTargets)
-    cv::dilate(holeTargets, needed, holeKernel);
+    needed = dilateBinaryEllipse(holeTargets, holeRadius);
   cv::Mat candidates = cv::Mat::zeros(g.size(), CV_8U);
   if (anyHoleTargets)
     forRowBlocks(h, cancel, [&](int y0, int y1) {
@@ -679,7 +681,7 @@ void contextualMargins(const cv::Mat& adjusted,
   const bool anyBright = anyHoleTargets && cv::countNonZero(bright) > 0;
   cv::Mat nearHole;
   if (anyBright)
-    cv::dilate(bright, nearHole, holeKernel);
+    nearHole = dilateBinaryEllipse(bright, holeRadius);
   cv::Mat mask = cv::Mat::zeros(g.size(), CV_8U);
   forRowBlocks(h, cancel, [&](int y0, int y1) {
     for (int y = y0; y < y1; ++y)

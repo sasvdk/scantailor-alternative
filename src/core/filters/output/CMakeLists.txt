@@ -54,6 +54,7 @@ set(sources
     editing/OutputTabBar.cpp editing/OutputTabBar.h
     restoration/TextureFill.cpp restoration/TextureFill.h restoration/TextureSampling.cpp editing/TextureSourceInteraction.cpp editing/TextureSourceInteraction.h
     restoration/TextureFillError.h TextureFailurePlan.cpp TextureFailurePlan.h
+    restoration/BinaryDilation.cpp restoration/BinaryDilation.h
     editing/ColorPickupInteraction.cpp editing/ColorPickupInteraction.h
     render/DespeckleState.cpp render/DespeckleState.h
     editing/DespeckleView.cpp editing/DespeckleView.h
@@ -165,6 +166,14 @@ if(BUILD_TESTS)
   target_link_libraries(banded_blur_checks PRIVATE output dewarping TIFF::TIFF opencv_core opencv_imgproc)
   add_test(NAME banded_blur_checks COMMAND banded_blur_checks)
   set_tests_properties(banded_blur_checks PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+endif()
+
+if(BUILD_TESTS)
+  add_executable(binary_dilation_checks restoration/BinaryDilationChecks.cpp)
+  target_include_directories(binary_dilation_checks PRIVATE ${OpenCV_INCLUDE_DIRS})
+  target_link_libraries(binary_dilation_checks PRIVATE output dewarping TIFF::TIFF opencv_core opencv_imgproc)
+  add_test(NAME binary_dilation_checks COMMAND binary_dilation_checks)
+  set_tests_properties(binary_dilation_checks PROPERTIES TIMEOUT 120)
 endif()
 
 if(BUILD_TESTS)

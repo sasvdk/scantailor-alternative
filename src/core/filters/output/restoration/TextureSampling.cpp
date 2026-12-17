@@ -12,6 +12,7 @@
 #include <opencv2/imgproc.hpp>
 #include <stdexcept>
 #include <tuple>
+#include "BinaryDilation.h"
 #include "PerformanceDiagnostics.h"
 #include "TextureFill.h"
 #include "TextureFillError.h"
@@ -123,10 +124,8 @@ std::vector<QPolygonF> findMarginTextureSources(const QImage& input,
   // the zone (its lighter, unmarked part); candidates are scored against that colour.
   cv::Vec3d zoneRef = reference;
   {
-    cv::Mat around;
-    cv::dilate(cv::Mat(h, w, CV_8U, filled.bits(), filled.bytesPerLine()), around,
-               cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(2 * std::max(1, qRound(3 * unit)) + 1,
-                                                                     2 * std::max(1, qRound(3 * unit)) + 1)));
+    const cv::Mat around = restoration::dilateBinaryEllipse(cv::Mat(h, w, CV_8U, filled.bits(), filled.bytesPerLine()),
+                                                            std::max(1, qRound(3 * unit)));
     std::vector<float> zoneLevels;
     for (int y = 0; y < h; y += 2)
       for (int x = 0; x < w; x += 2)
