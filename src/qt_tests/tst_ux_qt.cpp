@@ -5,11 +5,13 @@
 
 #include <CollapsibleGroupBox.h>
 #include <ErrorWidget.h>
+#include <UpdatesPausedForDialog.h>
 
 #include <QCheckBox>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QSignalSpy>
+#include <QVBoxLayout>
 #include <QWidget>
 #include <QtTest/QtTest>
 
@@ -69,6 +71,80 @@ void TestUxQt::testCollapsibleGroupBoxStateAndSignal() {
   QVERIFY(!group.isCollapsed());
   QCOMPARE(spy.count(), 2);
   QCOMPARE(spy.at(1).at(0).toBool(), false);
+}
+
+void TestUxQt::testCollapsibleGroupBoxKeepsHiddenChildHidden() {
+  CollapsibleGroupBox group("Options");
+  auto* layout = new QVBoxLayout(&group);
+  auto* kept = new QCheckBox("kept", &group);
+  auto* switched = new QCheckBox("switched", &group);
+  layout->addWidget(kept);
+  layout->addWidget(switched);
+  group.show();
+  QVERIFY(QTest::qWaitForWindowExposed(&group));
+
+  // The owner hides a control while the section is closed: it stays hidden when the section opens.
+  group.setCollapsed(true);
+  switched->setVisible(false);
+  group.setCollapsed(false);
+  QVERIFY(kept->isVisible());
+  QVERIFY(!switched->isVisible());
+
+  // The owner shows it again while the section is closed: it appears only when the section opens.
+  group.setCollapsed(true);
+  switched->setVisible(true);
+  QVERIFY(!switched->isVisible());
+  group.setCollapsed(false);
+  QVERIFY(switched->isVisible());
+
+  // A closed section stays closed when its window is shown again.
+  group.setCollapsed(true);
+  group.hide();
+  group.show();
+  QVERIFY(!kept->isVisible());
+  QVERIFY(!switched->isVisible());
+  group.setCollapsed(false);
+  QVERIFY(kept->isVisible());
+  QVERIFY(switched->isVisible());
+}
+
+namespace {
+class PaintCounter : public QWidget {
+ public:
+  int paints = 0;
+
+ protected:
+  void paintEvent(QPaintEvent*) override { ++paints; }
+};
+}  // namespace
+
+void TestUxQt::testUpdatesPausedForDialog() {
+  PaintCounter widget;
+  widget.resize(120, 80);
+  widget.show();
+  QVERIFY(QTest::qWaitForWindowExposed(&widget));
+  QCoreApplication::processEvents();
+  const int before = widget.paints;
+
+  widget.update();
+  {
+    const UpdatesPausedForDialog paused(&widget);
+    QCOMPARE(widget.paints, before + 1);  // the pending repaint ran before the dialog opens
+    QVERIFY(!widget.updatesEnabled());
+    widget.update();
+    QCoreApplication::processEvents();
+    QCOMPARE(widget.paints, before + 1);  // nothing repaints while the dialog is open
+  }
+  QVERIFY(widget.updatesEnabled());
+  QCoreApplication::processEvents();
+  QCOMPARE(widget.paints, before + 2);  // one repaint when the dialog closes
+
+  // A widget whose updates were already off keeps them off.
+  widget.setUpdatesEnabled(false);
+  {
+    const UpdatesPausedForDialog paused(&widget);
+  }
+  QVERIFY(!widget.updatesEnabled());
 }
 
 void TestUxQt::testErrorWidgetCreation() {

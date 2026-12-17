@@ -140,7 +140,7 @@
 <context>
     <name>ComicBookDialog</name>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="+373"/>
+        <location filename="../app/ComicBookDialog.cpp" line="+374"/>
         <source>Create comic book file</source>
         <translation>만화책 파일 만들기</translation>
     </message>
@@ -165,7 +165,7 @@
         <translation>표지 추가</translation>
     </message>
     <message numerus="yes">
-        <location line="+1153"/>
+        <location line="+1168"/>
         <source>%n page(s) had no free cover slot and stay in the project.</source>
         <translation>
             <numerusform>%n페이지는 비어 있는 표지 칸이 없어 프로젝트에 남습니다.</numerusform>
@@ -218,7 +218,7 @@
         <translation>표지 (*.jpg *.jpeg *.psd *.tif *.tiff)</translation>
     </message>
     <message>
-        <location line="-1344"/>
+        <location line="-1359"/>
         <source>Defaults</source>
         <translation>기본값</translation>
     </message>
@@ -289,18 +289,18 @@
     </message>
     <message>
         <location line="+18"/>
-        <location line="+908"/>
+        <location line="+923"/>
         <source>Process pages</source>
         <translation>페이지 처리</translation>
     </message>
     <message>
-        <location line="-905"/>
-        <location line="+907"/>
+        <location line="-920"/>
+        <location line="+922"/>
         <source>Process the pages that are not up to date in the background. This window stays open.</source>
         <translation>최신 상태가 아닌 페이지를 백그라운드에서 처리합니다. 이 창은 계속 열려 있습니다.</translation>
     </message>
     <message>
-        <location line="-892"/>
+        <location line="-907"/>
         <source>Stop</source>
         <translation>중지</translation>
     </message>
@@ -539,12 +539,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+804"/>
+        <location line="+819"/>
         <source>Convert to the project&apos;s DPI</source>
         <translation>프로젝트 DPI로 변환</translation>
     </message>
     <message>
-        <location line="-801"/>
+        <location line="-816"/>
         <source>A cover or page with a higher DPI than the project&apos;s output is scaled down to it,
 for example a 600 dpi front cover to 300 dpi. JPG covers with a higher DPI are then converted too.</source>
         <translation>프로젝트 출력보다 DPI가 높은 표지나 페이지는 그 DPI로 축소됩니다.
@@ -729,7 +729,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>만화책 파일 만들기를 중지하시겠습니까?</translation>
     </message>
     <message>
-        <location line="+71"/>
+        <location line="+83"/>
         <source>left out</source>
         <translation>제외됨</translation>
     </message>
@@ -739,7 +739,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>파일 없음</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+8"/>
         <source>JPG · copied as is</source>
         <translation>JPG · 그대로 복사됨</translation>
     </message>
@@ -759,7 +759,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation> 처리가 중지되었습니다.</translation>
     </message>
     <message numerus="yes">
-        <location line="+360"/>
+        <location line="+366"/>
         <source>%n page(s) are not up to date and would go in as their older version. Continue anyway?</source>
         <translation>
             <numerusform>페이지 %n개가 최신 상태가 아니며 이전 버전으로 포함됩니다. 그래도 계속하시겠습니까?</numerusform>
@@ -778,12 +778,17 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         </translation>
     </message>
     <message>
-        <location line="-260"/>
+        <location line="-266"/>
         <source>Custom</source>
         <translation>커스텀</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="-196"/>
+        <source>can&apos;t be read</source>
+        <translation>읽을 수 없음</translation>
+    </message>
+    <message>
+        <location line="+214"/>
         <source>Convert to the project&apos;s DPI (%1 dpi)</source>
         <translation>프로젝트 DPI로 변환 (%1 dpi)</translation>
     </message>
@@ -828,7 +833,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>프로젝트에 페이지가 없습니다.</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+25"/>
+        <source>The cover file %1 can&apos;t be read; it may be damaged. Replace it or leave that slot empty.</source>
+        <translation>표지 파일 %1을(를) 읽을 수 없습니다. 손상되었을 수 있습니다. 파일을 바꾸거나 그 슬롯을 비워 두세요.</translation>
+    </message>
+    <message>
+        <location line="+18"/>
         <source>%1 exists. Replace it?</source>
         <translation>%1이(가) 이미 있습니다. 바꾸시겠습니까?</translation>
     </message>
@@ -4198,7 +4208,7 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>이 메시지를 다시 표시하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="-1841"/>
+        <location filename="../app/ComicBookDialog.cpp" line="-1862"/>
         <source>Drop a file here</source>
         <translation>여기에 파일을 놓으십시오</translation>
     </message>
@@ -4298,7 +4308,7 @@ STA가 필요할 때 이 파일을 다시 만들므로, 채우기 영역에서 �
         <translation>%1 → %2 (이름)</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+57"/>
         <source>%1 → %2 (order)</source>
         <translation>%1 → %2 (순서)</translation>
     </message>
@@ -5742,7 +5752,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>output::FillZoneEditor</name>
     <message>
-        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+157"/>
+        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+158"/>
         <source>Apply fill preset %1: %2</source>
         <translation>채우기 프리셋 %1 적용: %2</translation>
     </message>
@@ -5893,7 +5903,7 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>이 영역과 겹치는 채우기 영역이 연결되어 있지 않습니다.</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
@@ -5906,24 +5916,24 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <location line="+3"/>
         <location line="+5"/>
         <location line="+71"/>
-        <location line="+313"/>
+        <location line="+314"/>
         <source>Fill preset</source>
         <translation>채우기 프리셋</translation>
     </message>
     <message>
-        <location line="-389"/>
+        <location line="-390"/>
         <source>Choose hotkey (an existing slot will be replaced):</source>
         <translation>단축키를 선택하세요(기존 슬롯은 대체됩니다):</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+384"/>
-        <location line="+66"/>
+        <location line="+385"/>
+        <location line="+67"/>
         <source>Name:</source>
         <translation>이름:</translation>
     </message>
     <message>
-        <location line="-435"/>
+        <location line="-437"/>
         <source>Saved %1 on key %2. Save the project to keep it.</source>
         <translation>%1을(를) 키 %2에 저장했습니다. 유지하려면 프로젝트를 저장하세요.</translation>
     </message>
@@ -5991,7 +6001,7 @@ Click inside an existing zone to select it for Add or Replace.</source>
 기존 영역 안을 클릭하면 추가 또는 바꾸기를 위해 해당 영역을 선택합니다.</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Replace fill preset</source>
         <translation>채우기 프리셋 바꾸기</translation>
     </message>
@@ -6036,7 +6046,7 @@ Click inside an existing zone to select it for Add or Replace.</source>
         <translation>이름 바꾸기…</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Rename fill preset</source>
         <translation>채우기 프리셋 이름 바꾸기</translation>
     </message>
@@ -6051,7 +6061,7 @@ Click inside an existing zone to select it for Add or Replace.</source>
         <translation>프리셋 삭제…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete preset</source>
         <translation>프리셋 삭제</translation>
     </message>

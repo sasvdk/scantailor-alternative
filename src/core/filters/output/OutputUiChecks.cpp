@@ -130,6 +130,23 @@ int main(int argc, char** argv) {
     modeSelector->setCurrentIndex(modeSelector->findData(PAPER_GRAYSCALE));
     require(preparation->isCollapsed() && preparation->isHidden(),
             "Unavailable Image Preparation body was not collapsed");
+    // A control the mode hides while the section is closed must stay hidden when the section opens.
+    const auto checkColorPreparation = [&](const char* why) {
+      preparation->setCollapsed(false);
+      for (auto name : {"equalizeIlluminationCB", "savitzkyGolaySmoothingCB", "morphologicalSmoothingCB"})
+        require(!panel.findChild<QCheckBox*>(name)->isVisibleTo(&panel), why);
+      require(panel.findChild<QCheckBox*>("equalizeIlluminationColorCB")->isVisibleTo(&panel), why);
+    };
+    modeSelector->setCurrentIndex(modeSelector->findData(MIXED));
+    preparation->setCollapsed(false);
+    modeSelector->setCurrentIndex(modeSelector->findData(PAPER_GRAYSCALE));
+    modeSelector->setCurrentIndex(modeSelector->findData(COLOR_GRAYSCALE));
+    checkColorPreparation("Black-and-white preparation option shown in Color after Color to Grayscale");
+    modeSelector->setCurrentIndex(modeSelector->findData(MIXED));
+    preparation->setCollapsed(true);
+    modeSelector->setCurrentIndex(modeSelector->findData(COLOR_GRAYSCALE));
+    checkColorPreparation("Black-and-white preparation option shown after opening a closed section in Color");
+    modeSelector->setCurrentIndex(modeSelector->findData(PAPER_GRAYSCALE));
     auto* dewarp = panel.findChild<QComboBox*>("dewarpingModeSelector");
     auto* post = panel.findChild<QCheckBox*>("postDeskewCheck");
     require(dewarp && post, "Inline Dewarping controls absent");

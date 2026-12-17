@@ -22,6 +22,7 @@
 #include <QSettings>
 #include <QTimer>
 #include <QToolButton>
+#include <chrono>
 #include <cmath>
 #include <iostream>
 
@@ -41,6 +42,7 @@
 using namespace std::chrono_literals;
 using Access = MainWindow::TestAccess;
 using scenario::child;
+using scenario::holdFor;
 using scenario::require;
 using scenario::settle;
 using scenario::waitForIdle;
@@ -260,6 +262,22 @@ void checkPanelWidth(Panel& panel) {
   Access::updateThumbViewMinWidth(panel.window);
   panel.window.resizeDocks({dock}, {40}, Qt::Horizontal);
   settle();
+  // The list lays its spreads out again 30 ms after a resize (MainWindow::eventFilter); a slow machine needs longer.
+  const auto deadline = std::chrono::steady_clock::now() + 5s;
+  while (panel.view.horizontalScrollBar()->maximum() != 0 && std::chrono::steady_clock::now() < deadline) {
+    holdFor(50ms, "the list to lay out its spreads after the resize");
+  }
+  if (panel.view.horizontalScrollBar()->maximum() != 0) {
+    // The widths involved, so a failure on another system (other fonts, other screen) can be understood.
+    auto* filters = child<QDockWidget>(panel.window, "filterDockWidget");
+    std::cout << "window " << panel.window.width() << " (minimum " << panel.window.minimumWidth() << ", hint "
+              << panel.window.minimumSizeHint().width() << "), screen "
+              << panel.window.screen()->availableGeometry().width() << ", filters " << filters->width() << " (minimum "
+              << filters->minimumSizeHint().width() << "), thumbnails dock " << dock->width() << ", list "
+              << panel.view.width() << " (minimum " << panel.view.minimumWidth() << "), viewport "
+              << panel.view.viewport()->width() << ", spread " << thumbnails.facingPagesWidth() << ", page area "
+              << panel.window.centralWidget()->width() << std::endl;
+  }
   require(panel.view.horizontalScrollBar()->maximum() == 0, "the panel did not widen to fit a spread");
   require(panel.view.viewport()->width() + 1 >= thumbnails.facingPagesWidth(), "the panel is narrower than a spread");
 

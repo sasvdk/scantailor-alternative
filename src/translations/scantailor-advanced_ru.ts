@@ -140,7 +140,7 @@
 <context>
     <name>ComicBookDialog</name>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="+373"/>
+        <location filename="../app/ComicBookDialog.cpp" line="+374"/>
         <source>Create comic book file</source>
         <translation>Создать файл комикса</translation>
     </message>
@@ -165,7 +165,7 @@
         <translation>Добавить обложки</translation>
     </message>
     <message numerus="yes">
-        <location line="+1153"/>
+        <location line="+1168"/>
         <source>%n page(s) had no free cover slot and stay in the project.</source>
         <translation>
             <numerusform>Для %n страницы не нашлось свободного места обложки, она остаётся в проекте.</numerusform>
@@ -230,7 +230,7 @@
         <translation>Обложки (*.jpg *.jpeg *.psd *.tif *.tiff)</translation>
     </message>
     <message>
-        <location line="-1344"/>
+        <location line="-1359"/>
         <source>Defaults</source>
         <translation>По умолчанию</translation>
     </message>
@@ -301,18 +301,18 @@
     </message>
     <message>
         <location line="+18"/>
-        <location line="+908"/>
+        <location line="+923"/>
         <source>Process pages</source>
         <translation>Обработать страницы</translation>
     </message>
     <message>
-        <location line="-905"/>
-        <location line="+907"/>
+        <location line="-920"/>
+        <location line="+922"/>
         <source>Process the pages that are not up to date in the background. This window stays open.</source>
         <translation>Обработать в фоновом режиме страницы, которые не актуальны. Это окно остается открытым.</translation>
     </message>
     <message>
-        <location line="-892"/>
+        <location line="-907"/>
         <source>Stop</source>
         <translation>Остановить</translation>
     </message>
@@ -551,12 +551,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+804"/>
+        <location line="+819"/>
         <source>Convert to the project&apos;s DPI</source>
         <translation>Преобразовать к DPI проекта</translation>
     </message>
     <message>
-        <location line="-801"/>
+        <location line="-816"/>
         <source>A cover or page with a higher DPI than the project&apos;s output is scaled down to it,
 for example a 600 dpi front cover to 300 dpi. JPG covers with a higher DPI are then converted too.</source>
         <translation>Обложка или страница с DPI выше, чем у вывода проекта, уменьшается до него,
@@ -741,7 +741,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>Остановить создание файла комикса?</translation>
     </message>
     <message>
-        <location line="+71"/>
+        <location line="+83"/>
         <source>left out</source>
         <translation>пропущено</translation>
     </message>
@@ -751,7 +751,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>файл отсутствует</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+8"/>
         <source>JPG · copied as is</source>
         <translation>JPG · скопирован без изменений</translation>
     </message>
@@ -771,7 +771,7 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation> Обработка остановлена.</translation>
     </message>
     <message numerus="yes">
-        <location line="+360"/>
+        <location line="+366"/>
         <source>%n page(s) are not up to date and would go in as their older version. Continue anyway?</source>
         <translation>
             <numerusform>%n страница не актуальна. В файл войдёт её старая версия. Продолжить?</numerusform>
@@ -794,12 +794,17 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         </translation>
     </message>
     <message>
-        <location line="-260"/>
+        <location line="-266"/>
         <source>Custom</source>
         <translation>Пользовательская</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="-196"/>
+        <source>can&apos;t be read</source>
+        <translation>не читается</translation>
+    </message>
+    <message>
+        <location line="+214"/>
         <source>Convert to the project&apos;s DPI (%1 dpi)</source>
         <translation>Преобразовать к DPI проекта (%1 dpi)</translation>
     </message>
@@ -844,7 +849,12 @@ a 600 dpi PSD cover stays 600 dpi. To make pictures smaller, use Limit the heigh
         <translation>В проекте нет страниц.</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+25"/>
+        <source>The cover file %1 can&apos;t be read; it may be damaged. Replace it or leave that slot empty.</source>
+        <translation>Не удается прочитать файл обложки %1; возможно, он поврежден. Замените его или оставьте этот слот пустым.</translation>
+    </message>
+    <message>
+        <location line="+18"/>
         <source>%1 exists. Replace it?</source>
         <translation>%1 уже существует. Заменить?</translation>
     </message>
@@ -4264,7 +4274,7 @@ STA восстановит эти файлы, когда они понадобя
         <translation>Больше не показывать это сообщение.</translation>
     </message>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="-1841"/>
+        <location filename="../app/ComicBookDialog.cpp" line="-1862"/>
         <source>Drop a file here</source>
         <translation>Перетащите файл сюда</translation>
     </message>
@@ -4364,7 +4374,7 @@ STA восстановит эти файлы, когда они понадобя
         <translation>%1 → %2 (имя)</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+57"/>
         <source>%1 → %2 (order)</source>
         <translation>%1 → %2 (порядок)</translation>
     </message>
@@ -5813,7 +5823,7 @@ Pages keep the settings you set; pages without settings use Default parameters.<
 <context>
     <name>output::FillZoneEditor</name>
     <message>
-        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+157"/>
+        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+158"/>
         <source>Apply fill preset %1: %2</source>
         <translation>Применить пресет заливки %1: %2</translation>
     </message>
@@ -5964,7 +5974,7 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <translation>Ни одна перекрывающаяся зона заливки не соединена с этой зоной.</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
@@ -5977,24 +5987,24 @@ Keep this band clear of text and artwork. Zero disables feathering.</source>
         <location line="+3"/>
         <location line="+5"/>
         <location line="+71"/>
-        <location line="+313"/>
+        <location line="+314"/>
         <source>Fill preset</source>
         <translation>Пресет заливки</translation>
     </message>
     <message>
-        <location line="-389"/>
+        <location line="-390"/>
         <source>Choose hotkey (an existing slot will be replaced):</source>
         <translation>Выберите клавишу (существующий слот будет заменен):</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+384"/>
-        <location line="+66"/>
+        <location line="+385"/>
+        <location line="+67"/>
         <source>Name:</source>
         <translation>Имя:</translation>
     </message>
     <message>
-        <location line="-435"/>
+        <location line="-437"/>
         <source>Saved %1 on key %2. Save the project to keep it.</source>
         <translation>%1 сохранен на клавишу %2. Сохраните проект, чтобы не потерять его.</translation>
     </message>
@@ -6064,7 +6074,7 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
 Щелчок внутри существующей зоны выбирает ее для «Добавить» или «Заменить».</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Replace fill preset</source>
         <translation>Заменить пресет заливки</translation>
     </message>
@@ -6109,7 +6119,7 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
         <translation>Переименовать…</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Rename fill preset</source>
         <translation>Переименовать пресет заливки</translation>
     </message>
@@ -6124,7 +6134,7 @@ Ctrl+Shift+перетаскивание, начатое вне зон: все, �
         <translation>Удалить пресет…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete preset</source>
         <translation>Удалить пресет</translation>
     </message>

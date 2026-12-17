@@ -19,6 +19,7 @@
 #include <random>
 #include <stdexcept>
 #include <vector>
+#include "BinaryDilation.h"
 #include "ImageLoader.h"
 #include "TextureFillError.h"
 #include "TiffWriter.h"
@@ -361,7 +362,7 @@ static void cleanTextureSample(cv::Mat& sample, double ppm, const std::function<
       }
     }
     if (any) {
-      cv::dilate(big, big, cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(2 * r + 1, 2 * r + 1)));
+      big = restoration::dilateBinaryEllipse(big, r);
       cv::Mat clean;
       cv::bitwise_not(big, clean);
       cv::Mat weight;
@@ -498,6 +499,108 @@ static void cleanTextureSample(cv::Mat& sample, double ppm, const std::function<
     }
   }
 }
+namespace {
+// The donors of one fill: the source regions warped to rectangles and cleaned. A missing corner
+// with the zone's own source gets the same donors, so it reuses them instead of cleaning again.
+struct TextureDonors {
+  std::vector<cv::Mat> samples;  // the first is the main source
+  int width = 0;                 // of the main source
+  int height = 0;
+};
+
+cv::Mat warpSourceRegion(const cv::Mat& pixels, const QPolygonF& region, int width, int height) {
+  std::vector<cv::Point2f> from;
+  const std::vector<cv::Point2f> to{
+      {0, 0}, {float(width - 1), 0}, {float(width - 1), float(height - 1)}, {0, float(height - 1)}};
+  for (auto point : region)
+    from.emplace_back(float(point.x()), float(point.y()));
+  cv::Mat donor;
+  cv::warpPerspective(pixels, donor, cv::getPerspectiveTransform(from, to), cv::Size(width, height), cv::INTER_LINEAR,
+                      cv::BORDER_REPLICATE);
+  return donor;
+}
+
+QSize sourceRegionSize(const QPolygonF& region) {
+  return QSize(qRound((QLineF(region[0], region[1]).length() + QLineF(region[3], region[2]).length()) / 2),
+               qRound((QLineF(region[0], region[3]).length() + QLineF(region[1], region[2]).length()) / 2));
+}
+
+// Donors supply grain, not their stains or illumination gradients: keep one common average color,
+// the destination's tone field supplies the page tone. With full texture from several donors, each
+// keeps its own mottling but takes the first donor's average color: the tone match measures against
+// the first donor, so a darker or lighter extra donor would otherwise shift the whole repair.
+void evenOutDonors(std::vector<cv::Mat>& samples,
+                   double pixelsPerMM,
+                   bool grainOnly,
+                   const std::function<void()>& cancel) {
+  const auto common = cv::mean(samples.front());
+  if (grainOnly) {
+    for (auto& donor : samples) {
+      if (cancel)
+        cancel();
+      cv::Mat low;
+      cv::GaussianBlur(donor, low, cv::Size(), std::max(2., pixelsPerMM * .6), 0, cv::BORDER_REFLECT_101);
+      for (int y = 0; y < donor.rows; ++y) {
+        if (y % 128 == 0 && cancel)
+          cancel();
+        auto* row = donor.ptr<cv::Vec4b>(y);
+        const auto* smooth = low.ptr<cv::Vec4b>(y);
+        for (int x = 0; x < donor.cols; ++x)
+          for (int c = 0; c < 3; ++c)
+            row[x][c] = cv::saturate_cast<uchar>(double(row[x][c]) - smooth[x][c] + common[c]);
+      }
+    }
+    return;
+  }
+  for (size_t i = 1; i < samples.size(); ++i) {
+    if (cancel)
+      cancel();
+    auto& donor = samples[i];
+    const auto own = cv::mean(donor);
+    for (int y = 0; y < donor.rows; ++y) {
+      auto* row = donor.ptr<cv::Vec4b>(y);
+      for (int x = 0; x < donor.cols; ++x)
+        for (int c = 0; c < 3; ++c)
+          row[x][c] = cv::saturate_cast<uchar>(double(row[x][c]) - own[c] + common[c]);
+    }
+  }
+}
+
+TextureDonors prepareTextureDonors(const QImage& base,
+                                   const QPolygonF& target,
+                                   const QPolygonF& source,
+                                   const std::vector<QPolygonF>& extraSources,
+                                   double pixelsPerMM,
+                                   bool grainOnly,
+                                   const std::function<void()>& cancel) {
+  TextureDonors donors;
+  const QSize main = sourceRegionSize(source);
+  donors.width = main.width();
+  donors.height = main.height();
+  if (qint64(main.width()) * main.height() > 16000000)
+    failTexture("Texture fill: use a source sample smaller than 16 megapixels.");
+  const cv::Mat pixels(base.height(), base.width(), CV_8UC4, const_cast<uchar*>(base.constBits()), base.bytesPerLine());
+  donors.samples.push_back(warpSourceRegion(pixels, source, main.width(), main.height()));
+  qint64 sourcePixels = qint64(main.width()) * main.height();
+  if (extraSources.size() > 5)
+    failTexture("Texture fill: too many source regions.");
+  for (const auto& region : extraSources) {
+    if (cancel)
+      cancel();
+    validateTextureSource(base.size(), target, region);
+    const QSize size = sourceRegionSize(region);
+    sourcePixels += qint64(size.width()) * size.height();
+    if (sourcePixels > 16000000)
+      failTexture("Texture fill: combined sources exceed 16 megapixels.");
+    donors.samples.push_back(warpSourceRegion(pixels, region, size.width(), size.height()));
+  }
+  for (auto& donor : donors.samples)
+    cleanTextureSample(donor, pixelsPerMM, cancel);
+  evenOutDonors(donors.samples, pixelsPerMM, grainOnly, cancel);
+  return donors;
+}
+}  // namespace
+
 static void applyTextureFillImpl(QImage& image,
                                  const QImage& sampleImage,
                                  const QPolygonF& requestedTarget,
@@ -513,7 +616,8 @@ static void applyTextureFillImpl(QImage& image,
                                  bool previewInPlace = false,
                                  QRect* affected = nullptr,
                                  const std::vector<QPolygonF>& extraSources = {},
-                                 bool grainOnly = false) {
+                                 bool grainOnly = false,
+                                 const TextureDonors* donors = nullptr) {
   QPolygonF target = requestedTarget;
   validateTextureSource(sampleImage.size(), target, source);
   if (!std::isfinite(featherMM) || featherMM < 0 || featherMM > 20)
@@ -548,78 +652,19 @@ static void applyTextureFillImpl(QImage& image,
                                                : image.convertToFormat(QImage::Format_RGB32);
   const QImage evidence = evidenceImage.isNull() ? blendReference : evidenceImage.convertToFormat(QImage::Format_RGB32);
   const QImage knownMissing = missingPaperMask.convertToFormat(QImage::Format_Grayscale8);
-  int sw = qRound((QLineF(source[0], source[1]).length() + QLineF(source[3], source[2]).length()) / 2),
-      sh = qRound((QLineF(source[0], source[3]).length() + QLineF(source[1], source[2]).length()) / 2);
-  if (qint64(sw) * sh > 16000000)
-    failTexture("Texture fill: use a source sample smaller than 16 megapixels.");
-  std::vector<cv::Point2f> from, to{{0, 0}, {float(sw - 1), 0}, {float(sw - 1), float(sh - 1)}, {0, float(sh - 1)}};
-  for (auto point : source)
-    from.emplace_back(float(point.x()), float(point.y()));
-  cv::Mat pixels(base.height(), base.width(), CV_8UC4, const_cast<uchar*>(base.constBits()), base.bytesPerLine()),
-      sample;
-  cv::warpPerspective(pixels, sample, cv::getPerspectiveTransform(from, to), cv::Size(sw, sh), cv::INTER_LINEAR,
-                      cv::BORDER_REPLICATE);
-  std::vector<cv::Mat> samples{sample};
-  qint64 sourcePixels = qint64(sw) * sh;
-  if (extraSources.size() > 5)
-    failTexture("Texture fill: too many source regions.");
-  for (const auto& region : extraSources) {
-    if (cancel)
-      cancel();
-    validateTextureSource(base.size(), target, region);
-    int width = qRound((QLineF(region[0], region[1]).length() + QLineF(region[3], region[2]).length()) / 2),
-        height = qRound((QLineF(region[0], region[3]).length() + QLineF(region[1], region[2]).length()) / 2);
-    sourcePixels += qint64(width) * height;
-    if (sourcePixels > 16000000)
-      failTexture("Texture fill: combined sources exceed 16 megapixels.");
-    std::vector<cv::Point2f> a,
-        b{{0, 0}, {float(width - 1), 0}, {float(width - 1), float(height - 1)}, {0, float(height - 1)}};
-    for (auto p : region)
-      a.emplace_back(float(p.x()), float(p.y()));
-    cv::Mat donor;
-    cv::warpPerspective(pixels, donor, cv::getPerspectiveTransform(a, b), cv::Size(width, height), cv::INTER_LINEAR,
-                        cv::BORDER_REPLICATE);
-    samples.push_back(donor);
+  TextureDonors own;
+  if (donors) {
+    // The zone's donors, reused by one of its missing corners: only the check against this target remains.
+    for (const auto& region : extraSources)
+      validateTextureSource(base.size(), target, region);
+  } else {
+    own = prepareTextureDonors(base, target, source, extraSources, pixelsPerMM, grainOnly, cancel);
   }
-  for (auto& donor : samples)
-    cleanTextureSample(donor, pixelsPerMM, cancel);
-  if (grainOnly) {
-    // Donors supply grain, not their stains / illumination gradients. Keep one
-    // common DC colour; the existing destination tone field supplies page tone.
-    const auto common = cv::mean(samples.front());
-    for (auto& donor : samples) {
-      if (cancel)
-        cancel();
-      cv::Mat low;
-      cv::GaussianBlur(donor, low, cv::Size(), std::max(2., pixelsPerMM * .6), 0, cv::BORDER_REFLECT_101);
-      for (int y = 0; y < donor.rows; ++y) {
-        if (y % 128 == 0 && cancel)
-          cancel();
-        auto* row = donor.ptr<cv::Vec4b>(y);
-        const auto* smooth = low.ptr<cv::Vec4b>(y);
-        for (int x = 0; x < donor.cols; ++x)
-          for (int c = 0; c < 3; ++c)
-            row[x][c] = cv::saturate_cast<uchar>(double(row[x][c]) - smooth[x][c] + common[c]);
-      }
-    }
-  } else if (samples.size() > 1) {
-    // Full texture from several donors: keep each donor's own mottling, but give all of them the
-    // first donor's average colour. The tone match below measures against the first donor, so a
-    // darker or lighter extra donor would otherwise shift the whole repair by the difference.
-    const auto common = cv::mean(samples.front());
-    for (size_t i = 1; i < samples.size(); ++i) {
-      if (cancel)
-        cancel();
-      auto& donor = samples[i];
-      const auto own = cv::mean(donor);
-      for (int y = 0; y < donor.rows; ++y) {
-        auto* row = donor.ptr<cv::Vec4b>(y);
-        for (int x = 0; x < donor.cols; ++x)
-          for (int c = 0; c < 3; ++c)
-            row[x][c] = cv::saturate_cast<uchar>(double(row[x][c]) - own[c] + common[c]);
-      }
-    }
-  }
+  const TextureDonors& prepared = donors ? *donors : own;
+  const std::vector<cv::Mat>& samples = prepared.samples;
+  const cv::Mat& sample = samples.front();
+  const int sw = prepared.width;
+  const int sh = prepared.height;
   const auto corners = cornerPass ? std::vector<QPolygonF>()
                                   : findMissingCorners(target, evidence, knownMissing, cv::mean(sample), feather,
                                                        pixelsPerMM, cancel, blendReference);
@@ -774,8 +819,7 @@ static void applyTextureFillImpl(QImage& image,
         }
         if (any) {
           const int r = std::max(2, qRound(2.5 * pixelsPerMM));
-          cv::dilate(missingNear, missingNear,
-                     cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(2 * r + 1, 2 * r + 1)));
+          missingNear = restoration::dilateBinaryEllipse(missingNear, r);
         } else
           missingNear.release();
       }
@@ -1037,13 +1081,17 @@ static void applyTextureFillImpl(QImage& image,
   // the tone; the normal zone's whole-page tone field remains unchanged.
   for (const auto& corner : corners) {
     QPolygonF cornerSource = source;
+    bool sameSource = true;
     try {
       validateTextureSource(base.size(), corner, cornerSource);
     } catch (const std::runtime_error&) {
       cornerSource = findMarginTextureSource(base, corner, {}, pixelsPerMM);
+      sameSource = false;
     }
+    // The same source gives the same donors: reuse them rather than warp and clean them again.
     applyTextureFillImpl(image, base, corner, cornerSource, seed, cancel, featherMM, pixelsPerMM, missingPaperMask,
-                         evidence, true, fillingOffcuts, previewInPlace, nullptr, extraSources, grainOnly);
+                         evidence, true, fillingOffcuts, previewInPlace, nullptr, extraSources, grainOnly,
+                         sameSource ? &prepared : nullptr);
   }
 }
 QRect applyTextureFillPreview(QImage& image,

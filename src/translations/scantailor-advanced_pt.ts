@@ -140,7 +140,7 @@
 <context>
     <name>ComicBookDialog</name>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="+373"/>
+        <location filename="../app/ComicBookDialog.cpp" line="+374"/>
         <source>Create comic book file</source>
         <translation>Criar ficheiro de banda desenhada</translation>
     </message>
@@ -165,7 +165,7 @@
         <translation>Adicionar capas</translation>
     </message>
     <message numerus="yes">
-        <location line="+1153"/>
+        <location line="+1168"/>
         <source>%n page(s) had no free cover slot and stay in the project.</source>
         <translation>
             <numerusform>%n página não tinha posição de capa livre e fica no projeto.</numerusform>
@@ -224,7 +224,7 @@
         <translation>Capas (*.jpg *.jpeg *.psd *.tif *.tiff)</translation>
     </message>
     <message>
-        <location line="-1344"/>
+        <location line="-1359"/>
         <source>Defaults</source>
         <translation>Padrões</translation>
     </message>
@@ -295,18 +295,18 @@
     </message>
     <message>
         <location line="+18"/>
-        <location line="+908"/>
+        <location line="+923"/>
         <source>Process pages</source>
         <translation>Processar páginas</translation>
     </message>
     <message>
-        <location line="-905"/>
-        <location line="+907"/>
+        <location line="-920"/>
+        <location line="+922"/>
         <source>Process the pages that are not up to date in the background. This window stays open.</source>
         <translation>Processa em segundo plano as páginas que não estão atualizadas. Esta janela continua aberta.</translation>
     </message>
     <message>
-        <location line="-892"/>
+        <location line="-907"/>
         <source>Stop</source>
         <translation>Parar</translation>
     </message>
@@ -545,12 +545,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+804"/>
+        <location line="+819"/>
         <source>Convert to the project&apos;s DPI</source>
         <translation>Converter para o DPI do projeto</translation>
     </message>
     <message>
-        <location line="-801"/>
+        <location line="-816"/>
         <source>A cover or page with a higher DPI than the project&apos;s output is scaled down to it,
 for example a 600 dpi front cover to 300 dpi. JPG covers with a higher DPI are then converted too.</source>
         <translation>Uma capa ou página com um DPI superior ao da saída do projeto é reduzida para esse valor,
@@ -735,7 +735,7 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>Parar a criação do ficheiro de banda desenhada?</translation>
     </message>
     <message>
-        <location line="+71"/>
+        <location line="+83"/>
         <source>left out</source>
         <translation>deixado de fora</translation>
     </message>
@@ -745,7 +745,7 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>ficheiro em falta</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+8"/>
         <source>JPG · copied as is</source>
         <translation>JPG · copiado tal como está</translation>
     </message>
@@ -765,7 +765,7 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation> O processamento foi parado.</translation>
     </message>
     <message numerus="yes">
-        <location line="+360"/>
+        <location line="+366"/>
         <source>%n page(s) are not up to date and would go in as their older version. Continue anyway?</source>
         <translation>
             <numerusform>%n página não está atualizada e seria incluída na versão anterior. Continuar mesmo assim?</numerusform>
@@ -786,12 +786,17 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         </translation>
     </message>
     <message>
-        <location line="-260"/>
+        <location line="-266"/>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="-196"/>
+        <source>can&apos;t be read</source>
+        <translation>não é possível ler</translation>
+    </message>
+    <message>
+        <location line="+214"/>
         <source>Convert to the project&apos;s DPI (%1 dpi)</source>
         <translation>Converter para o DPI do projeto (%1 dpi)</translation>
     </message>
@@ -836,7 +841,12 @@ uma capa PSD de 600 dpi continua com 600 dpi. Para tornar as imagens mais pequen
         <translation>O projeto não tem páginas.</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+25"/>
+        <source>The cover file %1 can&apos;t be read; it may be damaged. Replace it or leave that slot empty.</source>
+        <translation>Não é possível ler o ficheiro de capa %1; pode estar danificado. Substitua-o ou deixe essa posição vazia.</translation>
+    </message>
+    <message>
+        <location line="+18"/>
         <source>%1 exists. Replace it?</source>
         <translation>%1 já existe. Substituir?</translation>
     </message>
@@ -4231,7 +4241,7 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>Não mostrar esta mensagem novamente.</translation>
     </message>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="-1841"/>
+        <location filename="../app/ComicBookDialog.cpp" line="-1862"/>
         <source>Drop a file here</source>
         <translation>Largue um ficheiro aqui</translation>
     </message>
@@ -4331,7 +4341,7 @@ O STA recria estes ficheiros quando precisa deles, por isso a primeira visita a 
         <translation>%1 → %2 (nome)</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+57"/>
         <source>%1 → %2 (order)</source>
         <translation>%1 → %2 (ordem)</translation>
     </message>
@@ -5776,7 +5786,7 @@ As páginas mantêm as configurações que definiu; as páginas sem configuraç�
 <context>
     <name>output::FillZoneEditor</name>
     <message>
-        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+157"/>
+        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+158"/>
         <source>Apply fill preset %1: %2</source>
         <translation>Aplicar predefinição de preenchimento %1: %2</translation>
     </message>
@@ -5927,7 +5937,7 @@ Mantenha esta faixa livre de texto e ilustrações. Zero desativa a suavização
         <translation>Nenhuma zona de preenchimento sobreposta se liga a esta zona.</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
@@ -5940,24 +5950,24 @@ Mantenha esta faixa livre de texto e ilustrações. Zero desativa a suavização
         <location line="+3"/>
         <location line="+5"/>
         <location line="+71"/>
-        <location line="+313"/>
+        <location line="+314"/>
         <source>Fill preset</source>
         <translation>Predefinição de preenchimento</translation>
     </message>
     <message>
-        <location line="-389"/>
+        <location line="-390"/>
         <source>Choose hotkey (an existing slot will be replaced):</source>
         <translation>Escolha a tecla de atalho (um espaço existente será substituído):</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+384"/>
-        <location line="+66"/>
+        <location line="+385"/>
+        <location line="+67"/>
         <source>Name:</source>
         <translation>Nome:</translation>
     </message>
     <message>
-        <location line="-435"/>
+        <location line="-437"/>
         <source>Saved %1 on key %2. Save the project to keep it.</source>
         <translation>%1 guardado na tecla %2. Guarde o projeto para o manter.</translation>
     </message>
@@ -6026,7 +6036,7 @@ Logo após criar uma zona, Esc, Del ou Backspace remove-a.
 Clique dentro de uma zona existente para a selecionar para Adicionar ou Substituir.</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Replace fill preset</source>
         <translation>Substituir predefinição de preenchimento</translation>
     </message>
@@ -6071,7 +6081,7 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
         <translation>Mudar o nome…</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Rename fill preset</source>
         <translation>Renomear predefinição</translation>
     </message>
@@ -6086,7 +6096,7 @@ Clique dentro de uma zona existente para a selecionar para Adicionar ou Substitu
         <translation>Apagar predefinição…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete preset</source>
         <translation>Apagar predefinição</translation>
     </message>

@@ -140,7 +140,7 @@
 <context>
     <name>ComicBookDialog</name>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="+373"/>
+        <location filename="../app/ComicBookDialog.cpp" line="+374"/>
         <source>Create comic book file</source>
         <translation>Crear archivo de cómic</translation>
     </message>
@@ -165,7 +165,7 @@
         <translation>Añadir portadas</translation>
     </message>
     <message numerus="yes">
-        <location line="+1153"/>
+        <location line="+1168"/>
         <source>%n page(s) had no free cover slot and stay in the project.</source>
         <translation>
             <numerusform>%n página no tenía un hueco de portada libre y sigue en el proyecto.</numerusform>
@@ -224,7 +224,7 @@
         <translation>Portadas (*.jpg *.jpeg *.psd *.tif *.tiff)</translation>
     </message>
     <message>
-        <location line="-1344"/>
+        <location line="-1359"/>
         <source>Defaults</source>
         <translation>Valores por omisión</translation>
     </message>
@@ -295,18 +295,18 @@
     </message>
     <message>
         <location line="+18"/>
-        <location line="+908"/>
+        <location line="+923"/>
         <source>Process pages</source>
         <translation>Procesar páginas</translation>
     </message>
     <message>
-        <location line="-905"/>
-        <location line="+907"/>
+        <location line="-920"/>
+        <location line="+922"/>
         <source>Process the pages that are not up to date in the background. This window stays open.</source>
         <translation>Procesar en segundo plano las páginas que no están actualizadas. Esta ventana permanece abierta.</translation>
     </message>
     <message>
-        <location line="-892"/>
+        <location line="-907"/>
         <source>Stop</source>
         <translation>Detener</translation>
     </message>
@@ -545,12 +545,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+804"/>
+        <location line="+819"/>
         <source>Convert to the project&apos;s DPI</source>
         <translation>Convertir a los PPP del proyecto</translation>
     </message>
     <message>
-        <location line="-801"/>
+        <location line="-816"/>
         <source>A cover or page with a higher DPI than the project&apos;s output is scaled down to it,
 for example a 600 dpi front cover to 300 dpi. JPG covers with a higher DPI are then converted too.</source>
         <translation>Una portada o página con más PPP que la salida del proyecto se reduce a ese valor,
@@ -735,7 +735,7 @@ una portada PSD de 600 PPP sigue en 600 PPP. Para reducir el tamaño de las imá
         <translation>¿Detener la creación del archivo de cómic?</translation>
     </message>
     <message>
-        <location line="+71"/>
+        <location line="+83"/>
         <source>left out</source>
         <translation>omitido</translation>
     </message>
@@ -745,7 +745,7 @@ una portada PSD de 600 PPP sigue en 600 PPP. Para reducir el tamaño de las imá
         <translation>falta el archivo</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+8"/>
         <source>JPG · copied as is</source>
         <translation>JPG · copiado tal cual</translation>
     </message>
@@ -765,7 +765,7 @@ una portada PSD de 600 PPP sigue en 600 PPP. Para reducir el tamaño de las imá
         <translation> Se detuvo el procesamiento.</translation>
     </message>
     <message numerus="yes">
-        <location line="+360"/>
+        <location line="+366"/>
         <source>%n page(s) are not up to date and would go in as their older version. Continue anyway?</source>
         <translation>
             <numerusform>%n página no está actualizada y se incluiría con su versión anterior. ¿Continuar de todos modos?</numerusform>
@@ -786,12 +786,17 @@ una portada PSD de 600 PPP sigue en 600 PPP. Para reducir el tamaño de las imá
         </translation>
     </message>
     <message>
-        <location line="-260"/>
+        <location line="-266"/>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="-196"/>
+        <source>can&apos;t be read</source>
+        <translation>no se puede leer</translation>
+    </message>
+    <message>
+        <location line="+214"/>
         <source>Convert to the project&apos;s DPI (%1 dpi)</source>
         <translation>Convertir a los PPP del proyecto (%1 PPP)</translation>
     </message>
@@ -836,7 +841,12 @@ una portada PSD de 600 PPP sigue en 600 PPP. Para reducir el tamaño de las imá
         <translation>El proyecto no tiene páginas.</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+25"/>
+        <source>The cover file %1 can&apos;t be read; it may be damaged. Replace it or leave that slot empty.</source>
+        <translation>No se puede leer el archivo de portada %1; puede que esté dañado. Reemplácelo o deje esa ranura vacía.</translation>
+    </message>
+    <message>
+        <location line="+18"/>
         <source>%1 exists. Replace it?</source>
         <translation>%1 ya existe. ¿Reemplazarlo?</translation>
     </message>
@@ -4231,7 +4241,7 @@ STA vuelve a crear estos archivos cuando los necesita, así que la primera visit
         <translation>No volver a mostrar este mensaje.</translation>
     </message>
     <message>
-        <location filename="../app/ComicBookDialog.cpp" line="-1841"/>
+        <location filename="../app/ComicBookDialog.cpp" line="-1862"/>
         <source>Drop a file here</source>
         <translation>Suelte un archivo aquí</translation>
     </message>
@@ -4331,7 +4341,7 @@ STA vuelve a crear estos archivos cuando los necesita, así que la primera visit
         <translation>%1 → %2 (nombre)</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+57"/>
         <source>%1 → %2 (order)</source>
         <translation>%1 → %2 (orden)</translation>
     </message>
@@ -5776,7 +5786,7 @@ Las páginas conservan la configuración que haya establecido; las páginas sin 
 <context>
     <name>output::FillZoneEditor</name>
     <message>
-        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+157"/>
+        <location filename="../core/filters/output/editing/FillZoneEditor.cpp" line="+158"/>
         <source>Apply fill preset %1: %2</source>
         <translation>Aplicar preajuste de relleno %1: %2</translation>
     </message>
@@ -5927,7 +5937,7 @@ Mantenga esta franja libre de texto e ilustraciones. Cero desactiva el difuminad
         <translation>Ninguna zona de relleno superpuesta se conecta con esta zona.</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
@@ -5940,24 +5950,24 @@ Mantenga esta franja libre de texto e ilustraciones. Cero desactiva el difuminad
         <location line="+3"/>
         <location line="+5"/>
         <location line="+71"/>
-        <location line="+313"/>
+        <location line="+314"/>
         <source>Fill preset</source>
         <translation>Preajuste de relleno</translation>
     </message>
     <message>
-        <location line="-389"/>
+        <location line="-390"/>
         <source>Choose hotkey (an existing slot will be replaced):</source>
         <translation>Elija la tecla de acceso directo (se reemplazará una ranura existente):</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+384"/>
-        <location line="+66"/>
+        <location line="+385"/>
+        <location line="+67"/>
         <source>Name:</source>
         <translation>Nombre:</translation>
     </message>
     <message>
-        <location line="-435"/>
+        <location line="-437"/>
         <source>Saved %1 on key %2. Save the project to keep it.</source>
         <translation>Se ha guardado %1 en la tecla %2. Guarde el proyecto para conservarlo.</translation>
     </message>
@@ -6026,7 +6036,7 @@ Justo después de crear una zona, Esc, Del o Backspace la eliminan.
 Haga clic dentro de una zona existente para seleccionarla y usar Añadir o Reemplazar.</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Replace fill preset</source>
         <translation>Reemplazar preajuste de relleno</translation>
     </message>
@@ -6071,7 +6081,7 @@ Haga clic dentro de una zona existente para seleccionarla y usar Añadir o Reemp
         <translation>Cambiar nombre…</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Rename fill preset</source>
         <translation>Cambiar nombre del preajuste de relleno</translation>
     </message>
@@ -6086,7 +6096,7 @@ Haga clic dentro de una zona existente para seleccionarla y usar Añadir o Reemp
         <translation>Eliminar preajuste…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Delete preset</source>
         <translation>Eliminar preajuste</translation>
     </message>

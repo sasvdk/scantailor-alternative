@@ -57,6 +57,7 @@
 #include <QSpinBox>
 #include <QStackedLayout>
 #include <QStackedWidget>
+#include <QStandardPaths>
 #include <QStatusBar>
 #include <QStyleOptionButton>
 #include <QStyleOptionSpinBox>
@@ -163,6 +164,44 @@ using scenario::settle;
 using scenario::waitForIdle;
 using scenario::waitUntil;
 
+// Programs that read comic files independently of STA, to check what STA writes. Each one is optional: the check
+// uses the ones this system has. libarchive's tar reads RAR 4 and ZIP; it is Windows' own tar.exe, the tar of
+// macOS and bsdtar on Linux (libarchive-tools). WinRAR exists for Windows only; unrar and unzip are common elsewhere.
+struct ArchiveReaders {
+  QString rarTest;  // WinRAR's Rar.exe, which tests a RAR archive
+  QString unrar;
+  QString libarchiveTar;
+  QString unzip;
+  QString ditto;           // Apple's own ZIP reader (Archive Utility); macOS's unzip cannot read UTF-8 names
+  bool dotNetZip = false;  // Windows PowerShell's .NET ZipFile
+};
+
+static QString existingFile(const QString& path) {
+  return QFileInfo::exists(path) ? path : QString();
+}
+
+static ArchiveReaders findArchiveReaders() {
+  ArchiveReaders readers;
+#ifdef Q_OS_WIN
+  readers.rarTest = existingFile("C:/Program Files/WinRAR/Rar.exe");
+  readers.unrar = existingFile("C:/Program Files/WinRAR/UnRAR.exe");
+  readers.libarchiveTar = existingFile("C:/Windows/System32/tar.exe");
+  readers.dotNetZip = true;
+#elif defined(Q_OS_MACOS)
+  readers.unrar = QStandardPaths::findExecutable("unrar");
+  readers.libarchiveTar = QStandardPaths::findExecutable("bsdtar");
+  if (readers.libarchiveTar.isEmpty()) {
+    readers.libarchiveTar = existingFile("/usr/bin/tar");  // the tar of macOS is libarchive's
+  }
+  readers.ditto = existingFile("/usr/bin/ditto");
+#else
+  readers.unrar = QStandardPaths::findExecutable("unrar");
+  readers.unzip = QStandardPaths::findExecutable("unzip");
+  readers.libarchiveTar = QStandardPaths::findExecutable("bsdtar");
+#endif
+  return readers;
+}
+
 void HomeScreenChecks::comicBook(const QString& path) {
   const QString root = QFileInfo(path).absolutePath();
   const QString work = root + "/comic-check";
@@ -190,6 +229,9 @@ void HomeScreenChecks::comicBook(const QString& path) {
     const auto two = comic::assignCovers({"c/scan 10.jpg", "c/scan 2.jpg"}, none);
     require(two.covers[FC] == "c/scan 2.jpg" && two.covers[BC] == "c/scan 10.jpg" && two.covers[IFC].isEmpty(),
             "two files: front and back, natural order");
+    const auto lowerFirst = comic::assignCovers({"c/B.jpg", "c/a.jpg"}, none);
+    require(lowerFirst.covers[FC] == "c/a.jpg" && lowerFirst.covers[BC] == "c/B.jpg",
+            "two files: the order ignores upper and lower case");
     const auto three = comic::assignCovers({"c/a.jpg", "c/b.jpg", "c/c.jpg"}, none);
     require(three.covers[FC] == "c/a.jpg" && three.covers[IFC] == "c/b.jpg" && three.covers[IBC].isEmpty()
                 && three.covers[BC] == "c/c.jpg",
@@ -905,8 +947,31 @@ void HomeScreenChecks::comicBook(const QString& path) {
     }
     return j;
   };
-  const QString rarExe = "C:/Program Files/WinRAR/Rar.exe", unrarExe = "C:/Program Files/WinRAR/UnRAR.exe",
-                tarExe = "C:/Windows/System32/tar.exe";
+  const ArchiveReaders readers = findArchiveReaders();
+
+  // A cover cut short by a failed copy (1.0.120): its tile says so, and the export stops and names it.
+  {
+    QFile whole(front);
+    require(whole.open(QIODevice::ReadOnly), "cannot read the front cover fixture");
+    const QByteArray half = whole.readAll().left(int(whole.size() / 2));
+    const QString damaged = work + "/covers/damaged front.jpg";
+    QFile cut(damaged);
+    require(cut.open(QIODevice::WriteOnly) && cut.write(half) == half.size(), "cannot write the damaged cover");
+    cut.close();
+    dialog->setCoverFile(FC, damaged);
+    bool flagged = false;
+    for (const QLabel* label : tile("fc")->findChildren<QLabel*>()) {
+      flagged = flagged || label->text() == "can't be read";
+    }
+    require(flagged, "the tile of a damaged cover does not say it can't be read");
+    DialogAccess::startExport(*dialog, true);
+    waitUntil([&] { return !warnings.isEmpty(); }, 5s, "the damaged cover warning");
+    require(warnings.last().contains("damaged front.jpg") && !dialog->exportRunning(),
+            "the export of a damaged cover did not stop with its name: " + warnings.join(" | ").toStdString());
+    warnings.clear();
+    dialog->setCoverFile(FC, front);
+    require(covers() == expected, "restoring the front cover after the damaged cover check failed");
+  }
 
   // CBR, JPG files kept.
   const QString cbr = exportNow(true);
@@ -937,22 +1002,36 @@ void HomeScreenChecks::comicBook(const QString& path) {
     require(decoded.width() == 900 && decoded.height() == 1350, "converted page has the wrong size");
   }
   {
-    const auto test = run(rarExe, {"t", "-idq", QDir::toNativeSeparators(cbr)});
-    std::cout << "Rar.exe t: exit " << test.first << " " << test.second.trimmed().toStdString() << std::endl;
-    require(test.first == 0, "WinRAR's test of the CBR failed");
-    const QString out = work + "/unrar";
-    QDir().mkpath(out);
-    const auto x
-        = run(unrarExe, {"x", "-y", "-idq", QDir::toNativeSeparators(cbr), QDir::toNativeSeparators(out) + "\\"});
-    require(x.first == 0, "UnRAR could not extract the CBR: " + x.second.toStdString());
-    sameFiles(out, names, kept, "UnRAR");
-    const QString viaTar = work + "/tar-cbr";
-    QDir().mkpath(viaTar);
-    const auto t = run(tarExe, {"-xf", QDir::toNativeSeparators(cbr), "-C", QDir::toNativeSeparators(viaTar)});
-    require(t.first == 0, "tar (libarchive) could not extract the CBR: " + t.second.toStdString());
-    sameFiles(viaTar, names, kept, "tar on the CBR");
+    QStringList used;
+    if (!readers.rarTest.isEmpty()) {
+      const auto test = run(readers.rarTest, {"t", "-idq", QDir::toNativeSeparators(cbr)});
+      std::cout << "Rar.exe t: exit " << test.first << " " << test.second.trimmed().toStdString() << std::endl;
+      require(test.first == 0, "WinRAR's test of the CBR failed");
+      used << "Rar.exe t";
+    }
+    if (!readers.unrar.isEmpty()) {
+      const QString out = work + "/unrar";
+      QDir().mkpath(out);
+      const auto x
+          = run(readers.unrar, {"x", "-y", "-idq", QDir::toNativeSeparators(cbr), QDir::toNativeSeparators(out + "/")});
+      require(x.first == 0, "UnRAR could not extract the CBR: " + x.second.toStdString());
+      sameFiles(out, names, kept, "UnRAR");
+      used << "UnRAR";
+    }
+    if (!readers.libarchiveTar.isEmpty()) {
+      const QString viaTar = work + "/tar-cbr";
+      QDir().mkpath(viaTar);
+      const auto t
+          = run(readers.libarchiveTar, {"-xf", QDir::toNativeSeparators(cbr), "-C", QDir::toNativeSeparators(viaTar)});
+      require(t.first == 0, "tar (libarchive) could not extract the CBR: " + t.second.toStdString());
+      sameFiles(viaTar, names, kept, "tar on the CBR");
+      used << "tar (libarchive)";
+    }
+    std::cout << "CBR checked with "
+              << (used.isEmpty() ? std::string("its RAR 4 signature only: no RAR reader on this system")
+                                 : used.join(", ").toStdString())
+              << std::endl;
   }
-  std::cout << "CBR checked with Rar.exe t, UnRAR and tar" << std::endl;
 
   // Huffman tables are fitted to the image (not libjpeg's standard ones), and the files match
   // IrfanView's at the same settings byte for byte (when IrfanView is installed; it runs with
@@ -1056,14 +1135,50 @@ void HomeScreenChecks::comicBook(const QString& path) {
   require(QDir(root).entryList({".sta-comic-*"}, QDir::Dirs | QDir::Hidden).isEmpty(),
           "the temporary JPG folder was left behind");
   {
-    const QString viaTar = work + "/tar-cbz";
-    QDir().mkpath(viaTar);
-    const auto t = run(tarExe, {"-xf", QDir::toNativeSeparators(cbz), "-C", QDir::toNativeSeparators(viaTar)});
-    require(t.first == 0, "tar could not extract the CBZ: " + t.second.toStdString());
     QStringList withInfo = names;
     withInfo << "ComicInfo.xml";
-    sameFiles(viaTar, withInfo, keptCbr, "tar on the CBZ");
-    QFile info(viaTar + "/ComicInfo.xml");
+    QStringList used;
+    QString extracted;
+    if (!readers.libarchiveTar.isEmpty()) {
+      const QString viaTar = work + "/tar-cbz";
+      QDir().mkpath(viaTar);
+      const auto t
+          = run(readers.libarchiveTar, {"-xf", QDir::toNativeSeparators(cbz), "-C", QDir::toNativeSeparators(viaTar)});
+      require(t.first == 0, "tar could not extract the CBZ: " + t.second.toStdString());
+      sameFiles(viaTar, withInfo, keptCbr, "tar on the CBZ");
+      used << "tar";
+      extracted = viaTar;
+    }
+    if (!readers.unzip.isEmpty()) {
+      const QString viaUnzip = work + "/unzip-cbz";
+      const auto u = run(readers.unzip, {"-q", "-o", cbz, "-d", viaUnzip});
+      require(u.first == 0, "unzip could not extract the CBZ: " + u.second.toStdString());
+      sameFiles(viaUnzip, withInfo, keptCbr, "unzip on the CBZ");
+      used << "unzip";
+      extracted = extracted.isEmpty() ? viaUnzip : extracted;
+    }
+    if (!readers.ditto.isEmpty()) {
+      const QString viaDitto = work + "/ditto-cbz";
+      const auto d = run(readers.ditto, {"-x", "-k", cbz, viaDitto});
+      require(d.first == 0, "ditto could not extract the CBZ: " + d.second.toStdString());
+      sameFiles(viaDitto, withInfo, keptCbr, "ditto on the CBZ");
+      used << "ditto";
+      extracted = extracted.isEmpty() ? viaDitto : extracted;
+    }
+    if (readers.dotNetZip) {
+      const QString shellOut = work + "/dotnet-cbz";
+      const auto z
+          = run("powershell.exe", {"-NoProfile", "-Command",
+                                   QString("Add-Type -AssemblyName System.IO.Compression.FileSystem; "
+                                           "[IO.Compression.ZipFile]::ExtractToDirectory('%1','%2')")
+                                       .arg(QDir::toNativeSeparators(cbz), QDir::toNativeSeparators(shellOut))});
+      require(z.first == 0, ".NET could not extract the CBZ: " + z.second.toStdString());
+      sameFiles(shellOut, withInfo, keptCbr, ".NET ZipFile on the CBZ");
+      used << ".NET ZipFile";
+      extracted = extracted.isEmpty() ? shellOut : extracted;
+    }
+    require(!extracted.isEmpty(), "no program on this system extracts a ZIP file (tar, unzip or ditto)");
+    QFile info(extracted + "/ComicInfo.xml");
     info.open(QIODevice::ReadOnly);
     QDomDocument doc;
     require(bool(doc.setContent(&info)), "ComicInfo.xml is not XML");
@@ -1078,15 +1193,8 @@ void HomeScreenChecks::comicBook(const QString& path) {
               << top.firstChildElement("Series").text().toStdString() << std::endl;
     require(types == QStringList({"0:FrontCover", "1:InnerCover", "128:InnerCover", "129:BackCover"}),
             "ComicInfo.xml cover pages");
-    const QString shellOut = work + "/dotnet-cbz";
-    const auto z = run("powershell.exe", {"-NoProfile", "-Command",
-                                          QString("Add-Type -AssemblyName System.IO.Compression.FileSystem; "
-                                                  "[IO.Compression.ZipFile]::ExtractToDirectory('%1','%2')")
-                                              .arg(QDir::toNativeSeparators(cbz), QDir::toNativeSeparators(shellOut))});
-    require(z.first == 0, ".NET could not extract the CBZ: " + z.second.toStdString());
-    sameFiles(shellOut, withInfo, keptCbr, ".NET ZipFile on the CBZ");
+    std::cout << "CBZ checked with " << used.join(", ").toStdString() << std::endl;
   }
-  std::cout << "CBZ checked with tar and .NET ZipFile" << std::endl;
 
   // Convert to JPG only: a folder, no comic file.
   DialogAccess::stack(*dialog)->setCurrentIndex(0);

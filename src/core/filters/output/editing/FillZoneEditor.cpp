@@ -1,5 +1,6 @@
 #include <Constants.h>
 #include <core/ApplicationSettings.h>
+#include <core/UpdatesPausedForDialog.h>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMenu>
@@ -1179,6 +1180,7 @@ InteractionHandler* FillZoneEditor::joinConnected(const EditableZoneSet::Zone& s
   return context().createDefaultInteraction();
 }
 InteractionHandler* FillZoneEditor::saveNamedFill(const EditableZoneSet::Zone& zone, InteractionState&) {
+  const UpdatesPausedForDialog paused(this);
   QStringList choices;
   for (int i = 0; i < 5; ++i) {
     auto p = m_settings->namedFill(i);
@@ -1570,6 +1572,7 @@ void FillZoneEditor::storeSelectedFill(int slot) {
   auto selected = m_selectedFill.lock();
   for (const auto& zone : zones())
     if (zone.spline() == selected) {
+      const UpdatesPausedForDialog paused(this);
       bool ok = false;
       auto previous = m_settings->namedFill(slot);
       auto name = previous.name;
@@ -1638,6 +1641,7 @@ void FillZoneEditor::refreshNamedFillBar() {
             [this, slot] { showNamedFillScope(slot, true); });
     menu->addSeparator();
     connect(menu->addAction(tr("Rename…")), &QAction::triggered, this, [this, slot] {
+      const UpdatesPausedForDialog paused(this);
       auto p = m_settings->namedFill(slot);
       bool ok = false;
       auto name = QInputDialog::getText(this, tr("Rename fill preset"), tr("Name:"), QLineEdit::Normal, p.name, &ok)
@@ -1651,6 +1655,7 @@ void FillZoneEditor::refreshNamedFillBar() {
     connect(menu->addAction(tr("Replace with selected zone…")), &QAction::triggered, this,
             [this, slot] { storeSelectedFill(slot); });
     connect(menu->addAction(tr("Delete preset…")), &QAction::triggered, this, [this, slot] {
+      const UpdatesPausedForDialog paused(this);
       if (QMessageBox::question(this, tr("Delete preset"),
                                 tr("Delete this saved preset? Zones already applied to pages will remain."))
           == QMessageBox::Yes) {

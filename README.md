@@ -92,6 +92,14 @@ libraries are not copied into the app by the build: run `macdeployqt build/scant
 afterwards (add `-dmg` for a disk image). On macOS the texts show the Command and Option keys
 where they say Ctrl and Alt.
 
+To make a package for other Macs with Apple Silicon, run `packaging/macos/package.sh` on a Mac with the
+Homebrew packages above. It builds in `build-package`, copies Qt and the other libraries into the app,
+checks that the app needs nothing from Homebrew, adds the licenses, signs it ad hoc and writes
+`dist-macos/ScanTailor-Alternative-<version>-macos-arm64.zip`. Without an Apple developer account the
+app names no developer, so macOS blocks it the first time: users allow it once in System Settings,
+Privacy & Security, Open Anyway (the zip's "Read me first.txt" says how). The app runs on the macOS
+version of the Mac that made it and newer, because Homebrew's libraries are built for that version.
+
 ## License and credits
 
 STA is free software under the GNU General Public License v3 (see `LICENSE`). It builds on the
