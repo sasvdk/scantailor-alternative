@@ -20,6 +20,10 @@ namespace restoration {
  */
 cv::Mat dilateBinaryEllipse(const cv::Mat& mask, int radius);
 
+// Whether dilateBinaryEllipse takes the run-based way for this mask and radius, not cv::dilate.
+// The same decision the dilation makes: checks use it, since both ways give the same bits.
+bool dilatesBinaryEllipseByRuns(const cv::Mat& mask, int radius);
+
 }  // namespace restoration
 
 #endif  // SCANTAILOR_OUTPUT_BINARYDILATION_H_

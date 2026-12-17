@@ -72,13 +72,25 @@ void collectRuns(const cv::Mat& mask, std::vector<Run>& runs, std::vector<size_t
   }
   rowStart[size_t(mask.rows)] = runs.size();
 }
+cv::Mat ellipseKernel(int radius) {
+  return cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(2 * radius + 1, 2 * radius + 1));
+}
+
+// The one decision between the run-based way and cv::dilate. A view into a larger image goes to
+// cv::dilate, which reads the pixels around the view from that image.
+bool runsApply(const cv::Mat& mask, const std::vector<int>& halves) {
+  return mask.type() == CV_8UC1 && !mask.isSubmatrix() && !halves.empty() && onlyZeroAnd255(mask);
+}
 }  // namespace
 
+bool dilatesBinaryEllipseByRuns(const cv::Mat& mask, const int radius) {
+  return runsApply(mask, centeredRowHalfWidths(ellipseKernel(radius)));
+}
+
 cv::Mat dilateBinaryEllipse(const cv::Mat& mask, const int radius) {
-  const cv::Mat kernel = cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(2 * radius + 1, 2 * radius + 1));
+  const cv::Mat kernel = ellipseKernel(radius);
   const std::vector<int> halves = centeredRowHalfWidths(kernel);
-  // A view into a larger image: cv::dilate reads the pixels around it from that image.
-  if (mask.type() != CV_8UC1 || mask.isSubmatrix() || halves.empty() || !onlyZeroAnd255(mask)) {
+  if (!runsApply(mask, halves)) {
     cv::Mat result;
     cv::dilate(mask, result, kernel);
     return result;
