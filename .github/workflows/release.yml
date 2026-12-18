@@ -325,6 +325,24 @@ jobs:
           set -o pipefail
           cmake --build build -- -k 0 2>&1 | tee build.log
 
+      # Temporary (release-test): the comic check's "unzip on the CBZ: names differ" in run 7. Shows how this
+      # container's unzip handles a UTF-8 file name, next to Python's own reading of the same ZIP.
+      - name: unzip and non-ASCII names (diagnostic)
+        continue-on-error: true
+        run: |
+          dir="$RUNNER_TEMP/unzip-check"
+          mkdir -p "$dir/out"
+          python3 - "$dir/names.zip" <<'EOF'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1], "w") as archive:
+              archive.writestr("trs – 130 rück.jpg", b"x")
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              print("python:", [(i.filename, hex(i.flag_bits)) for i in archive.infolist()])
+          EOF
+          unzip -q -o "$dir/names.zip" -d "$dir/out"
+          listed="$(ls "$dir/out" | od -c | head -3 | tr -s ' ' | tr '\n' ' ')"
+          echo "::notice title=unzip diagnostic::locales: $(locale -a | tr '\n' ' '); LANG=$LANG; $(unzip -v | grep -io 'unicode[^,]*\|UTF8[^ ]*' | sort -u | tr '\n' ' '); version $(dpkg-query -W -f '${Version}' unzip); extracted name bytes: $listed"
+
       - name: Test
         run: |
           set -o pipefail
