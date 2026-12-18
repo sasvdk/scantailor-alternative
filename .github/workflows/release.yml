@@ -220,6 +220,10 @@ jobs:
     env:
       DEBIAN_FRONTEND: noninteractive
       QT_QPA_PLATFORM: offscreen
+      # The container has no locale set (plain C); the comic check's archive tools need UTF-8 for non-ASCII file
+      # names, as on GitHub's own Ubuntu machines.
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
     steps:
       # The container runs as root without sudo; install-qt-action calls sudo to install Qt's system packages.
       - name: Build tools
