@@ -151,6 +151,14 @@ jobs:
             -LibraryDirs "$env:VCPKG_INSTALLED\sta-x64-windows" -RedistDir $env:STA_REDIST_DIR `
             -PackageChecks build/PACKAGE-CHECKS.json -OutDir dist
 
+      # Readable without a sign-in, so the checksum can be compared with a downloaded copy.
+      - name: Summary
+        run: |
+          $zip = Get-Item dist/*.zip
+          $hash = (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          $checks = @((Get-Content -Raw build/PACKAGE-CHECKS.json | ConvertFrom-Json)).Count
+          "::notice title=$($zip.Name)::{0:N1} MB, sha256 $hash, MSVC $env:VCToolsVersion, $checks checks passed" -f ($zip.Length / 1MB)
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-zip
@@ -167,16 +175,21 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      # Logs need a sign-in to read; annotations do not. --clean-after-build removes the build folders of the
-      # libraries that built, so the logs left in buildtrees are those of the library that failed.
+      # Logs need a sign-in to read; annotations do not. For a library that failed to build ("error: building
+      # <port>:<triplet> failed"), the end of its own logs says why.
       - name: Report errors
         if: failure()
         run: |
-          $buildtrees = Join-Path $env:RUNNER_TEMP 'vcpkg\buildtrees'
-          if (Test-Path $buildtrees) {
-            Get-ChildItem $buildtrees -Recurse -Filter '*.log' | Sort-Object LastWriteTime -Descending |
-              Select-Object -First 6 | ForEach-Object {
-                python .github/scripts/annotate_log.py $_.FullName ('vcpkg ' + $_.Directory.Name + '/' + $_.Name) tail
+          $ports = @()
+          if (Test-Path vcpkg.log) {
+            $ports = @(Select-String -LiteralPath vcpkg.log -Pattern 'error: building ([^:\s]+):' |
+              ForEach-Object { $_.Matches[0].Groups[1].Value } | Sort-Object -Unique)
+          }
+          foreach ($port in $ports) {
+            $folder = Join-Path $env:RUNNER_TEMP "vcpkg\buildtrees\$port"
+            Get-ChildItem $folder -Filter '*.log' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending |
+              Select-Object -First 3 | ForEach-Object {
+                python .github/scripts/annotate_log.py $_.FullName "vcpkg $port/$($_.Name)" tail
               }
           }
           foreach ($log in 'vcpkg', 'configure', 'build', 'test') {
@@ -331,6 +344,12 @@ jobs:
       - name: Package
         run: QMAKE="$QT_ROOT_DIR/bin/qmake" bash packaging/linux/appimage.sh build "$VCPKG_INSTALLED/sta-x64-linux" dist
 
+      - name: Summary
+        run: |
+          for file in dist/*.AppImage; do
+            echo "::notice title=$(basename "$file")::$(du -h "$file" | cut -f1), sha256 $(sha256sum "$file" | cut -d' ' -f1), glibc $(ldd --version | head -1 | awk '{print $NF}') or newer"
+          done
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: linux-appimage
@@ -345,11 +364,12 @@ jobs:
       - name: Report errors
         if: failure()
         run: |
-          if [ -d "$RUNNER_TEMP/vcpkg/buildtrees" ]; then
-            find "$RUNNER_TEMP/vcpkg/buildtrees" -name '*.log' -printf '%T@ %p\n' | sort -rn | head -6 | cut -d' ' -f2- |
-              while IFS= read -r log; do
-                python3 .github/scripts/annotate_log.py "$log" "vcpkg $(basename "$(dirname "$log")")/$(basename "$log")" tail
+          if [ -f vcpkg.log ]; then
+            for port in $(sed -n 's/.*error: building \([^: ]*\):.*/\1/p' vcpkg.log | sort -u); do
+              ls -t "$RUNNER_TEMP/vcpkg/buildtrees/$port"/*.log 2>/dev/null | head -3 | while IFS= read -r log; do
+                python3 .github/scripts/annotate_log.py "$log" "vcpkg $port/$(basename "$log")" tail
               done
+            done
           fi
           for log in vcpkg configure build test; do
             if [ -f "$log.log" ]; then python3 .github/scripts/annotate_log.py "$log.log" "$log"; fi
@@ -408,6 +428,13 @@ jobs:
       # A build of its own without the tests, the same as on the Mac Studio.
       - name: Package
         run: bash packaging/macos/package.sh
+
+      - name: Summary
+        run: |
+          for file in dist-macos/*.zip; do
+            needs="$(grep -o 'macOS [0-9.]* or newer' dist-macos/*/"Read me first.txt" | head -1)"
+            echo "::notice title=$(basename "$file")::$(du -h "$file" | cut -f1), sha256 $(shasum -a 256 "$file" | cut -d' ' -f1), needs $needs"
+          done
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
