@@ -111,20 +111,30 @@ function Copy-ManifestFiles([string[]]$manifest, [string]$stage) {
     }
     $target = Join-Path $stage $relative.Replace('/', '\')
     New-Item -ItemType Directory -Force (Split-Path $target -Parent) | Out-Null
-    Copy-Item -LiteralPath $source -Destination $target
+    if ($relative -eq 'licenses/STA-GPL-3.txt') {
+      Write-WindowsText ([IO.File]::ReadAllText($source, $utf8)) $target
+    } else {
+      Copy-Item -LiteralPath $source -Destination $target
+    }
   }
   if ($missing.Count) {
     throw ("not found:`n  " + ($missing -join "`n  "))
   }
 }
 
-# The release notes with Windows line ends (they are read in Notepad), whatever the checkout has.
+# STA's own texts (release notes, license) with Windows line ends, as in every package so far, whatever line ends
+# the checkout has. Qt's license files are shipped exactly as Qt ships them.
+function Write-WindowsText([string]$text, [string]$target) {
+  $lines = $text.TrimStart([char]0xFEFF).Replace("`r`n", "`n")
+  [IO.File]::WriteAllText($target, $lines.Replace("`n", "`r`n"), $utf8)
+}
+
 function Copy-ReleaseNotes([string]$stage, [string]$version) {
-  $text = [IO.File]::ReadAllText($ReleaseNotes, $utf8).TrimStart([char]0xFEFF).Replace("`r`n", "`n")
-  if (-not $text.StartsWith("# ScanTailor Alternative $version")) {
+  $text = [IO.File]::ReadAllText($ReleaseNotes, $utf8)
+  if (-not $text.TrimStart([char]0xFEFF).StartsWith("# ScanTailor Alternative $version")) {
     throw "the release notes do not start with ""# ScanTailor Alternative $version"": $ReleaseNotes"
   }
-  [IO.File]::WriteAllText((Join-Path $stage 'RELEASE-NOTES.md'), $text.Replace("`n", "`r`n"), $utf8)
+  Write-WindowsText $text (Join-Path $stage 'RELEASE-NOTES.md')
 }
 
 # Only a build whose checks all passed is packaged.
