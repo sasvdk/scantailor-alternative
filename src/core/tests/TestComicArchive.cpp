@@ -151,6 +151,35 @@ BOOST_AUTO_TEST_CASE(cbz_holds_the_pages_in_order_with_their_bytes) {
   checkTwoPages(readStoredZip(readAll(path)), first, second);
 }
 
+// Old Info-ZIP unzip (6.0 on Ubuntu 22.04) ignores the UTF-8 flag of entries made on MS-DOS and reads their names
+// in a DOS code page, so the entries name a Unix host, with the permissions of an ordinary file.
+BOOST_AUTO_TEST_CASE(cbz_names_are_utf8_from_a_unix_host) {
+  QTemporaryDir dir;
+  BOOST_REQUIRE(dir.isValid());
+  const QString path = dir.path() + "/book.cbz";
+  // The literal is split so that the "c" after the last byte is not read as part of the escape.
+  const QString name = QString::fromUtf8(
+      "trs \xE2\x80\x93 130 r\xC3\xBC"
+      "ck.jpg");
+  ComicArchiveWriter writer(ComicArchiveWriter::ZIP, path);
+  QString error;
+  BOOST_REQUIRE_MESSAGE(writer.open(&error), error.toStdString());
+  const QDateTime when(QDate(2024, 5, 6), QTime(7, 8, 10), Qt::UTC);
+  BOOST_REQUIRE_MESSAGE(writer.addData(name, QByteArray("x"), when, &error), error.toStdString());
+  BOOST_REQUIRE_MESSAGE(writer.finish(&error), error.toStdString());
+
+  const QByteArray zip = readAll(path);
+  const int directoryAt = int(read32(zip, int(zip.size()) - 22 + 16));
+  BOOST_REQUIRE_EQUAL(read32(zip, directoryAt), 0x02014b50u);
+  BOOST_CHECK_EQUAL(read16(zip, directoryAt + 4), 0x0314u);            // Made by: Unix (3), version 2.0.
+  BOOST_CHECK_EQUAL(read16(zip, directoryAt + 8) & 0x0800u, 0x0800u);  // Name in UTF-8.
+  BOOST_CHECK_EQUAL(read32(zip, directoryAt + 38) >> 16, 0100644u);    // Regular file, rw-r--r--.
+  BOOST_CHECK_EQUAL(read16(zip, 6) & 0x0800u, 0x0800u);                // The local header says UTF-8 too.
+  const std::vector<ArchiveEntry> entries = readStoredZip(zip);
+  BOOST_REQUIRE_EQUAL(entries.size(), size_t(1));
+  BOOST_CHECK(entries[0].name == name);
+}
+
 BOOST_AUTO_TEST_CASE(cbr_holds_the_pages_in_order_with_their_bytes) {
   QTemporaryDir dir;
   BOOST_REQUIRE(dir.isValid());
