@@ -1,5 +1,6 @@
 # Builds the downloads of ScanTailor Alternative on GitHub's machines, each from this commit alone: the Windows
-# zip, the Linux AppImage and the Mac zip, with the tests and package checks of each.
+# zip and the Linux AppImage, with the tests and package checks of each. The Mac zip has a workflow of its own,
+# release-macos.yml, because GitHub often has no Apple Silicon machine free (see there).
 #
 # For now (step 1 of the release plan) it only makes the files and keeps them with the run as artifacts
 # (Actions > release > the run > Artifacts, for 14 days); it releases nothing. It runs on a push to the branch
@@ -392,75 +393,3 @@ jobs:
             ${{ runner.temp }}/vcpkg/buildtrees/**/*.log
           if-no-files-found: ignore
           retention-days: 14
-
-  macos:
-    name: Mac zip
-    # The Mac zip needs the macOS of the machine that made it (Homebrew's libraries are built for it): macOS 15
-    # here, instead of 26 for a zip made on a Mac with macOS 26.
-    runs-on: macos-15
-    timeout-minutes: 150
-    defaults:
-      run:
-        shell: bash
-    env:
-      QT_QPA_PLATFORM: offscreen
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      # STA uses OpenCV 4; Homebrew's "opencv" is OpenCV 5. Qt PDF is in Homebrew's qtwebengine.
-      - name: Homebrew packages
-        run: |
-          brew install ninja boost libtiff libpng jpeg-turbo zlib opencv@4 qtbase qtsvg qttools qtwebengine
-          brew list --versions > brew-versions.txt
-          cat brew-versions.txt
-
-      - name: Configure
-        run: |
-          set -o pipefail
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON -DCMAKE_CXX_FLAGS=-g1 \
-            -DOpenCV_DIR="$(brew --prefix opencv@4)/lib/cmake/opencv4" 2>&1 | tee configure.log
-
-      - name: Build
-        run: |
-          set -o pipefail
-          cmake --build build -- -k 0 2>&1 | tee build.log
-
-      - name: Test
-        run: |
-          set -o pipefail
-          ctest --test-dir build -j 2 --timeout 600 --output-on-failure 2>&1 | tee test.log
-
-      # A build of its own without the tests, the same as on the Mac Studio.
-      - name: Package
-        run: bash packaging/macos/package.sh
-
-      - name: Summary
-        run: |
-          for file in dist-macos/*.zip; do
-            needs="$(grep -o 'macOS [0-9.]* or newer' dist-macos/*/"Read me first.txt" | head -1)"
-            echo "::notice title=$(basename "$file")::$(du -h "$file" | cut -f1), sha256 $(shasum -a 256 "$file" | cut -d' ' -f1), needs $needs"
-          done
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: macos-zip
-          path: |
-            dist-macos/*.zip
-            brew-versions.txt
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Backtrace of crashed tests
-        if: failure()
-        run: |
-          sudo DevToolsSecurity -enable || true
-          python3 .github/scripts/backtrace_crashes.py build test.log || true
-
-      - name: Report errors
-        if: failure()
-        run: |
-          for log in configure build test; do
-            if [ -f "$log.log" ]; then python3 .github/scripts/annotate_log.py "$log.log" "$log"; fi
-          done
