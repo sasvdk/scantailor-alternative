@@ -85,7 +85,7 @@ jobs:
           $env:VCPKG_BINARY_SOURCES = if ('${{ github.ref_type }}' -eq 'tag') { 'clear' } else { "clear;files,$cache,readwrite" }
           & "$env:VCPKG_ROOT\vcpkg.exe" install --x-manifest-root=packaging/vcpkg "--x-install-root=$env:VCPKG_INSTALLED" `
             --overlay-triplets=packaging/vcpkg/triplets --triplet=sta-x64-windows --host-triplet=sta-x64-windows `
-            --clean-after-build
+            --clean-after-build 2>&1 | Tee-Object -FilePath vcpkg.log
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Save built libraries
@@ -158,11 +158,19 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      # Logs need a sign-in to read; annotations do not.
+      # Logs need a sign-in to read; annotations do not. --clean-after-build removes the build folders of the
+      # libraries that built, so the logs left in buildtrees are those of the library that failed.
       - name: Report errors
         if: failure()
         run: |
-          foreach ($log in 'configure', 'build', 'test') {
+          $buildtrees = Join-Path $env:RUNNER_TEMP 'vcpkg\buildtrees'
+          if (Test-Path $buildtrees) {
+            Get-ChildItem $buildtrees -Recurse -Filter '*.log' | Sort-Object LastWriteTime -Descending |
+              Select-Object -First 6 | ForEach-Object {
+                python .github/scripts/annotate_log.py $_.FullName ('vcpkg ' + $_.Directory.Name + '/' + $_.Name) tail
+              }
+          }
+          foreach ($log in 'vcpkg', 'configure', 'build', 'test') {
             if (Test-Path "$log.log") { python .github/scripts/annotate_log.py "$log.log" $log }
           }
 
@@ -231,6 +239,7 @@ jobs:
 
       - name: Libraries (vcpkg)
         run: |
+          set -o pipefail
           cache="$RUNNER_TEMP/vcpkg-binary-cache"
           mkdir -p "$cache"
           if [ "${{ github.ref_type }}" = tag ]; then
@@ -240,7 +249,7 @@ jobs:
           fi
           "$VCPKG_ROOT/vcpkg" install --x-manifest-root=packaging/vcpkg --x-install-root="$VCPKG_INSTALLED" \
             --overlay-triplets=packaging/vcpkg/triplets --triplet=sta-x64-linux --host-triplet=sta-x64-linux \
-            --clean-after-build
+            --clean-after-build 2>&1 | tee vcpkg.log
 
       - name: Save built libraries
         if: github.ref_type != 'tag' && steps.vcpkg-cache.outputs.cache-hit != 'true'
@@ -316,7 +325,13 @@ jobs:
       - name: Report errors
         if: failure()
         run: |
-          for log in configure build test; do
+          if [ -d "$RUNNER_TEMP/vcpkg/buildtrees" ]; then
+            find "$RUNNER_TEMP/vcpkg/buildtrees" -name '*.log' -printf '%T@ %p\n' | sort -rn | head -6 | cut -d' ' -f2- |
+              while IFS= read -r log; do
+                python3 .github/scripts/annotate_log.py "$log" "vcpkg $(basename "$(dirname "$log")")/$(basename "$log")" tail
+              done
+          fi
+          for log in vcpkg configure build test; do
             if [ -f "$log.log" ]; then python3 .github/scripts/annotate_log.py "$log.log" "$log"; fi
           done
 

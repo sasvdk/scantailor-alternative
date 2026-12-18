@@ -66,11 +66,15 @@ def pack_test_outputs(outputs):
     return groups
 
 
-def main(path, title):
+def main(path, title, mode="errors"):
     try:
         with open(path, encoding="utf-8", errors="replace") as log:
             lines = [line.rstrip("\n") for line in log]
     except OSError:
+        return
+    # The end of a log that says why it stopped in its own words (a library's build log from vcpkg).
+    if mode == "tail":
+        emit(title, lines[-LINES_PER_ANNOTATION:])
         return
     if title == "test":
         groups = pack_test_outputs(failed_test_outputs(lines))
@@ -82,4 +86,4 @@ def main(path, title):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])
