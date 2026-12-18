@@ -83,9 +83,18 @@ jobs:
           $cache = Join-Path $env:RUNNER_TEMP 'vcpkg-binary-cache'
           New-Item -ItemType Directory -Force $cache | Out-Null
           $env:VCPKG_BINARY_SOURCES = if ('${{ github.ref_type }}' -eq 'tag') { 'clear' } else { "clear;files,$cache,readwrite" }
-          & "$env:VCPKG_ROOT\vcpkg.exe" install --x-manifest-root=packaging/vcpkg "--x-install-root=$env:VCPKG_INSTALLED" `
-            --overlay-triplets=packaging/vcpkg/triplets --triplet=sta-x64-windows --host-triplet=sta-x64-windows `
-            --clean-after-build 2>&1 | Tee-Object -FilePath vcpkg.log
+          # Up to three tries: a source download from GitHub sometimes fails ("Couldn't connect to server"), and
+          # vcpkg does not try again by itself. A new try keeps what was built and redoes only the rest.
+          for ($attempt = 1; $attempt -le 3; $attempt++) {
+            & "$env:VCPKG_ROOT\vcpkg.exe" install --x-manifest-root=packaging/vcpkg "--x-install-root=$env:VCPKG_INSTALLED" `
+              --overlay-triplets=packaging/vcpkg/triplets --triplet=sta-x64-windows --host-triplet=sta-x64-windows `
+              --clean-after-build 2>&1 | Tee-Object -FilePath vcpkg.log -Append
+            if ($LASTEXITCODE -eq 0) { break }
+            if ($attempt -lt 3) {
+              Write-Output "vcpkg failed (try $attempt of 3); trying again in 60 seconds"
+              Start-Sleep -Seconds 60
+            }
+          }
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Save built libraries
@@ -247,9 +256,20 @@ jobs:
           else
             export VCPKG_BINARY_SOURCES="clear;files,$cache,readwrite"
           fi
-          "$VCPKG_ROOT/vcpkg" install --x-manifest-root=packaging/vcpkg --x-install-root="$VCPKG_INSTALLED" \
-            --overlay-triplets=packaging/vcpkg/triplets --triplet=sta-x64-linux --host-triplet=sta-x64-linux \
-            --clean-after-build 2>&1 | tee vcpkg.log
+          # Up to three tries: a source download from GitHub sometimes fails ("Couldn't connect to server"), and
+          # vcpkg does not try again by itself. A new try keeps what was built and redoes only the rest.
+          for attempt in 1 2 3; do
+            if "$VCPKG_ROOT/vcpkg" install --x-manifest-root=packaging/vcpkg --x-install-root="$VCPKG_INSTALLED" \
+              --overlay-triplets=packaging/vcpkg/triplets --triplet=sta-x64-linux --host-triplet=sta-x64-linux \
+              --clean-after-build 2>&1 | tee -a vcpkg.log; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "vcpkg failed (try $attempt of 3); trying again in 60 seconds"
+              sleep 60
+            fi
+          done
+          exit 1
 
       - name: Save built libraries
         if: github.ref_type != 'tag' && steps.vcpkg-cache.outputs.cache-hit != 'true'
