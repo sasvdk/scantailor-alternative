@@ -307,12 +307,14 @@ jobs:
         run: |
           set -o pipefail
           # -g1 gives a crashing test's backtrace function names and line numbers; linuxdeploy strips the
-          # AppImage's copy.
+          # AppImage's copy. The vcpkg Boost is static; STA's CMake says so itself only on Windows, and otherwise
+          # asks for the shared Boost.Test (BOOST_TEST_DYN_LINK).
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-g1 \
             -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
             -DVCPKG_INSTALLED_DIR="$VCPKG_INSTALLED" -DVCPKG_TARGET_TRIPLET=sta-x64-linux \
             -DVCPKG_HOST_TRIPLET=sta-x64-linux -DVCPKG_MANIFEST_MODE=OFF -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" \
-            -DCMAKE_INSTALL_PREFIX=/usr -DPORTABLE_VERSION=OFF -DBUILD_TESTS=ON 2>&1 | tee configure.log
+            -DCMAKE_INSTALL_PREFIX=/usr -DPORTABLE_VERSION=OFF -DBUILD_TESTS=ON \
+            -DBoost_USE_STATIC_LIBS=ON 2>&1 | tee configure.log
 
       - name: Build
         run: |
