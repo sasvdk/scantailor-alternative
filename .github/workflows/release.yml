@@ -104,7 +104,16 @@ jobs:
           $commit = (Get-Content -Raw packaging/vcpkg/vcpkg.json | ConvertFrom-Json).'builtin-baseline'
           $root = Join-Path $env:RUNNER_TEMP 'vcpkg'
           git init -q $root
-          git -C $root fetch -q --depth 1 https://github.com/microsoft/vcpkg $commit
+          # Up to three tries: GitHub's own connection sometimes times out ("SSL connection timeout").
+          for ($attempt = 1; $attempt -le 3; $attempt++) {
+            git -C $root fetch -q --depth 1 https://github.com/microsoft/vcpkg $commit
+            if ($LASTEXITCODE -eq 0) { break }
+            if ($attempt -lt 3) {
+              Write-Output "fetching vcpkg failed (try $attempt of 3); trying again in 30 seconds"
+              Start-Sleep -Seconds 30
+            }
+          }
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           git -C $root checkout -q FETCH_HEAD
           & "$root\bootstrap-vcpkg.bat" -disableMetrics
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -308,7 +317,17 @@ jobs:
           commit="$(python3 -c 'import json; print(json.load(open("packaging/vcpkg/vcpkg.json"))["builtin-baseline"])')"
           root="$RUNNER_TEMP/vcpkg"
           git init -q "$root"
-          git -C "$root" fetch -q --depth 1 https://github.com/microsoft/vcpkg "$commit"
+          # Up to three tries: GitHub's own connection sometimes times out ("SSL connection timeout").
+          for attempt in 1 2 3; do
+            if git -C "$root" fetch -q --depth 1 https://github.com/microsoft/vcpkg "$commit"; then
+              break
+            fi
+            if [ "$attempt" = 3 ]; then
+              exit 1
+            fi
+            echo "fetching vcpkg failed (try $attempt of 3); trying again in 30 seconds"
+            sleep 30
+          done
           git -C "$root" checkout -q FETCH_HEAD
           "$root/bootstrap-vcpkg.sh" -disableMetrics
           echo "VCPKG_ROOT=$root" >> "$GITHUB_ENV"
