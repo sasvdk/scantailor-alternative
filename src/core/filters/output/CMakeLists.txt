@@ -54,7 +54,7 @@ set(sources
     editing/OutputTabBar.cpp editing/OutputTabBar.h
     restoration/TextureFill.cpp restoration/TextureFill.h restoration/TextureSampling.cpp editing/TextureSourceInteraction.cpp editing/TextureSourceInteraction.h
     restoration/TextureFillError.h TextureFailurePlan.cpp TextureFailurePlan.h
-    restoration/BinaryDilation.cpp restoration/BinaryDilation.h
+    restoration/BinaryDilation.cpp restoration/BinaryDilation.h restoration/QuiltKernels.cpp restoration/QuiltKernels.h
     editing/ColorPickupInteraction.cpp editing/ColorPickupInteraction.h
     render/DespeckleState.cpp render/DespeckleState.h
     editing/DespeckleView.cpp editing/DespeckleView.h

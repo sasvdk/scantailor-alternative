@@ -17,7 +17,7 @@ set(sources
     SkewFinder.cpp SkewFinder.h
     OrthogonalRotation.cpp OrthogonalRotation.h
     Scale.cpp Scale.h
-    Transform.cpp Transform.h
+    Transform.cpp Transform.h TransformRows.h TransformMixers.h
     Morphology.cpp Morphology.h
     IntegralImage.h
     Binarize.cpp Binarize.h
@@ -34,6 +34,7 @@ set(sources
     DrawOver.cpp DrawOver.h
     AdjustBrightness.cpp AdjustBrightness.h
     SEDM.cpp SEDM.h
+    StripDistance.cpp StripDistance.h
     ConnectivityMap.cpp ConnectivityMap.h
     InfluenceMap.cpp InfluenceMap.h
     MaxWhitespaceFinder.cpp MaxWhitespaceFinder.h
@@ -49,9 +50,15 @@ set(sources
     ImageCombination.h ImageCombination.cpp
     Dpi.cpp Dpi.h
     Dpm.cpp Dpm.h
+    ContrastCurve.cpp ContrastCurve.h Simd.h
     DebugImages.h)
 
 add_library(imageproc STATIC ${sources})
+# Contraction into FMA would change the bits the vector variants must share (MSVC: pragma in the file).
+# Binarize.cpp: its test compares it with the old loop, so both must round the same way.
+if (NOT MSVC)
+  set_source_files_properties(ContrastCurve.cpp Binarize.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
+endif()
 target_link_libraries(imageproc PUBLIC foundation math)
 target_include_directories(imageproc PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 

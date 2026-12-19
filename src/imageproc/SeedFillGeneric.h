@@ -95,6 +95,14 @@ inline void processNeighbor(SpreadOp spreadOp,
   }
 }
 
+/**
+ * A pixel that left the queue may be queued again when a neighbor lowers its value once more; with the
+ * bit still set it would keep the stale value and never spread the final one.
+ */
+inline void clearInQueueBit(uint32_t* inQueueLine, const int x) {
+  inQueueLine[x >> 5] &= ~((uint32_t(1) << 31) >> (x & 31));
+}
+
 template <typename T, typename SpreadOp, typename MaskOp>
 void spread4(SpreadOp spreadOp,
              MaskOp maskOp,
@@ -113,6 +121,7 @@ void spread4(SpreadOp spreadOp,
     const HTransition ht(hTransitions[pos.x]);
     const VTransition vt(vTransitions[pos.y]);
     uint32_t* const inQueueLine = inQueueData + inQueueStride * pos.y;
+    clearInQueueBit(inQueueLine, pos.x);
     T* seed;
     const T* mask;
 
@@ -158,6 +167,7 @@ void spread8(SpreadOp spreadOp,
     const HTransition ht(hTransitions[pos.x]);
     const VTransition vt(vTransitions[pos.y]);
     uint32_t* const inQueueLine = inQueueData + inQueueStride * pos.y;
+    clearInQueueBit(inQueueLine, pos.x);
     T* seed;
     const T* mask;
 

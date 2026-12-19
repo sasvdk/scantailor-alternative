@@ -249,7 +249,9 @@ bool ComicArchiveWriter::finish(QString* error) {
     QByteArray directory;
     for (const ZipEntry& e : m_zipEntries) {
       put32(directory, 0x02014b50);
-      put16(directory, 20);  // made by: MS-DOS, version 2.0
+      // Made by: Unix, version 2.0. Info-ZIP unzip 6.0 as on Ubuntu 22.04 ignores the UTF-8 flag of entries made on
+      // MS-DOS and reads their names in a DOS code page, which garbles names with an en dash or an umlaut.
+      put16(directory, (3 << 8) | 20);
       put16(directory, 20);  // needed
       put16(directory, 0x0800);
       put16(directory, 0);
@@ -263,7 +265,9 @@ bool ComicArchiveWriter::finish(QString* error) {
       put16(directory, 0);     // comment
       put16(directory, 0);     // disk
       put16(directory, 0);     // internal attributes
-      put32(directory, 0x20);  // external attributes: archive
+      // External attributes: a regular file, rw-r--r--, for the Unix host above; the low byte keeps the MS-DOS
+      // archive attribute, as Info-ZIP's own zip does.
+      put32(directory, (0100644u << 16) | 0x20);
       put32(directory, e.offset);
       directory.append(e.name);
     }

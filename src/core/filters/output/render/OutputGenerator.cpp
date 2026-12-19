@@ -479,6 +479,12 @@ void OutputGenerator::Processor::calcAreas() {
 }
 
 namespace {
+// Background color estimation is four full-page passes; it gets its own stage in the performance log.
+QColor timedBackgroundColor(const QImage& image, const QPolygonF& cropArea) {
+  PerformanceDiagnostics::StageTimer timer("output.background_color");
+  return BackgroundColorCalculator::calcDominantBackgroundColor(image, cropArea);
+}
+
 struct RaiseAboveBackground {
   static uint8_t transform(uint8_t src, uint8_t dst) {
     // src: orig
@@ -1524,8 +1530,8 @@ std::unique_ptr<OutputImage> OutputGenerator::Processor::processImpl(ZoneSet& pi
     return buildEmptyImage();
   }
 
-  m_outsideBackgroundColor = BackgroundColorCalculator::calcDominantBackgroundColor(
-      m_colorOriginal ? m_inputOrigImage : m_inputGrayImage, m_outCropAreaInOriginalCs);
+  m_outsideBackgroundColor
+      = timedBackgroundColor(m_colorOriginal ? m_inputOrigImage : m_inputGrayImage, m_outCropAreaInOriginalCs);
 
   if ((m_dewarpingOptions.dewarpingMode() == AUTO) || (m_dewarpingOptions.dewarpingMode() == MARGINAL)
       || ((m_dewarpingOptions.dewarpingMode() == MANUAL) && distortionModel.isValid())) {
@@ -1556,8 +1562,7 @@ std::unique_ptr<OutputImage> OutputGenerator::Processor::processWithoutDewarping
                              colorCommonOptions.wienerCoef());
 
   if (m_renderParams.normalizeIllumination()) {
-    m_outsideBackgroundColor
-        = BackgroundColorCalculator::calcDominantBackgroundColor(maybeNormalized, m_outCropAreaInWorkingCs);
+    m_outsideBackgroundColor = timedBackgroundColor(maybeNormalized, m_outCropAreaInWorkingCs);
   }
 
   m_status.throwIfCancelled();
@@ -1682,8 +1687,8 @@ std::unique_ptr<OutputImage> OutputGenerator::Processor::processWithoutDewarping
                             m_dpi);
 
       if (!m_renderParams.normalizeIlluminationColor()) {
-        m_outsideBackgroundColor = BackgroundColorCalculator::calcDominantBackgroundColor(
-            m_colorOriginal ? m_inputOrigImage : m_inputGrayImage, m_outCropAreaInOriginalCs);
+        m_outsideBackgroundColor
+            = timedBackgroundColor(m_colorOriginal ? m_inputOrigImage : m_inputGrayImage, m_outCropAreaInOriginalCs);
         maybeNormalized = transformToWorkingCs(false);
       }
 
@@ -1834,8 +1839,7 @@ std::unique_ptr<OutputImage> OutputGenerator::Processor::processWithDewarping(Zo
       }
     }
 
-    m_outsideBackgroundColor
-        = BackgroundColorCalculator::calcDominantBackgroundColor(normalizedOriginal, m_outCropAreaInOriginalCs);
+    m_outsideBackgroundColor = timedBackgroundColor(normalizedOriginal, m_outCropAreaInOriginalCs);
   }
 
   m_status.throwIfCancelled();
@@ -2063,8 +2067,8 @@ std::unique_ptr<OutputImage> OutputGenerator::Processor::processWithDewarping(Zo
       maybeDespeckleInPlace(dewarpedBwContent, m_outRect, m_croppedContentRect, m_despeckleLevel, specklesImage, m_dpi);
 
       if (!m_renderParams.normalizeIlluminationColor()) {
-        m_outsideBackgroundColor = BackgroundColorCalculator::calcDominantBackgroundColor(
-            m_colorOriginal ? m_inputOrigImage : m_inputGrayImage, m_outCropAreaInOriginalCs);
+        m_outsideBackgroundColor
+            = timedBackgroundColor(m_colorOriginal ? m_inputOrigImage : m_inputGrayImage, m_outCropAreaInOriginalCs);
 
         {
           QImage origWithoutIllumination;

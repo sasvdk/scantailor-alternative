@@ -18,11 +18,17 @@ set(sources
     TestPolygonUtils.cpp
     TestSeedFill.cpp
     TestSEDM.cpp
+    TestStripDistance.cpp
     TestRastLineFinder.cpp
+    TestContrastCurve.cpp
     Utils.cpp Utils.h)
 
 remove_definitions(-DBUILDING_IMAGEPROC)
 add_executable(imageproc_tests ${sources})
+# The Wolf and Sauvola reference loops in this test must round as Binarize.cpp does (no FMA contraction).
+if (NOT MSVC)
+  set_source_files_properties(TestBinarize.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
+endif()
 target_link_libraries(
     imageproc_tests
     PRIVATE imageproc math foundation ${Qt_Widgets_lib} ${Qt_Xml_lib}

@@ -1,0 +1,32 @@
+{
+  "name": "sta-dependencies",
+  "version-string": "1.0.0",
+  "builtin-baseline": "fcb618092467258d6d4d924ad0ebb24acfa06ebd",
+  "dependencies": [
+    "boost-array",
+    "boost-bind",
+    "boost-foreach",
+    "boost-function",
+    "boost-intrusive",
+    "boost-iterator",
+    "boost-lambda",
+    "boost-mpl",
+    "boost-multi-index",
+    "boost-smart-ptr",
+    "boost-test",
+    "boost-type-traits",
+    "libjpeg-turbo",
+    "libpng",
+    "zlib",
+    {
+      "name": "tiff",
+      "default-features": false,
+      "features": ["jpeg", "zip"]
+    },
+    {
+      "name": "opencv4",
+      "default-features": false,
+      "features": ["intrinsics"]
+    }
+  ]
+}

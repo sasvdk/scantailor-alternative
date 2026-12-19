@@ -38,6 +38,7 @@
 #include <future>
 #include <iostream>
 #include <memory>
+#include <opencv2/imgproc.hpp>
 #include <random>
 #include <stdexcept>
 #include "BasicSplineVisualizer.h"
@@ -81,6 +82,7 @@
 #include "filters/output/editing/TabbedImageView.h"
 #include "filters/output/editing/TextureSourceInteractionTestAccess.h"
 #include "filters/output/render/OutputGenerator.h"
+#include "filters/output/restoration/QuiltKernels.h"
 #ifdef Q_OS_WIN
 #include <windows.h>
 #endif
@@ -111,6 +113,205 @@ static QImage fixture() {
   p.drawRect(310, 340, 70, 140);
   return image;
 }
+// --- Quilt kernels against the straightforward versions they replaced -----------------------------------
+
+namespace quilt_reference {
+// The patch blend as it was: alpha for every pixel, at<> access.
+void blendPatch(cv::Mat& quilt,
+                int x,
+                int y,
+                int w,
+                int h,
+                const cv::Mat& sample,
+                int sx,
+                int sy,
+                int patch,
+                int overlap,
+                int flip,
+                const std::vector<int>& left,
+                const std::vector<int>& top) {
+  auto patchAt = [&](int u, int v) {
+    return sample.at<cv::Vec4b>(sy + ((flip & 2) ? patch - 1 - v : v), sx + ((flip & 1) ? patch - 1 - u : u));
+  };
+  for (int v = 0; v < h; ++v)
+    for (int u = 0; u < w; ++u) {
+      float alpha = 1.f;
+      if (x && u < overlap)
+        alpha = std::min(alpha, std::clamp((u - left[v] + 2.f) / 4.f, 0.f, 1.f));
+      if (y && v < overlap)
+        alpha = std::min(alpha, std::clamp((v - top[u] + 2.f) / 4.f, 0.f, 1.f));
+      auto& dst = quilt.at<cv::Vec4b>(y + v, x + u);
+      const auto src = patchAt(u, v);
+      for (int c = 0; c < 3; ++c)
+        dst[c] = cv::saturate_cast<uchar>(dst[c] * (1 - alpha) + src[c] * alpha);
+      dst[3] = 255;
+    }
+}
+
+// The tone correction as it was: every quilt pixel.
+void applyTone(cv::Mat& quilt, const cv::Mat& correction) {
+  for (int y = 0; y < quilt.rows; ++y)
+    for (int x = 0; x < quilt.cols; ++x) {
+      float gx = float(x) * correction.cols / quilt.cols, gy = float(y) * correction.rows / quilt.rows;
+      int ix = std::min(int(gx), correction.cols - 1), iy = std::min(int(gy), correction.rows - 1),
+          jx = std::min(ix + 1, correction.cols - 1), jy = std::min(iy + 1, correction.rows - 1);
+      float fx = gx - ix, fy = gy - iy;
+      auto delta = (correction.at<cv::Vec3f>(iy, ix) * (1 - fx) + correction.at<cv::Vec3f>(iy, jx) * fx) * (1 - fy)
+                   + (correction.at<cv::Vec3f>(jy, ix) * (1 - fx) + correction.at<cv::Vec3f>(jy, jx) * fx) * fy;
+      auto& pixel = quilt.at<cv::Vec4b>(y, x);
+      for (int c = 0; c < 3; ++c)
+        pixel[c] = cv::saturate_cast<uchar>(pixel[c] + delta[c]);
+    }
+}
+
+// The composite as it was.
+void composite(QImage& canvas,
+               const QRect& bounds,
+               const cv::Mat& covered,
+               const cv::Mat& distance,
+               const cv::Mat& quilt,
+               int feather) {
+  for (int y = 0; y < bounds.height(); ++y) {
+    auto* row = reinterpret_cast<QRgb*>(canvas.scanLine(y + bounds.y()));
+    for (int x = 0; x < bounds.width(); ++x) {
+      const float d = distance.at<float>(y, x);
+      const bool inside = covered.at<uchar>(y, x) != 0;
+      if (!inside && (!feather || d >= feather))
+        continue;
+      const auto v = quilt.at<cv::Vec4b>(y, x);
+      const QRgb old = row[x + bounds.x()];
+      float a = 1.f;
+      if (!inside) {
+        float t = std::clamp(1.f - d / feather, 0.f, 1.f);
+        a = t * t * (3.f - 2.f * t);
+      }
+      row[x + bounds.x()] = qRgb(qRound(qRed(old) * (1 - a) + v[2] * a), qRound(qGreen(old) * (1 - a) + v[1] * a),
+                                 qRound(qBlue(old) * (1 - a) + v[0] * a));
+    }
+  }
+}
+}  // namespace quilt_reference
+
+static cv::Mat randomPixels(int rows, int cols, std::mt19937& random) {
+  cv::Mat pixels(rows, cols, CV_8UC4);
+  for (int y = 0; y < rows; ++y)
+    for (int x = 0; x < cols; ++x)
+      pixels.at<cv::Vec4b>(y, x) = cv::Vec4b(random() % 256, random() % 256, random() % 256, 255);
+  return pixels;
+}
+
+static bool sameBytes(const cv::Mat& a, const cv::Mat& b) {
+  return a.size() == b.size() && a.type() == b.type() && cv::norm(a, b, cv::NORM_INF) == 0;
+}
+
+// Places patches over a whole quilt in raster order, like the synthesis does, with the seam cuts and
+// the patch choices drawn from the seed, once with the old blend and once with the new one.
+static void checkQuiltBlend(int seed, int patch, int quiltWidth, int quiltHeight) {
+  std::mt19937 random(seed);
+  const int overlap = std::max(2, patch / 4);
+  const int step = patch - overlap;
+  const cv::Mat sample = randomPixels(patch * 2 + 5, patch * 2 + 3, random);
+  cv::Mat expected(quiltHeight, quiltWidth, CV_8UC4, cv::Scalar(255, 255, 255, 255)), actual = expected.clone();
+  for (int y = 0; y < quiltHeight; y += step)
+    for (int x = 0; x < quiltWidth; x += step) {
+      const int h = std::min(patch, quiltHeight - y), w = std::min(patch, quiltWidth - x);
+      const int sx = int(random() % unsigned(sample.cols - patch + 1)),
+                sy = int(random() % unsigned(sample.rows - patch + 1));
+      const int flip = int(random() % 4);
+      std::vector<int> left(h, -1), top(w, -1);
+      for (int& cut : left)
+        cut = int(random() % unsigned(overlap + 3)) - 1;
+      for (int& cut : top)
+        cut = int(random() % unsigned(overlap + 3)) - 1;
+      quilt_reference::blendPatch(expected, x, y, w, h, sample, sx, sy, patch, overlap, flip, left, top);
+      output::blendQuiltPatch(actual, x, y, w, h, sample, sx, sy, patch, overlap, flip, left, top);
+    }
+  require(sameBytes(expected, actual), "quilt patch blend differs from the per-pixel blend");
+}
+
+static cv::Mat zoneMask(const QSize& size, int shape) {
+  QImage mask(size, QImage::Format_Grayscale8);
+  mask.fill(0);
+  QPainter painter(&mask);
+  painter.setBrush(Qt::white);
+  painter.setPen(Qt::NoPen);
+  const QRectF all(0, 0, size.width(), size.height());
+  if (shape == 0) {
+    // A frame: the whole page except an inner rectangle.
+    QPainterPath path;
+    path.addRect(all);
+    path.addRect(all.adjusted(size.width() / 6., size.height() / 6., -size.width() / 6., -size.height() / 6.));
+    painter.drawPath(path);
+  } else if (shape == 1) {
+    painter.drawPolygon(QPolygonF({QPointF(0, 0), QPointF(size.width() / 3., 0), QPointF(0, size.height() / 3.)}));
+  } else {
+    painter.drawRect(QRectF(size.width() / 2., size.height() / 2., 5, 5));
+  }
+  painter.end();
+  cv::Mat view(mask.height(), mask.width(), CV_8UC1, mask.bits(), mask.bytesPerLine());
+  return view.clone();
+}
+
+// The tone correction and the composite on frame, corner and small zones, with and without a feather band.
+static void
+checkQuiltToneAndComposite(int seed, int width, int height, int shape, int feather, int fieldCols, int fieldRows) {
+  std::mt19937 random(seed);
+  const cv::Mat covered = zoneMask(QSize(width, height), shape);
+  cv::Mat inverse, distance;
+  cv::bitwise_not(covered, inverse);
+  cv::distanceTransform(inverse, distance, cv::DIST_L2, 5);
+  cv::Mat correction(fieldRows, fieldCols, CV_32FC3);
+  for (int y = 0; y < fieldRows; ++y)
+    for (int x = 0; x < fieldCols; ++x)
+      correction.at<cv::Vec3f>(y, x) = cv::Vec3f(float(random() % 19300) / 100 - 96, float(random() % 19300) / 100 - 96,
+                                                 float(random() % 19300) / 100 - 96);
+  const cv::Mat quilt = randomPixels(height, width, random);
+  const QRect bounds(7, 3, width, height);
+  QImage page(width + 20, height + 11, QImage::Format_RGB32);
+  for (int y = 0; y < page.height(); ++y)
+    for (int x = 0; x < page.width(); ++x)
+      page.setPixel(x, y, qRgb(int(random() % 256), int(random() % 256), int(random() % 256)));
+  QImage expected = page.copy();
+  QImage actual = page.copy();
+  // The page canvas often shares its pixels with the image it came from; the row threads must not detach it.
+  const QImage sharer = actual;
+  cv::Mat expectedQuilt = quilt.clone(), actualQuilt = quilt.clone();
+  quilt_reference::applyTone(expectedQuilt, correction);
+  quilt_reference::composite(expected, bounds, covered, distance, expectedQuilt, feather);
+  output::applyQuiltTone(actualQuilt, correction, covered, distance, feather, {});
+  output::compositeQuilt(actual, bounds, covered, distance, actualQuilt, feather, {});
+  require(expected == actual, "quilt tone correction and composite differ from the whole-quilt versions");
+}
+
+static void checkQuiltKernels() {
+  for (int seed = 1; seed <= 4; ++seed)
+    for (const int patch : {8, 13, 16, 64})
+      for (const QSize size : {QSize(1, 1), QSize(3, 90), QSize(90, 3), QSize(31, 33), QSize(65, 64), QSize(200, 170)})
+        checkQuiltBlend(seed, patch, size.width(), size.height());
+  for (int seed = 1; seed <= 3; ++seed)
+    for (const int shape : {0, 1, 2})
+      for (const int feather : {0, 1, 6, 25})
+        for (const QSize size : {QSize(1, 1), QSize(40, 37), QSize(257, 130)})
+          for (const QSize field : {QSize(1, 1), QSize(7, 5), QSize(33, 20)})
+            checkQuiltToneAndComposite(seed, size.width(), size.height(), shape, feather, field.width(),
+                                       field.height());
+  // Cancellation is checked between row blocks and reaches the caller.
+  std::mt19937 random(1);
+  cv::Mat quilt = randomPixels(300, 10, random);
+  const cv::Mat covered = zoneMask(QSize(10, 300), 0);
+  cv::Mat inverse, distance;
+  cv::bitwise_not(covered, inverse);
+  cv::distanceTransform(inverse, distance, cv::DIST_L2, 5);
+  bool cancelled = false;
+  try {
+    output::applyQuiltTone(quilt, cv::Mat(2, 2, CV_32FC3, cv::Scalar::all(1)), covered, distance, 3,
+                           [] { throw std::runtime_error("cancelled"); });
+  } catch (const std::runtime_error&) {
+    cancelled = true;
+  }
+  require(cancelled, "quilt tone correction ignores cancellation");
+}
+
 namespace output {
 using EditorAccess = FillZoneEditor::TestAccess;
 
@@ -225,6 +426,7 @@ class TextureFillChecks {
 
  public:
   static void run(QApplication& app, const QString& artifacts) {
+    checkQuiltKernels();
     {
       auto image = fixture();
       QPainter paint(&image);

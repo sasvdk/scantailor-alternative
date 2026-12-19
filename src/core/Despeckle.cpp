@@ -14,6 +14,7 @@
 #include "DebugImages.h"
 #include "Dpi.h"
 #include "FastQueue.h"
+#include "PerformanceDiagnostics.h"
 #include "TaskStatus.h"
 
 /**
@@ -326,6 +327,7 @@ bool canBeAttachedTo(const Component& comp, const Component& target, uint32_t sq
 }
 
 void voronoi(ConnectivityMap& cmap, std::vector<Distance>& dist) {
+  PerformanceDiagnostics::StageTimer timer("despeckle.voronoi");
   const int width = cmap.size().width() + 2;
   const int height = cmap.size().height() + 2;
 
@@ -459,6 +461,7 @@ void voronoi(ConnectivityMap& cmap, std::vector<Distance>& dist) {
 }  // voronoi
 
 void voronoiSpecial(ConnectivityMap& cmap, std::vector<Distance>& dist, const Distance specialDistance) {
+  PerformanceDiagnostics::StageTimer timer("despeckle.voronoi_special");
   const int width = cmap.size().width() + 2;
   const int height = cmap.size().height() + 2;
 
@@ -616,6 +619,7 @@ void voronoiSpecial(ConnectivityMap& cmap, std::vector<Distance>& dist, const Di
 void voronoiDistances(const ConnectivityMap& cmap,
                       const std::vector<Distance>& distanceMatrix,
                       std::unordered_map<Connection, uint32_t, Connection::hash>& conns) {
+  PerformanceDiagnostics::StageTimer timer("despeckle.distances");
   const int width = cmap.size().width();
   const int height = cmap.size().height();
 
@@ -657,6 +661,7 @@ void despeckleImpl(BinaryImage& image,
                    const Settings& settings,
                    const TaskStatus& status,
                    DebugImages* const dbg) {
+  PerformanceDiagnostics::StageTimer timer("despeckle.total");
   ConnectivityMap cmap(image, CONN8);
   if (cmap.maxLabel() == 0) {
     // Completely white image?

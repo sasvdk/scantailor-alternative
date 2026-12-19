@@ -23,4 +23,18 @@ class Scope {
   QString m_stage, m_detail;
   QElapsedTimer m_timer;
 };
+// Times the rest of the enclosing block under a fixed stage name. With diagnostics off it costs one
+// branch, so it can sit inside per-page code. The stage name must outlive the timer (use a literal).
+class StageTimer {
+ public:
+  explicit StageTimer(const char* stage);
+  ~StageTimer();
+  StageTimer(const StageTimer&) = delete;
+  StageTimer& operator=(const StageTimer&) = delete;
+
+ private:
+  const char* m_stage;
+  bool m_enabled;
+  QElapsedTimer m_timer;
+};
 }  // namespace PerformanceDiagnostics

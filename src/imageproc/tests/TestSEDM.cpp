@@ -9,6 +9,8 @@
 #include <boost/test/unit_test.hpp>
 #include <cmath>
 #include <iostream>
+#include <utility>
+#include <vector>
 
 #include "Utils.h"
 
@@ -55,6 +57,71 @@ BOOST_AUTO_TEST_CASE(test1) {
   const BinaryImage img(makeBinaryImage(inp, 9, 9));
   const SEDM sedm(img, SEDM::DIST_TO_WHITE, SEDM::DIST_TO_NO_BORDERS);
   BOOST_CHECK(verifySEDM(sedm, out));
+}
+
+bool sameMap(const SEDM& lhs, const SEDM& rhs) {
+  if (lhs.size() != rhs.size() || lhs.stride() != rhs.stride()) {
+    return false;
+  }
+  for (int y = 0; y < lhs.size().height(); ++y) {
+    for (int x = 0; x < lhs.size().width(); ++x) {
+      if (lhs.data()[y * lhs.stride() + x] != rhs.data()[y * rhs.stride() + x]) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+SEDM buildSampleMap() {
+  static const int inp[] = {0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0};
+  return SEDM(makeBinaryImage(inp, 5, 5), SEDM::DIST_TO_WHITE, SEDM::DIST_TO_ALL_BORDERS);
+}
+
+// A moved map must own the same buffer (no copy) and keep its plain-data pointer valid; the source
+// must be a usable null map, because Select Content assigns a fresh map over a cached one.
+BOOST_AUTO_TEST_CASE(moveConstructionTakesTheBuffer) {
+  SEDM source = buildSampleMap();
+  const SEDM reference(source);
+  const uint32_t* buffer = source.data();
+
+  SEDM moved(std::move(source));
+  BOOST_CHECK(moved.data() == buffer);
+  BOOST_CHECK(sameMap(moved, reference));
+  BOOST_CHECK(source.data() == nullptr);
+  BOOST_CHECK(source.size().isEmpty());
+  BOOST_CHECK_EQUAL(source.stride(), 0);
+
+  source = buildSampleMap();
+  BOOST_CHECK(sameMap(source, reference));
+}
+
+BOOST_AUTO_TEST_CASE(moveAssignmentTakesTheBuffer) {
+  SEDM source = buildSampleMap();
+  const SEDM reference(source);
+  const uint32_t* buffer = source.data();
+
+  SEDM target(makeBinaryImage(std::vector<int>(9, 1).data(), 3, 3), SEDM::DIST_TO_WHITE, SEDM::DIST_TO_NO_BORDERS);
+  target = std::move(source);
+  BOOST_CHECK(target.data() == buffer);
+  BOOST_CHECK(sameMap(target, reference));
+  BOOST_CHECK(source.data() == nullptr);
+  BOOST_CHECK(source.size().isEmpty());
+
+  SEDM& alias = target;
+  target = std::move(alias);
+  BOOST_CHECK(sameMap(target, reference));
+  BOOST_CHECK(target.data() == buffer);
+}
+
+BOOST_AUTO_TEST_CASE(movingANullMapGivesANullMap) {
+  SEDM null;
+  SEDM moved(std::move(null));
+  BOOST_CHECK(moved.data() == nullptr);
+  BOOST_CHECK(moved.size().isEmpty());
+  SEDM assigned = buildSampleMap();
+  assigned = std::move(moved);
+  BOOST_CHECK(assigned.data() == nullptr);
 }
 
 BOOST_AUTO_TEST_SUITE_END()

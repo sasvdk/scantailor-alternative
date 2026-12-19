@@ -59,6 +59,15 @@ class IntegralImage {
    */
   T sum(const QRect& rect) const;
 
+  /**
+   * \brief The stored row with the given index, where row 0 is the fake row of zeros.
+   *
+   * Entry [preRow][preColumn] holds the sum of all values above and left of the pixel
+   * (preColumn - 1, preRow - 1), so a rectangle sum is four lookups in two such rows. This lets a
+   * loop over many neighboring rectangles of one size avoid the per-call index arithmetic of sum().
+   */
+  const T* row(int preRow) const { return m_data + preRow * m_width; }
+
  private:
   void init(int width, int height);
 

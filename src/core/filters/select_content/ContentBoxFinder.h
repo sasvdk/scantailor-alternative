@@ -22,15 +22,14 @@ class SEDM;
 }  // namespace imageproc
 
 namespace select_content {
+class GarbageMap;
+
 class ContentBoxFinder {
  public:
   static QRectF findContentBox(const TaskStatus& status,
                                const FilterData& data,
                                const QRectF& pageRect,
                                DebugImages* dbg = nullptr);
-
- private:
-  class Garbage;
 
   static void segmentGarbage(const imageproc::BinaryImage& garbage,
                              imageproc::BinaryImage& horGarbage,
@@ -53,28 +52,28 @@ class ContentBoxFinder {
                         const imageproc::BinaryImage& contentBlocks,
                         const imageproc::BinaryImage& textMask,
                         const QRect& area,
-                        Garbage& garbage,
+                        GarbageMap& garbage,
                         DebugImages* dbg);
 
   static QRect trimRight(const imageproc::BinaryImage& content,
                          const imageproc::BinaryImage& contentBlocks,
                          const imageproc::BinaryImage& textMask,
                          const QRect& area,
-                         Garbage& garbage,
+                         GarbageMap& garbage,
                          DebugImages* dbg);
 
   static QRect trimTop(const imageproc::BinaryImage& content,
                        const imageproc::BinaryImage& contentBlocks,
                        const imageproc::BinaryImage& textMask,
                        const QRect& area,
-                       Garbage& garbage,
+                       GarbageMap& garbage,
                        DebugImages* dbg);
 
   static QRect trimBottom(const imageproc::BinaryImage& content,
                           const imageproc::BinaryImage& contentBlocks,
                           const imageproc::BinaryImage& textMask,
                           const QRect& area,
-                          Garbage& garbage,
+                          GarbageMap& garbage,
                           DebugImages* dbg);
 
   static QRect trim(const imageproc::BinaryImage& content,
@@ -83,7 +82,7 @@ class ContentBoxFinder {
                     const QRect& area,
                     const QRect& newArea,
                     const QRect& removedArea,
-                    Garbage& garbage,
+                    GarbageMap& garbage,
                     bool& canRetryGrouped,
                     DebugImages* dbg);
 };

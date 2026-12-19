@@ -71,6 +71,40 @@ bool fillIgnoresRowWidths(std::mt19937& generator, Connectivity connectivity) {
   seedFillGenericInPlace(&brighter, &darker, connectivity, packedSeed.data(), width, size, packedMask.data(), width);
   return packedRows(seed, seedStride, width, height) == packedSeed;
 }
+
+/** Random gray image with few levels, so that the fills have many ties and many second drops. */
+GrayImage randomGrayImageFrom(std::mt19937& generator, int width, int height) {
+  QImage image(width, height, QImage::Format_Indexed8);
+  image.setColorTable(createGrayscalePalette());
+  std::uniform_int_distribution<int> level(0, 9);
+  for (int y = 0; y < height; ++y) {
+    for (int x = 0; x < width; ++x) {
+      image.setPixel(x, y, level(generator));
+    }
+  }
+  return GrayImage(image);
+}
+
+/**
+ * Runs the fast fill and the slow reference on many small random images (fixed seed, so a failure
+ * repeats) and returns on how many of them the two differ. A pixel whose value drops twice is
+ * rare in a 5 x 5 image, so the count needs tens of thousands of images to be reliable.
+ */
+int countGrayFillMismatches(Connectivity connectivity, unsigned seedValue) {
+  std::mt19937 generator(seedValue);
+  std::uniform_int_distribution<int> size(2, 8);
+  int mismatches = 0;
+  for (int i = 0; i < 40000; ++i) {
+    const int width = size(generator);
+    const int height = size(generator);
+    const GrayImage seed(randomGrayImageFrom(generator, width, height));
+    const GrayImage mask(randomGrayImageFrom(generator, width, height));
+    if (seedFillGray(seed, mask, connectivity) != seedFillGraySlow(seed, mask, connectivity)) {
+      ++mismatches;
+    }
+  }
+  return mismatches;
+}
 }  // namespace
 
 BOOST_AUTO_TEST_SUITE(SeedFillTestSuite)
@@ -137,37 +171,11 @@ BOOST_AUTO_TEST_CASE(test_regression_4) {
 }
 
 BOOST_AUTO_TEST_CASE(test_gray4_random) {
-  for (int i = 0; i < 200; ++i) {
-    const GrayImage seed(randomGrayImage(5, 5));
-    const GrayImage mask(randomGrayImage(5, 5));
-    const GrayImage fillNew(seedFillGray(seed, mask, CONN4));
-    const GrayImage fillOld(seedFillGraySlow(seed, mask, CONN4));
-    if (fillNew != fillOld) {
-      BOOST_ERROR("fillNew != fillOld at iteration " << i);
-      dumpGrayImage(seed, "seed");
-      dumpGrayImage(mask, "mask");
-      dumpGrayImage(fillOld, "fillOld");
-      dumpGrayImage(fillNew, "fillNew");
-      break;
-    }
-  }
+  BOOST_CHECK_EQUAL(countGrayFillMismatches(CONN4, 20261219), 0);
 }
 
 BOOST_AUTO_TEST_CASE(test_gray8_random) {
-  for (int i = 0; i < 200; ++i) {
-    const GrayImage seed(randomGrayImage(5, 5));
-    const GrayImage mask(randomGrayImage(5, 5));
-    const GrayImage fillNew(seedFillGray(seed, mask, CONN8));
-    const GrayImage fillOld(seedFillGraySlow(seed, mask, CONN8));
-    if (fillNew != fillOld) {
-      BOOST_ERROR("fillNew != fillOld at iteration " << i);
-      dumpGrayImage(seed, "seed");
-      dumpGrayImage(mask, "mask");
-      dumpGrayImage(fillOld, "fillOld");
-      dumpGrayImage(fillNew, "fillNew");
-      break;
-    }
-  }
+  BOOST_CHECK_EQUAL(countGrayFillMismatches(CONN8, 20261220), 0);
 }
 
 BOOST_AUTO_TEST_CASE(test_gray_vs_binary) {

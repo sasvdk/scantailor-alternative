@@ -31,8 +31,9 @@
 #ifdef Q_OS_WIN
 #include <qt_windows.h>
 #endif
-#include "TiffReader.h"
+#include "JpegReader.h"
 #include "PsdReader.h"
+#include "TiffReader.h"
 
 QImage ImageLoader::load(const ImageId& imageId) {
   return load(imageId.filePath(), imageId.zeroBasedPage());
@@ -366,6 +367,15 @@ QImage ImageLoader::load(QIODevice& ioDev, const int pageNum) {
   if (pageNum != 0) {
     // Qt can only load the first page of multi-page images.
     return QImage();
+  }
+
+  if (JpegReader::canRead(ioDev)) {
+    // Same pixels as Qt's plugin, decoded with the SIMD libjpeg-turbo. Files it does not take (CMYK,
+    // EXIF rotation, ICC profile, damaged data) come back null and go to QImageReader below.
+    QImage fast = JpegReader::readImage(ioDev);
+    if (!fast.isNull()) {
+      return fast;
+    }
   }
 
   QImage image;

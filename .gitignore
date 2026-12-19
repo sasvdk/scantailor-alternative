@@ -16,6 +16,7 @@ Makefile
 *.cmake
 !CMakeLists.txt
 !cmake/**/*.cmake
+!packaging/vcpkg/triplets/*.cmake
 *.cbp
 CTestTestfile.cmake
 _deps/

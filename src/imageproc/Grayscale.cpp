@@ -475,18 +475,63 @@ void GrayscaleHistogram::fromAnyImage(const QImage& img) {
   }
 }
 
+namespace {
+// Counts the gray levels of the pixels whose mask bit is set. Whole words of zero bits are skipped,
+// which is most of a row outside a crop area. `grayAt(x)` returns the gray level of column x.
+template <typename GrayAt>
+void countMaskedRow(const uint32_t* maskLine, const int width, int* histogram, GrayAt grayAt) {
+  const uint32_t msb = uint32_t(1) << 31;
+  const int numWords = (width + 31) >> 5;
+  for (int word = 0; word < numWords; ++word) {
+    uint32_t bits = maskLine[word];
+    if (word == numWords - 1) {
+      // Padding bits after the last pixel are not part of the image.
+      bits &= ~uint32_t(0) << ((numWords << 5) - width);
+    }
+    if (bits == 0) {
+      continue;
+    }
+    const int firstX = word << 5;
+    const int lastX = std::min(firstX + 32, width);
+    for (int x = firstX; x < lastX; ++x) {
+      if (bits & (msb >> (x & 31))) {
+        ++histogram[grayAt(x)];
+      }
+    }
+  }
+}
+
+bool rowHasMaskedPixel(const uint32_t* maskLine, const int width) {
+  const int numWords = (width + 31) >> 5;
+  for (int word = 0; word < numWords; ++word) {
+    uint32_t bits = maskLine[word];
+    if (word == numWords - 1) {
+      bits &= ~uint32_t(0) << ((numWords << 5) - width);
+    }
+    if (bits) {
+      return true;
+    }
+  }
+  return false;
+}
+}  // namespace
+
 void GrayscaleHistogram::fromAnyImage(const QImage& img, const BinaryImage& mask) {
   const int w = img.width();
   const int h = img.height();
   const uint32_t* maskLine = mask.data();
   const int maskWpl = mask.wordsPerLine();
-  const uint32_t msb = uint32_t(1) << 31;
 
+  // One row at a time through convertRowToGray: the per-pixel QImage::pixel() call was most of the cost.
+  std::vector<uint8_t> grayRow(static_cast<size_t>(std::max(w, 0)));
   for (int y = 0; y < h; ++y, maskLine += maskWpl) {
-    for (int x = 0; x < w; ++x) {
-      if (maskLine[x >> 5] & (msb >> (x & 31))) {
-        ++m_pixels[qGray(img.pixel(x, y))];
-      }
+    if (!rowHasMaskedPixel(maskLine, w)) {
+      continue;
+    }
+    if (convertRowToGray(img, y, grayRow.data())) {
+      countMaskedRow(maskLine, w, m_pixels, [&grayRow](int x) { return grayRow[x]; });
+    } else {
+      countMaskedRow(maskLine, w, m_pixels, [&img, y](int x) { return qGray(img.pixel(x, y)); });
     }
   }
 }

@@ -10,6 +10,8 @@
 #include "RasterOp.h"
 #include "SeedFill.h"
 
+#include <utility>
+
 namespace imageproc {
 // Note that -1 is an implementation detail.
 // It exists to make sure INF_DIST + 1 doesn't overflow.
@@ -113,6 +115,28 @@ SEDM::SEDM(const SEDM& other)
 
 SEDM& SEDM::operator=(const SEDM& other) {
   SEDM(other).swap(*this);
+  return *this;
+}
+
+SEDM::SEDM(SEDM&& other) noexcept
+    : m_data(std::move(other.m_data)), m_plainData(other.m_plainData), m_size(other.m_size), m_stride(other.m_stride) {
+  other.m_data.clear();
+  other.m_plainData = nullptr;
+  other.m_size = QSize();
+  other.m_stride = 0;
+}
+
+SEDM& SEDM::operator=(SEDM&& other) noexcept {
+  if (this != &other) {
+    m_data = std::move(other.m_data);
+    m_plainData = other.m_plainData;
+    m_size = other.m_size;
+    m_stride = other.m_stride;
+    other.m_data.clear();
+    other.m_plainData = nullptr;
+    other.m_size = QSize();
+    other.m_stride = 0;
+  }
   return *this;
 }
 
@@ -241,51 +265,58 @@ void SEDM::processColumns(ConnectivityMap& cmap) {
   }
 }  // SEDM::processColumns
 
+void SEDM::processLine(uint32_t* line, const int length, LineScratch& scratch) {
+  scratch.starts.resize(length);
+  scratch.bounds.resize(length);
+  scratch.copy.resize(length);
+  std::vector<int>& s = scratch.starts;
+  std::vector<int>& t = scratch.bounds;
+
+  int q = 0;
+  s[0] = 0;
+  t[0] = 0;
+  for (int x = 1; x < length; ++x) {
+    while (q >= 0 && distSq(t[q], s[q], line[s[q]]) > distSq(t[q], x, line[x])) {
+      --q;
+    }
+
+    if (q < 0) {
+      q = 0;
+      s[0] = x;
+    } else {
+      const int x2 = s[q];
+      if ((line[x] != INF_DIST) && (line[x2] != INF_DIST)) {
+        int w = (x * x + line[x]) - (x2 * x2 + line[x2]);
+        w /= (x - x2) << 1;
+        ++w;
+        if ((unsigned) w < (unsigned) length) {
+          ++q;
+          s[q] = x;
+          t[q] = w;
+        }
+      }
+    }
+  }
+
+  memcpy(&scratch.copy[0], line, length * sizeof(*line));
+
+  for (int x = length - 1; x >= 0; --x) {
+    const int x2 = s[q];
+    line[x] = distSq(x, x2, scratch.copy[x2]);
+    if (x == t[q]) {
+      --q;
+    }
+  }
+}  // SEDM::processLine
+
 void SEDM::processRows() {
   const int width = m_size.width() + 2;
   const int height = m_size.height() + 2;
 
-  std::vector<int> s(width, 0);
-  std::vector<int> t(width, 0);
-  std::vector<uint32_t> rowCopy(width, 0);
-
+  LineScratch scratch;
   uint32_t* line = &m_data[0];
   for (int y = 0; y < height; ++y, line += width) {
-    int q = 0;
-    s[0] = 0;
-    t[0] = 0;
-    for (int x = 1; x < width; ++x) {
-      while (q >= 0 && distSq(t[q], s[q], line[s[q]]) > distSq(t[q], x, line[x])) {
-        --q;
-      }
-
-      if (q < 0) {
-        q = 0;
-        s[0] = x;
-      } else {
-        const int x2 = s[q];
-        if ((line[x] != INF_DIST) && (line[x2] != INF_DIST)) {
-          int w = (x * x + line[x]) - (x2 * x2 + line[x2]);
-          w /= (x - x2) << 1;
-          ++w;
-          if ((unsigned) w < (unsigned) width) {
-            ++q;
-            s[q] = x;
-            t[q] = w;
-          }
-        }
-      }
-    }
-
-    memcpy(&rowCopy[0], line, width * sizeof(*line));
-
-    for (int x = width - 1; x >= 0; --x) {
-      const int x2 = s[q];
-      line[x] = distSq(x, x2, rowCopy[x2]);
-      if (x == t[q]) {
-        --q;
-      }
-    }
+    processLine(line, width, scratch);
   }
 }  // SEDM::processRows
 

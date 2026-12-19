@@ -18,6 +18,7 @@
 #include <SEDM.h>
 #include <SeedFill.h>
 #include <SlicedHistogram.h>
+#include <StripDistance.h>
 #include <Transform.h>
 
 #include <QDebug>
@@ -32,32 +33,20 @@
 #include "DebugImages.h"
 #include "Despeckle.h"
 #include "FilterData.h"
+#include "GarbageMap.h"
+#include "PerformanceDiagnostics.h"
 #include "TaskStatus.h"
 
 namespace select_content {
 using namespace imageproc;
 
-class ContentBoxFinder::Garbage {
- public:
-  enum Type { HOR, VERT };
-
-  Garbage(Type type, const BinaryImage& garbage);
-
-  void add(const BinaryImage& garbage, const QRect& rect);
-
-  const BinaryImage& image() const { return m_garbage; }
-
-  const SEDM& sedm();
-
- private:
-  imageproc::BinaryImage m_garbage;
-  SEDM m_sedm;
-  SEDM::Borders m_sedmBorders;
-  bool m_sedmUpdatePending;
-};
-
 
 namespace {
+BinaryImage binarizeWolfTimed(const QImage& gray150) {
+  PerformanceDiagnostics::StageTimer timer("select_content.wolf");
+  return binarizeWolf(gray150, QSize(51, 51), 50);
+}
+
 struct PreferHorizontal {
   bool operator()(const QRect& lhs, const QRect& rhs) const {
     return lhs.width() * lhs.width() * lhs.height() < rhs.width() * rhs.width() * rhs.height();
@@ -1026,7 +1015,7 @@ QRectF ContentBoxFinder::findContentBox(const TaskStatus& status,
     dbg->add(gray150, "gray150");
   }
 
-  BinaryImage bw150(binarizeWolf(gray150, QSize(51, 51), 50));
+  BinaryImage bw150(binarizeWolfTimed(gray150));
   if (dbg) {
     dbg->add(bw150, "bw150");
   }
@@ -1243,8 +1232,8 @@ QRectF ContentBoxFinder::findContentBox(const TaskStatus& status,
     dbg->add(verShadowsSeed, "initial_vert_garbage");
   }
 
-  Garbage horGarbage(Garbage::HOR, horShadowsSeed.release());
-  Garbage vertGarbage(Garbage::VERT, verShadowsSeed.release());
+  GarbageMap horGarbage(GarbageMap::HOR, horShadowsSeed.release());
+  GarbageMap vertGarbage(GarbageMap::VERT, verShadowsSeed.release());
 
   enum Side { LEFT = 1, RIGHT = 2, TOP = 4, BOTTOM = 8 };
 
@@ -1637,6 +1626,7 @@ imageproc::BinaryImage ContentBoxFinder::estimateTextMask(const imageproc::Binar
   // line (which may have a fill factor similar to that of text) by the
   // presence of ultimate eroded points.
 
+  PerformanceDiagnostics::StageTimer timer("select_content.text_mask");
   const BinaryImage ueps(SEDM(content, SEDM::DIST_TO_BLACK, SEDM::DIST_TO_NO_BORDERS).findPeaksDestructive());
   if (dbg) {
     QImage canvas(contentBlocks.toQImage().convertToFormat(QImage::Format_ARGB32_Premultiplied));
@@ -1862,7 +1852,7 @@ QRect ContentBoxFinder::trimLeft(const imageproc::BinaryImage& content,
                                  const imageproc::BinaryImage& contentBlocks,
                                  const imageproc::BinaryImage& text,
                                  const QRect& area,
-                                 Garbage& garbage,
+                                 GarbageMap& garbage,
                                  DebugImages* const dbg) {
   const SlicedHistogram hist(contentBlocks, area, SlicedHistogram::COLS);
 
@@ -1907,7 +1897,7 @@ QRect ContentBoxFinder::trimRight(const imageproc::BinaryImage& content,
                                   const imageproc::BinaryImage& contentBlocks,
                                   const imageproc::BinaryImage& text,
                                   const QRect& area,
-                                  Garbage& garbage,
+                                  GarbageMap& garbage,
                                   DebugImages* const dbg) {
   const SlicedHistogram hist(contentBlocks, area, SlicedHistogram::COLS);
 
@@ -1952,7 +1942,7 @@ QRect ContentBoxFinder::trimTop(const imageproc::BinaryImage& content,
                                 const imageproc::BinaryImage& contentBlocks,
                                 const imageproc::BinaryImage& text,
                                 const QRect& area,
-                                Garbage& garbage,
+                                GarbageMap& garbage,
                                 DebugImages* const dbg) {
   const SlicedHistogram hist(contentBlocks, area, SlicedHistogram::ROWS);
 
@@ -1997,7 +1987,7 @@ QRect ContentBoxFinder::trimBottom(const imageproc::BinaryImage& content,
                                    const imageproc::BinaryImage& contentBlocks,
                                    const imageproc::BinaryImage& text,
                                    const QRect& area,
-                                   Garbage& garbage,
+                                   GarbageMap& garbage,
                                    DebugImages* const dbg) {
   const SlicedHistogram hist(contentBlocks, area, SlicedHistogram::ROWS);
 
@@ -2038,13 +2028,64 @@ QRect ContentBoxFinder::trimBottom(const imageproc::BinaryImage& content,
   return area;
 }  // ContentBoxFinder::trimBottom
 
+namespace {
+// Distances to the content that would remain after a cut, for the removed strip only; that is the
+// only place trim() reads them. All remaining content lies in newArea.
+StripDistance buildOthersStrip(const BinaryImage& content,
+                               const BinaryImage& contentBlocks,
+                               const QRect& newArea,
+                               const QRect& removedArea) {
+  PerformanceDiagnostics::StageTimer timer("trim.others_map");
+  BinaryImage remainingContent(contentBlocks.size(), WHITE);
+  rasterOp<RopSrc>(remainingContent, newArea, content, newArea.topLeft());
+  rasterOp<RopAnd<RopSrc, RopDst>>(remainingContent, newArea, contentBlocks, newArea.topLeft());
+  return StripDistance(remainingContent, newArea, removedArea);
+}
+
+struct ProximitySums {
+  double toGarbage = 0;
+  double toOthers = 0;
+  int count = 0;
+};
+
+// Adds up the distances of the removed strip's content-block pixels to the garbage and to the
+// remaining content; trim() compares the two sums.
+ProximitySums sumProximityDistances(const BinaryImage& contentBlocks,
+                                    const SEDM& garbageMap,
+                                    const StripDistance& othersStrip,
+                                    const QRect& removedArea) {
+  ProximitySums sums;
+  const uint32_t* cbLine = contentBlocks.data();
+  const int cbStride = contentBlocks.wordsPerLine();
+  const uint32_t msb = uint32_t(1) << 31;
+
+  const uint32_t* dmGarbageLine = garbageMap.data();
+  const int dmStride = garbageMap.stride();
+
+  cbLine += cbStride * removedArea.top();
+  dmGarbageLine += dmStride * removedArea.top();
+  for (int y = removedArea.top(); y <= removedArea.bottom(); ++y) {
+    for (int x = removedArea.left(); x <= removedArea.right(); ++x) {
+      if (cbLine[x >> 5] & (msb >> (x & 31))) {
+        sums.toGarbage += std::sqrt((double) dmGarbageLine[x]);
+        sums.toOthers += std::sqrt((double) othersStrip.at(x, y));
+        ++sums.count;
+      }
+    }
+    cbLine += cbStride;
+    dmGarbageLine += dmStride;
+  }
+  return sums;
+}
+}  // namespace
+
 QRect ContentBoxFinder::trim(const imageproc::BinaryImage& content,
                              const imageproc::BinaryImage& contentBlocks,
                              const imageproc::BinaryImage& text,
                              const QRect& area,
                              const QRect& newArea,
                              const QRect& removedArea,
-                             Garbage& garbage,
+                             GarbageMap& garbage,
                              bool& canRetryGrouped,
                              DebugImages* const dbg) {
   canRetryGrouped = false;
@@ -2130,40 +2171,11 @@ QRect ContentBoxFinder::trim(const imageproc::BinaryImage& content,
     proximityBias = qBound(0.0, proximityBias, 1.0);
   }
 
-  BinaryImage remainingContent(contentBlocks.size(), WHITE);
-  rasterOp<RopSrc>(remainingContent, newArea, content, newArea.topLeft());
-  rasterOp<RopAnd<RopSrc, RopDst>>(remainingContent, newArea, contentBlocks, newArea.topLeft());
-
-  const SEDM dmToOthers(remainingContent, SEDM::DIST_TO_BLACK, SEDM::DIST_TO_NO_BORDERS);
-  remainingContent.release();
-
-  double sumDistToGarbage = 0;
-  double sumDistToOthers = 0;
-
-  const uint32_t* cbLine = contentBlocks.data();
-  const int cbStride = contentBlocks.wordsPerLine();
-  const uint32_t msb = uint32_t(1) << 31;
-
-  const uint32_t* dmGarbageLine = garbage.sedm().data();
-  const uint32_t* dmOthersLine = dmToOthers.data();
-  const int dmStride = dmToOthers.stride();
-
-  int count = 0;
-  cbLine += cbStride * removedArea.top();
-  dmGarbageLine += dmStride * removedArea.top();
-  dmOthersLine += dmStride * removedArea.top();
-  for (int y = removedArea.top(); y <= removedArea.bottom(); ++y) {
-    for (int x = removedArea.left(); x <= removedArea.right(); ++x) {
-      if (cbLine[x >> 5] & (msb >> (x & 31))) {
-        sumDistToGarbage += std::sqrt((double) dmGarbageLine[x]);
-        sumDistToOthers += std::sqrt((double) dmOthersLine[x]);
-        ++count;
-      }
-    }
-    cbLine += cbStride;
-    dmGarbageLine += dmStride;
-    dmOthersLine += dmStride;
-  }
+  const StripDistance dmToOthers(buildOthersStrip(content, contentBlocks, newArea, removedArea));
+  const ProximitySums sums = sumProximityDistances(contentBlocks, garbage.sedm(), dmToOthers, removedArea);
+  double sumDistToGarbage = sums.toGarbage;
+  double sumDistToOthers = sums.toOthers;
+  const int count = sums.count;
 
   // qDebug() << "proximityBias = " << proximityBias;
   // qDebug() << "sumDistToGarbage = " << sumDistToGarbage;
@@ -2322,23 +2334,4 @@ void ContentBoxFinder::filterShadows(const TaskStatus& status,
   rasterOp<RopSubtract<RopDst, RopSrc>>(shadows, nonShadows);
 #endif  // if 1
 }  // ContentBoxFinder::filterShadows
-
-/*====================== ContentBoxFinder::Garbage =====================*/
-
-ContentBoxFinder::Garbage::Garbage(const Type type, const BinaryImage& garbage)
-    : m_garbage(garbage),
-      m_sedmBorders(type == VERT ? SEDM::DIST_TO_VERT_BORDERS : SEDM::DIST_TO_HOR_BORDERS),
-      m_sedmUpdatePending(true) {}
-
-void ContentBoxFinder::Garbage::add(const BinaryImage& garbage, const QRect& rect) {
-  rasterOp<RopOr<RopSrc, RopDst>>(m_garbage, rect, garbage, rect.topLeft());
-  m_sedmUpdatePending = true;
-}
-
-const SEDM& ContentBoxFinder::Garbage::sedm() {
-  if (m_sedmUpdatePending) {
-    m_sedm = SEDM(m_garbage, SEDM::DIST_TO_BLACK, m_sedmBorders);
-  }
-  return m_sedm;
-}
 }  // namespace select_content

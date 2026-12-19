@@ -6,8 +6,9 @@ on:
   # Every pushed branch except main, so a change is checked on a branch before it reaches main. On main it runs only
   # when started by hand (Actions > build-unix > Run workflow): a macOS runner that GitHub cannot provide in time
   # would otherwise mark main as failed.
+  # Not on "release-test" either: release.yml and release-macos.yml build and test that branch on all three systems.
   push:
-    branches-ignore: [main, master]
+    branches-ignore: [main, master, release-test]
   pull_request:
 
 jobs:

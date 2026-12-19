@@ -207,6 +207,11 @@ struct HomeScreenChecks::UiIssues {
     const QString t = plain(raw);
     if (t.isEmpty())
       return;
+    // A file path in a tooltip is data, not wording: the folder names of the machine must not decide any rule.
+    // A Windows path (C:\ or C:/) or an absolute Unix path, to the end of its line. GitHub's Mac temp folders have
+    // names such as "xlpmsm3s0x30", which the dimension rule read as "0x3".
+    static const QRegularExpression filePath("(?:[A-Za-z]:[\\\\/]|(?<![\\w.])/(?=[^\\s/]))[^\\n]*");
+    const QString wording = QString(t).remove(filePath);
     auto add = [&](const char* rule) {
       const QString line = QString("%1: %2: \"%3\"").arg(where, rule, t.left(90));
       if (!seen.contains(line)) {
@@ -214,21 +219,19 @@ struct HomeScreenChecks::UiIssues {
         list << line;
       }
     };
-    if (t.contains("...") || t.contains(QString(" ") + QChar(0x2026)))
+    if (wording.contains("...") || wording.contains(QString(" ") + QChar(0x2026)))
       add("ellipsis");
-    if (t.contains(QRegularExpression("\\d\\s*x\\s*\\d")))
+    if (wording.contains(QRegularExpression("\\d\\s*x\\s*\\d")))
       add("dimension x");
-    if (t.contains(QRegularExpression(
+    if (wording.contains(QRegularExpression(
             "\\b(\\w*colour\\w*|centre\\w*|\\w*metres?|grey\\w*|behaviour\\w*|\\w*isation|artefact\\w*|cancelled|"
             "favour\\w*|labelled|(normal|optim|recogn|initial|organ|custom|minim|maxim|synchron|visual|colour|real|"
             "util|summar|special|categor|prior)is(e|es|ed|ing))\\b",
             QRegularExpression::CaseInsensitiveOption)))
       add("UK spelling");
-    if (t.contains(QRegularExpression("\\b(B&W|b&w|BW|Scan Tailor|DJVU|[Ff]ilter options|Relinking)\\b")))
+    if (wording.contains(QRegularExpression("\\b(B&W|b&w|BW|Scan Tailor|DJVU|[Ff]ilter options|Relinking)\\b")))
       add("glossary");
-    // A file path in a tooltip is data, not wording: the folder names of the machine must not decide this rule.
-    static const QRegularExpression filePath("[A-Za-z]:[\\\\/].*$");
-    if (titleCase(QString(t).remove(filePath)))
+    if (titleCase(wording))
       add("Title Case");
   }
   static bool control(QWidget* w) {

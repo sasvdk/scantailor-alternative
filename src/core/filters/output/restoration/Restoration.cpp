@@ -10,6 +10,7 @@
 #include <opencv2/imgproc.hpp>
 #include <stdexcept>
 #include "BinaryDilation.h"
+#include "ContrastCurve.h"
 #include "LevelStatistics.h"
 #include "Restoration.h"
 
@@ -773,6 +774,42 @@ void validate(const Options& o) {
       || o.contract > 20 || !range(o.interiorTolerance, 0, 80) || !range(o.interiorDensityLimit, 0, .4f))
     throw std::invalid_argument("Invalid restoration options");
 }
+
+// Lifts shadows and applies the contrast curve to one row. Neutral pixels (and every pixel in gray mode) have
+// one value instead of three, so the values are packed first and then curved in one vector call.
+void applyShadowsAndContrast(cv::Vec3f* p,
+                             const float* local,
+                             int cols,
+                             const Options& o,
+                             bool grayActive,
+                             float power,
+                             std::vector<float>& values,
+                             std::vector<float>& curved) {
+  values.clear();
+  const auto isNeutral
+      = [&](const cv::Vec3f& pixel) { return grayActive || (pixel[0] == pixel[1] && pixel[1] == pixel[2]); };
+  const auto liftOf = [&](int i) { return o.shadows * clip(1 - local[i] / std::max(o.shadowWidth, 1e-6f)); };
+  for (int i = 0; i < cols; ++i) {
+    const float lift = liftOf(i);
+    const int channels = isNeutral(p[i]) ? 1 : 3;
+    for (int c = 0; c < channels; ++c) {
+      values.push_back(p[i][c] + lift * (1 - p[i][c]));
+    }
+  }
+  curved.resize(values.size());
+  imageproc::contrastCurveRow(values.data(), curved.data(), static_cast<int>(values.size()), power);
+  size_t next = 0;
+  for (int i = 0; i < cols; ++i) {
+    if (isNeutral(p[i])) {
+      p[i][0] = p[i][1] = p[i][2] = curved[next++];
+    } else {
+      for (int c = 0; c < 3; ++c) {
+        p[i][c] = curved[next++];
+      }
+    }
+  }
+}
+
 }  // namespace
 
 void blendWithGaussianBlur(cv::Mat& x, float radius, float fade, const CheckCancel& cancel) {
@@ -873,25 +910,10 @@ Result process(const cv::Mat& rgb,
   local = shadowBlur(lum, o.shadowRadius);
   float power = 1 + (grayActive ? o.grayscaleContrast : o.midtoneContrast);
   forRowBlocks(x.rows, cancel, [&](int y0, int y1) {
+    std::vector<float> values;
+    std::vector<float> curved;
     for (int y = y0; y < y1; ++y) {
-      auto* p = x.ptr<cv::Vec3f>(y);
-      auto* l = local.ptr<float>(y);
-      for (int i = 0; i < x.cols; ++i) {
-        const float lift = o.shadows * clip(1 - l[i] / std::max(o.shadowWidth, 1e-6f));
-        const bool same = grayActive || (p[i][0] == p[i][1] && p[i][1] == p[i][2]);
-        const int channels = same ? 1 : 3;
-        for (int c = 0; c < channels; ++c) {
-          float v = p[i][c] + lift * (1 - p[i][c]);
-          if (v == 0.f || v == 1.f) {
-            p[i][c] = v;
-            continue;
-          }
-          float hi = std::pow(v, power), lo = std::pow(1 - v, power);
-          p[i][c] = hi / std::max(hi + lo, 1e-8f);
-        }
-        if (same)
-          p[i][1] = p[i][2] = p[i][0];
-      }
+      applyShadowsAndContrast(x.ptr<cv::Vec3f>(y), local.ptr<float>(y), x.cols, o, grayActive, power, values, curved);
     }
   });
   // Colour correction uses each row's luminance after the contrast step above.

@@ -1,8 +1,10 @@
 // Copyright (C) 2019  Joseph Artsimovich <joseph.artsimovich@gmail.com>, 4lex4 <4lex49@zoho.com>
 // Use of this source code is governed by the GNU GPLv3 license that can be found in the LICENSE file.
 
+#include <BinaryImage.h>
 #include <Grayscale.h>
 
+#include <QElapsedTimer>
 #include <QImage>
 #include <algorithm>
 #include <boost/test/unit_test.hpp>
@@ -133,6 +135,100 @@ BOOST_AUTO_TEST_CASE(test_darkest_gray_level_reads_the_gray_copy) {
   }
   BOOST_CHECK_EQUAL(int(darkestGrayLevel(color)), int(darkest));
   BOOST_CHECK_EQUAL(int(darkestGrayLevel(gray)), int(darkest));
+}
+
+namespace {
+enum class MaskKind { Empty, Full, Sparse, Random };
+
+// Fills every word of the mask, padding bits after the last pixel included: the histogram must ignore them.
+BinaryImage makeMask(const QSize& size, const MaskKind kind, std::mt19937& rng) {
+  BinaryImage mask(size, WHITE);
+  const int wordsPerLine = mask.wordsPerLine();
+  for (int y = 0; y < size.height(); ++y) {
+    uint32_t* line = mask.data() + y * wordsPerLine;
+    for (int i = 0; i < wordsPerLine; ++i) {
+      switch (kind) {
+        case MaskKind::Empty:
+          line[i] = 0;
+          break;
+        case MaskKind::Full:
+          line[i] = ~uint32_t(0);
+          break;
+        case MaskKind::Sparse:
+          line[i] = (rng() % 3 == 0) ? (rng() & rng() & rng()) : 0;
+          break;
+        case MaskKind::Random:
+          line[i] = static_cast<uint32_t>(rng());
+          break;
+      }
+    }
+  }
+  return mask;
+}
+
+// What the masked histogram did before the row-wise path: qGray() of QImage::pixel() per masked pixel.
+GrayscaleHistogram referenceMaskedHistogram(const QImage& image, const BinaryImage& mask) {
+  GrayscaleHistogram histogram((QImage()));
+  const uint32_t msb = uint32_t(1) << 31;
+  for (int y = 0; y < image.height(); ++y) {
+    const uint32_t* maskLine = mask.data() + y * mask.wordsPerLine();
+    for (int x = 0; x < image.width(); ++x) {
+      if (maskLine[x >> 5] & (msb >> (x & 31))) {
+        ++histogram[qGray(image.pixel(x, y))];
+      }
+    }
+  }
+  return histogram;
+}
+}  // namespace
+
+BOOST_AUTO_TEST_CASE(test_masked_histogram_matches_pixel_reference) {
+  std::mt19937 rng(2024);
+  const QImage::Format formats[]
+      = {QImage::Format_RGB32,   QImage::Format_ARGB32,     QImage::Format_ARGB32_Premultiplied,
+         QImage::Format_RGB888,  QImage::Format_Grayscale8, QImage::Format_RGB16,
+         QImage::Format_RGBA8888};
+  const int widths[] = {1, 31, 32, 33, 64, 65, 130};
+  const MaskKind kinds[] = {MaskKind::Empty, MaskKind::Full, MaskKind::Sparse, MaskKind::Random};
+  for (const QImage::Format format : formats) {
+    for (const int width : widths) {
+      for (const int height : {1, 7}) {
+        const QImage image = randomImage(QSize(width, height), format, rng);
+        for (const MaskKind kind : kinds) {
+          const BinaryImage mask = makeMask(image.size(), kind, rng);
+          const GrayscaleHistogram expected = referenceMaskedHistogram(image, mask);
+          const GrayscaleHistogram histogram(image, mask);
+          bool same = true;
+          for (int level = 0; level < 256; ++level) {
+            same = same && (histogram[level] == expected[level]);
+          }
+          BOOST_CHECK_MESSAGE(same, "format " << int(format) << " width " << width << " height " << height
+                                              << " mask kind " << int(kind));
+        }
+      }
+    }
+  }
+}
+
+// Time the masked histogram on a page-sized image; off unless STA_TIMING_CHECKS is set.
+BOOST_AUTO_TEST_CASE(test_masked_histogram_timing) {
+  if (qEnvironmentVariableIsEmpty("STA_TIMING_CHECKS")) {
+    return;
+  }
+  std::mt19937 rng(7);
+  const QImage image = randomImage(QSize(2480, 3508), QImage::Format_RGB32, rng);
+  const BinaryImage mask = makeMask(image.size(), MaskKind::Full, rng);
+  for (int run = 0; run < 3; ++run) {
+    QElapsedTimer timer;
+    timer.start();
+    const GrayscaleHistogram histogram(image, mask);
+    const qint64 fast = timer.nsecsElapsed();
+    timer.restart();
+    const GrayscaleHistogram expected = referenceMaskedHistogram(image, mask);
+    const qint64 slow = timer.nsecsElapsed();
+    BOOST_CHECK_EQUAL(histogram[128], expected[128]);
+    BOOST_TEST_MESSAGE("masked gray histogram: new " << fast / 1e6 << " ms, pixel() reference " << slow / 1e6 << " ms");
+  }
 }
 
 BOOST_AUTO_TEST_SUITE_END()

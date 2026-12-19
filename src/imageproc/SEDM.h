@@ -109,7 +109,35 @@ class SEDM {
 
   SEDM& operator=(const SEDM& other);
 
+  /**
+   * \brief Takes over the data of another map without copying it.
+   *
+   * The other map is left null. m_plainData points into the vector's buffer, which
+   * moves with the vector, so it is copied here and cleared in the source.
+   */
+  SEDM(SEDM&& other) noexcept;
+
+  SEDM& operator=(SEDM&& other) noexcept;
+
   void swap(SEDM& other);
+
+  /**
+   * \brief Work buffers of processLine(), kept by the caller so that many lines reuse them.
+   */
+  struct LineScratch {
+    std::vector<int> starts;
+    std::vector<int> bounds;
+    std::vector<uint32_t> copy;
+  };
+
+  /**
+   * \brief The row pass of the distance transform, for one line.
+   *
+   * On input every cell holds the squared distance to the nearest source in its own column (or
+   * INF_DIST); on output every cell holds the squared distance to the nearest source in the
+   * whole plane. The constructor uses this for every row of the map, StripDistance for some.
+   */
+  static void processLine(uint32_t* line, int length, LineScratch& scratch);
 
   /**
    * \brief Return the dimensions of the distance map.

@@ -21,6 +21,8 @@
 #include <vector>
 #include "BinaryDilation.h"
 #include "ImageLoader.h"
+#include "PerformanceDiagnostics.h"
+#include "QuiltKernels.h"
 #include "TextureFillError.h"
 #include "TiffWriter.h"
 #include "ZoneSet.h"
@@ -58,6 +60,10 @@ std::vector<int> seam(const cv::Mat& cost) {
   for (int y = h - 1; y > 0; --y)
     cut[y - 1] = parent[size_t(y) * w + cut[y]];
   return cut;
+}
+// One pixel of an RGB32 image read from its scanline, as pixel() does without the format dispatch and range check.
+QRgb rgbAt(const QImage& image, int x, int y) {
+  return reinterpret_cast<const QRgb*>(image.constScanLine(y))[x];
 }
 float difference(const cv::Vec4b& a, const cv::Vec4b& b) {
   float n = 0;
@@ -573,6 +579,7 @@ TextureDonors prepareTextureDonors(const QImage& base,
                                    double pixelsPerMM,
                                    bool grainOnly,
                                    const std::function<void()>& cancel) {
+  PerformanceDiagnostics::StageTimer timer("fill.donors");
   TextureDonors donors;
   const QSize main = sourceRegionSize(source);
   donors.width = main.width();
@@ -598,6 +605,79 @@ TextureDonors prepareTextureDonors(const QImage& base,
     cleanTextureSample(donor, pixelsPerMM, cancel);
   evenOutDonors(donors.samples, pixelsPerMM, grainOnly, cancel);
   return donors;
+}
+}  // namespace
+
+namespace {
+// Synthesizes grain for the whole bounding rectangle by image quilting: each patch is the best of 20 random
+// candidates against the pixels its left and upper neighbors already wrote.
+cv::Mat synthesizeQuilt(const QSize& size,
+                        const std::vector<cv::Mat>& samples,
+                        int patch,
+                        int overlap,
+                        quint32 seed,
+                        const std::function<void()>& cancel) {
+  PerformanceDiagnostics::StageTimer timer("fill.quilt");
+  const int step = patch - overlap;
+  // Patches are mirrored at random (paper grain has no handedness), so a small sample repeats less visibly.
+  auto patchAt = [patch](const cv::Mat& s, int sx, int sy, int u, int v, int flip) {
+    return s.at<cv::Vec4b>(sy + ((flip & 2) ? patch - 1 - v : v), sx + ((flip & 1) ? patch - 1 - u : u));
+  };
+  cv::Mat quilt(size.height(), size.width(), CV_8UC4, cv::Scalar(255, 255, 255, 255));
+  std::mt19937 random(seed);
+  for (int y = 0; y < quilt.rows; y += step) {
+    if (cancel)
+      cancel();
+    for (int x = 0; x < quilt.cols; x += step) {
+      const int h = std::min(patch, quilt.rows - y), w = std::min(patch, quilt.cols - x);
+      int bestX = 0, bestY = 0, bestSample = 0, bestFlip = 0;
+      double best = 1e100;
+      for (int candidate = 0; candidate < 20; ++candidate) {
+        const int sampleIndex = samples.size() == 1 ? 0 : int(random() % samples.size());
+        const auto& sample = samples[sampleIndex];
+        int sx = int(random() % unsigned(sample.cols - patch + 1)),
+            sy = int(random() % unsigned(sample.rows - patch + 1));
+        double error = 0;
+        const int flip = int(random() % 4);
+        if (x)
+          for (int v = 0; v < h; v += 3)
+            for (int u = 0; u < std::min(overlap, w); u += 3)
+              error += difference(quilt.at<cv::Vec4b>(y + v, x + u), patchAt(sample, sx, sy, u, v, flip));
+        if (y)
+          for (int v = 0; v < std::min(overlap, h); v += 3)
+            for (int u = 0; u < w; u += 3)
+              error += difference(quilt.at<cv::Vec4b>(y + v, x + u), patchAt(sample, sx, sy, u, v, flip));
+        if (error < best) {
+          best = error;
+          bestX = sx;
+          bestY = sy;
+          bestSample = sampleIndex;
+          bestFlip = flip;
+        }
+      }
+      const auto& sample = samples[bestSample];
+      std::vector<int> left(h, -1), top(w, -1);
+      if (x) {
+        cv::Mat cost(h, std::min(overlap, w), CV_32F);
+        for (int v = 0; v < h; ++v)
+          for (int u = 0; u < cost.cols; ++u)
+            cost.at<float>(v, u)
+                = difference(quilt.at<cv::Vec4b>(y + v, x + u), patchAt(sample, bestX, bestY, u, v, bestFlip));
+        left = seam(cost);
+      }
+      if (y) {
+        cv::Mat cost(w, std::min(overlap, h), CV_32F);
+        for (int u = 0; u < w; ++u)
+          for (int v = 0; v < cost.cols; ++v)
+            cost.at<float>(u, v)
+                = difference(quilt.at<cv::Vec4b>(y + v, x + u), patchAt(sample, bestX, bestY, u, v, bestFlip));
+        top = seam(cost);
+      }
+      // Blend only a narrow strip across each minimum-error seam, retaining grain elsewhere.
+      blendQuiltPatch(quilt, x, y, w, h, sample, bestX, bestY, patch, overlap, bestFlip, left, top);
+    }
+  }
+  return quilt;
 }
 }  // namespace
 
@@ -675,76 +755,7 @@ static void applyTextureFillImpl(QImage& image,
   for (const auto& donor : samples)
     minSide = std::min({minSide, donor.rows, donor.cols});
   const int patch = std::clamp(minSide / 3, 8, 64), overlap = std::max(2, patch / 4), step = patch - overlap;
-  // Patches are mirrored at random (paper grain has no handedness), so a small sample repeats less visibly.
-  auto patchAt = [patch](const cv::Mat& s, int sx, int sy, int u, int v, int flip) {
-    return s.at<cv::Vec4b>(sy + ((flip & 2) ? patch - 1 - v : v), sx + ((flip & 1) ? patch - 1 - u : u));
-  };
-  cv::Mat quilt(bounds.height(), bounds.width(), CV_8UC4, cv::Scalar(255, 255, 255, 255));
-  std::mt19937 random(seed);
-  for (int y = 0; y < quilt.rows; y += step) {
-    if (cancel)
-      cancel();
-    for (int x = 0; x < quilt.cols; x += step) {
-      const int h = std::min(patch, quilt.rows - y), w = std::min(patch, quilt.cols - x);
-      int bestX = 0, bestY = 0, bestSample = 0, bestFlip = 0;
-      double best = 1e100;
-      for (int candidate = 0; candidate < 20; ++candidate) {
-        const int sampleIndex = samples.size() == 1 ? 0 : int(random() % samples.size());
-        const auto& sample = samples[sampleIndex];
-        int sx = int(random() % unsigned(sample.cols - patch + 1)),
-            sy = int(random() % unsigned(sample.rows - patch + 1));
-        double error = 0;
-        const int flip = int(random() % 4);
-        if (x)
-          for (int v = 0; v < h; v += 3)
-            for (int u = 0; u < std::min(overlap, w); u += 3)
-              error += difference(quilt.at<cv::Vec4b>(y + v, x + u), patchAt(sample, sx, sy, u, v, flip));
-        if (y)
-          for (int v = 0; v < std::min(overlap, h); v += 3)
-            for (int u = 0; u < w; u += 3)
-              error += difference(quilt.at<cv::Vec4b>(y + v, x + u), patchAt(sample, sx, sy, u, v, flip));
-        if (error < best) {
-          best = error;
-          bestX = sx;
-          bestY = sy;
-          bestSample = sampleIndex;
-          bestFlip = flip;
-        }
-      }
-      const auto& sample = samples[bestSample];
-      std::vector<int> left(h, -1), top(w, -1);
-      if (x) {
-        cv::Mat cost(h, std::min(overlap, w), CV_32F);
-        for (int v = 0; v < h; ++v)
-          for (int u = 0; u < cost.cols; ++u)
-            cost.at<float>(v, u)
-                = difference(quilt.at<cv::Vec4b>(y + v, x + u), patchAt(sample, bestX, bestY, u, v, bestFlip));
-        left = seam(cost);
-      }
-      if (y) {
-        cv::Mat cost(w, std::min(overlap, h), CV_32F);
-        for (int u = 0; u < w; ++u)
-          for (int v = 0; v < cost.cols; ++v)
-            cost.at<float>(u, v)
-                = difference(quilt.at<cv::Vec4b>(y + v, x + u), patchAt(sample, bestX, bestY, u, v, bestFlip));
-        top = seam(cost);
-      }
-      // Blend only a narrow strip across each minimum-error seam, retaining grain elsewhere.
-      for (int v = 0; v < h; ++v)
-        for (int u = 0; u < w; ++u) {
-          float alpha = 1.f;
-          if (x && u < overlap)
-            alpha = std::min(alpha, std::clamp((u - left[v] + 2.f) / 4.f, 0.f, 1.f));
-          if (y && v < overlap)
-            alpha = std::min(alpha, std::clamp((v - top[u] + 2.f) / 4.f, 0.f, 1.f));
-          auto& dst = quilt.at<cv::Vec4b>(y + v, x + u);
-          const auto src = patchAt(sample, bestX, bestY, u, v, bestFlip);
-          for (int c = 0; c < 3; ++c)
-            dst[c] = cv::saturate_cast<uchar>(dst[c] * (1 - alpha) + src[c] * alpha);
-          dst[3] = 255;
-        }
-    }
-  }
+  cv::Mat quilt = synthesizeQuilt(bounds.size(), samples, patch, overlap, seed, cancel);
   QImage mask(bounds.size(), QImage::Format_Grayscale8);
   mask.fill(0);
   {
@@ -761,6 +772,7 @@ static void applyTextureFillImpl(QImage& image,
   // convolution ignores ink / damage and keeps the synthesized high-frequency grain.
   cv::Mat correction;
   if (feather > 0) {
+    PerformanceDiagnostics::StageTimer toneTimer("fill.tone_field");
     const double scale = std::min(1.0, 256.0 / std::max(bounds.width(), bounds.height()));
     const cv::Size small(std::max(1, qRound(bounds.width() * scale)), std::max(1, qRound(bounds.height() * scale)));
     cv::Mat sum = cv::Mat::zeros(small, CV_32FC3), weight = cv::Mat::zeros(small, CV_32F);
@@ -778,7 +790,7 @@ static void applyTextureFillImpl(QImage& image,
           if ((cornerPass || fillingOffcuts) && !knownMissing.isNull()
               && knownMissing.constScanLine(y + bounds.y())[x + bounds.x()])
             continue;
-          auto v = blendReference.pixel(x + bounds.x(), y + bounds.y());
+          auto v = rgbAt(blendReference, x + bounds.x(), y + bounds.y());
           if (qRed(v) > qGreen(v) + 8 && qGreen(v) > qBlue(v) + 4 && qGray(v) > 65 && qBlue(v) < 225) {
             channels[0].push_back(qBlue(v));
             channels[1].push_back(qGreen(v));
@@ -838,7 +850,7 @@ static void applyTextureFillImpl(QImage& image,
             continue;
           if (!missingNear.empty() && missingNear.at<uchar>(y, x))
             continue;
-          const QRgb v = blendReference.pixel(x + bounds.x(), y + bounds.y());
+          const QRgb v = rgbAt(blendReference, x + bounds.x(), y + bounds.y());
           ring.push_back({qGray(v), cv::Vec3i(qBlue(v), qGreen(v), qRed(v))});
         }
       if (ring.size() >= 8) {
@@ -875,9 +887,9 @@ static void applyTextureFillImpl(QImage& image,
         if ((cornerPass || fillingOffcuts) && !knownMissing.isNull()
             && knownMissing.constScanLine(y + bounds.y())[x + bounds.x()])
           continue;
-        const auto visible = blendReference.pixel(x + bounds.x(), y + bounds.y());
+        const auto visible = rgbAt(blendReference, x + bounds.x(), y + bounds.y());
         auto original = cv::Vec4b(qBlue(visible), qGreen(visible), qRed(visible), 255);
-        const auto raw = blendReference.pixel(x + bounds.x(), y + bounds.y());
+        const auto raw = rgbAt(blendReference, x + bounds.x(), y + bounds.y());
         if (cornerPass) {
           const int lo = std::min({qRed(raw), qGreen(raw), qBlue(raw)}),
                     hi = std::max({qRed(raw), qGreen(raw), qBlue(raw)});
@@ -885,7 +897,7 @@ static void applyTextureFillImpl(QImage& image,
             continue;
         }
         if (cornerPass) {
-          const auto blended = blendReference.pixel(x + bounds.x(), y + bounds.y());
+          const auto blended = rgbAt(blendReference, x + bounds.x(), y + bounds.y());
           original = cv::Vec4b(qBlue(blended), qGreen(blended), qRed(blended), 255);
         }
         const int gx = std::min(small.width - 1, int(x * scale)), gy = std::min(small.height - 1, int(y * scale));
@@ -1027,46 +1039,13 @@ static void applyTextureFillImpl(QImage& image,
         cv::GaussianBlur(field, field, cv::Size(), std::max(.6, feather * scale * .15));
         correction = field;
       }
-      for (int y = 0; y < quilt.rows; ++y) {
-        if (y % 128 == 0 && cancel)
-          cancel();
-        for (int x = 0; x < quilt.cols; ++x) {
-          float gx = float(x) * correction.cols / quilt.cols, gy = float(y) * correction.rows / quilt.rows;
-          int ix = std::min(int(gx), correction.cols - 1), iy = std::min(int(gy), correction.rows - 1),
-              jx = std::min(ix + 1, correction.cols - 1), jy = std::min(iy + 1, correction.rows - 1);
-          float fx = gx - ix, fy = gy - iy;
-          auto delta = (correction.at<cv::Vec3f>(iy, ix) * (1 - fx) + correction.at<cv::Vec3f>(iy, jx) * fx) * (1 - fy)
-                       + (correction.at<cv::Vec3f>(jy, ix) * (1 - fx) + correction.at<cv::Vec3f>(jy, jx) * fx) * fy;
-          auto& pixel = quilt.at<cv::Vec4b>(y, x);
-          for (int c = 0; c < 3; ++c)
-            pixel[c] = cv::saturate_cast<uchar>(pixel[c] + delta[c]);
-        }
-      }
+      applyQuiltTone(quilt, correction, binary, distance, feather, cancel);
     }
   }
   QImage canvas = previewInPlace
                       ? QImage(image.bits(), image.width(), image.height(), image.bytesPerLine(), QImage::Format_RGB32)
                       : image.convertToFormat(QImage::Format_RGB32);
-  for (int y = 0; y < bounds.height(); ++y) {
-    if (y % 128 == 0 && cancel)
-      cancel();
-    auto* row = reinterpret_cast<QRgb*>(canvas.scanLine(y + bounds.y()));
-    const auto* covered = mask.constScanLine(y);
-    for (int x = 0; x < bounds.width(); ++x) {
-      const float d = distance.at<float>(y, x);
-      if (!covered[x] && (!feather || d >= feather))
-        continue;
-      const auto v = quilt.at<cv::Vec4b>(y, x);
-      const QRgb old = row[x + bounds.x()];
-      float a = 1.f;
-      if (!covered[x]) {
-        float t = std::clamp(1.f - d / feather, 0.f, 1.f);
-        a = t * t * (3.f - 2.f * t);
-      }
-      row[x + bounds.x()] = qRgb(qRound(qRed(old) * (1 - a) + v[2] * a), qRound(qGreen(old) * (1 - a) + v[1] * a),
-                                 qRound(qBlue(old) * (1 - a) + v[0] * a));
-    }
-  }
+  compositeQuilt(canvas, bounds, binary, distance, quilt, feather, cancel);
 
 
   if (!previewInPlace) {

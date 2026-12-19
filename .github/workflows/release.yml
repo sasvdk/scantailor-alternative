@@ -1,0 +1,558 @@
+# Builds the downloads of ScanTailor Alternative on GitHub's machines, each from this commit alone: the Windows
+# zip and the Linux AppImage, with the tests and package checks of each. The Mac zip has a workflow of its own,
+# release-macos.yml, because GitHub often has no Apple Silicon machine free (see there).
+#
+# A pushed tag v1.0.N (on main, matching VERSION in version.h.in and the release notes) ends in a DRAFT release
+# with the Windows zip, the AppImage and SHA256SUMS.txt, each with a build attestation. Nothing here publishes:
+# the user checks the draft (tools\release\Check-CiRelease.ps1) and clicks Publish by hand. release-macos.yml
+# adds the Mac zip to the same draft.
+#
+# A push to the branch "release-test" (git push origin <commit>:refs/heads/release-test) or a start by hand
+# (Actions > release > Run workflow, once this file is on main) runs the same builds and checks without a release:
+# the files stay with the run as artifacts (Actions > release > the run > Artifacts, for 14 days), and the draft's
+# checksums and text as the artifact "draft-preview".
+#
+# Third-party actions are pinned by commit, not by tag, so a moved tag cannot change what builds a release.
+name: release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [release-test]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  QT_VERSION: '6.8.3'
+  CMAKE_VERSION: '3.30.5'
+  VCPKG_DISABLE_METRICS: '1'
+
+jobs:
+  check-tag:
+    name: Tag and version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # A release comes only from a commit already on main, and its tag, version.h.in and the release notes name
+      # the same version. A test run without a tag checks the version against the notes only.
+      - name: Version, release notes and tag
+        id: version
+        run: |
+          tag=""
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag="$GITHUB_REF_NAME"
+            if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+              echo "::error title=Tag and version::$tag is not a commit on main"
+              exit 1
+            fi
+          fi
+          if ! version="$(python3 .github/scripts/release_draft.py check-version "$tag" version.h.in \
+            packaging/windows/RELEASE-NOTES.md 2>problems.txt)"; then
+            echo "::error title=Tag and version::$(tr '\n' ' ' < problems.txt)"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "::notice title=Version::$version${tag:+ (tag $tag)}"
+
+  windows:
+    name: Windows zip
+    needs: check-tag
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    # Visual Studio 2022 17.14, whose default compiler is MSVC 14.44, the compiler of every STA release.
+    runs-on: windows-2022
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      # GitHub's Windows machines turn LF into CRLF on checkout; the license texts in the package must stay as
+      # they are in the repository (and in the packages made so far).
+      - name: Keep line endings
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
+        with:
+          cmakeVersion: ${{ env.CMAKE_VERSION }}
+
+      - name: Compiler (MSVC 14.44)
+        run: packaging/windows/Enter-Msvc.ps1 -Toolset 14.44
+
+      - name: vcpkg at the baseline of packaging/vcpkg/vcpkg.json
+        run: |
+          $commit = (Get-Content -Raw packaging/vcpkg/vcpkg.json | ConvertFrom-Json).'builtin-baseline'
+          $root = Join-Path $env:RUNNER_TEMP 'vcpkg'
+          git init -q $root
+          # Up to three tries: GitHub's own connection sometimes times out ("SSL connection timeout").
+          for ($attempt = 1; $attempt -le 3; $attempt++) {
+            git -C $root fetch -q --depth 1 https://github.com/microsoft/vcpkg $commit
+            if ($LASTEXITCODE -eq 0) { break }
+            if ($attempt -lt 3) {
+              Write-Output "fetching vcpkg failed (try $attempt of 3); trying again in 30 seconds"
+              Start-Sleep -Seconds 30
+            }
+          }
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git -C $root checkout -q FETCH_HEAD
+          & "$root\bootstrap-vcpkg.bat" -disableMetrics
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "VCPKG_ROOT=$root" >> $env:GITHUB_ENV
+          "VCPKG_INSTALLED=$env:RUNNER_TEMP\vcpkg_installed" >> $env:GITHUB_ENV
+
+      # Built libraries from earlier runs (vcpkg checks each by the hash of its sources and settings). A release
+      # from a tag will build them from source instead (plan, decision D8).
+      - name: Restore built libraries
+        id: vcpkg-cache
+        if: github.ref_type != 'tag'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}\vcpkg-binary-cache
+          key: vcpkg-windows-${{ hashFiles('packaging/vcpkg/vcpkg.json', 'packaging/vcpkg/triplets/**') }}
+          restore-keys: vcpkg-windows-
+
+      - name: Libraries (vcpkg)
+        id: vcpkg-install
+        run: |
+          $cache = Join-Path $env:RUNNER_TEMP 'vcpkg-binary-cache'
+          New-Item -ItemType Directory -Force $cache | Out-Null
+          $env:VCPKG_BINARY_SOURCES = if ('${{ github.ref_type }}' -eq 'tag') { 'clear' } else { "clear;files,$cache,readwrite" }
+          # Up to three tries: a source download from GitHub sometimes fails ("Couldn't connect to server"), and
+          # vcpkg does not try again by itself. A new try keeps what was built and redoes only the rest.
+          for ($attempt = 1; $attempt -le 3; $attempt++) {
+            & "$env:VCPKG_ROOT\vcpkg.exe" install --x-manifest-root=packaging/vcpkg "--x-install-root=$env:VCPKG_INSTALLED" `
+              --overlay-triplets=packaging/vcpkg/triplets --triplet=sta-x64-windows --host-triplet=sta-x64-windows `
+              --clean-after-build 2>&1 | Tee-Object -FilePath vcpkg.log -Append
+            if ($LASTEXITCODE -eq 0) { break }
+            if ($attempt -lt 3) {
+              Write-Output "vcpkg failed (try $attempt of 3); trying again in 60 seconds"
+              Start-Sleep -Seconds 60
+            }
+          }
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Save built libraries
+        if: github.ref_type != 'tag' && steps.vcpkg-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}\vcpkg-binary-cache
+          key: vcpkg-windows-${{ hashFiles('packaging/vcpkg/vcpkg.json', 'packaging/vcpkg/triplets/**') }}
+
+      - name: Qt ${{ env.QT_VERSION }}
+        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+          modules: qtpdf
+          cache: true
+
+      # The same CMake settings as the local release build (tools\Build-Workspace.ps1).
+      - name: Configure
+        run: |
+          $triplet = "$env:VCPKG_INSTALLED\sta-x64-windows"
+          cmake --fresh -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release `
+            -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl `
+            "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_ROOT\scripts\buildsystems\vcpkg.cmake" `
+            "-DVCPKG_INSTALLED_DIR=$env:VCPKG_INSTALLED" -DVCPKG_TARGET_TRIPLET=sta-x64-windows `
+            -DVCPKG_HOST_TRIPLET=sta-x64-windows -DVCPKG_MANIFEST_MODE=OFF `
+            "-DCMAKE_PREFIX_PATH=$env:QT_ROOT_DIR;$triplet" "-DBOOST_ROOT=$triplet" `
+            "-DBOOST_INCLUDEDIR=$triplet\include" "-DCMAKE_PROGRAM_PATH=$triplet\bin" `
+            -DPORTABLE_VERSION=ON -DBUILD_TESTS=ON 2>&1 | Tee-Object -FilePath configure.log
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      # -k 0 keeps building after an error, so one run shows every file that does not compile.
+      - name: Build
+        run: |
+          cmake --build build --parallel -- -k 0 2>&1 | Tee-Object -FilePath build.log
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Test
+        run: |
+          # The test programs find the libraries and the runtime next to them, as in the local release check.
+          Copy-Item "$env:STA_REDIST_DIR\*.dll", "$env:VCPKG_INSTALLED\sta-x64-windows\bin\*.dll" build
+          Copy-Item "$env:QT_ROOT_DIR\bin\Qt6Test.dll" build
+          $env:QT_PLUGIN_PATH = "$env:QT_ROOT_DIR\plugins"
+          ctest --test-dir build -j 4 --timeout 900 --output-on-failure `
+            --output-junit "$env:GITHUB_WORKSPACE\build\ctest-results.xml" 2>&1 | Tee-Object -FilePath test.log
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Package
+        run: |
+          packaging/windows/Write-PackageChecks.ps1 -Junit build/ctest-results.xml -Out build/PACKAGE-CHECKS.json
+          packaging/windows/package.ps1 -BuildDir build -QtDir $env:QT_ROOT_DIR `
+            -LibraryDirs "$env:VCPKG_INSTALLED\sta-x64-windows" -RedistDir $env:STA_REDIST_DIR `
+            -PackageChecks build/PACKAGE-CHECKS.json -OutDir dist
+
+      # Readable without a sign-in, so the checksum can be compared with a downloaded copy.
+      - name: Summary
+        run: |
+          $zip = Get-Item dist/*.zip
+          $hash = (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          $checks = @((Get-Content -Raw build/PACKAGE-CHECKS.json | ConvertFrom-Json)).Count
+          "::notice title=$($zip.Name)::{0:N1} MB, sha256 $hash, MSVC $env:VCToolsVersion, $checks checks passed" -f ($zip.Length / 1MB)
+
+      # A signed statement that this workflow made the zip from this commit (gh attestation verify). The probe of
+      # the check kit too, so the local check can verify what it runs inside the CI package.
+      - name: Attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.zip
+            build/project_output_probe.exe
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-zip
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      # The probe renders a project the way STA does, with the libraries next to it; the local check runs it
+      # inside the unpacked zip on the TRS project (plan, section 1.6).
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-check-kit
+          path: build/project_output_probe.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      # Logs need a sign-in to read; annotations do not. For a library that failed to build ("error: building
+      # <port>:<triplet> failed"), the end of its own logs says why.
+      - name: Report errors
+        if: failure()
+        run: |
+          $ports = @()
+          if (Test-Path vcpkg.log) {
+            $ports = @(Select-String -LiteralPath vcpkg.log -Pattern 'error: building ([^:\s]+):' |
+              ForEach-Object { $_.Matches[0].Groups[1].Value } | Sort-Object -Unique)
+          }
+          foreach ($port in $ports) {
+            $folder = Join-Path $env:RUNNER_TEMP "vcpkg\buildtrees\$port"
+            Get-ChildItem $folder -Filter '*.log' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending |
+              Select-Object -First 3 | ForEach-Object {
+                python .github/scripts/annotate_log.py $_.FullName "vcpkg $port/$($_.Name)" tail
+              }
+          }
+          foreach ($log in 'vcpkg', 'configure', 'build', 'test') {
+            if (Test-Path "$log.log") { python .github/scripts/annotate_log.py "$log.log" $log }
+          }
+
+      - name: Keep the logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-logs
+          path: |
+            *.log
+            ${{ runner.temp }}/vcpkg/buildtrees/**/*.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  linux:
+    name: Linux AppImage
+    needs: check-tag
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    runs-on: ubuntu-24.04
+    # Ubuntu 22.04's glibc (2.35) is the oldest the AppImage will need; the container keeps that when GitHub
+    # retires its own Ubuntu 22.04 machines.
+    container: ubuntu:22.04
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      QT_QPA_PLATFORM: offscreen
+      # The container has no locale set (plain C); the comic check's archive tools need UTF-8 for non-ASCII file
+      # names, as on GitHub's own Ubuntu machines.
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    steps:
+      # The container runs as root without sudo; install-qt-action calls sudo to install Qt's system packages.
+      - name: Build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends sudo ca-certificates git curl zip unzip tar pkg-config \
+            build-essential ninja-build nasm autoconf automake libtool python3 python3-pip python3-venv \
+            python-is-python3 file xvfb xauth gdb libgl1-mesa-dev libegl1 libglib2.0-0 libfontconfig1 \
+            libfreetype6 libdbus-1-3 libxkbcommon-dev libxkbcommon-x11-0 libx11-xcb1 libxcb-cursor0 \
+            libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 \
+            libxcb-xinerama0 libxcb-xkb1 libxrender1 libsm6 libice6 libarchive-tools
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
+        with:
+          cmakeVersion: ${{ env.CMAKE_VERSION }}
+
+      - name: vcpkg at the baseline of packaging/vcpkg/vcpkg.json
+        run: |
+          commit="$(python3 -c 'import json; print(json.load(open("packaging/vcpkg/vcpkg.json"))["builtin-baseline"])')"
+          root="$RUNNER_TEMP/vcpkg"
+          git init -q "$root"
+          # Up to three tries: GitHub's own connection sometimes times out ("SSL connection timeout").
+          for attempt in 1 2 3; do
+            if git -C "$root" fetch -q --depth 1 https://github.com/microsoft/vcpkg "$commit"; then
+              break
+            fi
+            if [ "$attempt" = 3 ]; then
+              exit 1
+            fi
+            echo "fetching vcpkg failed (try $attempt of 3); trying again in 30 seconds"
+            sleep 30
+          done
+          git -C "$root" checkout -q FETCH_HEAD
+          "$root/bootstrap-vcpkg.sh" -disableMetrics
+          echo "VCPKG_ROOT=$root" >> "$GITHUB_ENV"
+          echo "VCPKG_INSTALLED=$RUNNER_TEMP/vcpkg_installed" >> "$GITHUB_ENV"
+
+      - name: Restore built libraries
+        id: vcpkg-cache
+        if: github.ref_type != 'tag'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/vcpkg-binary-cache
+          key: vcpkg-linux-${{ hashFiles('packaging/vcpkg/vcpkg.json', 'packaging/vcpkg/triplets/**') }}
+          restore-keys: vcpkg-linux-
+
+      - name: Libraries (vcpkg)
+        run: |
+          set -o pipefail
+          cache="$RUNNER_TEMP/vcpkg-binary-cache"
+          mkdir -p "$cache"
+          if [ "${{ github.ref_type }}" = tag ]; then
+            export VCPKG_BINARY_SOURCES=clear
+          else
+            export VCPKG_BINARY_SOURCES="clear;files,$cache,readwrite"
+          fi
+          # Up to three tries: a source download from GitHub sometimes fails ("Couldn't connect to server"), and
+          # vcpkg does not try again by itself. A new try keeps what was built and redoes only the rest.
+          for attempt in 1 2 3; do
+            if "$VCPKG_ROOT/vcpkg" install --x-manifest-root=packaging/vcpkg --x-install-root="$VCPKG_INSTALLED" \
+              --overlay-triplets=packaging/vcpkg/triplets --triplet=sta-x64-linux --host-triplet=sta-x64-linux \
+              --clean-after-build 2>&1 | tee -a vcpkg.log; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "vcpkg failed (try $attempt of 3); trying again in 60 seconds"
+              sleep 60
+            fi
+          done
+          exit 1
+
+      - name: Save built libraries
+        if: github.ref_type != 'tag' && steps.vcpkg-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/vcpkg-binary-cache
+          key: vcpkg-linux-${{ hashFiles('packaging/vcpkg/vcpkg.json', 'packaging/vcpkg/triplets/**') }}
+
+      - name: Qt ${{ env.QT_VERSION }}
+        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: linux
+          target: desktop
+          arch: linux_gcc_64
+          modules: qtpdf
+          setup-python: false
+          cache: true
+
+      - name: Configure
+        run: |
+          set -o pipefail
+          # -g1 gives a crashing test's backtrace function names and line numbers; linuxdeploy strips the
+          # AppImage's copy. The vcpkg Boost is static; STA's CMake says so itself only on Windows, and otherwise
+          # asks for the shared Boost.Test (BOOST_TEST_DYN_LINK).
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-g1 \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_INSTALLED_DIR="$VCPKG_INSTALLED" -DVCPKG_TARGET_TRIPLET=sta-x64-linux \
+            -DVCPKG_HOST_TRIPLET=sta-x64-linux -DVCPKG_MANIFEST_MODE=OFF -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" \
+            -DCMAKE_INSTALL_PREFIX=/usr -DPORTABLE_VERSION=OFF -DBUILD_TESTS=ON \
+            -DBoost_USE_STATIC_LIBS=ON 2>&1 | tee configure.log
+
+      - name: Build
+        run: |
+          set -o pipefail
+          cmake --build build -- -k 0 2>&1 | tee build.log
+
+      - name: Test
+        run: |
+          set -o pipefail
+          ctest --test-dir build -j 2 --timeout 600 --output-on-failure 2>&1 | tee test.log
+
+      # linuxdeploy at a fixed release and its Qt plugin at a fixed build, each checked against the SHA-256 GitHub
+      # lists for it. The Qt plugin has no release since 2025-02 without a published checksum, so its
+      # "continuous" build is used; when that build is replaced, this check stops the job: update URL and hash.
+      - name: linuxdeploy
+        run: |
+          tools="$RUNNER_TEMP/linuxdeploy"
+          mkdir -p "$tools"
+          curl -fsSL -o "$tools/linuxdeploy" \
+            https://github.com/linuxdeploy/linuxdeploy/releases/download/1-alpha-20251107-1/linuxdeploy-x86_64.AppImage
+          curl -fsSL -o "$tools/linuxdeploy-plugin-qt" \
+            https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
+          sha256sum -c - <<EOF
+          c20cd71e3a4e3b80c3483cef793cda3f4e990aca14014d23c544ca3ce1270b4d  $tools/linuxdeploy
+          cfc1055b2b9dbc08412b579f20990b7b41a17b61beaa5847dc9477c96c9e9617  $tools/linuxdeploy-plugin-qt
+          EOF
+          chmod +x "$tools"/*
+          echo "$tools" >> "$GITHUB_PATH"
+
+      - name: Package
+        run: QMAKE="$QT_ROOT_DIR/bin/qmake" bash packaging/linux/appimage.sh build "$VCPKG_INSTALLED/sta-x64-linux" dist
+
+      - name: Summary
+        run: |
+          for file in dist/*.AppImage; do
+            echo "::notice title=$(basename "$file")::$(du -h "$file" | cut -f1), sha256 $(sha256sum "$file" | cut -d' ' -f1), glibc $(ldd --version | head -1 | awk '{print $NF}') or newer"
+          done
+
+      - name: Attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/*.AppImage
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-appimage
+          path: dist/*.AppImage
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Backtrace of crashed tests
+        if: failure()
+        run: python3 .github/scripts/backtrace_crashes.py build test.log || true
+
+      - name: Report errors
+        if: failure()
+        run: |
+          if [ -f vcpkg.log ]; then
+            for port in $(sed -n 's/.*error: building \([^: ]*\):.*/\1/p' vcpkg.log | sort -u); do
+              ls -t "$RUNNER_TEMP/vcpkg/buildtrees/$port"/*.log 2>/dev/null | head -3 | while IFS= read -r log; do
+                python3 .github/scripts/annotate_log.py "$log" "vcpkg $port/$(basename "$log")" tail
+              done
+            done
+          fi
+          for log in vcpkg configure build test; do
+            if [ -f "$log.log" ]; then python3 .github/scripts/annotate_log.py "$log.log" "$log"; fi
+          done
+
+      - name: Keep the logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-logs
+          path: |
+            *.log
+            ${{ runner.temp }}/vcpkg/buildtrees/**/*.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # For a tag: the DRAFT release, made or brought up to date (a re-run replaces its files). Never a published
+  # release: if the tag's release is already published, the job stops and changes nothing. For a test run: the
+  # same checksums and text, kept as the artifact "draft-preview".
+  draft:
+    name: Draft release
+    needs: [check-tag, windows, linux]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.check-tag.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-zip
+          path: assets
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: linux-appimage
+          path: assets
+
+      # A draft made by an earlier run of this tag, or with the Mac zip already in it: its checksums of other
+      # files and the text the user has added are kept.
+      - name: Existing draft
+        if: github.ref_type == 'tag'
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --json isDraft,body > release.json 2>/dev/null; then
+            if [ "$(jq -r .isDraft release.json)" != true ]; then
+              echo "::error title=Draft release::$GITHUB_REF_NAME is already published; nothing is changed"
+              exit 1
+            fi
+            jq -r .body release.json > old-body.md
+            gh release download "$GITHUB_REF_NAME" --pattern SHA256SUMS.txt --dir old || true
+          fi
+
+      - name: Checksums and text
+        run: |
+          tag="v$VERSION"
+          python3 .github/scripts/release_draft.py sums old/SHA256SUMS.txt assets/* > SHA256SUMS.txt
+          python3 .github/scripts/release_draft.py body "$tag" "$GITHUB_SHA" \
+            "Windows and Linux=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            SHA256SUMS.txt old-body.md > body.md
+          cat SHA256SUMS.txt
+
+      - name: Attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: SHA256SUMS.txt
+
+      - name: Draft release
+        if: github.ref_type == 'tag'
+        run: |
+          if [ -f release.json ]; then
+            gh release upload "$GITHUB_REF_NAME" assets/* SHA256SUMS.txt --clobber
+            gh release edit "$GITHUB_REF_NAME" --notes-file body.md
+          else
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "ScanTailor Alternative $VERSION" \
+              --notes-file body.md assets/* SHA256SUMS.txt
+          fi
+          echo "::notice title=Draft release::$GITHUB_REF_NAME: $(ls assets | tr '\n' ' ')SHA256SUMS.txt. Check it, then publish by hand."
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref_type != 'tag'
+        with:
+          name: draft-preview
+          path: |
+            SHA256SUMS.txt
+            body.md
+          if-no-files-found: error
+          retention-days: 14

@@ -61,6 +61,7 @@ set(common_sources
     PsdReader.cpp PsdReader.h
     PsdMetadataLoader.cpp PsdMetadataLoader.h
     TiffReader.cpp TiffReader.h
+    JpegReader.cpp JpegReader.h
     TiffWriter.cpp TiffWriter.h
     PngMetadataLoader.cpp PngMetadataLoader.h
     TiffMetadataLoader.cpp TiffMetadataLoader.h

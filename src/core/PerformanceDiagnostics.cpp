@@ -203,4 +203,12 @@ void Scope::finish(const QString& status, qint64 bytes) {
   event(m_stage, m_timer.nsecsElapsed() / 1e6, status, m_detail, bytes);
   m_enabled = false;
 }
+StageTimer::StageTimer(const char* stage) : m_stage(stage), m_enabled(enabled()) {
+  if (m_enabled)
+    m_timer.start();
+}
+StageTimer::~StageTimer() {
+  if (m_enabled)
+    event(QString::fromLatin1(m_stage), m_timer.nsecsElapsed() / 1e6, QStringLiteral("complete"));
+}
 }  // namespace PerformanceDiagnostics
