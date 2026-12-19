@@ -7,20 +7,32 @@
 # run > Re-run all jobs, or Actions > release-macos > Run workflow. GitHub's Intel Macs (macos-15-intel) are free
 # far more often, but they would make a different product (x86_64) and are retired in August 2027.
 #
-# Like release.yml, it only keeps the zip with the run as an artifact (for 14 days); it releases nothing.
-# Third-party actions are pinned by commit, not by tag.
+# For a pushed tag v1.0.N it attests the zip, waits for the draft release that release.yml makes for the tag, and
+# adds the zip, its line in SHA256SUMS.txt and its run to that draft. It never publishes, and it changes nothing in
+# a release that is already published. To build the Mac zip of a tag again later (no Mac the first time, and the
+# run is too old to re-run): Actions > release-macos > Run workflow, tag v1.0.N. That zip's attestation names the
+# branch the workflow was started from, not the tag (gh attestation verify ... without --source-ref).
+#
+# On a push to "release-test" or a start by hand without a tag, it only keeps the zip with the run as an artifact
+# (for 14 days). Third-party actions are pinned by commit, not by tag.
 name: release-macos
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag v1.0.N to build and add to its draft release (empty: a test build of this branch)'
+        required: false
+        default: ''
   push:
     branches: [release-test]
+    tags: ['v*']
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-macos-${{ github.ref }}
+  group: release-macos-${{ inputs.tag || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -30,6 +42,10 @@ jobs:
     # here, instead of 26 for a zip made on a Mac with macOS 26.
     runs-on: macos-15
     timeout-minutes: 150
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     defaults:
       run:
         shell: bash
@@ -38,6 +54,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.ref }}
           persist-credentials: false
 
       # STA uses OpenCV 4; Homebrew's "opencv" is OpenCV 5. Qt PDF is in Homebrew's qtwebengine.
@@ -74,6 +91,11 @@ jobs:
             echo "::notice title=$(basename "$file")::$(du -h "$file" | cut -f1), sha256 $(shasum -a 256 "$file" | cut -d' ' -f1), needs $needs"
           done
 
+      - name: Attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist-macos/*.zip
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: macos-zip
@@ -95,3 +117,77 @@ jobs:
           for log in configure build test; do
             if [ -f "$log.log" ]; then python3 .github/scripts/annotate_log.py "$log.log" "$log"; fi
           done
+
+  # Adds the Mac zip to the tag's draft release. release.yml makes the draft, usually after this job is done (its
+  # Windows build takes longer), so this job waits for it: up to two hours, then it stops and can be run again.
+  add-to-draft:
+    name: Add to the draft release
+    needs: macos
+    if: github.ref_type == 'tag' || inputs.tag != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 140
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.ref }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: macos-zip
+          path: mac
+
+      - name: Wait for the draft release
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+(\.[0-9]+)+$ ]]; then
+            echo "::error title=Draft release::\"$TAG\" is not a tag like v1.0.N"
+            exit 1
+          fi
+          for minute in $(seq 1 120); do
+            if gh release view "$TAG" --json isDraft,body,assets > release.json 2>/dev/null &&
+              jq -e '.assets[] | select(.name == "SHA256SUMS.txt")' release.json > /dev/null; then
+              break
+            fi
+            rm -f release.json
+            sleep 60
+          done
+          if [ ! -f release.json ]; then
+            echo "::error title=Draft release::no draft release for $TAG after two hours; run this job again when release.yml has made it"
+            exit 1
+          fi
+          if [ "$(jq -r .isDraft release.json)" != true ]; then
+            echo "::error title=Draft release::$TAG is already published; the Mac zip is not added"
+            exit 1
+          fi
+          jq -r .body release.json > old-body.md
+          gh release download "$TAG" --pattern SHA256SUMS.txt --dir old
+
+      # The artifact holds dist-macos/<name>.zip and brew-versions.txt.
+      - name: Checksums and text
+        run: |
+          mkdir asset
+          find mac -name 'ScanTailor-Alternative-*-macos-arm64.zip' -exec mv {} asset/ \;
+          ls asset/*.zip
+          python3 .github/scripts/release_draft.py sums old/SHA256SUMS.txt asset/*.zip > SHA256SUMS.txt
+          python3 .github/scripts/release_draft.py body "$TAG" "$(git rev-parse HEAD)" \
+            "Mac=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" SHA256SUMS.txt old-body.md > body.md
+          cat SHA256SUMS.txt
+
+      - name: Attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: SHA256SUMS.txt
+
+      - name: Add to the draft
+        run: |
+          gh release upload "$TAG" asset/*.zip SHA256SUMS.txt --clobber
+          gh release edit "$TAG" --notes-file body.md
+          echo "::notice title=Draft release::$TAG: $(cd asset && ls *.zip) added. Check the draft, then publish by hand."

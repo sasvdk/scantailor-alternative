@@ -2,10 +2,15 @@
 # zip and the Linux AppImage, with the tests and package checks of each. The Mac zip has a workflow of its own,
 # release-macos.yml, because GitHub often has no Apple Silicon machine free (see there).
 #
-# For now (step 1 of the release plan) it only makes the files and keeps them with the run as artifacts
-# (Actions > release > the run > Artifacts, for 14 days); it releases nothing. It runs on a push to the branch
-# "release-test" (git push origin <commit>:refs/heads/release-test), or by hand once this file is on main
-# (Actions > release > Run workflow).
+# A pushed tag v1.0.N (on main, matching VERSION in version.h.in and the release notes) ends in a DRAFT release
+# with the Windows zip, the AppImage and SHA256SUMS.txt, each with a build attestation. Nothing here publishes:
+# the user checks the draft (tools\release\Check-CiRelease.ps1) and clicks Publish by hand. release-macos.yml
+# adds the Mac zip to the same draft.
+#
+# A push to the branch "release-test" (git push origin <commit>:refs/heads/release-test) or a start by hand
+# (Actions > release > Run workflow, once this file is on main) runs the same builds and checks without a release:
+# the files stay with the run as artifacts (Actions > release > the run > Artifacts, for 14 days), and the draft's
+# checksums and text as the artifact "draft-preview".
 #
 # Third-party actions are pinned by commit, not by tag, so a moved tag cannot change what builds a release.
 name: release
@@ -14,6 +19,7 @@ on:
   workflow_dispatch:
   push:
     branches: [release-test]
+    tags: ['v*']
 
 permissions:
   contents: read
@@ -28,8 +34,46 @@ env:
   VCPKG_DISABLE_METRICS: '1'
 
 jobs:
+  check-tag:
+    name: Tag and version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # A release comes only from a commit already on main, and its tag, version.h.in and the release notes name
+      # the same version. A test run without a tag checks the version against the notes only.
+      - name: Version, release notes and tag
+        id: version
+        run: |
+          tag=""
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag="$GITHUB_REF_NAME"
+            if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+              echo "::error title=Tag and version::$tag is not a commit on main"
+              exit 1
+            fi
+          fi
+          if ! version="$(python3 .github/scripts/release_draft.py check-version "$tag" version.h.in \
+            packaging/windows/RELEASE-NOTES.md 2>problems.txt)"; then
+            echo "::error title=Tag and version::$(tr '\n' ' ' < problems.txt)"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "::notice title=Version::$version${tag:+ (tag $tag)}"
+
   windows:
     name: Windows zip
+    needs: check-tag
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     # Visual Studio 2022 17.14, whose default compiler is MSVC 14.44, the compiler of every STA release.
     runs-on: windows-2022
     timeout-minutes: 180
@@ -160,6 +204,15 @@ jobs:
           $checks = @((Get-Content -Raw build/PACKAGE-CHECKS.json | ConvertFrom-Json)).Count
           "::notice title=$($zip.Name)::{0:N1} MB, sha256 $hash, MSVC $env:VCToolsVersion, $checks checks passed" -f ($zip.Length / 1MB)
 
+      # A signed statement that this workflow made the zip from this commit (gh attestation verify). The probe of
+      # the check kit too, so the local check can verify what it runs inside the CI package.
+      - name: Attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.zip
+            build/project_output_probe.exe
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-zip
@@ -210,6 +263,11 @@ jobs:
 
   linux:
     name: Linux AppImage
+    needs: check-tag
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     runs-on: ubuntu-24.04
     # Ubuntu 22.04's glibc (2.35) is the oldest the AppImage will need; the container keeps that when GitHub
     # retires its own Ubuntu 22.04 machines.
@@ -358,6 +416,11 @@ jobs:
             echo "::notice title=$(basename "$file")::$(du -h "$file" | cut -f1), sha256 $(sha256sum "$file" | cut -d' ' -f1), glibc $(ldd --version | head -1 | awk '{print $NF}') or newer"
           done
 
+      - name: Attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/*.AppImage
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: linux-appimage
@@ -392,4 +455,85 @@ jobs:
             *.log
             ${{ runner.temp }}/vcpkg/buildtrees/**/*.log
           if-no-files-found: ignore
+          retention-days: 14
+
+  # For a tag: the DRAFT release, made or brought up to date (a re-run replaces its files). Never a published
+  # release: if the tag's release is already published, the job stops and changes nothing. For a test run: the
+  # same checksums and text, kept as the artifact "draft-preview".
+  draft:
+    name: Draft release
+    needs: [check-tag, windows, linux]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.check-tag.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-zip
+          path: assets
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: linux-appimage
+          path: assets
+
+      # A draft made by an earlier run of this tag, or with the Mac zip already in it: its checksums of other
+      # files and the text the user has added are kept.
+      - name: Existing draft
+        if: github.ref_type == 'tag'
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --json isDraft,body > release.json 2>/dev/null; then
+            if [ "$(jq -r .isDraft release.json)" != true ]; then
+              echo "::error title=Draft release::$GITHUB_REF_NAME is already published; nothing is changed"
+              exit 1
+            fi
+            jq -r .body release.json > old-body.md
+            gh release download "$GITHUB_REF_NAME" --pattern SHA256SUMS.txt --dir old || true
+          fi
+
+      - name: Checksums and text
+        run: |
+          tag="v$VERSION"
+          python3 .github/scripts/release_draft.py sums old/SHA256SUMS.txt assets/* > SHA256SUMS.txt
+          python3 .github/scripts/release_draft.py body "$tag" "$GITHUB_SHA" \
+            "Windows and Linux=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            SHA256SUMS.txt old-body.md > body.md
+          cat SHA256SUMS.txt
+
+      - name: Attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: SHA256SUMS.txt
+
+      - name: Draft release
+        if: github.ref_type == 'tag'
+        run: |
+          if [ -f release.json ]; then
+            gh release upload "$GITHUB_REF_NAME" assets/* SHA256SUMS.txt --clobber
+            gh release edit "$GITHUB_REF_NAME" --notes-file body.md
+          else
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "ScanTailor Alternative $VERSION" \
+              --notes-file body.md assets/* SHA256SUMS.txt
+          fi
+          echo "::notice title=Draft release::$GITHUB_REF_NAME: $(ls assets | tr '\n' ' ')SHA256SUMS.txt. Check it, then publish by hand."
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref_type != 'tag'
+        with:
+          name: draft-preview
+          path: |
+            SHA256SUMS.txt
+            body.md
+          if-no-files-found: error
           retention-days: 14
